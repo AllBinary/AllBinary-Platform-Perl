@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
     $self->{IIOIMAGE_POOL_NAME} = "IIOIMAGE_POOL_NAME";
     $self->{CREATE_BUFFERED_IMAGE} = "createBufferedImage";
 }
@@ -124,8 +124,8 @@ sub createBufferedImageAllowTranslate {
         my $height = $bufferedImage->getHeight();
         my $d_newWidth = $newWidth;
         my $d_newHeight = $newHeight;
-        my $widthRatio = $d_newWidth / $width;
-        my $heightRatio = $d_newHeight / $height;
+        my $widthRatio = do { my $jl = $d_newWidth; my $jr = $width; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $heightRatio = do { my $jl = $d_newHeight; my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
         my $ratioX = 1.0;
         my $ratioY = 1.0;
         if ($scale) {
@@ -152,10 +152,10 @@ sub createBufferedImageWithLargerCanvas {
         my $height = $bufferedImage->getHeight();
         my $d_newWidth = $newWidth;
         my $d_newHeight = $newHeight;
-        my $widthRatio = $d_newWidth / $width;
-        my $heightRatio = $d_newHeight / $height;
-        my $dx2 = int(($newWidth - $width));
-        my $dy2 = int(($newHeight - $height));
+        my $widthRatio = do { my $jl = $d_newWidth; my $jr = $width; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $heightRatio = do { my $jl = $d_newHeight; my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $dx2 = java::lang::Object::jd2i(($newWidth - $width));
+        my $dy2 = java::lang::Object::jd2i(($newHeight - $height));
         my $dx = int($dx2 / 2);
         my $dy = int($dy2 / 2);
         my $dx4 = int($dx2 / 4);
@@ -196,8 +196,8 @@ sub getBufferedImage {
 
 sub toString {
     my ($self, $bufferedImage) = @_;
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(" BufferedImage -");
         $stringBuffer->append($commonLabels->{WIDTH_LABEL});
         $stringBuffer->appendint(int($bufferedImage->getWidth()));
@@ -217,13 +217,13 @@ use java::lang::LazyStatic ();
 # use java::awt::Transparency ();
 # use java::awt::geom::AffineTransform ();
 # use java::awt::image::BufferedImage ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::microemu::device::j2se::J2SEImmutableImage ();
-use org::microemu::device::j2se::J2SEMutableImage ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::microemu::device::j2se::J2SEImmutableImage ();
+# lazy: use org::microemu::device::j2se::J2SEMutableImage ();
 
 1;
 

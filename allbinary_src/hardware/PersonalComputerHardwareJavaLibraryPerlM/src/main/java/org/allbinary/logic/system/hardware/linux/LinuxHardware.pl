@@ -23,8 +23,8 @@ our $PCIFILE = "/proc/pci";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{componentInterfaceVector} = undef unless exists $self->{componentInterfaceVector};
     $self->{videoInterfaceVector} = undef unless exists $self->{videoInterfaceVector};
     $self->{hardDriveControllerInterfaceVector} = undef unless exists $self->{hardDriveControllerInterfaceVector};
@@ -64,15 +64,15 @@ sub _new0 {
     _init_fields($self);
         $self->init($PCIFILE);
         if ($self->{componentInterfaceVector}->size() < $self->{MINHARDWARE}) {
-            die ("Not Enough Data For A Valid License On Linux");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Enough Data For A Valid License On Linux");
         }
-        my $cpu = 'org::allbinary::logic::system::hardware::components::linux::Cpu'->new();
+        my $cpu = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::Cpu'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::Cpu'))->new();
         if (defined($cpu)) {
             $self->{cpuInterfaceVector}->add($cpu);
             $self->{componentInterfaceVector}->add($cpu);
         }
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-            $self->{logUtil}->putF("Hardware Data: " . java::lang::Object::jstring($self), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{OS})) {
+            $self->{logUtil}->putF("Hardware Data: " . (java::lang::Object::jstring($self) // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
 }
@@ -84,12 +84,14 @@ sub init_j1 {
         my $lineNumberReader = undef;
         try {
             $self->init($lineNumberReader, $filePath);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                $self->{logUtil}->put("Hardware Data: " . java::lang::Object::jstring($self), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{OS})) {
+                $self->{logUtil}->put("Hardware Data: " . (java::lang::Object::jstring($self) // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -97,32 +99,32 @@ sub init_j1 {
 sub init_j2 {
     my ($self, $lineNumberReader, $filePath) = @_;
         try {
-            $self->{componentInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{videoInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{hardDriveControllerInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{cpuInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{usbInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{ethernetInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{multimediaInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{fireWireInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{bridgeInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{hardDriveInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{macInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{monitorInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
+            $self->{componentInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{videoInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{hardDriveControllerInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{cpuInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{usbInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{ethernetInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{multimediaInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{fireWireInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{bridgeInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{hardDriveInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{macInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{monitorInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $pciFile = 'java::io::FileReader'->new($filePath);
             $lineNumberReader = 'java::io::LineNumberReader'->new($pciFile);
             if (!defined($lineNumberReader)) {
-                my $fileVector = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance()->search($filePath, 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::logic::io::file::FilePathData'->getInstance()->{PATH_START}));
+                my $fileVector = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::SubDirectory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::SubDirectory'))->getInstance()->search($filePath, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance()->{PATH_START}));
                 if (!($fileVector->isEmpty())) {
                     my $file = $fileVector->get(0);
                     $lineNumberReader = 'java::io::LineNumberReader'->new('java::io::FileReader'->new($file->getPath()));
                 }
                 if (!defined($lineNumberReader)) {
-                    die ("No Linux File Data");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "No Linux File Data");
                 }
             }
             if (defined($lineNumberReader)) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{OS})) {
                     $self->{logUtil}->putF("PCI File Found", $self, $self->{commonStrings}->{CONSTRUCTOR});
                 }
                 my $nextLine = $lineNumberReader->readLine();
@@ -133,29 +135,29 @@ sub init_j2 {
                     $nextLine = $lineNumberReader->readLine();
                 }
                 while ($self->isNextHardware($nextLine)) {
-                    my $componentData = 'org::allbinary::logic::string::StringMaker'->new();
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                    my $componentData = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{OS})) {
                         $self->{logUtil}->putF("Found Hardware Device: " . $self->{componentInterfaceVector}->size(), $self, $self->{commonStrings}->{CONSTRUCTOR});
                     }
                     $componentData->append($nextLine);
-                    $componentData->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+                    $componentData->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
                     $nextLine = $lineNumberReader->readLine();
-                    my $componentType = 'org::allbinary::logic::system::hardware::linux::PCComponentFactory'->getInstance()->getComponentType($nextLine);
+                    my $componentType = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::linux::PCComponentFactory'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::linux::PCComponentFactory'))->getInstance()->getComponentType($nextLine);
                     while (1) {
                         $componentData->append($nextLine);
-                        $componentData->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+                        $componentData->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
                         $nextLine = $lineNumberReader->readLine();
                         if (!defined($nextLine) || $self->isNextHardware($nextLine)) {
                             last;
                         }
                     }
-                    my $componentInterface = 'org::allbinary::logic::system::hardware::linux::PCComponentFactory'->getInstance()->getInstance($componentType, java::lang::Object::jstring($componentData));
+                    my $componentInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::linux::PCComponentFactory'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::linux::PCComponentFactory'))->getInstance()->getInstance($componentType, java::lang::Object::jstring($componentData));
                     if (defined($componentInterface)) {
                         $self->{componentInterfaceVector}->add($componentInterface);
                     }
                 }
             } else {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{OS})) {
                     $self->{logUtil}->putF("Could not load PCI File", $self, $self->{commonStrings}->{CONSTRUCTOR});
                 }
             }
@@ -249,7 +251,7 @@ sub getComponent {
 
 sub toString {
     my ($self) = @_;
-        my $hardwareBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $hardwareBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $size = $self->{componentInterfaceVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $componentInterface = $self->{componentInterfaceVector}->get($index);
@@ -257,7 +259,7 @@ sub toString {
             $hardwareBuffer->appendint($index);
             $hardwareBuffer->append(": \n");
             $hardwareBuffer->append(java::lang::Object::jstring($componentInterface));
-            $hardwareBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+            $hardwareBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         }
         return java::lang::Object::jstring($hardwareBuffer);
 }
@@ -271,7 +273,7 @@ sub compareTo {
 
 sub difference {
     my ($self, $hardwareInterface) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->{NULL_TABLE};
 }
 
 
@@ -289,34 +291,34 @@ sub isNextHardware {
 use java::lang::Object ();
 # use java::io::FileReader ();
 # use java::io::LineNumberReader ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::io::file::directory::SubDirectory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::system::hardware::HardwareInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::BridgeInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::FireWireInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MediaInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MonitorInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::UsbInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::VideoInterface ();
-use org::allbinary::logic::system::hardware::components::linux::Cpu ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::system::hardware::linux::PCComponentFactory ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::BridgeInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::FireWireInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardDriveInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MediaInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MonitorInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::UsbInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::VideoInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::Cpu ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::system::hardware::linux::PCComponentFactory ();
 
 1;
 

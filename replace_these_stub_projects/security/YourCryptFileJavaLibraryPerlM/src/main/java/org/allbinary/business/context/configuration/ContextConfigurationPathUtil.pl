@@ -42,8 +42,8 @@ sub getFileName {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
 
 1;
 

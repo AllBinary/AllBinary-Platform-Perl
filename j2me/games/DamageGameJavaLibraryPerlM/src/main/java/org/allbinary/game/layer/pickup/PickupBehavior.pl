@@ -56,10 +56,12 @@ sub doPickup {
             if ($healthInterfaceCompositeInterface->getHealthInterface()->isAlive()) {
                 $pickupProcessorInterface->process($self->{ownerLayerInterface});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "doPickup", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -86,16 +88,18 @@ sub doPickupLayer {
                 $self->doPickup($pickupProcessorInterface);
             }
             $pickupLayerInterface->setPickedUp();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, "doPickup", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub add {
     my ($self, $countedPickedUpLayerInterfaceFactoryInterface) = @_;
-        my $partIndex = $countedPickedUpLayerInterfaceFactoryInterface->getId() + $self->{countedIndex};
+        my $partIndex = (((($countedPickedUpLayerInterfaceFactoryInterface->getId() + $self->{countedIndex}) & 4294967295) ^ 2147483648) - 2147483648);
         $self->addAt($countedPickedUpLayerInterfaceFactoryInterface, $partIndex);
 }
 
@@ -104,7 +108,7 @@ sub addAt {
     my ($self, $countedPickedUpLayerInterfaceFactoryInterface, $partIndex) = @_;
         my $collidableDestroyableDamageableLayer = $self->{ownerLayerInterface};
         my $countedLayerInterfaceFactory = $collidableDestroyableDamageableLayer->getPartInterfaceArray()->[$partIndex];
-        $countedLayerInterfaceFactory->setTotal($countedLayerInterfaceFactory->getTotal() + $countedPickedUpLayerInterfaceFactoryInterface->getTotal());
+        $countedLayerInterfaceFactory->setTotal((((($countedLayerInterfaceFactory->getTotal() + $countedPickedUpLayerInterfaceFactoryInterface->getTotal()) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -118,7 +122,7 @@ sub getFirstAvailableCountedLayerInterfaceFactory {
         for (my $index = $self->{countedIndex}; $index < $size; $index++) {
             $nextCountedLayerInterfaceFactory = $collidableDestroyableDamageableLayer->getPartInterfaceArray()->[$index];
             $countedPickedUpLayerInterfaceFactory = $nextCountedLayerInterfaceFactory->getCountedPickedUpLayerInterfaceFactory();
-            for (my $index2 = scalar(@{$pickedUpLayerTypeArray}); --$index2 >= 0; ) {
+            for (my $index2 = scalar(@{$pickedUpLayerTypeArray}); (--$index2 < -2147483648 ? ($index2 = 2147483647) : $index2) >= 0; ) {
                 if (java::lang::Object::jsame($countedPickedUpLayerInterfaceFactory->getPickedUpLayerType(), $pickedUpLayerTypeArray->[$index2])
             ) {
                     if ($nextCountedLayerInterfaceFactory->getTotal() > 0) {
@@ -145,7 +149,7 @@ sub getCountedLayerInterfaceFactoryForSlot {
                 if ($currentSlot == $slotIndex) {
                     return $nextCountedLayerInterfaceFactory;
                 } else {
-                    $currentSlot++;
+                    (++$currentSlot > 2147483647 && ($currentSlot = -2147483648));
                 }
             }
         }
@@ -155,7 +159,7 @@ sub getCountedLayerInterfaceFactoryForSlot {
 
 sub getCountedIndex {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{countedIndex}) & 0xffffffff));
+        return $self->{countedIndex};
 }
 
 use java::lang::Object ();

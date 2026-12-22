@@ -25,7 +25,7 @@ our $PATH = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\";
 sub new {
     my ($class, $options) = @_;
     my $self = bless({}, $class);
-        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
+        ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance()->setFilePath(($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} // 'null'));
     return $self;
 }
 
@@ -33,12 +33,12 @@ sub new {
 # throws Exception
 sub getLicenseInitInfo {
     my ($self) = @_;
-        my $licenseInitInfoUtil = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance();
-        if ('org::allbinary::logic::io::file::FileFactory'->getInstance()->isFile($licenseInitInfoUtil->getFilePath())) {
+        my $licenseInitInfoUtil = ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileFactory'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileFactory'))->getInstance()->isFile($licenseInitInfoUtil->getFilePath())) {
             return $licenseInitInfoUtil->read();
         } else {
-            print("No Licence File at: " . $licenseInitInfoUtil->getFilePath(), "\n");
-            return 'org::allbinary::business::init::LicenseInitInfo'->new();
+            print("No Licence File at: " . ($licenseInitInfoUtil->getFilePath() // 'null'), "\n");
+            return ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfo'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfo'))->new();
         }
 }
 
@@ -47,16 +47,18 @@ sub printInitInfo {
     my ($self) = @_;
         try {
             my $licenseInitInfo = $self->getLicenseInitInfo();
-            print("License ID: " . $licenseInitInfo->getLicenseId(), "\n");
+            print("License ID: " . ($licenseInitInfo->getLicenseId() // 'null'), "\n");
             my $list = $licenseInitInfo->getServerList();
             my $size = $list->size();
             for (my $index = 0; $index < $size; $index++) {
-                print("Lic Serv: " . $list->get($index), "\n");
+                print("Lic Serv: " . ($list->get($index) // 'null'), "\n");
             }
-        } catch ($e) {
-            print("Error: " . $e);
-            print(STDERR $e, "\n");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            print("Error: " . ($e // 'null'));
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            } else { die $jexception; }}
 }
 
 
@@ -68,11 +70,11 @@ sub main {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::init::LicenseInitInfo ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::business::init::LicenseInitInfo ();
+# lazy: use org::allbinary::business::init::LicenseInitInfoUtil ();
+# lazy: use org::allbinary::logic::io::file::FileFactory ();
+# lazy: use org::allbinary::globals::PATH_GLOBALS ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use java::lang::System ();
 
 1;

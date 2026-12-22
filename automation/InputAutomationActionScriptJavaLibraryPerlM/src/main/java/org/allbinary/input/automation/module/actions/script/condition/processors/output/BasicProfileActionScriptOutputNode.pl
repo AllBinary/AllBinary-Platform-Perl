@@ -31,7 +31,7 @@ sub new {
 sub _new1 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData', 'NAME')), $node->getChildNodes());
+        my $actionNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData', 'NAME')), $node->getChildNodes());
     return $self;
 }
 
@@ -51,9 +51,9 @@ sub toXmlNode {
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData ();
 
 1;

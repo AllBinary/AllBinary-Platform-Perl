@@ -35,16 +35,18 @@ sub encode {
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             for (my $index = 0; $index < scalar(@{$array}); $index++) {
                 $stringBuffer->append(java::lang::Object::jstring($array->[$index]));
-                if ($index < scalar(@{$array}) - 1) {
+                if ($index < ((((scalar(@{$array}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
                 }
             }
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, "DatabaseEncoder", "decode", $e);
             return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -61,11 +63,13 @@ sub decode {
                 $decode->[$index] = 'Byte'->parseByte($byteOfData);
             }
             return $decode;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putSE($commonStrings->{EXCEPTION}, "DatabaseEncoder", "decode", $e);
             return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

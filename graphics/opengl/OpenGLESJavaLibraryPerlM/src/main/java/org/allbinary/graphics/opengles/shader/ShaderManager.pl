@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::op
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{LOAD_SHADER} = "loadShader";
     $self->{__VERSION__} = "__VERSION__";
-    $self->{GL_VERTEX_SHADER} = undef unless exists $self->{GL_VERTEX_SHADER};
-    $self->{GL_FRAGMENT_SHADER} = undef unless exists $self->{GL_FRAGMENT_SHADER};
+    $self->{GL_VERTEX_SHADER} = 0 unless exists $self->{GL_VERTEX_SHADER};
+    $self->{GL_FRAGMENT_SHADER} = 0 unless exists $self->{GL_FRAGMENT_SHADER};
 }
 
 
@@ -49,20 +49,20 @@ sub new {
 
 sub load {
     my ($self, $gl, $resource, $shaderAsStringArray, $shaderType) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub loadShader {
     my ($self, $gl, $resource, $stringList, $shaderType) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

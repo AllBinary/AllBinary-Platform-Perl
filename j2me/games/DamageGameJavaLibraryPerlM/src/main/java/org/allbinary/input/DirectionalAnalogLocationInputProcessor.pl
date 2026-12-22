@@ -46,10 +46,12 @@ sub new {
             $self->{downGameKeyEvent} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance()->getInstanceForInput($self, $self->{gameKeyFactory}->{DOWN});
             $self->{leftTriggerGameKeyEvent} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance()->getInstanceForInput($self, $self->{gameKeyFactory}->{KEY_NUM0});
             $self->{rightTriggerGameKeyEvent} = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance()->getInstanceForInput($self, $self->{gameKeyFactory}->{KEY_NUM5});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -80,10 +82,12 @@ sub process {
             if ($rightTrigger > 0) {
                 $self->{inputProcessorArray}->[$self->{rightTriggerGameKeyEvent}->getKey()]->processAnalog($allbinaryLayerManager, $self->{rightTriggerGameKeyEvent}, $rightTrigger);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put("Unable to process analog input", $self, $commonStrings->{PROCESS}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

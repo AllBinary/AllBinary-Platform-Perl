@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{rtsFormInputArray} = undef unless exists $self->{rtsFormInputArray};
     $self->{itemIndex} = undef unless exists $self->{itemIndex};
-    $self->{isPrimaryWaypointCreator} = undef unless exists $self->{isPrimaryWaypointCreator};
+    $self->{isPrimaryWaypointCreator} = 0 unless exists $self->{isPrimaryWaypointCreator};
 }
 
 
@@ -36,8 +36,8 @@ sub new {
         $self->{itemIndex} = $itemIndex;
         $self->{isPrimaryWaypointCreator} = $isPrimaryWaypointCreator;
         $self->{rtsFormInputArray} = [(undef) x (2)];
-        $self->{rtsFormInputArray}->[0] = 'org::allbinary::game::input::form::WaypointRTSFormInput'->new($self->{groupInterfaceArray}, $isPrimaryWaypointCreator);
-        $self->{rtsFormInputArray}->[1] = 'org::allbinary::game::input::form::UnitRTSFormInput'->new($self->{groupInterfaceArray});
+        do { my $ja = $self->{rtsFormInputArray}; my $ji = 0; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::input::form::WaypointRTSFormInput'} // java::lang::Object::jload('org::allbinary::game::input::form::WaypointRTSFormInput'))->new($self->{groupInterfaceArray}, $isPrimaryWaypointCreator) };
+        do { my $ja = $self->{rtsFormInputArray}; my $ji = 1; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::input::form::UnitRTSFormInput'} // java::lang::Object::jload('org::allbinary::game::input::form::UnitRTSFormInput'))->new($self->{groupInterfaceArray}) };
     return $self;
 }
 
@@ -62,7 +62,7 @@ sub processAtPoint {
     return $self->SUPER::processAtPoint(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::processAtPoint');
         my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
         my $index = $scrollSelectionForm->getSelectedIndexForPoint($point);
-        if ($self->isStickyItemSelected() && java::lang::Object::jsame($associatedRtsLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+        if ($self->isStickyItemSelected() && java::lang::Object::jsame($associatedRtsLayer, ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance())
             ) {
             if ($self->getSelectedStickyItemIndex() <= $self->{itemIndex}->[0]) {
                 $self->{rtsFormInputArray}->[0]->processAtPoint($associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $point);
@@ -77,9 +77,9 @@ sub processAtPoint {
 sub processGameSpecific {
     my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index) = @_;
     return $self->SUPER::processGameSpecific(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::RTSPlayerLayerInterface')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::processGameSpecific');
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{INDEX_LABEL} + $index . " > " . $self->{itemIndex}->[0], $self, $commonStrings->{PROCESS});
-        if ($self->isStickyItemSelected() && java::lang::Object::jsame($associatedRtsLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{INDEX_LABEL} // 'null') . $index . " > " . $self->{itemIndex}->[0], $self, $commonStrings->{PROCESS});
+        if ($self->isStickyItemSelected() && java::lang::Object::jsame($associatedRtsLayer, ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance())
             ) {
             if ($self->getSelectedStickyItemIndex() <= $self->{itemIndex}->[0]) {
                 $self->{rtsFormInputArray}->[0]->processGameSpecific($associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index);
@@ -109,7 +109,7 @@ sub processStickyGameSpecific {
 sub getSelectedStickyItemIndex {
     my ($self) = @_;
     return $self->SUPER::getSelectedStickyItemIndex(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedStickyItemIndex');
-        return unpack('l', pack('L', ($self->{rtsFormInputArray}->[0]->getSelectedStickyItemIndex()) & 0xffffffff));
+        return (((($self->{rtsFormInputArray}->[0]->getSelectedStickyItemIndex()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -141,21 +141,21 @@ sub setSelectedStickyItem {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::game::layer::RTSPlayerLayerInterface ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
+# lazy: use org::allbinary::string::CommonLabels ();
 use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::input::form::WaypointRTSFormInput ();
-use org::allbinary::game::input::form::UnitRTSFormInput ();
+# lazy: use org::allbinary::game::input::form::WaypointRTSFormInput ();
+# lazy: use org::allbinary::game::input::form::UnitRTSFormInput ();
 
 1;
 

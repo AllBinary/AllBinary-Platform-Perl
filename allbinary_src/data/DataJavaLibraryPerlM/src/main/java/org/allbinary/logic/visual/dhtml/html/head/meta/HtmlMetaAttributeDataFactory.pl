@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NAME} = 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'->new(0, "HTMLMETA_ATTRIBUTE_NAME");
-    $self->{HTTP_EQUIV} = 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'->new(1, "HTMLMETA_ATTRIBUTE_HTTPEQUIV");
-    $self->{CONTENT} = 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'->new(2, "HTMLMETA_ATTRIBUTE_CONTENT");
+    $self->{NAME} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'))->new(0, "HTMLMETA_ATTRIBUTE_NAME");
+    $self->{HTTP_EQUIV} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'))->new(1, "HTMLMETA_ATTRIBUTE_HTTPEQUIV");
+    $self->{CONTENT} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData'))->new(2, "HTMLMETA_ATTRIBUTE_CONTENT");
 }
 
 
@@ -44,7 +44,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData ();
+# lazy: use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeData ();
 
 1;
 

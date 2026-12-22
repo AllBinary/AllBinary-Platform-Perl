@@ -19,13 +19,13 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{START_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("START_GAME_STATE");
-    $self->{YELLOW_LIGHT_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("YELLOW_LIGHT_GAME_STATE");
-    $self->{RED_LIGHT_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("RED_LIGHT_GAME_STATE");
+    $self->{START_GAME_STATE} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance()->createGameState("START_GAME_STATE");
+    $self->{YELLOW_LIGHT_GAME_STATE} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance()->createGameState("YELLOW_LIGHT_GAME_STATE");
+    $self->{RED_LIGHT_GAME_STATE} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance()->createGameState("RED_LIGHT_GAME_STATE");
 }
 
 sub new {
@@ -38,7 +38,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::state::RaceGameStateFactory::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::state::RaceGameStateFactory::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::state::RaceGameStateFactory::instance = 'org::allbinary::game::state::RaceGameStateFactory'->new();
         }
@@ -47,8 +47,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::game::state::GameStateFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::game::state::GameStateFactory ();
 
 1;
 

@@ -64,9 +64,9 @@ sub reset {
     die "abstract method reset";
 }
 
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 
 1;
 

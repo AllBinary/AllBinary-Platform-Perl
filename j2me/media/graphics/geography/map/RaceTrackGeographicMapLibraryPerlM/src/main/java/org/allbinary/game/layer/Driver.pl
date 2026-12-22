@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_DRIVER, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::Driver'->new('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0), 'org::allbinary::game::layer::Aggression'->new('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0))) };
+tie our $NULL_DRIVER, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::Driver'->new(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0), ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0), ($java::lang::Object::jloaded{'org::allbinary::game::layer::Aggression'} // java::lang::Object::jload('org::allbinary::game::layer::Aggression'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0), ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0), ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0))) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{turnSpeed} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0);
-    $self->{trackPathSelectionSkill} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0);
+    $self->{turnSpeed} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0);
+    $self->{trackPathSelectionSkill} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(0);
     $self->{aggression} = undef unless exists $self->{aggression};
 }
 
@@ -77,8 +77,8 @@ sub setAggression {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::game::layer::Aggression ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::game::layer::Aggression ();
 
 1;
 

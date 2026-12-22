@@ -32,7 +32,7 @@ sub process {
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::process');
         my $analogLocationInputList = ($java::lang::Object::jloaded{'org::allbinary::game::input::analog::AnalogLocationInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::analog::AnalogLocationInputFactory'))->getInstance()->getList();
         my $analogLocationInput = undef;
-        for (my $index = $analogLocationInputList->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($analogLocationInputList->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $analogLocationInput = $analogLocationInputList->get($index);
             $analogLocationInputProcessor->process($allbinaryLayerManager, $analogLocationInput);
         }

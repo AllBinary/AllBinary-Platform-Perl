@@ -11,9 +11,9 @@ use parent -norequire,'android::app::Service';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonStateStrings} = 'org::allbinary::string::CommonStateStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{commonStateStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStateStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStateStrings'))->getInstance();
     $self->{ALREADY_PLAYING} = "This is one song per music service";
     $self->{WAITING_FOR_MUSIC_TO_END} = "Waiting for music to end";
     $self->{player} = ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER'));
@@ -103,7 +103,7 @@ sub onStartCommand {
     my ($self, $intent, $flags, $startId) = @_;
     return $self->SUPER::onStartCommand(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::onStartCommand');
         $self->onStartCommandIntent($intent);
-        return unpack('l', pack('L', (($android::app::Service::START_STICKY // java::lang::Object::jstatic('android::app::Service', 'START_STICKY'))) & 0xffffffff));
+        return ((((($android::app::Service::START_STICKY // java::lang::Object::jstatic('android::app::Service', 'START_STICKY'))) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -111,10 +111,10 @@ sub onStartCommandIntent {
     my ($self, $intent) = @_;
     return $self->SUPER::onStartCommandIntent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onStartCommandIntent');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStateStrings}->{ON_START_COMMAND});
-        my $musicStrings = 'org::allbinary::media::audio::music::MusicStrings'->getInstance();
+        my $musicStrings = ($java::lang::Object::jloaded{'org::allbinary::media::audio::music::MusicStrings'} // java::lang::Object::jload('org::allbinary::media::audio::music::MusicStrings'))->getInstance();
         if (defined($intent)) {
             my $command = $intent->getIntExtra($self->{commonStateStrings}->{ON_START_COMMAND}, -1);
-            $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{COMMAND_LABEL} + $command, $self, $self->{commonStateStrings}->{ON_START_COMMAND});
+            $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COMMAND_LABEL} // 'null') . $command, $self, $self->{commonStateStrings}->{ON_START_COMMAND});
             if ($command == 1) {
                 $self->pause();
                 return;
@@ -127,7 +127,7 @@ sub onStartCommandIntent {
                 $self->{rightVolume} = $intent->getIntExtra($musicStrings->{RIGHT_VOLUME}, -1);
             }
         } else {
-            die ("Started service without intent");
+            die java::lang::Throwable::jnew('java::lang::RuntimeException', "Started service without intent");
         }
         if ($self->{songId} != -1) {
             1;
@@ -176,18 +176,20 @@ sub onStartCommandIntent {
     sub run {
         my ($self) = @_;
         return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            my $commonStateStrings = 'org::allbinary::string::CommonStateStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            my $commonStateStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStateStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStateStrings'))->getInstance();
             try {
                 while ($self->{player}->isPlaying()) {
                     $logUtil->putF($self->{baseMusicService}->{WAITING_FOR_MUSIC_TO_END}, $self, $commonStateStrings->{ON_START_COMMAND});
                     'java::lang::Thread'->sleep(1200);
                 }
                 $self->{baseMusicService}->onStartCommandIntent($self->{intent});
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStateStrings->{ON_START_COMMAND}, $e);
-            }
+                } else { die $jexception; }}
     }
     }
 
@@ -198,12 +200,12 @@ use java::lang::Object ();
 # use android::media::MediaPlayer ();
 # use android::os::IBinder ();
 use org::allbinary::android::NullAndroidCanvas ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStateStrings ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStateStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::thread::ARunnable ();
-use org::allbinary::media::audio::music::MusicStrings ();
+# lazy: use org::allbinary::media::audio::music::MusicStrings ();
 use java::lang::System ();
 use java::lang::Thread ();
 

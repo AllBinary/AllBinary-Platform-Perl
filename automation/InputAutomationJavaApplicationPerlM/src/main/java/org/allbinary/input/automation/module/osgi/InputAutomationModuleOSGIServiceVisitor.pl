@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::osgi::OSGIServiceVis
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 
@@ -47,13 +47,15 @@ sub visit_j1_2 {
             my $inputAutomationModuleService = $osgiServiceInterface;
             my $inputAutomationModuleInterfaceArray = $inputAutomationModuleService->getInputAutomationModuleInterfaceArray();
             for (my $index = 0; $index < scalar(@{$inputAutomationModuleInterfaceArray}); $index++) {
-                'org::allbinary::input::automation::InputAutomationJFrame'->getInstance()->onAdd('org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'->getChangeEvent($inputAutomationModuleInterfaceArray->[$index]));
+                ($java::lang::Object::jloaded{'org::allbinary::input::automation::InputAutomationJFrame'} // java::lang::Object::jload('org::allbinary::input::automation::InputAutomationJFrame'))->getInstance()->onAdd(($java::lang::Object::jloaded{'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'} // java::lang::Object::jload('org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'))->getChangeEvent($inputAutomationModuleInterfaceArray->[$index]));
             }
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "visit", $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 sub visit {
@@ -70,13 +72,13 @@ sub visit_j1 {
 
 use java::lang::Object ();
 use bundle::input::automation::module::InputAutomationModuleService ();
-use org::allbinary::input::automation::InputAutomationJFrame ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIServiceInterface ();
+# lazy: use org::allbinary::input::automation::InputAutomationJFrame ();
+# lazy: use org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::osgi::OSGIServiceInterface ();
 use org::allbinary::osgi::OSGIServiceVisitorInterface ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

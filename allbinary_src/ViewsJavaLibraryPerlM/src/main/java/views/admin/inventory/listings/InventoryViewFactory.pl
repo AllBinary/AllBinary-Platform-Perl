@@ -31,25 +31,27 @@ sub new {
 # throws LicensingException
 sub getInstance {
     my ($class, $searchRequest) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
             return 'views::generic::inventory::InventorySearch'->new($searchRequest);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $logUtil->put($commonStrings->{EXCEPTION}, "InventoryViewFactory", "getInstance(SearchRequest)", $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::search::SearchRequest ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use views::generic::inventory::InventorySearch ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

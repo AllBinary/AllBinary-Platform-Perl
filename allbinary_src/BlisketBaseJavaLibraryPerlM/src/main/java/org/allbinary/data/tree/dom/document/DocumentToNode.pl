@@ -39,7 +39,7 @@ sub convertDocumentToNodeString {
     my ($class, $documentString) = @_;
         $documentString = 'org::allbinary::data::tree::dom::document::DocumentToNode'->remove($documentString, $org::allbinary::data::tree::dom::document::DocumentToNode::XMLJSPROOTSTART, $org::allbinary::data::tree::dom::document::DocumentToNode::XMLEND);
         $documentString = 'org::allbinary::data::tree::dom::document::DocumentToNode'->remove($documentString, $org::allbinary::data::tree::dom::document::DocumentToNode::XMLJSPROOTENDSTART, $org::allbinary::data::tree::dom::document::DocumentToNode::XMLEND);
-        my $replaceXmlRoot = 'org::allbinary::logic::string::regex::replace::Replace'->new($XMLROOT, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        my $replaceXmlRoot = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new($XMLROOT, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         return $replaceXmlRoot->all($documentString);
 }
 
@@ -57,9 +57,9 @@ sub remove {
             if ($startIndex >= 0) {
                 my $endIndex = index($documentString, $end, $startIndex);
                 if ($endIndex >= 0) {
-                    my $startString = substr($documentString, 0, ($startIndex) - (0));
-                    my $resultString = substr($documentString, $endIndex + 1);
-                    return $startString . $resultString;
+                    my $startString = (($startIndex) <= length($documentString) && ($startIndex) >= 0 ? substr($documentString, 0, ($startIndex)) : java::lang::Object::jsubstring($documentString, 0, ($startIndex)));
+                    my $resultString = (($endIndex + 1) >= 0 && ($endIndex + 1) <= length($documentString) ? substr($documentString, ($endIndex + 1)) : java::lang::Object::jsubstring($documentString, ($endIndex + 1)));
+                    return ($startString // 'null') . ($resultString // 'null');
                 }
             }
         }
@@ -67,8 +67,8 @@ sub remove {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::regex::replace::Replace ();
 
 1;
 

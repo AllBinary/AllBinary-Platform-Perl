@@ -22,10 +22,10 @@ use parent -norequire,'org::allbinary::game::behavior::topview::GeographicMapTop
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gravityUtil} = 'org::allbinary::game::physics::acceleration::GravityUtil'->getInstance();
-    $self->{geographicMapBehavior} = 'org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior'->new();
-    $self->{autoStepBlocks} = undef unless exists $self->{autoStepBlocks};
-    $self->{offsetY} = undef unless exists $self->{offsetY};
+    $self->{gravityUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::physics::acceleration::GravityUtil'} // java::lang::Object::jload('org::allbinary::game::physics::acceleration::GravityUtil'))->getInstance();
+    $self->{geographicMapBehavior} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior'))->new();
+    $self->{autoStepBlocks} = 0 unless exists $self->{autoStepBlocks};
+    $self->{offsetY} = 0 unless exists $self->{offsetY};
     $self->{previousGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
 }
 
@@ -63,8 +63,8 @@ sub gravity {
 sub getPositionTopLeft {
     my ($self, $geographicMapInterfaceArray, $layer, $x, $y) = @_;
     return $self->SUPER::getPositionTopLeft(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getPositionTopLeft');
-        my $xCellPosition = $layer->getXP() + -$x;
-        my $yCellPosition = $layer->getYP() + -$y;
+        my $xCellPosition = (((($layer->getXP() + ((((-($x)) & 4294967295) ^ 2147483648) - 2147483648)) & 4294967295) ^ 2147483648) - 2147483648);
+        my $yCellPosition = (((($layer->getYP() + ((((-($y)) & 4294967295) ^ 2147483648) - 2147483648)) & 4294967295) ^ 2147483648) - 2147483648);
         return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
 }
 
@@ -73,8 +73,8 @@ sub getPositionTopLeft {
 sub getPositionTopRight {
     my ($self, $geographicMapInterfaceArray, $layer, $x, $y) = @_;
     return $self->SUPER::getPositionTopRight(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getPositionTopRight');
-        my $xCellPosition = $layer->getXP() + -$x + $layer->getWidth();
-        my $yCellPosition = $layer->getYP() + -$y;
+        my $xCellPosition = (((($layer->getXP() + ((((-($x)) & 4294967295) ^ 2147483648) - 2147483648) + $layer->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
+        my $yCellPosition = (((($layer->getYP() + ((((-($y)) & 4294967295) ^ 2147483648) - 2147483648)) & 4294967295) ^ 2147483648) - 2147483648);
         return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
 }
 
@@ -83,8 +83,8 @@ sub getPositionTopRight {
 sub getPositionBottomLeft {
     my ($self, $geographicMapInterfaceArray, $layer, $x, $y) = @_;
     return $self->SUPER::getPositionBottomLeft(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getPositionBottomLeft');
-        my $xCellPosition = $layer->getXP() + -$x;
-        my $yCellPosition = $layer->getYP() + -$y + $layer->getHeight();
+        my $xCellPosition = (((($layer->getXP() + ((((-($x)) & 4294967295) ^ 2147483648) - 2147483648)) & 4294967295) ^ 2147483648) - 2147483648);
+        my $yCellPosition = (((($layer->getYP() + ((((-($y)) & 4294967295) ^ 2147483648) - 2147483648) + $layer->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
         return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
 }
 
@@ -93,8 +93,8 @@ sub getPositionBottomLeft {
 sub getPositionBottomRight {
     my ($self, $geographicMapInterfaceArray, $layer, $x, $y) = @_;
     return $self->SUPER::getPositionBottomRight(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getPositionBottomRight');
-        my $xCellPosition = $layer->getXP() + -$x + $layer->getWidth();
-        my $yCellPosition = $layer->getYP() + -$y + $layer->getHeight();
+        my $xCellPosition = (((($layer->getXP() + ((((-($x)) & 4294967295) ^ 2147483648) - 2147483648) + $layer->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
+        my $yCellPosition = (((($layer->getYP() + ((((-($y)) & 4294967295) ^ 2147483648) - 2147483648) + $layer->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
         return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
 }
 
@@ -104,7 +104,7 @@ sub getLeftPosition {
     my ($self, $geographicMapInterfaceArray, $layer) = @_;
     return $self->SUPER::getLeftPosition(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getLeftPosition');
         my $xCellPosition = $layer->getXP();
-        my $yCellPosition = $layer->getYP() + $layer->getHeight();
+        my $yCellPosition = (((($layer->getYP() + $layer->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
         return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
 }
 
@@ -113,8 +113,8 @@ sub getLeftPosition {
 sub getRightPosition {
     my ($self, $geographicMapInterfaceArray, $layer) = @_;
     return $self->SUPER::getRightPosition(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getRightPosition');
-        my $xCellPosition = $layer->getXP() + $layer->getWidth();
-        my $yCellPosition = $layer->getYP() + $layer->getHeight();
+        my $xCellPosition = (((($layer->getXP() + $layer->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
+        my $yCellPosition = (((($layer->getYP() + $layer->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
         return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
 }
 
@@ -214,7 +214,7 @@ sub left {
         my $geographicMapCellPosition = $self->getLeftPosition($geographicMapInterfaceArray, $layer);
         if (!java::lang::Object::jsame($geographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
             ) {
-            my $possibleStepGeographicMapCellPosition = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory()->getAt($geographicMapCellPosition->getColumn(), $geographicMapCellPosition->getRow() - 1);
+            my $possibleStepGeographicMapCellPosition = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory()->getAt($geographicMapCellPosition->getColumn(), (((($geographicMapCellPosition->getRow() - 1) & 4294967295) ^ 2147483648) - 2147483648));
             $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $possibleStepGeographicMapCellPosition);
             my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
             if ($hasSolidBlock) {
@@ -239,7 +239,7 @@ sub right {
         my $geographicMapCellPosition = $self->getRightPosition($geographicMapInterfaceArray, $layer);
         if (!java::lang::Object::jsame($geographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
             ) {
-            my $possibleStepGeographicMapCellPosition = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory()->getAt($geographicMapCellPosition->getColumn(), $geographicMapCellPosition->getRow() - 1);
+            my $possibleStepGeographicMapCellPosition = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory()->getAt($geographicMapCellPosition->getColumn(), (((($geographicMapCellPosition->getRow() - 1) & 4294967295) ^ 2147483648) - 2147483648));
             $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $possibleStepGeographicMapCellPosition);
             my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
             if ($hasSolidBlock) {
@@ -257,14 +257,14 @@ sub right {
 }
 
 use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::game::physics::acceleration::GravityUtil ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::game::physics::acceleration::GravityUtil ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityProperties ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
 use org::allbinary::game::behavior::topview::GeographicMapTopViewLayerBehavior ();
 

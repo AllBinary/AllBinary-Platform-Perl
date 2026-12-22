@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{pageContext} = undef unless exists $self->{pageContext};
     $self->{requestMapInterface} = undef unless exists $self->{requestMapInterface};
     $self->{page} = undef unless exists $self->{page};
@@ -50,28 +50,30 @@ sub forward {
         try {
             if ($self->shouldForward()) {
                 my $params = $self->getParams();
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append($self->{page});
                 $stringBuffer->append($params);
                 $self->{pageContext}->forward(java::lang::Object::jstring($stringBuffer));
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "forward()", $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getParams {
     my ($self) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         my $AMP = $commonSeps->{AMPERSAND};
         my $QUESTION = $commonSeps->{QUESTION};
         my $EQUALS = $commonSeps->{EQUALS};
         my $hashMap = $self->{requestMapInterface}->getRequestHashMap();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $size = $self->{paramVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $key = $self->{paramVector}->get($index);
@@ -93,7 +95,7 @@ sub shouldForward {
     my ($self) = @_;
         my $hashMap = $self->{requestMapInterface}->getRequestHashMap();
         my $requestCommand = $hashMap->get(($org::allbinary::globals::GLOBALS2::ADMINCOMMAND // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'ADMINCOMMAND')));
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{command}) || (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($requestCommand)) && ($self->{command} cmp $requestCommand) == 0)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($self->{command}) || (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($requestCommand)) && ($self->{command} cmp $requestCommand) == 0)) {
             return 1;
         }
         return 0;
@@ -101,18 +103,18 @@ sub shouldForward {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::jsp::PageContext ();
 use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::communication::http::request::RequestMapInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::http::request::RequestMapInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use tags::HelperTag ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use admin::taghelpers::InventoryItemViewParentTagHelper ();
 

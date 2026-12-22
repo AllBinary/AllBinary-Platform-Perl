@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{ownedWaypointList} = undef unless exists $self->{ownedWaypointList};
     $self->{waypointOverridesAttacking} = 1;
     $self->{waypoint} = ($org::allbinary::game::layer::waypoint::WaypointBase::NULL_WAYPOINT_BASE // java::lang::Object::jstatic('org::allbinary::game::layer::waypoint::WaypointBase', 'NULL_WAYPOINT_BASE'));
-    $self->{steeringVisitorList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{steeringVisitorList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -33,7 +33,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{ownedWaypointList} = 'org::allbinary::util::BasicArrayListS'->new(1);
+        $self->{ownedWaypointList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1);
     return $self;
 }
 
@@ -82,49 +82,49 @@ sub getSteeringVisitorList {
 
 sub getMovementLogicAsString {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub isWaypointListEmptyOrOnlyTargets {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub isInSensorRange {
     my ($self, $layerInterface, $targetDistance) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getCurrentTargetLayerInterface {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getCurrentTargetingStateString {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub isTrackingWaypoint {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getCurrentPathGeographicMapCellPosition {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getCurrentGeographicMapCellHistory {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -136,46 +136,46 @@ sub isWaypointOverridesAttacking {
 
 sub getNextUnvisitedPathGeographicMapCellPosition {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub needToMove {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub setWaypointPathsList {
     my ($self, $waypointPathsList) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getWaypointPathsList {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub setTarget {
     my ($self, $layerInterface) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub setTargetWithDistance {
     my ($self, $layerInterface, $anotherTargetDistance) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub clearTarget {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -185,15 +185,15 @@ sub updatePathOnTargetMove {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
 use org::allbinary::game::layer::waypoint::WaypointBase ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::game::tick::TickableInterface ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
 
 1;
 

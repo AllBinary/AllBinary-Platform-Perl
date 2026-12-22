@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::input::motion::gyro::action::RightOrientationInputToGameKeyEventAction::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::input::motion::gyro::action::RightOrientationInputToGameKeyEventAction::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::input::motion::gyro::action::RightOrientationInputToGameKeyEventAction::instance = 'org::allbinary::input::motion::gyro::action::RightOrientationInputToGameKeyEventAction'->new();
         }

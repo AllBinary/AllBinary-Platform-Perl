@@ -25,7 +25,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{MAX} = 5;
     $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($self->{MAX});
-    $self->{WEAPONLAYER_ARRAY} = [(undef) x ($self->{MAX} * 2)];
+    $self->{WEAPONLAYER_ARRAY} = [(undef) x ((((($self->{MAX} * 2) & 4294967295) ^ 2147483648) - 2147483648))];
     $self->{TWO_WEAPONLAYER_ARRAY} = [(undef) x ($self->{MAX})];
     $self->{THREE_WEAPONLAYER_ARRAY} = [(undef) x ($self->{MAX})];
 }
@@ -66,7 +66,7 @@ sub getWeaponLayerArrays {
         } elsif ($size == 3) {
             return $self->{THREE_WEAPONLAYER_ARRAY};
         }
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 

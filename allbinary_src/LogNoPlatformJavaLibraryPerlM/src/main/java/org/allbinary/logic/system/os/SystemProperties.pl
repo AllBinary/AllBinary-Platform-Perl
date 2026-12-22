@@ -38,25 +38,25 @@ sub new {
 
 sub getName {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getArch {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getVersion {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getUserHomePath {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

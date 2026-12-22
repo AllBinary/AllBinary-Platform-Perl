@@ -44,7 +44,7 @@ sub getCacheType {
 sub toString {
     my ($self) = @_;
         my $POOL_TYPE = "PoolType: ";
-        return $POOL_TYPE . java::lang::Object::jstring($self->getCacheType());
+        return ($POOL_TYPE // 'null') . (java::lang::Object::jstring($self->getCacheType()) // 'null');
 }
 
 use java::lang::Object ();

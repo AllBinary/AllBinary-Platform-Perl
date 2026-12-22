@@ -68,14 +68,14 @@ sub nextFrame {
     my ($self) = @_;
     return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         my $currentTime = $self->{systemWrapper}->currentTimeMillis();
-        my $totalTimeElapsed = $currentTime - $self->{lastFrameStartTime};
+        my $totalTimeElapsed = do { use integer; $currentTime - $self->{lastFrameStartTime} };
         my $indexedAnimationBehavior = $self->getAnimationBehavior();
         if ($totalTimeElapsed > $indexedAnimationBehavior->{frameDelayTime}) {
             $self->previousFrame();
             $self->{lastFrameStartTime} = $currentTime;
         }
         if ($self->{animationInterfaceArray}->[0]->getFrame() == 0) {
-            $indexedAnimationBehavior->{loopIndex}++;
+            (++$indexedAnimationBehavior->{loopIndex} > 2147483647 && ($indexedAnimationBehavior->{loopIndex} = -2147483648));
         }
 }
 
@@ -108,14 +108,14 @@ sub getSequence {
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{animationInterfaceArray}->[0]->getSize()) & 0xffffffff));
+        return (((($self->{animationInterfaceArray}->[0]->getSize()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{animationInterfaceArray}->[0]->getFrame()) & 0xffffffff));
+        return (((($self->{animationInterfaceArray}->[0]->getFrame()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -131,7 +131,7 @@ sub setFrame {
 sub setLastFrame {
     my ($self) = @_;
     return $self->SUPER::setLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setLastFrame');
-        $self->setFrame($self->getSize() - 1);
+        $self->setFrame((((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -166,13 +166,13 @@ sub paintXY {
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         my $x = 0;
         if ($self->{widthP} != (-2147483648)) {
-            $x = (($self->{displayInfoSingleton}->getLastWidth() - $self->{widthP}) / 2);
+            $x = (int(((((($self->{displayInfoSingleton}->getLastWidth() - $self->{widthP}) & 4294967295) ^ 2147483648) - 2147483648)) / 2));
         }
         my $deltaX = 0;
         my $deltaY = 0;
         for (my $index = 0; $index < $self->{sizeP}; $index++) {
-            $deltaX = $self->{dxArray}->[$index] + $x;
-            $deltaY = $self->{dyArray}->[$index] + $self->{y};
+            $deltaX = (((($self->{dxArray}->[$index] + $x) & 4294967295) ^ 2147483648) - 2147483648);
+            $deltaY = (((($self->{dyArray}->[$index] + $self->{y}) & 4294967295) ^ 2147483648) - 2147483648);
             if (!java::lang::Object::jsame($self->{basicColorArray}->[$index], $self->{CLEAR_COLOR})
             ) {
                 $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->{basicColorArray}->[$index]);

@@ -19,11 +19,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $stringUtil, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringUtil'->getInstance() };
+tie our $stringUtil, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance() };
 our $logLength = 33000000;
 our $logPath = "g:\\log\\";
 tie our $extension, 'java::lang::LazyStatic', sub { ("" . "dat") };
-tie our $fileName, 'java::lang::LazyStatic', sub { ("" . "log." . $org::allbinary::log::FileLog::extension) };
+tie our $fileName, 'java::lang::LazyStatic', sub { ("" . "log." . ($org::allbinary::log::FileLog::extension // 'null')) };
 tie our $backupFileName, 'java::lang::LazyStatic', sub { $org::allbinary::log::FileLog::fileName->concat(".bak") };
 our $ORG_ALLBINARY = "org.allbinary: ";
 our $firstTime = 1;
@@ -54,22 +54,24 @@ sub createLogFile {
             }
             my $canWrite = $org::allbinary::log::FileLog::logFile->canWrite();
             return $canWrite;
-        } catch ($e) {
-            print("Error Creating Log: " . $e, "\n");
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            print("Error Creating Log: " . ($e // 'null'), "\n");
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub createLogFileBackup {
     my ($class) = @_;
         try {
-            my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-            $org::allbinary::log::FileLog::logFileBak = 'java::io::File'->new($logPath, java::lang::Object::jstring($stringMaker->append($backupFileName)->append('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD})->appendint($backupIndex)));
+            my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            $org::allbinary::log::FileLog::logFileBak = 'java::io::File'->new($logPath, java::lang::Object::jstring($stringMaker->append($backupFileName)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{PERIOD})->appendint($backupIndex)));
             while ($org::allbinary::log::FileLog::logFileBak->isFile()) {
                 $org::allbinary::log::FileLog::backupIndex++;
                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
-                $org::allbinary::log::FileLog::logFileBak = 'java::io::File'->new($logPath, java::lang::Object::jstring($stringMaker->append($backupFileName)->append('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD})->appendint($backupIndex)));
+                $org::allbinary::log::FileLog::logFileBak = 'java::io::File'->new($logPath, java::lang::Object::jstring($stringMaker->append($backupFileName)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{PERIOD})->appendint($backupIndex)));
             }
             my $line = "";
             my $tmpOut = 'java::io::BufferedWriter'->new('java::io::FileWriter'->new($logFileBak));
@@ -84,10 +86,12 @@ sub createLogFileBackup {
             $tmpIn->close();
             $org::allbinary::log::FileLog::logFile->delete();
             return 1;
-        } catch ($e) {
-            print("Error Creating Backup: " . $e, "\n");
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            print("Error Creating Backup: " . ($e // 'null'), "\n");
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -122,14 +126,16 @@ sub put_j4_1 {
             if (defined(ref($anyType))) {
                 $className = ("" . ref($anyType));
             }
-            my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
+            my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->get($className, $functionName, $specialMessage, $exception);
             $org::allbinary::log::FileLog::fileOut->write($message, 0, length($message));
             $org::allbinary::log::FileLog::fileOut->newLine();
             $org::allbinary::log::FileLog::fileOut->flush();
-            return ("" . $org::allbinary::log::FileLog::ORG_ALLBINARY . $message);
-        } catch ($e) {
-            return ("" . "Error: " . $e);
-        }
+            return ("" . ($org::allbinary::log::FileLog::ORG_ALLBINARY // 'null') . ($message // 'null'));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            return ("" . "Error: " . ($e // 'null'));
+            } else { die $jexception; }}
 }
 
 
@@ -160,14 +166,16 @@ sub put_j4_2 {
             if (!defined($specialMessage)) {
                 $specialMessage = ("" . $org::allbinary::log::FileLog::stringUtil->{NULL_STRING});
             }
-            my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
+            my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->get($className, $functionName, $specialMessage, $exception);
             $org::allbinary::log::FileLog::fileOut->write($message, 0, length($message));
             $org::allbinary::log::FileLog::fileOut->newLine();
             $org::allbinary::log::FileLog::fileOut->flush();
-            return ("" . $org::allbinary::log::FileLog::ORG_ALLBINARY . $message);
-        } catch ($e) {
-            return ("" . "Error: " . $e);
-        }
+            return ("" . ($org::allbinary::log::FileLog::ORG_ALLBINARY // 'null') . ($message // 'null'));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            return ("" . "Error: " . ($e // 'null'));
+            } else { die $jexception; }}
 }
 
 sub put {
@@ -192,7 +200,7 @@ sub put_j4 {
 
 sub getFilePath {
     my ($class) = @_;
-        return $org::allbinary::log::FileLog::logPath + $org::allbinary::log::FileLog::fileName;
+        return ($org::allbinary::log::FileLog::logPath // 'null') . ($org::allbinary::log::FileLog::fileName // 'null');
 }
 
 use java::lang::Object ();
@@ -203,10 +211,10 @@ use java::io::File ();
 # use java::io::FileReader ();
 use java::io::FileWriter ();
 # use java::io::RandomAccessFile ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use java::lang::System ();
 
 1;

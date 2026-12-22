@@ -40,40 +40,40 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = $document->createElement('org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsData'->getInstance()->{NAME});
+        my $node = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsData'))->getInstance()->{NAME});
         my $storeFrontAdvertisementsStatisticsInterface = $self->{storeFrontStatisticsInterface}->getAdvertisements();
-        my $storeFrontAdvertisementsStatisticsDomNodeInterface = 'org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsView'->new($storeFrontAdvertisementsStatisticsInterface);
+        my $storeFrontAdvertisementsStatisticsDomNodeInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsView'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsView'))->new($storeFrontAdvertisementsStatisticsInterface);
         $node->appendChild($storeFrontAdvertisementsStatisticsDomNodeInterface->toXmlNode($document));
         my $storeFrontInventoryStatisticsInterface = $self->{storeFrontStatisticsInterface}->getInventory();
-        my $storeFrontInventoryStatisticsDomNodeInterface = 'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsView'->new($storeFrontInventoryStatisticsInterface);
+        my $storeFrontInventoryStatisticsDomNodeInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsView'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsView'))->new($storeFrontInventoryStatisticsInterface);
         $node->appendChild($storeFrontInventoryStatisticsDomNodeInterface->toXmlNode($document));
         my $storeFrontOrdersHistoryStatisticsInterface = $self->{storeFrontStatisticsInterface}->getOrders();
-        my $storeFrontOrdersHistoryStatisticsDomNodeInterface = 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsView'->new($storeFrontOrdersHistoryStatisticsInterface);
+        my $storeFrontOrdersHistoryStatisticsDomNodeInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsView'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsView'))->new($storeFrontOrdersHistoryStatisticsInterface);
         $node->appendChild($storeFrontOrdersHistoryStatisticsDomNodeInterface->toXmlNode($document));
-        if (java::lang::Object::jsame($self->{userRole}, 'org::allbinary::business::user::role::UserRoleFactory'->getInstance()->{ADMINISTRATOR})
+        if (java::lang::Object::jsame(do { my $jc = $self->{userRole}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleFactory'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleFactory'))->getInstance()->{ADMINISTRATOR})
             ) {
             my $storeFrontUsersStatisticsInterface = $self->{storeFrontStatisticsInterface}->getUsers();
-            my $storeFrontUsersStatisticsDomNodeInterface = 'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsView'->new($storeFrontUsersStatisticsInterface);
+            my $storeFrontUsersStatisticsDomNodeInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsView'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsView'))->new($storeFrontUsersStatisticsInterface);
             $node->appendChild($storeFrontUsersStatisticsDomNodeInterface->toXmlNode($document));
         }
         return $node;
 }
 
 use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsView ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsView ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsView ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsView ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::business::user::role::UserRoleFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsView ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsView ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsView ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsView ();
+# lazy: use org::allbinary::business::user::role::UserRole ();
+# lazy: use org::allbinary::business::user::role::UserRoleFactory ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsData ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsData ();
 
 1;
 

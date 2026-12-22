@@ -38,18 +38,18 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $categoryNode = $document->createElement('org::allbinary::business::category::CategoryData'->getInstance()->{NAME});
+        my $categoryNode = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME});
         my $newCategoryNode = $categoryNode;
-        $newCategoryNode->setAttribute('org::allbinary::business::category::CategoryData'->getInstance()->{LABEL}, $self->{categoryPropertiesInterface}->getValue());
+        $newCategoryNode->setAttribute(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{LABEL}, $self->{categoryPropertiesInterface}->getValue());
         return $categoryNode;
 }
 
 use java::lang::Object ();
-use org::allbinary::business::category::CategoryData ();
+# lazy: use org::allbinary::business::category::CategoryData ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Element ();
-use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Element ();
+# lazy: use org::w3c::dom::Node ();
 
 1;
 

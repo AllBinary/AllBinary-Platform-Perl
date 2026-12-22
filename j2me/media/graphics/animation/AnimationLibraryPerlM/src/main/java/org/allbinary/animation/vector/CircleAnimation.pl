@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::animation::Animation','org::allbinary::gr
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{TOTAL_ANGLE} = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
+    $self->{TOTAL_ANGLE} = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
     $self->{width} = 0 unless exists $self->{width};
     $self->{height} = 0 unless exists $self->{height};
 }

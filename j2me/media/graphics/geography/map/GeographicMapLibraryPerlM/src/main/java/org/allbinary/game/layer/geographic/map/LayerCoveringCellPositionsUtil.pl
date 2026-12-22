@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{cellPositionsUtil} = 'org::allbinary::media::graphics::geography::map::CellPositionsUtil'->getInstance();
+    $self->{cellPositionsUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::CellPositionsUtil'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::CellPositionsUtil'))->getInstance();
 }
 
 sub new {
@@ -52,8 +52,8 @@ sub getAllXY {
 sub getAll {
     my ($self, $geographicMapInterface, $topLeftGeographicMapCellPosition, $layerInterface, $reusableList) = @_;
         $reusableList->clear();
-        my $columns = $layerInterface->getWidth() / $geographicMapInterface->getAllBinaryTiledLayer()->getCellWidth();
-        my $rows = $layerInterface->getHeight() / $geographicMapInterface->getAllBinaryTiledLayer()->getCellHeight();
+        my $columns = ((((int($layerInterface->getWidth() / $geographicMapInterface->getAllBinaryTiledLayer()->getCellWidth())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $rows = ((((int($layerInterface->getHeight() / $geographicMapInterface->getAllBinaryTiledLayer()->getCellHeight())) & 4294967295) ^ 2147483648) - 2147483648);
         if ($columns == 0) {
             $columns = 1;
         }
@@ -65,11 +65,11 @@ sub getAll {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::CellPositionsUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::CellPositionsUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 
 1;
 

@@ -31,14 +31,14 @@ sub new {
 # throws Exception
 sub getInstance_j0 {
     my ($self) = @_;
-        return 'org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser'} // java::lang::Object::jload('org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser'))->new();
 }
 
 
 # throws Exception
 sub getInstance_j1 {
     my ($self, $hashMap) = @_;
-        return 'org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser'->new($hashMap);
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser'} // java::lang::Object::jload('org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser'))->new($hashMap);
 }
 
 sub getInstance {
@@ -51,8 +51,8 @@ sub getInstance {
 use java::lang::Object ();
 use java::util::HashMap ();
 use org::allbinary::business::user::UserFactoryInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser ();
+# lazy: use org::allbinary::business::user::UserInterface ();
+# lazy: use org::allbinary::business::user::modules::admin::store::product::ProductStoreAdminUser ();
 
 1;
 

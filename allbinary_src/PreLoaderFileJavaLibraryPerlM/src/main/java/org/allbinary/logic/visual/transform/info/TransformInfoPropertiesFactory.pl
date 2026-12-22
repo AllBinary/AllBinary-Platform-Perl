@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -45,27 +45,27 @@ sub new {
 sub getInstance_j1 {
     my ($self, $node) = @_;
         my $transformInfoChildNodeList = $node->getChildNodes();
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
+        my $transformInfoData = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance();
         my $attributes = $node->getAttributes();
         my $attrNode = $attributes->getNamedItem($transformInfoData->{NAME});
         my $name = $attrNode->getValue();
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{NEXT} . " View Name: " . $name, $self, "toTransformInfoPropertiesHashMap()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{NEXT} // 'null') . " View Name: " . ($name // 'null'), $self, "toTransformInfoPropertiesHashMap()");
         }
-        my $labelNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($transformInfoData->{LABEL}, $transformInfoChildNodeList);
-        my $label = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodesValue($labelNode);
+        my $labelNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow($transformInfoData->{LABEL}, $transformInfoChildNodeList);
+        my $label = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodesValue($labelNode);
         if (!defined($label)) {
             $label = $name;
         }
-        my $descriptionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($transformInfoData->{DESCRIPTION}, $transformInfoChildNodeList);
-        my $description = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodesValue($descriptionNode);
-        my $objectFileNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($transformInfoData->{OBJECTFILENAME}, $transformInfoChildNodeList);
-        my $objectFileName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($objectFileNode);
-        my $objectConfigFileNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($transformInfoData->{OBJECTCONFIGFILENAME}, $transformInfoChildNodeList);
-        my $objectConfigFileName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($objectConfigFileNode);
-        my $templateFileNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($transformInfoData->{TEMPLATEFILENAME}, $transformInfoChildNodeList);
-        my $templateFileName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($templateFileNode);
-        my $transformInfoProperties = 'org::allbinary::logic::visual::transform::info::TransformInfoProperties'->new($name, $label, $description, $objectFileName, $objectConfigFileName, $templateFileName);
+        my $descriptionNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($transformInfoData->{DESCRIPTION}, $transformInfoChildNodeList);
+        my $description = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodesValue($descriptionNode);
+        my $objectFileNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($transformInfoData->{OBJECTFILENAME}, $transformInfoChildNodeList);
+        my $objectFileName = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($objectFileNode);
+        my $objectConfigFileNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($transformInfoData->{OBJECTCONFIGFILENAME}, $transformInfoChildNodeList);
+        my $objectConfigFileName = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($objectConfigFileNode);
+        my $templateFileNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($transformInfoData->{TEMPLATEFILENAME}, $transformInfoChildNodeList);
+        my $templateFileName = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($templateFileNode);
+        my $transformInfoProperties = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoProperties'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoProperties'))->new($name, $label, $description, $objectFileName, $objectConfigFileName, $templateFileName);
         return $transformInfoProperties;
 }
 
@@ -78,18 +78,18 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::w3c::dom::Attr ();
-use org::w3c::dom::NamedNodeMap ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::w3c::dom::Attr ();
+# lazy: use org::w3c::dom::NamedNodeMap ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoProperties ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoData ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoProperties ();
 
 1;
 

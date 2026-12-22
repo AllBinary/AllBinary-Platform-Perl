@@ -30,9 +30,9 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath());
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH});
         $stringBuffer->append($self->{IDFILE});
         $stringBuffer->append(($org::allbinary::data::generator::UniqueIdGenerator::EXT // java::lang::Object::jstatic('org::allbinary::data::generator::UniqueIdGenerator', 'EXT')));
         $self->SUPER::setFile(java::lang::Object::jstring($stringBuffer), $self->{IDFILE});
@@ -40,9 +40,9 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::globals::PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::data::generator::UniqueIdGenerator ();
 
 1;

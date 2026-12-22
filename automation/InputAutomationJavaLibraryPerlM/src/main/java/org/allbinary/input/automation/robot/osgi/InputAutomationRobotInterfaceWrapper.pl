@@ -47,7 +47,7 @@ sub setInputRobotInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
 
 1;
 

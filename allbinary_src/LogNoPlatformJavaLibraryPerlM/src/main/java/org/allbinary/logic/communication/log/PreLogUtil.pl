@@ -37,13 +37,13 @@ sub put {
 
 sub putOE {
     my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub putSE {
     my ($class, $specialMessage, $className, $functionName, $exception) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

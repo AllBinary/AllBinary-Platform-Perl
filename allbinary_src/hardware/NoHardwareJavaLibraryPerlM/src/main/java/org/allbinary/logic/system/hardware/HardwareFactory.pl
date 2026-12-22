@@ -46,9 +46,11 @@ sub getInstance_j1 {
     my ($self, $os) = @_;
         try {
             return $self->{SINGLETON};
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 sub getInstance {

@@ -22,9 +22,9 @@ use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{tableName} = "transforminfo";
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
+    $self->{abeClientInformation} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'))->getInstance();
     $self->{transformInfoFactoryInterface} = undef unless exists $self->{transformInfoFactoryInterface};
     $self->{transformInfoObjectConfigAndManipulatorFactoryInterface} = undef unless exists $self->{transformInfoObjectConfigAndManipulatorFactoryInterface};
     $self->{transformInfoObjectConfigGeneratorFactoryInterface} = undef unless exists $self->{transformInfoObjectConfigGeneratorFactoryInterface};
@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $transformInfoObjectConfigGeneratorFactoryInterface, $transformInfoObjectConfigAndManipulatorFactoryInterface, $transformInfoFactoryInterface) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::business::init::db::UserDbInitInfo'} // java::lang::Object::jload('org::allbinary::business::init::db::UserDbInitInfo'))->new());
     _init_fields($self);
         # super(...) made $self above
         $self->setTableName($self->{tableName});
@@ -49,14 +49,16 @@ sub insert {
     return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
         try {
             $self->SUPER::insert($values);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::transform::info::TransformInfoEntity', 'INSERT'));
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::transform::info::TransformInfoEntity', 'INSERT'), $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -64,15 +66,17 @@ sub delete {
     my ($self, $value) = @_;
     return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
         try {
-            $self->SUPER::deleteWhere('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $value);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            $self->SUPER::deleteWhere(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{NAME}, $value);
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -80,20 +84,20 @@ sub delete {
 sub get {
     my ($self, $name, $propertiesHashMap, $pageContext) = @_;
     return $self->SUPER::get(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::get');
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $transformInfoData = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance();
+        my $keysAndValues = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $keysAndValues->put($transformInfoData->{NAME}, $name);
         my $hashMap = $self->SUPER::getRow($keysAndValues);
         if (defined($hashMap)) {
             my $anyType = $hashMap->get($transformInfoData->{OBJECTCONFIG});
             if (defined($anyType)) {
                 my $string = $anyType;
-                $hashMap->put($transformInfoData->{OBJECTCONFIG}, ("" . 'org::allbinary::logic::control::crypt::Encoder'->decode($string)));
+                $hashMap->put($transformInfoData->{OBJECTCONFIG}, ("" . ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($string)));
             }
             my $objectData = $hashMap->get($transformInfoData->{DATA});
             if (defined($objectData)) {
                 my $string = $objectData;
-                $hashMap->put($transformInfoData->{DATA}, ("" . 'org::allbinary::logic::control::crypt::Encoder'->decode($string)));
+                $hashMap->put($transformInfoData->{DATA}, ("" . ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($string)));
             }
             return $self->{transformInfoFactoryInterface}->getInstance($hashMap, $propertiesHashMap, $pageContext);
         } else {
@@ -106,13 +110,13 @@ sub get {
 sub getObjectConfigs {
     my ($self, $storeName) = @_;
     return $self->SUPER::getObjectConfigs(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getObjectConfigs');
-        my $objectConfigVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $objectConfigColumnVector = $self->getColumnWhere('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{OBJECTCONFIG}, 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
+        my $objectConfigVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        my $objectConfigColumnVector = $self->getColumnWhere(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{OBJECTCONFIG}, ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}, $storeName);
         my $size = $objectConfigColumnVector->size();
         for (my $i = 0; $i < $size; $i++) {
             my $objectConfigString = $objectConfigColumnVector->get($i);
-            $objectConfigString = ("" . 'org::allbinary::logic::control::crypt::Encoder'->decode($objectConfigString));
-            $objectConfigVector->add($self->{transformInfoObjectConfigAndManipulatorFactoryInterface}->getInstance($self->{abeClientInformation}, $self, 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($objectConfigString)));
+            $objectConfigString = ("" . ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($objectConfigString));
+            $objectConfigVector->add($self->{transformInfoObjectConfigAndManipulatorFactoryInterface}->getInstance($self->{abeClientInformation}, $self, ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($objectConfigString)));
         }
         return $objectConfigVector;
 }
@@ -122,8 +126,8 @@ sub getObjectConfigs {
 sub getNames {
     my ($self, $storeName) = @_;
     return $self->SUPER::getNames(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getNames');
-        my $viewNameVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $columnVector = $self->getColumnWhere('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $storeName);
+        my $viewNameVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        my $columnVector = $self->getColumnWhere(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{NAME}, ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}, $storeName);
         my $size = $columnVector->size();
         for (my $i = 0; $i < $size; $i++) {
             my $viewNameString = $columnVector->get($i);
@@ -136,14 +140,14 @@ sub getNames {
 sub createTableStatement {
     my ($self) = @_;
     return $self->SUPER::createTableStatement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTableStatement');
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $transformInfoData = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE});
         $stringBuffer->append($self->{tableName});
         $stringBuffer->append($self->{sqlStrings}->{START});
         $stringBuffer->append($transformInfoData->{NAME});
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME});
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
         $stringBuffer->append($transformInfoData->{OBJECTFILENAME});
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
@@ -161,8 +165,8 @@ sub createTableStatement {
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
         $stringBuffer->append($transformInfoData->{DATA});
         $stringBuffer->append($self->{sqlTypeStrings}->{BLOB_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-        $stringBuffer->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED});
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
         $stringBuffer->append($self->{sqlStrings}->{PRIMARY_KEY});
         $stringBuffer->append($transformInfoData->{NAME});
@@ -181,7 +185,7 @@ sub createTable {
 sub update {
     my ($self, $updatedValues) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
-        $self->SUPER::updateWhere('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $updatedValues->get('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}), $updatedValues);
+        $self->SUPER::updateWhere(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{NAME}, $updatedValues->get(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{NAME}), $updatedValues);
 }
 
 
@@ -193,26 +197,26 @@ sub dropTable {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::init::db::UserDbInitInfo ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::control::crypt::Encoder ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoFactoryInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryBase ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactoryInterface ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::control::crypt::Encoder ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoData ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoFactoryInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryBase ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactoryInterface ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::data::tables::transform::info::TransformInfoEntityInterface ();
 

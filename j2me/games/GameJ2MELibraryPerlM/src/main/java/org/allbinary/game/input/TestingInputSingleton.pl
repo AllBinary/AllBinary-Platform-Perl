@@ -55,7 +55,7 @@ sub initInputProcessorsForTestInput {
     return $self->SUPER::initInputProcessorsForTestInput(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initInputProcessorsForTestInput');
         my $testInputInterface = $aTestInputInterface;
         $self->{testInputPaintable} = $testInputInterface;
-        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))] = do {
+        do { my $ja = $self->{inputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')); $ja->[$ji] = do {
             package org::allbinary::game::input::TestingInputSingleton::AnonymousN66410 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
@@ -65,9 +65,9 @@ sub initInputProcessorsForTestInput {
                 $self->{jcaptures}->{testInputInterface}->up();
             }
             }
-            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
-        };
-        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))] = do {
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66410'); $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
+        } };
+        do { my $ja = $self->{inputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN')); $ja->[$ji] = do {
             package org::allbinary::game::input::TestingInputSingleton::AnonymousN66558 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
@@ -77,9 +77,9 @@ sub initInputProcessorsForTestInput {
                 $self->{jcaptures}->{testInputInterface}->down();
             }
             }
-            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
-        };
-        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = do {
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66558'); $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
+        } };
+        do { my $ja = $self->{inputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')); $ja->[$ji] = do {
             package org::allbinary::game::input::TestingInputSingleton::AnonymousN66706 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
@@ -89,9 +89,9 @@ sub initInputProcessorsForTestInput {
                 $self->{jcaptures}->{testInputInterface}->left();
             }
             }
-            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
-        };
-        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = do {
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66706'); $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
+        } };
+        do { my $ja = $self->{inputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')); $ja->[$ji] = do {
             package org::allbinary::game::input::TestingInputSingleton::AnonymousN66854 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
@@ -101,9 +101,9 @@ sub initInputProcessorsForTestInput {
                 $self->{jcaptures}->{testInputInterface}->right();
             }
             }
-            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
-        };
-        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM7 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM7'))] = do {
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN66854'); $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
+        } };
+        do { my $ja = $self->{inputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::KEY_NUM7 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM7')); $ja->[$ji] = do {
             package org::allbinary::game::input::TestingInputSingleton::AnonymousN67002 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
@@ -113,9 +113,9 @@ sub initInputProcessorsForTestInput {
                 $self->{jcaptures}->{testInputInterface}->strafeLeft();
             }
             }
-            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
-        };
-        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM9 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM9'))] = do {
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67002'); $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
+        } };
+        do { my $ja = $self->{inputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::KEY_NUM9 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM9')); $ja->[$ji] = do {
             package org::allbinary::game::input::TestingInputSingleton::AnonymousN67150 { our @ISA = ('org::allbinary::game::input::GameInputProcessor', 'java::lang::Object');
             
 
@@ -125,8 +125,8 @@ sub initInputProcessorsForTestInput {
                 $self->{jcaptures}->{testInputInterface}->strafeRight();
             }
             }
-            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
-        };
+            my $anonymous = 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'->can('new') ? 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'->new() : bless({}, 'org::allbinary::game::input::TestingInputSingleton::AnonymousN67150'); $anonymous->{jcaptures}->{testInputInterface} = $testInputInterface; $anonymous
+        } };
         ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputProcessorUtil'} // java::lang::Object::jload('org::allbinary::game::input::GameInputProcessorUtil'))->init($self->{inputProcessorArray});
 }
 

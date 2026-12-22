@@ -32,7 +32,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->setColorRangeInterface('org::allbinary::media::image::analysis::ColorRange'->new());
+        $self->setColorRangeInterface(($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ColorRange'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ColorRange'))->new());
     return $self;
 }
 
@@ -63,7 +63,7 @@ sub setMatchingPixelsChecked {
 
 sub addMatchingPixelsChecked {
     my ($self) = @_;
-        $self->{matchingPixelsChecked}++;
+        $self->{matchingPixelsChecked} = do { use integer; $self->{matchingPixelsChecked} + 1 };
 }
 
 
@@ -75,7 +75,7 @@ sub getTotalPixelsChecked {
 
 sub addTotalPixelsChecked {
     my ($self) = @_;
-        $self->{totalPixelsChecked}++;
+        $self->{totalPixelsChecked} = do { use integer; $self->{totalPixelsChecked} + 1 };
 }
 
 
@@ -87,11 +87,11 @@ sub setTotalPixelsChecked {
 
 sub getPercent {
     my ($self) = @_;
-        return ($self->getMatchingPixelsChecked() / $self->getTotalPixelsChecked());
+        return (do { my $jl = $self->getMatchingPixelsChecked(); my $jr = $self->getTotalPixelsChecked(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
 }
 
 use java::lang::Object ();
-use org::allbinary::media::image::analysis::ColorRange ();
+# lazy: use org::allbinary::media::image::analysis::ColorRange ();
 
 1;
 

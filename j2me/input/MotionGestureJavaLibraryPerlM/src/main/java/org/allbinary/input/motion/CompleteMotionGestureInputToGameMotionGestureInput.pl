@@ -74,9 +74,11 @@ sub init {
             $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $list->add($touchMotionGestureFactory->{RELEASED});
             $motionGestureConfiguration->addMotionGestureAction($list, ($java::lang::Object::jloaded{'org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction'} // java::lang::Object::jload('org::allbinary::input::motion::touch::action::ReleaseTouchInputToGameKeyEventAction'))->getInstance());
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

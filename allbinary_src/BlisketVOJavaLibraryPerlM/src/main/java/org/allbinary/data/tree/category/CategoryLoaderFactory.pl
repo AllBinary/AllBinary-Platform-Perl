@@ -30,25 +30,27 @@ sub new {
 
 sub getInstance {
     my ($class, $categoryFactoryInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
-            return 'org::allbinary::data::tree::category::CategoryLoader'->new($categoryFactoryInterface);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{ENTITYFACTORYERROR})) {
+            return ($java::lang::Object::jloaded{'org::allbinary::data::tree::category::CategoryLoader'} // java::lang::Object::jload('org::allbinary::data::tree::category::CategoryLoader'))->new($categoryFactoryInterface);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{ENTITYFACTORYERROR})) {
                 $logUtil->put($commonStrings->{EXCEPTION}, "CategoryNodeFactory", $commonStrings->{GET_INSTANCE}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::business::category::CategoryFactoryInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::data::tree::category::CategoryLoader ();
+# lazy: use org::allbinary::data::tree::category::CategoryLoader ();
 
 1;
 

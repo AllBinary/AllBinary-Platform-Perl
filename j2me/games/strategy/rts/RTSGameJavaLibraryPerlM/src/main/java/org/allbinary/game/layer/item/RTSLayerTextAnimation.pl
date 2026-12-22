@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{image} = undef unless exists $self->{image};
     $self->{text} = undef unless exists $self->{text};
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{fontHeight} = 0;
 }
 
@@ -44,7 +44,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -53,18 +53,18 @@ sub paintXY {
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{myFontProcessor}->process($graphics);
         $self->SUPER::paintXY($graphics, $x, $y);
-        my $adjustedCostY = $self->{image}->getHeight() - $self->{fontHeight};
-        $graphics->drawString($self->{text}, $x, $y + $adjustedCostY, 0);
+        my $adjustedCostY = (((($self->{image}->getHeight() - $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648);
+        $graphics->drawString($self->{text}, $x, (((($y + $adjustedCostY) & 4294967295) ^ 2147483648) - 2147483648), 0);
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
 
 1;
 

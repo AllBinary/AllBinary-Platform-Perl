@@ -22,7 +22,7 @@ use parent -norequire,'views::business::context::modules::storefront::customizer
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -31,8 +31,8 @@ sub new {
     my $self = $class->SUPER::new($transformInfoInterface);
     _init_fields($self);
         # super(...) made $self above
-        my $requestHashMap = 'org::allbinary::logic::communication::http::request::NameSpaceRequestParams'->new($self->getPageContext())->toHashMap();
-        $self->{styleValidationInterface} = 'org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation'->new($requestHashMap);
+        my $requestHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::NameSpaceRequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::NameSpaceRequestParams'))->new($self->getPageContext())->toHashMap();
+        $self->{styleValidationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation'))->new($requestHashMap);
     return $self;
 }
 
@@ -50,7 +50,7 @@ sub isValid {
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $isValid = 1;
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Started Validation", $self, $self->{commonStrings}->{IS_VALID});
             }
             if (java::lang::Object::jsame($isValid, 1)
@@ -58,12 +58,14 @@ sub isValid {
                 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->insert($self->getTransformInfoInterface(), $self->{styleValidationInterface});
             }
             return $isValid;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to validate", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -71,14 +73,16 @@ sub validationInfo {
     my ($self) = @_;
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Getting Validation Info";
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -102,12 +106,14 @@ sub view {
     return $self->SUPER::view(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::view');
         try {
             return 'views::business::context::modules::storefront::customizer::StoreCustomizerComponentUtil'->getInstance()->generate($self->{abeClientInformation}, $self->getTransformInfoInterface());
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -120,19 +126,19 @@ sub getTransformInfoInterface {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::http::request::NameSpaceRequestParams ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeInterface ();
+# lazy: use org::allbinary::logic::communication::http::request::NameSpaceRequestParams ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::business::context::modules::storefront::customizer::CustomizerUtil ();
 use views::business::context::modules::storefront::customizer::StoreCustomizerComponentUtil ();
 use views::business::context::modules::storefront::customizer::includes::style::css::CssCustomizerView ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

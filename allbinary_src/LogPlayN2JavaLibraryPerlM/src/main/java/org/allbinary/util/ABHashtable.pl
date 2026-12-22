@@ -32,7 +32,7 @@ sub new {
 sub size {
     my ($self) = @_;
     return $self->SUPER::size(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::size');
-        return unpack('l', pack('L', ($self->SUPER::size()) & 0xffffffff));
+        return $self->SUPER::size();
 }
 
 
@@ -95,21 +95,21 @@ sub clone {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring($self);
+        return $self->SUPER::toString();
 }
 
 
 sub equals {
     my ($self, $obj) = @_;
     return $self->SUPER::equals(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::equals');
-        return java::lang::Object::jequals($self, $obj);
+        return $self->SUPER::equals($obj);
 }
 
 
 sub hashCode {
     my ($self) = @_;
     return $self->SUPER::hashCode(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::hashCode');
-        return unpack('l', pack('L', ($self->SUPER::hashCode()) & 0xffffffff));
+        return $self->SUPER::hashCode();
 }
 
 use java::lang::Object ();

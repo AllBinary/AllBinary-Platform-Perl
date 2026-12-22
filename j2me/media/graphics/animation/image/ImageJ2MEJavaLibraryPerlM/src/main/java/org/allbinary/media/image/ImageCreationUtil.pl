@@ -46,7 +46,7 @@ sub createImageWH {
 # throws Exception
 sub createImage {
     my ($self, $width, $height, $maxScaleX, $maxScaleY) = @_;
-        my $image = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->get(ref($self), int(($width * $maxScaleX)) + 1, int(($height * $maxScaleY)) + 1);
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->get(ref($self), ((((java::lang::Object::jd2i(($width * $maxScaleX)) + 1) & 4294967295) ^ 2147483648) - 2147483648), ((((java::lang::Object::jd2i(($height * $maxScaleY)) + 1) & 4294967295) ^ 2147483648) - 2147483648));
         return $image;
 }
 

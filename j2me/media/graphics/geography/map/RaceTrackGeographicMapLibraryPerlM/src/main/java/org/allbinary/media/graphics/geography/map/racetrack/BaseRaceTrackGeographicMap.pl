@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::media::graphics::geography::map::BasicGeo
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{raceTrackInfo} = undef unless exists $self->{raceTrackInfo};
     $self->{raceTrackData} = undef unless exists $self->{raceTrackData};
     $self->{miniGeographicMap} = undef unless exists $self->{miniGeographicMap};
@@ -38,19 +38,17 @@ sub new {
         $self->{raceTrackData} = $raceTrackData;
         $self->{miniGeographicMap} = $miniGeographicMap;
         my $miniTiledLayer = $self->{miniGeographicMap}->getAllBinaryTiledLayer();
-        if (!java::lang::Object::jsame($miniTiledLayer->getColumns(), $self->getGeographicMapCellPositionFactory()->getColumns())
-            ) {
-            my $error = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("RaceTrackMap has incorrect Mini Map columns: ")->appendint(int($miniTiledLayer->getColumns()))->append(" != ")->appendint(int($self->getGeographicMapCellPositionFactory()->getColumns())));
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        if ($miniTiledLayer->getColumns() != $self->getGeographicMapCellPositionFactory()->getColumns()) {
+            my $error = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("RaceTrackMap has incorrect Mini Map columns: ")->appendint($miniTiledLayer->getColumns())->append(" != ")->appendint($self->getGeographicMapCellPositionFactory()->getColumns()));
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->putF($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR});
-            die ($error);
+            die java::lang::Throwable::jnew('java::lang::Exception', $error);
         }
-        if (!java::lang::Object::jsame($miniTiledLayer->getRows(), $self->getGeographicMapCellPositionFactory()->getRows())
-            ) {
+        if ($miniTiledLayer->getRows() != $self->getGeographicMapCellPositionFactory()->getRows()) {
             my $error = "RaceTrackMap has incorrect Mini Map rows";
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->putF($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR});
-            die ($error);
+            die java::lang::Throwable::jnew('java::lang::Exception', $error);
         }
     return $self;
 }
@@ -129,7 +127,7 @@ sub getAllBinaryTiledLayer {
 sub getCellTypeFromMapCellTypeInt {
     my ($self, $cellTypeId) = @_;
     return $self->SUPER::getCellTypeFromMapCellTypeInt(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getCellTypeFromMapCellTypeInt');
-        return unpack('l', pack('L', ($self->SUPER::getCellTypeFromMapCellTypeInt($cellTypeId)) & 0xffffffff));
+        return (((($self->SUPER::getCellTypeFromMapCellTypeInt($cellTypeId)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -155,17 +153,17 @@ sub getBackgroundBasicColor {
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterface ();
 
 1;

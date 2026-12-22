@@ -61,8 +61,8 @@ sub getInstanceFrames {
     my ($self, $width, $height, $points, $frames) = @_;
         try {
             my $totalAngle = $self->{angleFactory}->{TOTAL_ANGLE};
-            my $angleIncrement = int($totalAngle / $frames);
-            my $pointsBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(int($totalAngle / $angleIncrement));
+            my $angleIncrement = ((((int($totalAngle / $frames)) & 4294967295) ^ 2147483648) - 2147483648);
+            my $pointsBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(((((int($totalAngle / $angleIncrement)) & 4294967295) ^ 2147483648) - 2147483648));
             my $pointBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(scalar(@{$points}));
             my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
             my $size = scalar(@{$points});
@@ -72,15 +72,17 @@ sub getInstanceFrames {
             my $index = 0;
             while ($index < $totalAngle) {
                 $pointsBasicArrayList->add($self->getListAtAngle($width, $height, $pointBasicArrayList, $self->{angleFactory}->getAt($index)));
-                $index += $angleIncrement;
+                $index = (((($index + ($angleIncrement)) & 4294967295) ^ 2147483648) - 2147483648);
             }
             my $newPoints = $self->{vectorAnimationUtil}->toAnimationArrayFromListOfPointListWithPointsPerFrame($pointsBasicArrayList, $pointBasicArrayList->size());
             return $newPoints;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
             return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -89,9 +91,9 @@ sub getListAtAngle {
     my ($self, $width, $height, $pointBasicArrayList, $angle) = @_;
         my $graphicsPipe = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::BasicGraphicsPipeline'))->new($pointBasicArrayList);
         $graphicsPipe->createMatrix();
-        $graphicsPipe->translate(-(POSIX::floor(($width) / (2 ** (1)))), -(POSIX::floor(($height) / (2 ** (1)))));
+        $graphicsPipe->translate(((((-((do { use integer; $width >> 1 }))) & 4294967295) ^ 2147483648) - 2147483648), ((((-((do { use integer; $height >> 1 }))) & 4294967295) ^ 2147483648) - 2147483648));
         $graphicsPipe->rotateToAngle($angle);
-        $graphicsPipe->translate((POSIX::floor(($width) / (2 ** (1)))), (POSIX::floor(($height) / (2 ** (1)))));
+        $graphicsPipe->translate((do { use integer; $width >> 1 }), (do { use integer; $height >> 1 }));
         return $graphicsPipe->getMatrix();
 }
 

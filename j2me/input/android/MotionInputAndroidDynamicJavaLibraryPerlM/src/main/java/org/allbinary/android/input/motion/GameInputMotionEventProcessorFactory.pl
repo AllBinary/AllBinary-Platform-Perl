@@ -29,18 +29,18 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
+        my $SDK_VERSION = ($java::lang::Object::jloaded{'org::allbinary::android::AndroidInfoFactory'} // java::lang::Object::jload('org::allbinary::android::AndroidInfoFactory'))->getInstance()->getVersion();
         if ($SDK_VERSION <= 4) {
-            return 'org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1'->getInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1'} // java::lang::Object::jload('org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1'))->getInstance();
         } else {
-            return 'org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5'->getInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5'} // java::lang::Object::jload('org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5'))->getInstance();
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1 ();
-use org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5 ();
+# lazy: use org::allbinary::android::AndroidInfoFactory ();
+# lazy: use org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1 ();
+# lazy: use org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5 ();
 
 1;
 

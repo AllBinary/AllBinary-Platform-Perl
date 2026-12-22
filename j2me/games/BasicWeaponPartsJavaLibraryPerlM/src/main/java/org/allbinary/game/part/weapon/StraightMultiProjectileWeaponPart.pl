@@ -51,8 +51,8 @@ sub processScore {
     my ($self, $allbinaryLayerManager, $angle, $otherAngle, $weaponProperties, $scoreableInterface) = @_;
     return $self->SUPER::processScore(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::game::combat::weapon::WeaponProperties')) || (defined($_[5]) && !UNIVERSAL::isa($_[5], 'org::allbinary::game::score::ScoreableInterface'))) && __PACKAGE__->can('SUPER::processScore');
         my $sourceLayerInterface = $self->getOwnerLayerInterface();
-        my $reducedWidth = ($sourceLayerInterface->getWidth() * 8 / 10);
-        my $halfWidth = (POSIX::floor(($reducedWidth) / (2 ** (1))));
+        my $reducedWidth = (int((((($sourceLayerInterface->getWidth() * 8) & 4294967295) ^ 2147483648) - 2147483648) / 10));
+        my $halfWidth = (do { use integer; $reducedWidth >> 1 });
         my $x = $self->{relativeRelationship}->getX();
         my $y = $self->{relativeRelationship}->getY();
         my $sine = 0;
@@ -60,16 +60,16 @@ sub processScore {
         my $cosine = 0;
         my $beamY = 0;
         my $weaponLayer = undef;
-        my $increment = int($reducedWidth / ($self->{total} - 1));
-        my $next = -$halfWidth;
+        my $increment = ((((int($reducedWidth / ((((($self->{total} - 1) & 4294967295) ^ 2147483648) - 2147483648)))) & 4294967295) ^ 2147483648) - 2147483648);
+        my $next = ((((-($halfWidth)) & 4294967295) ^ 2147483648) - 2147483648);
         for (my $index = 0; $index < $self->{total}; $index++) {
-            $sine = int(($next * $self->{noDecimalTrigTable}->sin($angle)));
-            $beamX = int(($sine / $self->{noDecimalTrigTable}->{SCALE}));
-            $cosine = int(($next * $self->{noDecimalTrigTable}->cos($angle)));
-            $beamY = -int(($cosine / $self->{noDecimalTrigTable}->{SCALE}));
-            $weaponLayer = $self->{weaponLayerCircularStaticPool}->getInstanceWeaponLayer($sourceLayerInterface, $x + $beamX, $y + $beamY, 0, $angle, $otherAngle, $weaponProperties, $scoreableInterface);
+            $sine = (do { use integer; $next * $self->{noDecimalTrigTable}->sin($angle) });
+            $beamX = (((((do { use integer; $sine / $self->{noDecimalTrigTable}->{SCALE} })) & 4294967295) ^ 2147483648) - 2147483648);
+            $cosine = (do { use integer; $next * $self->{noDecimalTrigTable}->cos($angle) });
+            $beamY = ((((-((((((do { use integer; $cosine / $self->{noDecimalTrigTable}->{SCALE} })) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+            $weaponLayer = $self->{weaponLayerCircularStaticPool}->getInstanceWeaponLayer($sourceLayerInterface, (((($x + $beamX) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $beamY) & 4294967295) ^ 2147483648) - 2147483648), 0, $angle, $otherAngle, $weaponProperties, $scoreableInterface);
             $allbinaryLayerManager->append($weaponLayer);
-            $next += $increment;
+            $next = (((($next + ($increment)) & 4294967295) ^ 2147483648) - 2147483648);
         }
 }
 

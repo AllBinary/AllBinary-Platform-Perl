@@ -19,13 +19,13 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::logic::util::event::EventListenerInterface';
 
-tie our $NULL_WAYPOINT_BASE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::WaypointBase'->new('org::allbinary::media::audio::NoSound'->getInstance()) };
+tie our $NULL_WAYPOINT_BASE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::WaypointBase'->new(($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance()) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{connectedWaypointList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{connectedWaypointList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{sound} = undef unless exists $self->{sound};
-    $self->{allBinaryGameLayerManagerP} = 'org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance();
+    $self->{allBinaryGameLayerManagerP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryGameLayerManager'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryGameLayerManager'))->getNullInstance();
 }
 
 
@@ -59,35 +59,35 @@ sub getConnectedWaypointList {
 
 sub onEvent {
     my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
 # throws Exception
 sub getPathFindingInfo {
     my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub getPathsList {
     my ($self, $geographicMapCellPosition, $pathFindingInfo, $multipassState) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub getPathsListRunnable {
     my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub getPathsListFromCacheOnly {
     my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -109,19 +109,19 @@ sub getType {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::media::audio::NoSound ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::MultipassState ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::media::audio::NoSound ();
+# lazy: use org::allbinary::media::audio::Sound ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::MultipassState ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

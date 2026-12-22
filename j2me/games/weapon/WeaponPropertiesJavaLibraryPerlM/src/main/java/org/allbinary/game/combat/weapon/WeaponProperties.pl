@@ -51,10 +51,10 @@ sub new {
         $self->setDissipation($dissipation);
         $self->setSpeed('org::allbinary::logic::math::BasicDecimal'->new($speed));
         if ($dissipation != $self->{ZERO}) {
-            my $unscaledDamage = $self->{speed}->getUnscaled() * $damage;
-            my $scaledDissipation = $dissipation * $self->{speed}->getScaledFactorValue();
-            my $value = (int($unscaledDamage / $scaledDissipation));
-            $self->setRange(int(($value * 9) / 10));
+            my $unscaledDamage = do { use integer; $self->{speed}->getUnscaled() * $damage };
+            my $scaledDissipation = (((($dissipation * $self->{speed}->getScaledFactorValue()) & 4294967295) ^ 2147483648) - 2147483648);
+            my $value = (do { use integer; $unscaledDamage / $scaledDissipation });
+            $self->setRange(int((((((do { use integer; $value * 9 })) & 4294967295) ^ 2147483648) - 2147483648) / 10));
         }
     return $self;
 }
@@ -105,7 +105,7 @@ sub setSpeed {
 sub getDamageI {
     my ($self, $range) = @_;
     return $self->SUPER::getDamageI(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamageI');
-        return unpack('l', pack('L', ($self->getDamage() - (($self->getDissipation() * $range) / $self->{speed}->getScaled())) & 0xffffffff));
+        return (((($self->getDamage() - (((((int(((((($self->getDissipation() * $range) & 4294967295) ^ 2147483648) - 2147483648)) / $self->{speed}->getScaled())) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -115,11 +115,11 @@ sub toStringArray {
         my $index = 0;
         my $stringArray = [(undef) x (3)];
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
-        $stringArray->[$index++] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::DAMAGE)->appendint(int($self->getDamage())));
+        $stringArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::DAMAGE)->appendint($self->getDamage()));
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-        $stringArray->[$index++] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RANGE)->appendint(int($self->getRange())));
+        $stringArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RANGE)->appendint($self->getRange()));
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-        $stringArray->[$index++] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RELOAD)->appendlong($self->getReloadTime()));
+        $stringArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RELOAD)->appendlong($self->getReloadTime()));
         return $stringArray;
 }
 
@@ -128,9 +128,9 @@ sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
-        $stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::DAMAGE)->appendint(int($self->getDamage()));
+        $stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::DAMAGE)->appendint($self->getDamage());
         $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
-        $stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RANGE)->appendint(int($self->getRange()));
+        $stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RANGE)->appendint($self->getRange());
         $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RELOAD)->appendlong($self->getReloadTime());
         return java::lang::Object::jstring($stringBuffer);

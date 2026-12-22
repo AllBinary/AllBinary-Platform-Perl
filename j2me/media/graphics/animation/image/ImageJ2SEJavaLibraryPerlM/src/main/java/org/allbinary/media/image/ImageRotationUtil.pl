@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageJ2SERotationUtil} = 'org::allbinary::media::image::ImageJ2SERotationUtil'->getInstance();
+    $self->{imageJ2SERotationUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageJ2SERotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageJ2SERotationUtil'))->getInstance();
 }
 
 
@@ -56,7 +56,7 @@ sub rotateImage {
             }
             $self->{imageJ2SERotationUtil}->rotateImage($originalAwtImage, $newBufferedImage, $totalAngle);
         } else {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Not Mutable", $self, "getRotatedImage", ("Exception"));
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("Not Mutable", $self, "getRotatedImage", java::lang::Throwable::jnew('java::lang::Exception'));
         }
 }
 
@@ -64,7 +64,7 @@ sub rotateImage {
 # throws Exception
 sub createRotatedImage {
     my ($self, $originalImage, $rotationInDegrees) = @_;
-        my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCreationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCreationUtil'))->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
         if ($image->isMutable()) {
             my $originalAwtImage = undef;
             if ($originalImage->isMutable()) {
@@ -79,19 +79,19 @@ sub createRotatedImage {
             my $bufferedImage = $self->{imageJ2SERotationUtil}->createRotatedImage($originalAwtImage, $newBufferedImage, $rotationInDegrees);
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::awt::image::BufferedImage ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::microemu::device::j2se::J2SEImmutableImage ();
-use org::microemu::device::j2se::J2SEMutableImage ();
-use org::allbinary::media::image::ImageJ2SERotationUtil ();
-use org::allbinary::media::image::ImageCreationUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::microemu::device::j2se::J2SEImmutableImage ();
+# lazy: use org::microemu::device::j2se::J2SEMutableImage ();
+# lazy: use org::allbinary::media::image::ImageJ2SERotationUtil ();
+# lazy: use org::allbinary::media::image::ImageCreationUtil ();
 
 1;
 

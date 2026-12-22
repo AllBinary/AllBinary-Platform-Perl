@@ -24,11 +24,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 sub _init_fields {
     my ($self) = @_;
     $self->{NO_DESCRIPTION} = "No Description";
-    $self->{INIT_SERVER} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Init Server", $self->{NO_DESCRIPTION});
-    $self->{LOBBY_SERVER} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Lobby Server", $self->{NO_DESCRIPTION});
-    $self->{GAME_SERVER} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Game Server", $self->{NO_DESCRIPTION});
-    $self->{GAME_SIMULATOR} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Game Simulator", $self->{NO_DESCRIPTION});
-    $self->{CUSTOM_TYPES} = 'org::allbinary::logic::communication::log::config::type::LogConfigType'->new("Custom Types", $self->{NO_DESCRIPTION});
+    $self->{INIT_SERVER} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Init Server", $self->{NO_DESCRIPTION});
+    $self->{LOBBY_SERVER} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Lobby Server", $self->{NO_DESCRIPTION});
+    $self->{GAME_SERVER} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Game Server", $self->{NO_DESCRIPTION});
+    $self->{GAME_SIMULATOR} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Game Simulator", $self->{NO_DESCRIPTION});
+    $self->{CUSTOM_TYPES} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigType'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigType'))->new("Custom Types", $self->{NO_DESCRIPTION});
 }
 
 
@@ -50,7 +50,7 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigType ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigType ();
 
 1;
 

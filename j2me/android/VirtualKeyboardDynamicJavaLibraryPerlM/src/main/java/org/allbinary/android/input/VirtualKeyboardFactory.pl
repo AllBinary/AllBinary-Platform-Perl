@@ -30,11 +30,11 @@ sub new {
 
 sub init {
     my ($class, $activity) = @_;
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
+        my $SDK_VERSION = ($java::lang::Object::jloaded{'org::allbinary::android::AndroidInfoFactory'} // java::lang::Object::jload('org::allbinary::android::AndroidInfoFactory'))->getInstance()->getVersion();
         if ($SDK_VERSION <= 2) {
-            $org::allbinary::android::input::VirtualKeyboardFactory::virtualKeyboard = 'org::allbinary::android::input::api1::VirtualKeyboardAPI1'->new($activity);
+            $org::allbinary::android::input::VirtualKeyboardFactory::virtualKeyboard = ($java::lang::Object::jloaded{'org::allbinary::android::input::api1::VirtualKeyboardAPI1'} // java::lang::Object::jload('org::allbinary::android::input::api1::VirtualKeyboardAPI1'))->new($activity);
         } else {
-            $org::allbinary::android::input::VirtualKeyboardFactory::virtualKeyboard = 'org::allbinary::android::input::api3::VirtualKeyboardAPI3'->new($activity);
+            $org::allbinary::android::input::VirtualKeyboardFactory::virtualKeyboard = ($java::lang::Object::jloaded{'org::allbinary::android::input::api3::VirtualKeyboardAPI3'} // java::lang::Object::jload('org::allbinary::android::input::api3::VirtualKeyboardAPI3'))->new($activity);
         }
 }
 
@@ -46,9 +46,9 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::android::input::api1::VirtualKeyboardAPI1 ();
-use org::allbinary::android::input::api3::VirtualKeyboardAPI3 ();
+# lazy: use org::allbinary::android::AndroidInfoFactory ();
+# lazy: use org::allbinary::android::input::api1::VirtualKeyboardAPI1 ();
+# lazy: use org::allbinary::android::input::api3::VirtualKeyboardAPI3 ();
 # use android::app::Activity ();
 use org::allbinary::android::input::VirtualKeyboard ();
 

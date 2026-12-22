@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{mouseActionScriptInputInterface} = undef unless exists $self->{mouseActionScriptInputInterface};
     $self->{button1JCheckBox} = undef unless exists $self->{button1JCheckBox};
     $self->{button2JCheckBox} = undef unless exists $self->{button2JCheckBox};
@@ -49,7 +49,7 @@ sub new {
     my ($class, $mouseActionScriptInputInterface) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} + $mouseActionScriptInputInterface, $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START} // 'null') . ($mouseActionScriptInputInterface // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->initComponents();
         $self->{mouseActionScriptInputInterface} = $mouseActionScriptInputInterface;
         my $defaultComboBoxModel = 'javax::swing::DefaultComboBoxModel'->new();
@@ -90,8 +90,8 @@ sub updateInputType {
     return $self->SUPER::updateInputType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateInputType');
         my $comboBoxModel = $self->{inputAutomationTypeJComboBox}->getModel();
         my $selectedItem = $comboBoxModel->getSelectedItem();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem))) {
-            $self->{mouseActionScriptInputInterface}->setInputRobotInterface('org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get($selectedItem));
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($selectedItem))) {
+            $self->{mouseActionScriptInputInterface}->setInputRobotInterface(($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->get($selectedItem));
         }
 }
 
@@ -126,12 +126,12 @@ sub update {
             }
         }
         my $mouseXString = $self->{mouseXJTextField}->getText();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mouseXString)) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($mouseXString)) {
-            $self->{mouseActionScriptInputInterface}->getPoint()->{x} = java::lang::Object::jparse_int($mouseXString);
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($mouseXString)) && ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($mouseXString)) {
+            do { my $jo = $self->{mouseActionScriptInputInterface}->getPoint(); $jo->{x} = java::lang::Object::jparse_int($mouseXString) };
         }
         my $mouseYString = $self->{mouseYJTextField}->getText();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mouseYString)) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($mouseYString)) {
-            $self->{mouseActionScriptInputInterface}->getPoint()->{y} = java::lang::Object::jparse_int($mouseYString);
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($mouseYString)) && ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($mouseYString)) {
+            do { my $jo = $self->{mouseActionScriptInputInterface}->getPoint(); $jo->{y} = java::lang::Object::jparse_int($mouseYString) };
         }
         $self->{mouseActionScriptInputInterface}->log();
 }
@@ -187,10 +187,10 @@ sub initComponents {
         });
         $self->{jLabel2}->setText("Buttons:");
         $self->{jLabel3}->setText("Move To:");
-        $self->{button1JCheckBox}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ONE});
+        $self->{button1JCheckBox}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ONE});
         $self->{button1JCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{button1JCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
-        $self->{button2JCheckBox}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{TWO});
+        $self->{button2JCheckBox}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{TWO});
         $self->{button2JCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{button2JCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{button2JCheckBox}->addActionListener(do {
@@ -205,9 +205,9 @@ sub initComponents {
             my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel4}->setText("x:");
-        $self->{mouseXJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{mouseXJTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{jLabel5}->setText("y:");
-        $self->{mouseYJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{mouseYJTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{inputTypeJLabel}->setText("Input Type:");
         $self->{jLabel6}->setText("Delay:");
         $self->{mouseDelayJTextField}->setText("100");
@@ -248,9 +248,11 @@ sub okJButtonActionPerformed {
         try {
             $self->update();
             $self->getMouseActionJDialog()->setVisible(0);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "okButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -265,13 +267,13 @@ use java::lang::Object ();
 # use javax::swing::DefaultComboBoxModel ();
 # use javax::swing::ComboBoxModel ();
 use org::allbinary::input::automation::robot::InputRobot ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotFactory ();
 use org::allbinary::input::automation::robot::TempInputRobotNames ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::Insets ();
 # use java::awt::event::ActionEvent ();

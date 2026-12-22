@@ -40,7 +40,7 @@ sub processAt {
             my $size = $layerManager->getSize();
             my $collidableInterfaceCompositeInterface2 = undef;
             my $collidableBase2 = undef;
-            for (my $index = $startIndex + 1; $index < $size; $index++) {
+            for (my $index = (((($startIndex + 1) & 4294967295) ^ 2147483648) - 2147483648); $index < $size; $index++) {
                 $collidableInterfaceCompositeInterface2 = $layerManager->getLayerAt($index);
                 $collidableBase2 = $collidableInterfaceCompositeInterface2->getCollidableInferface();
                 if ($collidableBase2->isCollidable($collidableInterfaceCompositeInterface) && $collidableBase->isCollision($collidableInterfaceCompositeInterface, $collidableInterfaceCompositeInterface2)) {

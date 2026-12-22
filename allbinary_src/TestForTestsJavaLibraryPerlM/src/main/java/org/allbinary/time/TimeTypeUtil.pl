@@ -39,7 +39,7 @@ sub isNight_j0 {
 sub getHourOfDay_j0 {
     my ($self) = @_;
         my $calendar = 'java::util::Calendar'->getInstance();
-        return unpack('l', pack('L', ($calendar->get(($java::util::Calendar::HOUR_OF_DAY // java::lang::Object::jstatic('java::util::Calendar', 'HOUR_OF_DAY')))) & 0xffffffff));
+        return $calendar->get(($java::util::Calendar::HOUR_OF_DAY // java::lang::Object::jstatic('java::util::Calendar', 'HOUR_OF_DAY')));
 }
 
 
@@ -53,7 +53,7 @@ sub getHourOfDay_j1 {
     my ($self, $timeInMillis) = @_;
         my $calendar = 'java::util::Calendar'->getInstance();
         $calendar->setTimeInMillis($timeInMillis);
-        return unpack('l', pack('L', ($calendar->get(($java::util::Calendar::HOUR_OF_DAY // java::lang::Object::jstatic('java::util::Calendar', 'HOUR_OF_DAY')))) & 0xffffffff));
+        return $calendar->get(($java::util::Calendar::HOUR_OF_DAY // java::lang::Object::jstatic('java::util::Calendar', 'HOUR_OF_DAY')));
 }
 
 sub getHourOfDay {

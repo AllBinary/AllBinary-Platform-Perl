@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{tagStrings} = 'tags::TagStrings'->getInstance();
 }
 
@@ -35,7 +35,7 @@ sub new {
 
 use java::lang::Object ();
 # use javax::servlet::jsp::tagext::TagSupport ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use tags::TagStrings ();
 
 1;

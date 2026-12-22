@@ -23,7 +23,7 @@ tie our $NULL_GEOGRAPHIC_PATH_FINDER_BASE, 'java::lang::LazyStatic', sub { 'org:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -37,20 +37,20 @@ sub new {
 # throws Exception
 sub searchTotalPath {
     my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $totalPaths) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub searchTotalPathN {
     my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $totalPaths, $multipassState) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

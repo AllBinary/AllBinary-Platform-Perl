@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::android::input::motion::MotionEventProces
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{gameMotionGestureListener} = undef unless exists $self->{gameMotionGestureListener};
 }
 
@@ -31,7 +31,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{gameMotionGestureListener} = 'org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'->new('org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'->getInstance());
+        $self->{gameMotionGestureListener} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'))->new(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'))->getInstance());
         $self->addListener();
     return $self;
 }
@@ -46,16 +46,16 @@ sub process {
 sub addListener {
     my ($self) = @_;
     return $self->SUPER::addListener(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addListener');
-        my $motionGesturesHandler = 'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance();
+        my $motionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'))->getInstance();
         $motionGesturesHandler->addListenerInterface($self->{gameMotionGestureListener});
 }
 
 use java::lang::Object ();
 # use android::view::MotionEvent ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
-use org::allbinary::input::motion::gesture::observer::GameMotionGestureListener ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
+# lazy: use org::allbinary::input::motion::gesture::observer::GameMotionGestureListener ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::android::input::motion::MotionEventProcessor ();
 
 1;

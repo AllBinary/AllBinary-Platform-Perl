@@ -51,7 +51,7 @@ sub view {
 }
 
 use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
 use org::allbinary::logic::visual::transform::info::CompositeTransformInfoInterface ();
 
 1;

@@ -22,11 +22,11 @@ use parent -norequire,'org::allbinary::media::graphics::geography::map::Geograph
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{enumerationUtil} = 'org::allbinary::util::EnumerationUtil'->getInstance();
+    $self->{enumerationUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::EnumerationUtil'} // java::lang::Object::jload('org::allbinary::util::EnumerationUtil'))->getInstance();
     $self->{BLOCK_CELL_TYPE} = undef unless exists $self->{BLOCK_CELL_TYPE};
     $self->{JUMP_THRU_CELL_TYPE} = undef unless exists $self->{JUMP_THRU_CELL_TYPE};
     $self->{LADDER_CELL_TYPE} = undef unless exists $self->{LADDER_CELL_TYPE};
-    $self->{maxTileId} = undef unless exists $self->{maxTileId};
+    $self->{maxTileId} = 0 unless exists $self->{maxTileId};
 }
 
 
@@ -34,11 +34,11 @@ sub new {
     my ($class, $tileTypeToTileIdsMap, $maxTileId) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{INIT});
         $self->{maxTileId} = $maxTileId;
-        'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new(0, 0);
-        my $BLOCK_CELL_TYPE = 'org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'->createType(1);
+        ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellType'))->new(0, 0);
+        my $BLOCK_CELL_TYPE = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'))->createType(1);
         my $JUMP_THRU_CELL_TYPE = $BLOCK_CELL_TYPE;
         my $LADDER_CELL_TYPE = $BLOCK_CELL_TYPE;
         my $PLATFORM = "Platform";
@@ -52,7 +52,7 @@ sub new {
             $key = $self->{enumerationUtil}->nextElement($enumeration);
             $self->{logUtil}->putF($key, $self, $commonStrings->{INIT});
             $idsWithTypeList = $tileTypeToTileIdsMap->get($key);
-            $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'->new($idsWithTypeList);
+            $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'))->new($idsWithTypeList);
             if (($key eq $PLATFORM)) {
                 $BLOCK_CELL_TYPE = $basicPlatormGeographicMapCellType;
             }
@@ -66,8 +66,8 @@ sub new {
         $self->{BLOCK_CELL_TYPE} = $BLOCK_CELL_TYPE;
         $self->{JUMP_THRU_CELL_TYPE} = $JUMP_THRU_CELL_TYPE;
         $self->{LADDER_CELL_TYPE} = $LADDER_CELL_TYPE;
-        'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new($self->{maxTileId} - 1, 0);
-        'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new($self->{maxTileId} - 2, 0);
+        ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellType'))->new((((($self->{maxTileId} - 1) & 4294967295) ^ 2147483648) - 2147483648), 0);
+        ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellType'))->new((((($self->{maxTileId} - 2) & 4294967295) ^ 2147483648) - 2147483648), 0);
     return $self;
 }
 
@@ -75,14 +75,14 @@ sub new {
 sub getStartType {
     my ($self) = @_;
     return $self->SUPER::getStartType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartType');
-        return unpack('l', pack('L', ($self->{maxTileId} - 1) & 0xffffffff));
+        return (((($self->{maxTileId} - 1) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getEndType {
     my ($self) = @_;
     return $self->SUPER::getEndType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndType');
-        return unpack('l', pack('L', ($self->{maxTileId} - 2) & 0xffffffff));
+        return (((($self->{maxTileId} - 2) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -104,13 +104,13 @@ sub isPath {
 
 use java::lang::Object ();
 use java::util::Enumeration ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::EnumerationUtil ();
-use org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::EnumerationUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType ();
 
 1;
 

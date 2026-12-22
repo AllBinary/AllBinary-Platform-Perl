@@ -24,34 +24,34 @@ sub _init_fields {
     my ($self) = @_;
     $self->{buildingLevelCost} = 0 unless exists $self->{buildingLevelCost};
     $self->{productivity} = 0 unless exists $self->{productivity};
-    $self->{efficiency} = undef unless exists $self->{efficiency};
-    $self->{efficiencyPerLevel} = undef unless exists $self->{efficiencyPerLevel};
+    $self->{efficiency} = 0 unless exists $self->{efficiency};
+    $self->{efficiencyPerLevel} = 0 unless exists $self->{efficiencyPerLevel};
     $self->{trackingEvent} = undef unless exists $self->{trackingEvent};
     $self->{damageFloaters} = undef unless exists $self->{damageFloaters};
     $self->{damageFloatersPaintableInterface} = undef unless exists $self->{damageFloatersPaintableInterface};
     $self->{healthBar} = undef unless exists $self->{healthBar};
     $self->{pathsHashtable} = undef unless exists $self->{pathsHashtable};
     $self->{local} = 0 unless exists $self->{local};
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(3000);
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(3000);
 }
 
 
 # throws Exception
 sub createSimulated {
     my ($class) = @_;
-        my $nullAnimationInterfaceFactoryInterface = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance();
-        my $nullIndexedAnimationInterfaceFactoryInterface = 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance();
-        return 'org::allbinary::game::layer::building::BuildingLayer'->new(($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), 'org::allbinary::game::layer::building::SimulatedBuildingPropertiesFactory'->getInstance(), 'org::allbinary::game::layer::AdvancedRTSProperties'->createPropertiesSimulated(), 'org::allbinary::game::identification::GroupFactory'->getInstance()->{NULL_GROUP_ARRAY}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($org::allbinary::game::health::Health::NULL_HEALTH // java::lang::Object::jstatic('org::allbinary::game::health::Health', 'NULL_HEALTH')), 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance(), $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance(), ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), 0, 0);
+        my $nullAnimationInterfaceFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance();
+        my $nullIndexedAnimationInterfaceFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::animation::NullIndexedAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullIndexedAnimationFactory'))->getFactoryInstance();
+        return 'org::allbinary::game::layer::building::BuildingLayer'->new(($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), ($java::lang::Object::jloaded{'org::allbinary::game::layer::building::SimulatedBuildingPropertiesFactory'} // java::lang::Object::jload('org::allbinary::game::layer::building::SimulatedBuildingPropertiesFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::AdvancedRTSProperties'} // java::lang::Object::jload('org::allbinary::game::layer::AdvancedRTSProperties'))->createPropertiesSimulated(), ($java::lang::Object::jloaded{'org::allbinary::game::identification::GroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::GroupFactory'))->getInstance()->{NULL_GROUP_ARRAY}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($org::allbinary::game::health::Health::NULL_HEALTH // java::lang::Object::jstatic('org::allbinary::game::health::Health', 'NULL_HEALTH')), ($java::lang::Object::jloaded{'org::allbinary::game::input::form::NullRTSFormInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::form::NullRTSFormInputFactory'))->getInstance(), $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, ($java::lang::Object::jloaded{'org::allbinary::animation::NullIndexedAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullIndexedAnimationFactory'))->getFactoryInstance(), ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), 0, 0);
 }
 
 
 sub new {
     my ($class, $remoteInfo, $buildingPropertiesFactory, $advancedRTSProperties, $groupInterface, $rootName, $name, $healthInterface, $rtsFormInput, $animationInterfaceFactoryInterface, $emptyAnimationInterfaceFactoryInterface, $baseAnimationInterfaceFactoryInterface, $buildAnimationInterfaceFactoryInterface, $verticleBuildAnimationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y) = @_;
-    my $self = $class->SUPER::new($remoteInfo, ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), $advancedRTSProperties, $groupInterface, $rootName, $name, $healthInterface, $rtsFormInput, $animationInterfaceFactoryInterface, $emptyAnimationInterfaceFactoryInterface, $baseAnimationInterfaceFactoryInterface, $buildAnimationInterfaceFactoryInterface, $verticleBuildAnimationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y, 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
+    my $self = $class->SUPER::new($remoteInfo, ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), $advancedRTSProperties, $groupInterface, $rootName, $name, $healthInterface, $rtsFormInput, $animationInterfaceFactoryInterface, $emptyAnimationInterfaceFactoryInterface, $baseAnimationInterfaceFactoryInterface, $buildAnimationInterfaceFactoryInterface, $verticleBuildAnimationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y, ($java::lang::Object::jloaded{'org::allbinary::game::view::TileLayerPositionIntoViewPosition'} // java::lang::Object::jload('org::allbinary::game::view::TileLayerPositionIntoViewPosition'))->new());
     _init_fields($self);
         # super(...) made $self above
-        $self->setCollidableInferface('org::allbinary::game::layer::CollidableRTSBehavior'->new(1));
-        $self->getWaypointBehavior()->setWaypoint('org::allbinary::game::layer::waypoint::Waypoint'->new($self, 'org::allbinary::media::audio::SelectSound'->getInstance()));
+        $self->setCollidableInferface(($java::lang::Object::jloaded{'org::allbinary::game::layer::CollidableRTSBehavior'} // java::lang::Object::jload('org::allbinary::game::layer::CollidableRTSBehavior'))->new(1));
+        $self->getWaypointBehavior()->setWaypoint(($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::Waypoint'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::Waypoint'))->new($self, ($java::lang::Object::jloaded{'org::allbinary::media::audio::SelectSound'} // java::lang::Object::jload('org::allbinary::media::audio::SelectSound'))->getInstance()));
         $self->{damageFloaters} = $buildingPropertiesFactory->getDamageFloaters($self);
         $self->{damageFloatersPaintableInterface} = $buildingPropertiesFactory->{damageFloatersPaintableInterface};
         $self->{healthBar} = $buildingPropertiesFactory->getHealthBar($self);
@@ -86,7 +86,7 @@ sub construct {
     my ($self, $rtsPlayerLayerInterface) = @_;
     return $self->SUPER::construct(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSPlayerLayerInterface'))) && __PACKAGE__->can('SUPER::construct');
         $self->SUPER::construct($rtsPlayerLayerInterface);
-        'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->addListenerInterface($self);
+        ($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventHandler'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventHandler'))->getInstance()->addListenerInterface($self);
 }
 
 
@@ -95,13 +95,15 @@ sub onMovement {
     return $self->SUPER::onMovement(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::tracking::TrackingEvent'))) && __PACKAGE__->can('SUPER::onMovement');
         try {
             my $layerInterface = $trackingEvent->getLayerInterface();
-            if (!java::lang::Object::jsame($layerInterface->getGroupInterface()->[0], $self->getGroupInterface()->[0])
+            if (!java::lang::Object::jsame(do { my $jc = $layerInterface->getGroupInterface()->[0]; $jc }, $self->getGroupInterface()->[0])
             ) {
                 $layerInterface->onMovementFound($self->{trackingEvent});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onMovement", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -115,7 +117,7 @@ sub processBuiltTick {
         if (!($self->getHealthInterface()->isAlive())) {
             if ($self->isReadyForExplosion()) {
                 my $currentFrame = $self->{destroyAnimationInterface}->getFrame();
-                my $size = $self->{destroyAnimationInterface}->getSize() - 1;
+                my $size = (((($self->{destroyAnimationInterface}->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648);
                 if ($currentFrame == $size && !($self->{timeDelayHelper}->isTimeTNT())) {
                     if (!($self->getHealthInterface()->isAlive())) {
                         $self->setDestroyed(1);
@@ -125,7 +127,7 @@ sub processBuiltTick {
                 }
             } else {
                 $self->setAnimationInterface($self->{destroyAnimationInterface});
-                'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'->getInstance());
+                ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'} // java::lang::Object::jload('org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'))->getInstance());
                 $self->{shakeListener}->onSmallShakeEvent();
                 $self->{vibration}->vibrate($self->{duration}, 0, 0);
                 $self->{timeDelayHelper}->setStartTimeTNT();
@@ -141,32 +143,32 @@ sub processBuiltTick {
 sub calculateEfficiency {
     my ($self) = @_;
     return $self->SUPER::calculateEfficiency(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::calculateEfficiency');
-        return unpack('l', pack('L', ($self->{efficiencyPerLevel}) & 0xffffffff));
+        return $self->{efficiencyPerLevel};
 }
 
 
 sub getCost {
     my ($self) = @_;
     return $self->SUPER::getCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCost');
-        my $total = 'org::allbinary::game::layer::RTSLayerUtil'->getInstance()->getCostExponential(int(($self->getLevel() * $self->getBuildingLevelCost())));
-        return unpack('l', pack('L', ($total) & 0xffffffff));
+        my $total = ($java::lang::Object::jloaded{'org::allbinary::game::layer::RTSLayerUtil'} // java::lang::Object::jload('org::allbinary::game::layer::RTSLayerUtil'))->getInstance()->getCostExponential(((((($self->getLevel() * $self->getBuildingLevelCost()) & 4294967295) ^ 2147483648) - 2147483648)));
+        return (((($total) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getDowngradeCost {
     my ($self) = @_;
     return $self->SUPER::getDowngradeCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDowngradeCost');
-        my $downgradeCost = 'org::allbinary::game::layer::RTSLayerUtil'->getInstance()->getCostExponential(int((($self->getLevel() - 1) * $self->getBuildingLevelCost())));
+        my $downgradeCost = ($java::lang::Object::jloaded{'org::allbinary::game::layer::RTSLayerUtil'} // java::lang::Object::jload('org::allbinary::game::layer::RTSLayerUtil'))->getInstance()->getCostExponential((((((((((($self->getLevel() - 1) & 4294967295) ^ 2147483648) - 2147483648)) * $self->getBuildingLevelCost()) & 4294967295) ^ 2147483648) - 2147483648)));
         $self->{logUtil}->putF("Cost: " . $downgradeCost, $self, "getDowngradeCost");
-        return unpack('l', pack('L', (int($downgradeCost * 9 / 10)) & 0xffffffff));
+        return int((((((((($downgradeCost) & 4294967295) ^ 2147483648) - 2147483648) * 9) & 4294967295) ^ 2147483648) - 2147483648) / 10);
 }
 
 
 sub getUpgradeCost {
     my ($self) = @_;
     return $self->SUPER::getUpgradeCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getUpgradeCost');
-        my $upgradeCost = 'org::allbinary::game::layer::RTSLayerUtil'->getInstance()->getCostExponential(int((($self->getLevel() + 1) * $self->getBuildingLevelCost())));
-        return unpack('l', pack('L', ($upgradeCost) & 0xffffffff));
+        my $upgradeCost = ($java::lang::Object::jloaded{'org::allbinary::game::layer::RTSLayerUtil'} // java::lang::Object::jload('org::allbinary::game::layer::RTSLayerUtil'))->getInstance()->getCostExponential((((((((((($self->getLevel() + 1) & 4294967295) ^ 2147483648) - 2147483648)) * $self->getBuildingLevelCost()) & 4294967295) ^ 2147483648) - 2147483648)));
+        return (((($upgradeCost) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -174,9 +176,9 @@ sub downgrade {
     my ($self) = @_;
     return $self->SUPER::downgrade(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::downgrade');
         $self->SUPER::downgrade();
-        $self->setProductivity($self->getProductivity() - 1);
-        $self->setEfficiency($self->getEfficiency() - $self->calculateEfficiency());
-        $self->getHealthInterface()->setMaxHealth($self->getHealthInterface()->getMaxHealth() - (($self->getLevel() + 1) * 100));
+        $self->setProductivity((((($self->getProductivity() - 1) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->setEfficiency((((($self->getEfficiency() - $self->calculateEfficiency()) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->getHealthInterface()->setMaxHealth((((($self->getHealthInterface()->getMaxHealth() - (((((((((($self->getLevel() + 1) & 4294967295) ^ 2147483648) - 2147483648)) * 100) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -184,16 +186,16 @@ sub upgrade {
     my ($self) = @_;
     return $self->SUPER::upgrade(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::upgrade');
         $self->SUPER::upgrade();
-        $self->setProductivity($self->getProductivity() + 1);
-        $self->setEfficiency($self->getEfficiency() + $self->calculateEfficiency());
-        $self->getHealthInterface()->setMaxHealth($self->getHealthInterface()->getMaxHealth() + ($self->getLevel() * 100));
+        $self->setProductivity((((($self->getProductivity() + 1) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->setEfficiency((((($self->getEfficiency() + $self->calculateEfficiency()) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->getHealthInterface()->setMaxHealth((((($self->getHealthInterface()->getMaxHealth() + ((((($self->getLevel() * 100) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub getBuildingLevelCost {
     my ($self) = @_;
     return $self->SUPER::getBuildingLevelCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBuildingLevelCost');
-        return unpack('l', pack('L', ($self->{buildingLevelCost}) & 0xffffffff));
+        return $self->{buildingLevelCost};
 }
 
 
@@ -207,7 +209,7 @@ sub setBuildingLevelCost {
 sub getProductivity {
     my ($self) = @_;
     return $self->SUPER::getProductivity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getProductivity');
-        return unpack('l', pack('L', ($self->{productivity}) & 0xffffffff));
+        return $self->{productivity};
 }
 
 
@@ -221,7 +223,7 @@ sub setProductivity {
 sub getEfficiency {
     my ($self) = @_;
     return $self->SUPER::getEfficiency(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEfficiency');
-        return unpack('l', pack('L', ($self->{efficiency}) & 0xffffffff));
+        return $self->{efficiency};
 }
 
 
@@ -238,20 +240,20 @@ sub generateMoveOutOfBuildAreaPaths {
     return $self->SUPER::generateMoveOutOfBuildAreaPaths(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::generateMoveOutOfBuildAreaPaths');
         my $occupyList = $self->{geographicMapCellPositionAreaBase}->getOccupyingGeographicMapCellPositionList();
         my $surroundList = $self->{geographicMapCellPositionAreaBase}->getSurroundingGeographicMapCellPositionList();
-        my $NO_DIRECTION = 'org::allbinary::direction::DirectionFactory'->getInstance()->{NO_DIRECTION};
-        my $geographicMapDirectionUtil = 'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'->getInstance();
+        my $NO_DIRECTION = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{NO_DIRECTION};
+        my $geographicMapDirectionUtil = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'))->getInstance();
         my $pathsList = undef;
         my $occupyGeographicMapCellPosition = undef;
         my $surroundGeographicMapCellPosition = undef;
         my $list = undef;
-        for (my $index2 = $occupyList->size() - 1; $index2 >= 0; $index2--) {
-            $pathsList = 'org::allbinary::util::BasicArrayListD'->new();
+        for (my $index2 = (((($occupyList->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index2 >= 0; $index2--) {
+            $pathsList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $occupyGeographicMapCellPosition = $occupyList->get($index2);
-            for (my $index = $surroundList->size() - 1; $index >= 0; $index--) {
+            for (my $index = (((($surroundList->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
                 $surroundGeographicMapCellPosition = $surroundList->get($index);
                 if (!java::lang::Object::jsame($geographicMapDirectionUtil->getEightDirectionFromCellPositionToAdjacentCellPosition($surroundGeographicMapCellPosition, $occupyGeographicMapCellPosition), $NO_DIRECTION)
             ) {
-                    $list = 'org::allbinary::util::BasicArrayListS'->new(1);
+                    $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1);
                     $list->add($surroundGeographicMapCellPosition);
                     $pathsList->add($list);
                 }
@@ -319,9 +321,9 @@ sub addVisibility {
     return $self->SUPER::addVisibility(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addVisibility');
         my $geographicMapCellPositionArea = $self->{geographicMapCellPositionAreaBase};
         my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
-        'org::allbinary::game::input::form::VisibleCellPositionsSingleton'->getInstance()->addStationaryCellPositions($occupyList);
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::form::VisibleCellPositionsSingleton'} // java::lang::Object::jload('org::allbinary::game::input::form::VisibleCellPositionsSingleton'))->getInstance()->addStationaryCellPositions($occupyList);
         my $surroundList = $geographicMapCellPositionArea->getSurroundingGeographicMapCellPositionList();
-        'org::allbinary::game::input::form::VisibleCellPositionsSingleton'->getInstance()->addStationaryCellPositions($surroundList);
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::form::VisibleCellPositionsSingleton'} // java::lang::Object::jload('org::allbinary::game::input::form::VisibleCellPositionsSingleton'))->getInstance()->addStationaryCellPositions($surroundList);
 }
 
 
@@ -329,9 +331,9 @@ sub removeVisibility {
     my ($self) = @_;
     return $self->SUPER::removeVisibility(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeVisibility');
         my $occupyList = $self->{geographicMapCellPositionAreaBase}->getOccupyingGeographicMapCellPositionList();
-        'org::allbinary::game::input::form::VisibleCellPositionsSingleton'->getInstance()->removeStationaryCellPositions($occupyList);
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::form::VisibleCellPositionsSingleton'} // java::lang::Object::jload('org::allbinary::game::input::form::VisibleCellPositionsSingleton'))->getInstance()->removeStationaryCellPositions($occupyList);
         my $surroundList = $self->{geographicMapCellPositionAreaBase}->getSurroundingGeographicMapCellPositionList();
-        'org::allbinary::game::input::form::VisibleCellPositionsSingleton'->getInstance()->removeStationaryCellPositions($surroundList);
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::form::VisibleCellPositionsSingleton'} // java::lang::Object::jload('org::allbinary::game::input::form::VisibleCellPositionsSingleton'))->getInstance()->removeStationaryCellPositions($surroundList);
 }
 
 
@@ -341,24 +343,24 @@ sub setDestroyed {
     return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->SUPER::setDestroyed($destroyed);
         if ($self->isDestroyed()) {
-            'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->removeAll($self);
-            'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->removeListener($self);
+            ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'))->getInstance()->removeAll($self);
+            ($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventHandler'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventHandler'))->getInstance()->removeListener($self);
             if ($self->{local}) {
                 $self->removeVisibility();
             }
             if (!($self->getHealthInterface()->isAlive())) {
                 my $damage = $self->getHealthInterface()->getMaxHealth();
                 if ($damage > 10) {
-                    'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'->getInstance());
+                    ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'} // java::lang::Object::jload('org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'))->getInstance());
                     if ($damage < 100) {
                         $self->{shakeListener}->onSmallShakeEvent();
                         $self->{vibration}->vibrate($self->{duration}, 0, 0);
                     } elsif ($damage < 1000) {
                         $self->{shakeListener}->onMediumShakeEvent();
-                        $self->{vibration}->vibrate($self->{duration} * 2, 0, 0);
+                        $self->{vibration}->vibrate((((($self->{duration} * 2) & 4294967295) ^ 2147483648) - 2147483648), 0, 0);
                     } elsif ($damage < 3000) {
                         $self->{shakeListener}->onLargeShakeEvent();
-                        $self->{vibration}->vibrate($self->{duration} * 4, 0, 0);
+                        $self->{vibration}->vibrate((((($self->{duration} * 4) & 4294967295) ^ 2147483648) - 2147483648), 0, 0);
                     }
                 }
             }
@@ -369,7 +371,7 @@ sub setDestroyed {
 sub createHudPaintable {
     my ($self) = @_;
     return $self->SUPER::createHudPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHudPaintable');
-        my $buildingInfoHudPaintable = 'org::allbinary::game::layer::building::BuildingInfoHudPaintable'->getInstance();
+        my $buildingInfoHudPaintable = ($java::lang::Object::jloaded{'org::allbinary::game::layer::building::BuildingInfoHudPaintable'} // java::lang::Object::jload('org::allbinary::game::layer::building::BuildingInfoHudPaintable'))->getInstance();
         $buildingInfoHudPaintable->setBasicColorP($self->{allBinaryGameLayerManagerP}->getForegroundBasicColor());
         $buildingInfoHudPaintable->setRtsLayer($self);
         return $buildingInfoHudPaintable;
@@ -379,7 +381,7 @@ sub createHudPaintable {
 sub getHudPaintable {
     my ($self) = @_;
     return $self->SUPER::getHudPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHudPaintable');
-        my $buildingInfoHudPaintable = 'org::allbinary::game::layer::building::BuildingInfoHudPaintable'->getInstance();
+        my $buildingInfoHudPaintable = ($java::lang::Object::jloaded{'org::allbinary::game::layer::building::BuildingInfoHudPaintable'} // java::lang::Object::jload('org::allbinary::game::layer::building::BuildingInfoHudPaintable'))->getInstance();
         return $buildingInfoHudPaintable;
 }
 
@@ -387,7 +389,7 @@ sub getHudPaintable {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ('org::allbinary::game::layer::building::BuildingLayer'->getStaticType()) & 0xffffffff));
+        return 'org::allbinary::game::layer::building::BuildingLayer'->getStaticType();
 }
 
 
@@ -411,55 +413,55 @@ sub setFrame {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::ag::weapon::media::audio::ExplosionBasicSound ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::animation::NullIndexedAnimationFactory ();
-use org::allbinary::game::identification::GroupFactory ();
-use org::allbinary::game::input::form::NullRTSFormInputFactory ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::input::form::VisibleCellPositionsSingleton ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::ag::weapon::media::audio::ExplosionBasicSound ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::animation::NullIndexedAnimationFactory ();
+# lazy: use org::allbinary::game::identification::GroupFactory ();
+# lazy: use org::allbinary::game::input::form::NullRTSFormInputFactory ();
+# lazy: use org::allbinary::game::input::form::RTSFormInput ();
+# lazy: use org::allbinary::game::input::form::VisibleCellPositionsSingleton ();
 use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::AdvancedRTSPlayerLayerInterface ();
-use org::allbinary::game::layer::AdvancedRTSProperties ();
-use org::allbinary::game::layer::CollidableRTSBehavior ();
-use org::allbinary::game::layer::RTSLayerUtil ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::game::layer::waypoint::Waypoint ();
-use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
+# lazy: use org::allbinary::game::layer::AdvancedRTSPlayerLayerInterface ();
+# lazy: use org::allbinary::game::layer::AdvancedRTSProperties ();
+# lazy: use org::allbinary::game::layer::CollidableRTSBehavior ();
+# lazy: use org::allbinary::game::layer::RTSLayerUtil ();
+# lazy: use org::allbinary::game::layer::RTSPlayerLayerInterface ();
+# lazy: use org::allbinary::game::layer::SelectionHudPaintable ();
+# lazy: use org::allbinary::game::layer::waypoint::Waypoint ();
+# lazy: use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
 use org::allbinary::graphics::RectangleFactory ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::RotationAnimationInterfaceCompositeInterface ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::combat::damage::DamageFloaters ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::game::combat::damage::DamageFloaters ();
 use org::allbinary::game::health::Health ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::GeographicMapCellPositionAreaBase ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::layer::GeographicMapCellPositionAreaBase ();
 use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::game::tracking::TrackingEventHandler ();
+# lazy: use org::allbinary::game::tracking::TrackingEvent ();
+# lazy: use org::allbinary::game::tracking::TrackingEventHandler ();
 use org::allbinary::game::tracking::TrackingEventListenerInterface ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
-use org::allbinary::media::audio::SelectSound ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
+# lazy: use org::allbinary::media::audio::SelectSound ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
 use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::animation::RotationAnimation ();
-use org::allbinary::game::layer::building::SimulatedBuildingPropertiesFactory ();
-use org::allbinary::game::layer::building::BuildingInfoHudPaintable ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::animation::RotationAnimation ();
+# lazy: use org::allbinary::game::layer::building::SimulatedBuildingPropertiesFactory ();
+# lazy: use org::allbinary::game::layer::building::BuildingInfoHudPaintable ();
 
 1;
 

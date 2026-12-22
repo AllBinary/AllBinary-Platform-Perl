@@ -69,7 +69,7 @@ sub getSessionInactivityTimeout {
 
 use java::lang::Object ();
 # use java::io::Serializable ();
-use org::allbinary::business::user::UserFactoryInterface ();
+# lazy: use org::allbinary::business::user::UserFactoryInterface ();
 
 1;
 

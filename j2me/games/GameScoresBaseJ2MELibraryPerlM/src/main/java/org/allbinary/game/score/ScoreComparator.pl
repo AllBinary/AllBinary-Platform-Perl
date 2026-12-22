@@ -55,14 +55,24 @@ sub compare {
             $inputStreamTwo->readUTF();
             $scoreOne = $inputStreamOne->readLong();
             $scoreTwo = $inputStreamTwo->readLong();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::io::EOFException')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "compare", $e);
-        }
+            }
+            elsif ($jexception->isa('java::io::IOException')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "compare", $e);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "compare", $e);
+            } else { die $jexception; }}
         if ($self->{isHighestBest}) {
-            return unpack('l', pack('L', ($self->getHighTooLow($scoreOne, $scoreTwo)) & 0xffffffff));
+            return $self->getHighTooLow($scoreOne, $scoreTwo);
         } else {
-            return unpack('l', pack('L', ($self->getLowTooHigh($scoreOne, $scoreTwo)) & 0xffffffff));
+            return $self->getLowTooHigh($scoreOne, $scoreTwo);
         }
 }
 
@@ -70,11 +80,11 @@ sub compare {
 sub getHighTooLow {
     my ($self, $scoreOne, $scoreTwo) = @_;
         if ($scoreOne > $scoreTwo) {
-            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::PRECEDES // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'PRECEDES'))) & 0xffffffff));
+            return ($javax::microedition::rms::RecordComparator::PRECEDES // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'PRECEDES'));
         } elsif ($scoreOne < $scoreTwo) {
-            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS'))) & 0xffffffff));
+            return ($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS'));
         } else {
-            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::EQUIVALENT // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'EQUIVALENT'))) & 0xffffffff));
+            return ($javax::microedition::rms::RecordComparator::EQUIVALENT // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'EQUIVALENT'));
         }
 }
 
@@ -82,11 +92,11 @@ sub getHighTooLow {
 sub getLowTooHigh {
     my ($self, $scoreOne, $scoreTwo) = @_;
         if ($scoreOne < $scoreTwo) {
-            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::PRECEDES // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'PRECEDES'))) & 0xffffffff));
+            return ($javax::microedition::rms::RecordComparator::PRECEDES // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'PRECEDES'));
         } elsif ($scoreOne > $scoreTwo) {
-            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS'))) & 0xffffffff));
+            return ($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS'));
         } else {
-            return unpack('l', pack('L', (($javax::microedition::rms::RecordComparator::EQUIVALENT // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'EQUIVALENT'))) & 0xffffffff));
+            return ($javax::microedition::rms::RecordComparator::EQUIVALENT // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'EQUIVALENT'));
         }
 }
 

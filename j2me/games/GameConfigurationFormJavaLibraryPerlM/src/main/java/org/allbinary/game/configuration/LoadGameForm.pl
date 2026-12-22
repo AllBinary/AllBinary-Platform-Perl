@@ -100,9 +100,9 @@ sub getSelectedId {
     return $self->SUPER::getSelectedId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedId');
         if ($self->{areChoices}) {
             my $choiceGroup = $self->get(0);
-            return unpack('l', pack('L', ($choiceGroup->getSelectedIndex()) & 0xffffffff));
+            return $choiceGroup->getSelectedIndex();
         } else {
-            return unpack('l', pack('L', (-1) & 0xffffffff));
+            return -1;
         }
 }
 
@@ -113,9 +113,9 @@ sub getSelectedText {
         if ($self->{areChoices}) {
             my $choiceGroup = $self->get(0);
             my $value = int(("" . ($choiceGroup->getString($choiceGroup->getSelectedIndex()))));
-            return unpack('l', pack('L', ($value) & 0xffffffff));
+            return $value;
         } else {
-            return unpack('l', pack('L', (-1) & 0xffffffff));
+            return -1;
         }
 }
 

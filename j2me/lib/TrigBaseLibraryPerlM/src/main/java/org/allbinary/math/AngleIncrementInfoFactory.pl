@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::math::AngleI
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{angleIncrementInfo} = [(undef) x (int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE}))];
+    $self->{angleIncrementInfo} = [(undef) x (($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE})];
 }
 
 sub new {
@@ -43,7 +43,7 @@ sub getInstance {
 
 sub getAt {
     my ($self, $angleIncrement) = @_;
-        my $halfAngleIncrement = (POSIX::floor(($angleIncrement) / (2 ** (1))));
+        my $halfAngleIncrement = (do { use integer; $angleIncrement >> 1 });
         my $angleIncrementInfo = undef;
         my $angleIncrementInfoCanBeNull = $self->{angleIncrementInfo}->[$halfAngleIncrement];
         if (!defined($angleIncrementInfoCanBeNull)) {

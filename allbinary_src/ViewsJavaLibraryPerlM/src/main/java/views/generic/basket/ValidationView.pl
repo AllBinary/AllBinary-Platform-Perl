@@ -67,9 +67,9 @@ sub getTransformInfoInterface {
 use java::lang::Object ();
 use org::allbinary::globals::MESSAGES ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::generic::basket::BasketView ();
 
 1;

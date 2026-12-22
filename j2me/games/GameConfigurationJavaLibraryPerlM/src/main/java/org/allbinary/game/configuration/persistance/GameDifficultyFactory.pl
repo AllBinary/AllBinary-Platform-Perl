@@ -48,7 +48,7 @@ sub setLevel {
 
 sub getLevel {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{level}) & 0xffffffff));
+        return $self->{level};
 }
 
 use java::lang::Object ();

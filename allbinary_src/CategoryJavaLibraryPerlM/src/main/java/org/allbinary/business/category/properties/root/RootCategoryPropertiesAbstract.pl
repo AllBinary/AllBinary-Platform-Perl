@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::business::category::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{category} = 'org::allbinary::business::category::CategoryData'->getInstance()->{ROOTCATEGORY};
-    $self->{fileName} = $self->{category} . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . 'org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION};
+    $self->{category} = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{ROOTCATEGORY};
+    $self->{fileName} = (substr($self->{category} // 'null', 0) // 'null') . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP} // 'null') . (($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{UNCRYPTED_EXTENSION} // 'null');
 }
 
 
@@ -50,21 +50,21 @@ sub getValue {
 # throws Exception
 sub setValue {
     my ($self, $value) = @_;
-        die ("No Value Allowed");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No Value Allowed");
 }
 
 
 # throws Exception
 sub setRootFilePath_j1_1 {
     my ($self, $value) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub setRootFilePath_j1_2 {
     my ($self, $value) = @_;
-        die ("No Value Allowed");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No Value Allowed");
 }
 
 sub setRootFilePath {
@@ -83,34 +83,34 @@ sub setRootFilePath_j1 {
 # throws Exception
 sub getRootFilePath {
     my ($self) = @_;
-        die ("No Value Allowed");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No Value Allowed");
 }
 
 
 # throws Exception
 sub isRealRoot {
     my ($self) = @_;
-        die ("No A Real Root");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No A Real Root");
 }
 
 
 # throws Exception
 sub isRoot {
     my ($self) = @_;
-        die ("Root but not implemented");
+        die java::lang::Throwable::jnew('java::lang::Exception', "Root but not implemented");
 }
 
 
 # throws Exception
 sub getWebAppPath {
     my ($self, $categoryHierarchyInterface) = @_;
-        die ("Not Root");
+        die java::lang::Throwable::jnew('java::lang::Exception', "Not Root");
 }
 
 
 sub getPath {
     my ($self, $categoryHierarchyInterface) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->createAbPath();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->createAbPath();
 }
 
 
@@ -128,15 +128,15 @@ sub isValid {
 
 sub toHashMap {
     my ($self) = @_;
-        my $categoryHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $categoryHashMap->put('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $self->{category});
+        my $categoryHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $categoryHashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}, $self->{category});
         return $categoryHashMap;
 }
 
 
 sub toVector {
     my ($self) = @_;
-        my $categoryVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $categoryVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $categoryVector->add($self->{category});
         return $categoryVector;
 }
@@ -164,15 +164,15 @@ sub validationInfo {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::category::CategoryData ();
+# lazy: use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::business::category::properties::root::RootCategoryPropertiesInterface ();
 
 1;

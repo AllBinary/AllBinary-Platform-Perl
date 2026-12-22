@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::trans
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -36,21 +36,21 @@ sub new {
 # throws Exception
 sub getInstance_j3_1 {
     my ($self, $abeClientInformation, $transformInfoInterface, $objectConfigFileAbPath) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub getInstance_j2 {
     my ($self, $abeClientInformation, $transformInfoInterface) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub getInstance_j3_2 {
     my ($self, $abeClientInformation, $transformInfoInterface, $document) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 sub getInstance {
@@ -67,11 +67,11 @@ sub getInstance_j3 {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
 use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactoryInterface ();
 
 1;

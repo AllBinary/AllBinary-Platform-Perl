@@ -60,7 +60,7 @@ sub setX {
 sub getX {
     my ($self) = @_;
     return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
-        return unpack('l', pack('L', ($self->{cx}) & 0xffffffff));
+        return $self->{cx};
 }
 
 
@@ -74,7 +74,7 @@ sub setY {
 sub getY {
     my ($self) = @_;
     return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
-        return unpack('l', pack('L', ($self->{cy}) & 0xffffffff));
+        return $self->{cy};
 }
 
 
@@ -88,7 +88,7 @@ sub setZ {
 sub getZ {
     my ($self) = @_;
     return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
-        return unpack('l', pack('L', ($self->{cz}) & 0xffffffff));
+        return $self->{cz};
 }
 
 use java::lang::Object ();

@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::contr
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -46,35 +46,50 @@ sub getInstance_j3 {
     my ($self, $abeClientInformation, $propertiesHashMap, $pageContext) = @_;
         try {
             my $workFlowClassName = $propertiesHashMap->get(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')));
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Creating WorkFlow: ");
                 $stringBuffer->append($workFlowClassName);
                 $stringBuffer->append("->");
                 $stringBuffer->append(ref($org::allbinary::logic::control::workflow::StoreTagWorkFlowFactory::instance));
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{GET_INSTANCE});
             }
             my $params = [(undef) x (2)];
             my $classes = [(undef) x (2)];
             $classes->[0] = ref($propertiesHashMap);
-            $classes->[1] = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getClass($abeClientInformation, "javax.servlet.jsp.PageContext");
+            $classes->[1] = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance()->getClass($abeClientInformation, "javax.servlet.jsp.PageContext");
             $params->[0] = $propertiesHashMap;
             $params->[1] = $pageContext;
-            return 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $workFlowClassName, $classes, $params);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance()->getInstance($abeClientInformation, $workFlowClassName, $classes, $params);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
                 my $workFlowClassName = $propertiesHashMap->get(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')));
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Error Creating WorkFlow: ");
                 $stringBuffer->append($workFlowClassName);
                 $stringBuffer->append("->");
                 $stringBuffer->append(ref($org::allbinary::logic::control::workflow::StoreTagWorkFlowFactory::instance));
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{GET_INSTANCE}, $e);
             }
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $workFlowClassName = $propertiesHashMap->get(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')));
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+                $stringBuffer->append("Error Creating WorkFlow: ");
+                $stringBuffer->append($workFlowClassName);
+                $stringBuffer->append("->");
+                $stringBuffer->append(ref($org::allbinary::logic::control::workflow::StoreTagWorkFlowFactory::instance));
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+                $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{GET_INSTANCE}, $e);
+            }
+            die $e;
+            } else { die $jexception; }}
 }
 
 sub getInstance {
@@ -89,13 +104,13 @@ use java::lang::LazyStatic ();
 use java::util::HashMap ();
 # use javax::servlet::jsp::PageContext ();
 use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::loader::AbeFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

@@ -41,7 +41,7 @@ sub new {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 

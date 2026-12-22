@@ -37,7 +37,7 @@ sub new {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("CapitalEvent: Value: \n");
         $stringBuffer->appendint($self->getValue());
         return java::lang::Object::jstring($stringBuffer);
@@ -47,7 +47,7 @@ sub toString {
 sub getValue {
     my ($self) = @_;
     return $self->SUPER::getValue(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getValue');
-        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
+        return $self->{value};
 }
 
 
@@ -58,7 +58,7 @@ sub setValue {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::util::event::AllBinaryEventObject ();
 
 1;

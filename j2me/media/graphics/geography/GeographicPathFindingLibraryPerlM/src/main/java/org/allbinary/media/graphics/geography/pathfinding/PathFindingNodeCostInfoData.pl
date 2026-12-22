@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graph
 sub _init_fields {
     my ($self) = @_;
     $self->{MAX_TOTAL_COST} = 2147483647;
-    $self->{MAX_NODE_COST} = 2147483647 / 10000;
+    $self->{MAX_NODE_COST} = int(2147483647 / 10000);
 }
 
 

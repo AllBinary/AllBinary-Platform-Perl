@@ -51,7 +51,7 @@ sub getRole {
                 return $userRole;
             }
         }
-        die ("Unable to get role - Unknown Role");
+        die java::lang::Throwable::jnew('java::lang::Exception', "Unable to get role - Unknown Role");
 }
 
 

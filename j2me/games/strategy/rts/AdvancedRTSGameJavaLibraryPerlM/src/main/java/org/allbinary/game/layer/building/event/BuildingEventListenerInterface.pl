@@ -28,7 +28,7 @@ sub onBuildingEvent {
     die "abstract method onBuildingEvent";
 }
 
-use org::allbinary::game::layer::RTSLayerEvent ();
+# lazy: use org::allbinary::game::layer::RTSLayerEvent ();
 use org::allbinary::logic::util::event::EventListenerInterface ();
 
 1;

@@ -32,7 +32,7 @@ sub printPath {
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $list->get($index);
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("pathList.add(cellPositionFactory.getInstance")->append(java::lang::Object::jstring($anyType))->append(");")), $self, "printPath");
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("pathList.add(cellPositionFactory.getInstance")->append(java::lang::Object::jstring($anyType))->append(");")), $self, "printPath");
         }
 }
 
@@ -41,16 +41,16 @@ sub printPaths {
     my ($self, $list) = @_;
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
-            print(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(" Path ")->appendint($index)->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})), "\n");
+            print(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(" Path ")->appendint($index)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COLON_SEP})), "\n");
             $self->printPath($list->get($index));
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
 use java::lang::System ();
 
 1;

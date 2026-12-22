@@ -109,9 +109,9 @@ sub getBackgroundBasicColor {
     die "abstract method getBackgroundBasicColor";
 }
 
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::layer::Layer ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::layer::Layer ();
 
 1;
 

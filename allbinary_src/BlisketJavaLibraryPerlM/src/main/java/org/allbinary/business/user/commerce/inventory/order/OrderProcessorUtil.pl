@@ -43,9 +43,9 @@ sub getInstance {
 # throws Exception
 sub process {
     my ($self, $userName, $order) = @_;
-        my $orderItems = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'->new();
-        my $orderHistory = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity'->new();
-        $order->setId('org::allbinary::data::generator::OrderIdGenerator'->new()->getNext());
+        my $orderItems = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'))->new();
+        my $orderHistory = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity'))->new();
+        $order->setId(($java::lang::Object::jloaded{'org::allbinary::data::generator::OrderIdGenerator'} // java::lang::Object::jload('org::allbinary::data::generator::OrderIdGenerator'))->new()->getNext());
         $orderItems->insert($userName, $order);
         $orderHistory->insert($userName, $order);
         return $self->{ORDER_PROCESSED};
@@ -53,9 +53,9 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::data::generator::OrderIdGenerator ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity ();
+# lazy: use org::allbinary::data::generator::OrderIdGenerator ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntity ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity ();
 
 1;
 

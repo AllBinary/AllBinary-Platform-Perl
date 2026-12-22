@@ -42,21 +42,21 @@ sub new {
 sub getLoopCount {
     my ($self) = @_;
     return $self->SUPER::getLoopCount(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLoopCount');
-        return unpack('l', pack('L', ($self->{loopCount}) & 0xffffffff));
+        return $self->{loopCount};
 }
 
 
 sub setLastFrame {
     my ($self) = @_;
     return $self->SUPER::setLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setLastFrame');
-        $self->{circularIndexUtil}->setIndex($self->{circularIndexUtil}->getSize() - 1);
+        $self->{circularIndexUtil}->setIndex((((($self->{circularIndexUtil}->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub reset {
     my ($self) = @_;
     return $self->SUPER::reset(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::reset');
-        $self->setFrame($self->getSize() - 1);
+        $self->setFrame((((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{loopCount} = 0;
 }
 
@@ -68,7 +68,7 @@ sub nextFrame {
             if ($self->{timeDelayHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime})) {
                 $self->previousFrame();
                 if ($self->getFrame() == 0) {
-                    $self->{loopCount}++;
+                    (++$self->{loopCount} > 2147483647 && ($self->{loopCount} = -2147483648));
                 }
             }
         }
@@ -89,7 +89,7 @@ sub isComplete {
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $x = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastHalfWidth() - (POSIX::floor(($self->getImage($self->{circularIndexUtil}->getIndex())->getWidth()) / (2 ** (1))));
+        $x = ((((($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastHalfWidth() - (do { use integer; $self->getImage($self->{circularIndexUtil}->getIndex())->getWidth() >> 1 })) & 4294967295) ^ 2147483648) - 2147483648);
         $y = 5;
         $self->SUPER::paintXY($graphics, $x, $y);
 }

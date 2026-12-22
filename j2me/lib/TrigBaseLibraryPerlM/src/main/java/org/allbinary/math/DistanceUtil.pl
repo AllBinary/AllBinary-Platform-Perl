@@ -42,9 +42,9 @@ sub getInstance {
 
 sub getDistance {
     my ($self, $x1, $y1, $x2, $y2) = @_;
-        my $dx = $x1 - $x2;
-        my $dy = $y1 - $y2;
-        return unpack('l', pack('L', (int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)))) & 0xffffffff));
+        my $dx = (((($x1 - $x2) & 4294967295) ^ 2147483648) - 2147483648);
+        my $dy = (((($y1 - $y2) & 4294967295) ^ 2147483648) - 2147483648);
+        return $self->{mathUtil}->sqrt(((((((((($dx * $dx) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($dy * $dy) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();

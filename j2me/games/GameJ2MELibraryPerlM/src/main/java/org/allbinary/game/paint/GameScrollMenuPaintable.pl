@@ -54,7 +54,7 @@ sub setColor {
         $scrollSelectionForm->setButtonBasicColor($basicColor);
         my $item = undef;
         my $stringComponent = undef;
-        for (my $index = $scrollSelectionForm->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($scrollSelectionForm->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $item = $scrollSelectionForm->get($index);
             $stringComponent = $item->getLabelStringComponent();
             if (defined($stringComponent)) {

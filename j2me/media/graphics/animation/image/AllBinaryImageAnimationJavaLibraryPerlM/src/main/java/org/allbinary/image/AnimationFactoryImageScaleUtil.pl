@@ -45,13 +45,13 @@ sub createImage {
     my ($self, $image, $width, $height, $scaleWidth, $scaleHeight) = @_;
         my $scaledImage = undef;
         if ($scaleWidth != 0 && $scaleHeight != 0) {
-            my $scaleX = ($scaleWidth) / ($width);
-            my $scaleY = ($scaleHeight) / ($height);
+            my $scaleX = do { my $jl = ($scaleWidth); my $jr = ($width); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+            my $scaleY = do { my $jl = ($scaleHeight); my $jr = ($height); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
             if (($scaleX == 1.0 && $scaleY == 1.0) || ($scaleX == 0.0 || $scaleY == 0.0)) {
                 $scaledImage = $image;
             } else {
-                my $scaledWidth = int(($scaleX * $width));
-                my $scaledHeight = int(($scaleY * $height));
+                my $scaledWidth = java::lang::Object::jd2i(($scaleX * $width));
+                my $scaledHeight = java::lang::Object::jd2i(($scaleY * $height));
                 $scaledImage = $self->{imageScaleUtil}->scale($image, $scaledWidth, $scaledHeight);
             }
         } else {
@@ -67,12 +67,12 @@ sub processAdjust {
         my $scaleProperties = $baseImageAnimationFactory->getScalePropertiesP();
         if ($scaleProperties->{scaleWidth} != 0 && $scaleProperties->{scaleHeight} != 0) {
             my $animationFactoryInitializationVisitor = $baseImageAnimationFactory->getAnimationFactoryInitializationVisitorP();
-            my $scaleX = ($scaleProperties->{scaleWidth}) / ($animationFactoryInitializationVisitor->{width});
-            my $scaleY = ($scaleProperties->{scaleHeight}) / ($animationFactoryInitializationVisitor->{height});
+            my $scaleX = do { my $jl = ($scaleProperties->{scaleWidth}); my $jr = ($animationFactoryInitializationVisitor->{width}); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+            my $scaleY = do { my $jl = ($scaleProperties->{scaleHeight}); my $jr = ($animationFactoryInitializationVisitor->{height}); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
             if (($scaleX == 1.0 && $scaleY == 1.0) || ($scaleX == 0.0 || $scaleY == 0.0)) {
             } else {
-                $animationFactoryInitializationVisitor->{dx} = int(($animationFactoryInitializationVisitor->{originalDx} * $scaleX));
-                $animationFactoryInitializationVisitor->{dy} = int(($animationFactoryInitializationVisitor->{originalDy} * $scaleY));
+                $animationFactoryInitializationVisitor->{dx} = java::lang::Object::jd2i(($animationFactoryInitializationVisitor->{originalDx} * $scaleX));
+                $animationFactoryInitializationVisitor->{dy} = java::lang::Object::jd2i(($animationFactoryInitializationVisitor->{originalDy} * $scaleY));
             }
         } else {
         }

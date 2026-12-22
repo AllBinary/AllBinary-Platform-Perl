@@ -22,15 +22,15 @@ use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{basicItemData} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemData'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemData'))->getInstance();
     $self->{tableName} = "orderitems";
 }
 
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::HistoryDbInitInfo'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::business::init::db::HistoryDbInitInfo'} // java::lang::Object::jload('org::allbinary::business::init::db::HistoryDbInitInfo'))->new());
     _init_fields($self);
         # super(...) made $self above
         $self->setTableName($self->{tableName});
@@ -40,22 +40,22 @@ sub new {
 
 sub insert_j2 {
     my ($self, $userName, $order) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         try {
             my $basket = $order->getBasket();
             my $items = $basket->getIds();
-            my $ZERO_STRING = 'org::allbinary::data::tables::TableDataFactory'->getInstance()->{ZERO_STRING};
-            my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            my $inventoryEntity = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
+            my $ZERO_STRING = ($java::lang::Object::jloaded{'org::allbinary::data::tables::TableDataFactory'} // java::lang::Object::jload('org::allbinary::data::tables::TableDataFactory'))->getInstance()->{ZERO_STRING};
+            my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+            my $inventoryEntity = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance();
             my $itemsArray = $items->toArray();
             my $itemsSize = scalar(@{$itemsArray});
             for (my $i = 0; $i < $itemsSize; $i++) {
                 my $item = $itemsArray->[$i];
                 my $itemInterface = $inventoryEntity->getItem($item);
-                $vector = 'org::allbinary::util::BasicArrayListD'->new();
-                $vector->add('org::allbinary::data::generator::OrderItemIdGenerator'->new()->getNext());
+                $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+                $vector->add(($java::lang::Object::jloaded{'org::allbinary::data::generator::OrderItemIdGenerator'} // java::lang::Object::jload('org::allbinary::data::generator::OrderItemIdGenerator'))->new()->getNext());
                 $vector->add($order->getId());
-                $vector->add('org::allbinary::data::tables::TableDataFactory'->getInstance()->{INTEGER_MAX_VALUE_STRING});
+                $vector->add(($java::lang::Object::jloaded{'org::allbinary::data::tables::TableDataFactory'} // java::lang::Object::jload('org::allbinary::data::tables::TableDataFactory'))->getInstance()->{INTEGER_MAX_VALUE_STRING});
                 $vector->add($userName);
                 $vector->add($order->getStoreName());
                 $vector->add($itemInterface->getId());
@@ -98,14 +98,16 @@ sub insert_j2 {
                 $vector->add($ZERO_STRING);
                 $self->insert($vector);
             }
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF("Command Success Added: " . $items->size(), $self, java::lang::Object::jstatic('org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity', 'INSERT'));
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->put("Command Failed: " . java::lang::Object::jstring($vector), $self, java::lang::Object::jstatic('org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity', 'INSERT'), $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->put("Command Failed: " . (java::lang::Object::jstring($vector) // 'null'), $self, java::lang::Object::jstatic('org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity', 'INSERT'), $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -113,17 +115,19 @@ sub setStatus {
     my ($self, $orderId, $groupId, $status) = @_;
     return $self->SUPER::setStatus(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::setStatus');
         try {
-            my $whereHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            my $updateHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+            my $whereHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+            my $updateHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
             $whereHashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'ID')), $orderId);
             $whereHashMap->put(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::GROUP // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'GROUP')), $groupId);
             $updateHashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')), $status);
             $self->SUPER::updateWhere($whereHashMap, $updateHashMap);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "setStatus", $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -140,12 +144,14 @@ sub isEverythingShipped {
                 }
             }
             return 1;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "isEverythingShipped", $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -153,13 +159,13 @@ sub getBasketReview {
     my ($self, $orderId) = @_;
     return $self->SUPER::getBasketReview(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getBasketReview');
         try {
-            my $basketReview = 'org::allbinary::business::user::commerce::inventory::basket::BasketReview'->new();
-            my $keyValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+            my $basketReview = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::basket::BasketReview'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::basket::BasketReview'))->new();
+            my $keyValues = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
             $keyValues->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'ID')), $orderId);
             my $items = $self->SUPER::getRows($keyValues);
-            my $entryData = 'org::allbinary::business::entry::EntryData'->getInstance();
+            my $entryData = ($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance();
             if (defined($items) && $items->size() > 0) {
-                my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+                my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
                 my $itemsArray = $items->toArray();
                 my $itemsSize = scalar(@{$itemsArray});
                 for (my $i = 0; $i < $itemsSize; $i++) {
@@ -172,27 +178,29 @@ sub getBasketReview {
                     $itemHashMap->put($self->{basicItemData}->{OPTIONS}, $EMPTY_STRING);
                     $itemHashMap->put($self->{basicItemData}->{PERMISSIONS}, $EMPTY_STRING);
                     $itemHashMap->put($self->{basicItemData}->{SPECIALS}, $EMPTY_STRING);
-                    my $item = 'org::allbinary::business::user::commerce::inventory::item::Item'->new($itemHashMap);
+                    my $item = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::Item'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::Item'))->new($itemHashMap);
                     $basketReview->addItem($item);
                 }
                 return $basketReview;
             } else {
                 return undef;
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "getBasketReview", $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub createTableStatement {
     my ($self) = @_;
     return $self->SUPER::createTableStatement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTableStatement');
-        my $entryData = 'org::allbinary::business::entry::EntryData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $entryData = ($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("CREATE TABLE ");
         $stringBuffer->append($self->{tableName});
         $stringBuffer->append(" (");
@@ -204,7 +212,7 @@ sub createTableStatement {
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL});
         $stringBuffer->append(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')));
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
-        $stringBuffer->append('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME});
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
         $stringBuffer->append($self->{basicItemData}->{ID});
         $stringBuffer->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL});
@@ -320,32 +328,32 @@ use java::lang::Object ();
 use java::util::HashMap ();
 # use java::util::ListIterator ();
 use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::HistoryDbInitInfo ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::init::db::HistoryDbInitInfo ();
+# lazy: use org::allbinary::logic::StdUtil ();
 use org::allbinary::business::user::UserData ();
 use org::allbinary::business::user::address::ShippingAddressData ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketReview ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::Item ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::basket::BasketReview ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::Item ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
 use org::allbinary::business::user::commerce::inventory::order::OrderData ();
 use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
 use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::data::generator::OrderItemIdGenerator ();
-use org::allbinary::data::tables::TableDataFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::data::generator::OrderItemIdGenerator ();
+# lazy: use org::allbinary::data::tables::TableDataFactory ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntityInterface ();
 

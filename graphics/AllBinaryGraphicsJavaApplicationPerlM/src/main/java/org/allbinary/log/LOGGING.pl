@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $logging, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
+tie our $logging, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new() };
 tie our $GRAPHICSPAINT, 'java::lang::LazyStatic', sub { 'org::allbinary::log::LOGGING'->new("Graphics Paint") };
 tie our $GRAPHICSCREATION, 'java::lang::LazyStatic', sub { 'org::allbinary::log::LOGGING'->new("Graphics Creation") };
 tie our $GRAPHICSDELETION, 'java::lang::LazyStatic', sub { 'org::allbinary::log::LOGGING'->new("Graphics Deletion") };
@@ -69,9 +69,9 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
 
 1;
 

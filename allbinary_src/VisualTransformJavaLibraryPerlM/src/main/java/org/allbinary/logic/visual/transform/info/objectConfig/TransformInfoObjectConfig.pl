@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::trans
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{ownerTransformInfoInterface} = undef unless exists $self->{ownerTransformInfoInterface};
     $self->{document} = undef unless exists $self->{document};
     $self->{outputTypeName} = undef unless exists $self->{outputTypeName};
@@ -44,8 +44,8 @@ sub _new1 {
     _init_fields($self);
         $self->{ownerTransformInfoInterface} = $transformInfoInterface;
         $self->createDocument();
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("TransformInfo: ");
             if (defined($self->{ownerTransformInfoInterface})) {
                 $stringBuffer->append($self->{ownerTransformInfoInterface}->getName());
@@ -66,12 +66,12 @@ sub _new2 {
     _init_fields($self);
         $self->{ownerTransformInfoInterface} = $transformInfoInterface;
         $self->{document} = $document;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow('org::allbinary::logic::io::OutputTypeData'->getInstance()->{NAME}, $self->getRootNode()->getChildNodes());
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($java::lang::Object::jloaded{'org::allbinary::logic::io::OutputTypeData'} // java::lang::Object::jload('org::allbinary::logic::io::OutputTypeData'))->getInstance()->{NAME}, $self->getRootNode()->getChildNodes());
         if (defined($node)) {
-            $self->setOutputTypeName('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node));
+            $self->setOutputTypeName(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($node));
         }
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("TransformInfo: ");
             if (defined($self->{ownerTransformInfoInterface})) {
                 $stringBuffer->append($self->{ownerTransformInfoInterface}->getName());
@@ -92,12 +92,12 @@ sub _new3 {
     _init_fields($self);
         $self->{ownerTransformInfoInterface} = $transformInfoInterface;
         $self->createDocument();
-        my $configNameAttr = $self->{document}->createAttribute('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME});
+        my $configNameAttr = $self->{document}->createAttribute(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{NAME});
         $configNameAttr->setValue($name);
-        my $objectConfigNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
+        my $objectConfigNode = $self->{document}->getElementsByTagName(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{NAME})->item(0);
         $objectConfigNode->appendChild($configNameAttr);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("TransformInfo: ");
             if (defined($self->{ownerTransformInfoInterface})) {
                 $stringBuffer->append($self->{ownerTransformInfoInterface}->getName());
@@ -114,8 +114,8 @@ sub _new3 {
 
 sub createDocument {
     my ($self) = @_;
-        $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        my $objectConfigNode = $self->{document}->createElement('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME});
+        $self->{document} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create();
+        my $objectConfigNode = $self->{document}->createElement(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{NAME});
         $self->{document}->appendChild($objectConfigNode);
 }
 
@@ -141,13 +141,13 @@ sub setDocument {
 
 sub containsView {
     my ($self, $transformInfoInterface) = @_;
-        my $objectConfigNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
+        my $objectConfigNode = $self->{document}->getElementsByTagName(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{NAME})->item(0);
         my $viewNodeList = $objectConfigNode->getChildNodes();
         my $numberOfViews = $viewNodeList->getLength();
         for (my $index = 0; $index < $numberOfViews; $index++) {
             my $viewNode = $viewNodeList->item($index);
             my $viewAttributes = $viewNode->getAttributes();
-            my $attrNode = $viewAttributes->getNamedItem('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME});
+            my $attrNode = $viewAttributes->getNamedItem(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{NAME});
             if ($transformInfoInterface->getName()->compareTo($attrNode->getValue()) == 0) {
                 return 1;
             }
@@ -159,7 +159,7 @@ sub containsView {
 # throws Exception
 sub getTemplateAttributes {
     my ($self) = @_;
-        my $componentNode = $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
+        my $componentNode = $self->{document}->getElementsByTagName(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{NAME})->item(0);
         return $componentNode->getAttributes();
 }
 
@@ -167,7 +167,7 @@ sub getTemplateAttributes {
 # throws Exception
 sub getName {
     my ($self) = @_;
-        my $attrNode = $self->getTemplateAttributes()->getNamedItem('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME});
+        my $attrNode = $self->getTemplateAttributes()->getNamedItem(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{NAME});
         return $attrNode->getValue();
 }
 
@@ -175,7 +175,7 @@ sub getName {
 # throws Exception
 sub setName {
     my ($self, $name) = @_;
-        my $attrNode = $self->getTemplateAttributes()->getNamedItem('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME});
+        my $attrNode = $self->getTemplateAttributes()->getNamedItem(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{NAME});
         $attrNode->setValue($name);
 }
 
@@ -185,10 +185,10 @@ sub getNodeVector {
     my ($self, $nodeName) = @_;
         my $componentsNodeList = $self->{document}->getElementsByTagName($nodeName);
         if (defined($componentsNodeList) && $componentsNodeList->getLength() > 0) {
-            my $viewNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $componentsNodeList->item(0)->getChildNodes());
+            my $viewNodeVector = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getAllNodes(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{NAME}, $componentsNodeList->item(0)->getChildNodes());
             my $numberOfViews = $viewNodeVector->size();
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Number Of ");
                 $stringBuffer->append($nodeName);
                 $stringBuffer->append(" Nodes: ");
@@ -197,19 +197,19 @@ sub getNodeVector {
             }
             return $viewNodeVector;
         }
-        return 'org::allbinary::util::BasicArrayListD'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
 # throws Exception
 sub getTransformDomNodes_j1 {
     my ($self, $nodeName) = @_;
-        my $viewVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $viewVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $viewNodeVector = $self->getNodeVector($nodeName);
         my $size = $viewNodeVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $viewNode = $viewNodeVector->get($index);
-            $viewVector->add('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'->new($viewNode));
+            $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->new($viewNode));
         }
         return $viewVector;
 }
@@ -218,12 +218,12 @@ sub getTransformDomNodes_j1 {
 # throws Exception
 sub getTransforms_j1 {
     my ($self, $nodeName) = @_;
-        my $viewVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $viewVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $viewNodeVector = $self->getNodeVector($nodeName);
         my $size = $viewNodeVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $viewNode = $viewNodeVector->get($index);
-            $viewVector->add('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'->new($viewNode)->getTransformInfoInterface());
+            $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->new($viewNode)->getTransformInfoInterface());
         }
         return $viewVector;
 }
@@ -232,11 +232,11 @@ sub getTransforms_j1 {
 # throws Exception
 sub getTransformsGroup {
     my ($self, $group) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Started: " . $group, $self, "getTransformsGroup()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Started: " . ($group // 'null'), $self, "getTransformsGroup()");
         }
-        my $viewVector = 'org::allbinary::util::BasicArrayListD'->new();
-        my $GROUP = 'org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{GROUP};
+        my $viewVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        my $GROUP = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfosData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfosData'))->getInstance()->{GROUP};
         my $componentsNodeList = $self->{document}->getElementsByTagName($GROUP);
         if (defined($componentsNodeList) && $componentsNodeList->getLength() > 0) {
             my $componentsNode = $componentsNodeList->item(0);
@@ -251,18 +251,18 @@ sub getTransformsGroup {
                     last;
                 }
             }
-            my $viewNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{NAME}, $componentsNode->getChildNodes());
+            my $viewNodeVector = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getAllNodes(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{NAME}, $componentsNode->getChildNodes());
             my $numberOfViews = $viewNodeVector->size();
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Number Of Nodes: " . $numberOfViews, $self, "getTransformsGroup()");
             }
             my $size = $viewNodeVector->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $viewNode = $viewNodeVector->get($index);
-                $viewVector->add('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'->new($viewNode));
+                $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->new($viewNode));
             }
         } else {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 if (!defined($componentsNodeList)) {
                     $self->{logUtil}->putF("Number Of Nodes: NULL", $self, "getTransformsGroup()");
                 } else {
@@ -277,7 +277,7 @@ sub getTransformsGroup {
 # throws Exception
 sub getTransformDomNodes_j0 {
     my ($self) = @_;
-        return $self->getTransformDomNodes('org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{GROUP});
+        return $self->getTransformDomNodes(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfosData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfosData'))->getInstance()->{GROUP});
 }
 
 sub getTransformDomNodes {
@@ -291,7 +291,7 @@ sub getTransformDomNodes {
 # throws Exception
 sub getTransforms_j0 {
     my ($self) = @_;
-        return $self->getTransforms('org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{NAME});
+        return $self->getTransforms(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfosData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfosData'))->getInstance()->{NAME});
 }
 
 sub getTransforms {
@@ -305,20 +305,20 @@ sub getTransforms {
 # throws Exception
 sub getGroupTransforms {
     my ($self) = @_;
-        return $self->getTransforms('org::allbinary::logic::visual::transform::info::TransformInfosData'->getInstance()->{GROUP});
+        return $self->getTransforms(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfosData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfosData'))->getInstance()->{GROUP});
 }
 
 
 # throws Exception
 sub getParentTransforms {
     my ($self) = @_;
-        return $self->getTransforms('org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance()->{PARENT});
+        return $self->getTransforms(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{PARENT});
 }
 
 
 sub getRootNode {
     my ($self) = @_;
-        return $self->{document}->getElementsByTagName('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{NAME})->item(0);
+        return $self->{document}->getElementsByTagName(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{NAME})->item(0);
 }
 
 
@@ -338,24 +338,24 @@ sub getOutputTypeName {
 # throws Exception
 sub getInputOutputTypeName {
     my ($self) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{NAME}, $self->getRootNode()->getChildNodes());
-        return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::io::InputOutputTypeData'} // java::lang::Object::jload('org::allbinary::logic::io::InputOutputTypeData'))->getInstance()->{NAME}, $self->getRootNode()->getChildNodes());
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($node);
 }
 
 
 # throws Exception
 sub getInputOutputTypeFile {
     my ($self) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{FILE}, $self->getRootNode()->getChildNodes());
-        return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::io::InputOutputTypeData'} // java::lang::Object::jload('org::allbinary::logic::io::InputOutputTypeData'))->getInstance()->{FILE}, $self->getRootNode()->getChildNodes());
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($node);
 }
 
 
 # throws Exception
 sub getImportUriPath {
     my ($self) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::XslData'->getInstance()->{ROOT_IMPORT_URI}, $self->getRootNode()->getChildNodes());
-        return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::XslData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::XslData'))->getInstance()->{ROOT_IMPORT_URI}, $self->getRootNode()->getChildNodes());
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($node);
 }
 
 
@@ -363,44 +363,46 @@ sub toString {
     my ($self) = @_;
         try {
             if (defined($self->{document})) {
-                return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->{document});
+                return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($self->{document});
             } else {
                 return undef;
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->putF("DOM Document error", $self, $self->{commonStrings}->{TOSTRING});
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::InputOutputTypeData ();
-use org::allbinary::logic::io::OutputTypeData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoDomNode ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfosData ();
-use org::allbinary::logic::visual::transform::template::XslData ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Attr ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::NamedNodeMap ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::InputOutputTypeData ();
+# lazy: use org::allbinary::logic::io::OutputTypeData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoData ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoDomNode ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfosData ();
+# lazy: use org::allbinary::logic::visual::transform::template::XslData ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Attr ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::NamedNodeMap ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
 
 1;
 

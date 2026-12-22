@@ -23,8 +23,8 @@ our $NAME = "Root";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{genericProfileActionJPanel} = undef unless exists $self->{genericProfileActionJPanel};
     $self->{profileActionConditionInterfaceVector} = undef unless exists $self->{profileActionConditionInterfaceVector};
 }
@@ -43,19 +43,18 @@ sub _new2 {
     _init_fields($self);
         # super(...) made $self above
         $self->{genericProfileActionJPanel} = $genericProfileActionJPanel;
-        $self->setProfileActionConditionInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
-        my $actionScriptNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::SCRIPT // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'SCRIPT')), $node->getChildNodes());
+        $self->setProfileActionConditionInterfaceVector(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
+        my $actionScriptNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::SCRIPT // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'SCRIPT')), $node->getChildNodes());
         if (defined($actionScriptNode)) {
             my $nodeList = $actionScriptNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $actionConditionNode = $nodeList->item($index);
-                if (java::lang::Object::jsame($actionConditionNode->getNodeType(), ($org::w3c::dom::Node::ELEMENT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'ELEMENT_NODE')))
-            ) {
-                    $self->addCondition('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'->getInstance($actionConditionNode));
+                if ($actionConditionNode->getNodeType() == ($org::w3c::dom::Node::ELEMENT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'ELEMENT_NODE'))) {
+                    $self->addCondition(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'))->getInstance($actionConditionNode));
                 }
             }
         } else {
-            die ("Profile Action Script Node Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Profile Action Script Node Null");
         }
     return $self;
 }
@@ -66,7 +65,7 @@ sub _new1 {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{genericProfileActionJPanel} = $genericProfileActionJPanel;
-        $self->setProfileActionConditionInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
+        $self->setProfileActionConditionInterfaceVector(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
     return $self;
 }
 
@@ -92,8 +91,8 @@ sub removeCondition {
 sub toHashMap {
     my ($self) = @_;
     return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $self->{logUtil}->putF("HashMap: " . (java::lang::Object::jstring($hashMap) // 'null'), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -128,21 +127,21 @@ sub toXmlNode {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::swing::tree::DefaultMutableTreeNode ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
 use org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
 use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
 use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::w3c::dom::NodeList ();
 
 1;
 

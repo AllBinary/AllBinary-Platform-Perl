@@ -37,7 +37,7 @@ sub new {
 sub isTestingMode {
     my ($self) = @_;
     return $self->SUPER::isTestingMode(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isTestingMode');
-        return 'org::allbinary::business::init::InitInfo'->getInstance()->isTesting();
+        return ($java::lang::Object::jloaded{'org::allbinary::business::init::InitInfo'} // java::lang::Object::jload('org::allbinary::business::init::InitInfo'))->getInstance()->isTesting();
 }
 
 
@@ -59,7 +59,7 @@ sub setWebappPath {
 sub getTestHtmlPath {
     my ($self) = @_;
     return $self->SUPER::getTestHtmlPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTestHtmlPath');
-        return 'org::allbinary::business::init::InitInfo'->getInstance()->getTestHtmlPath();
+        return ($java::lang::Object::jloaded{'org::allbinary::business::init::InitInfo'} // java::lang::Object::jload('org::allbinary::business::init::InitInfo'))->getInstance()->getTestHtmlPath();
 }
 
 
@@ -67,19 +67,19 @@ sub getTestHtmlPath {
 sub getMainPath {
     my ($self) = @_;
     return $self->SUPER::getMainPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMainPath');
-        my $mainPath = 'org::allbinary::business::init::InitInfo'->getInstance()->getMainPath();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($mainPath))) {
+        my $mainPath = ($java::lang::Object::jloaded{'org::allbinary::business::init::InitInfo'} // java::lang::Object::jload('org::allbinary::business::init::InitInfo'))->getInstance()->getMainPath();
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($mainPath))) {
             return $mainPath;
         } elsif ($self->{isWebappPathSet}) {
             return $self->getWebappPath();
         } else {
-            die ("Webapp Path is not set");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Webapp Path is not set");
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::business::init::InitInfo ();
-use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::business::init::InitInfo ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
 use org::allbinary::globals::UrlGlobalsInterface ();
 
 1;

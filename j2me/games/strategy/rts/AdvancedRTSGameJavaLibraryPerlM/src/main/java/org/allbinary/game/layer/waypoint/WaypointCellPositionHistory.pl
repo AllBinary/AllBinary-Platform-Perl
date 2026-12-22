@@ -23,8 +23,8 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{positionList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{layerList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{positionList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{layerList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 sub new {
@@ -50,7 +50,7 @@ sub add {
 
 sub addList {
     my ($self, $list, $layerInterface) = @_;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $self->add($list->get($index), $layerInterface);
         }
 }
@@ -94,7 +94,7 @@ sub isCellPositionWithDrop {
 
 sub anyCellPositionWithDrop {
     my ($self, $list) = @_;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             if ($self->isCellPositionWithDrop($list->get($index))) {
                 return 1;
             }
@@ -115,9 +115,9 @@ sub getLayerInterface {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::CellPosition ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::CellPosition ();
 use org::allbinary::layer::AllBinaryLayer ();
 
 1;

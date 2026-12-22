@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $SINGLETON, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
@@ -29,9 +29,9 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::logic::io::FileStreamFactory::SINGLETON, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame($org::allbinary::logic::io::FileStreamFactory::SINGLETON, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
-            $org::allbinary::logic::io::FileStreamFactory::SINGLETON = 'org::allbinary::logic::io::FileStreamFactory'->new('org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext());
+            $org::allbinary::logic::io::FileStreamFactory::SINGLETON = 'org::allbinary::logic::io::FileStreamFactory'->new(($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getContext());
         }
         return $org::allbinary::logic::io::FileStreamFactory::SINGLETON;
 }
@@ -49,7 +49,7 @@ sub new {
 # throws Exception
 sub getFileInputStreamInstance {
     my ($self, $path, $fileName) = @_;
-        return 'org::allbinary::logic::io::AbFileInputStream'->new($self->getContext()->openFileInput($fileName));
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->new($self->getContext()->openFileInput($fileName));
 }
 
 
@@ -58,7 +58,7 @@ sub getFileOutputStreamInstance {
     my ($self, $path, $fileName) = @_;
         my $context = $self->getContext();
         $context->deleteFile($fileName);
-        return 'org::allbinary::logic::io::AbFileOutputStream'->new($context->openFileOutput($fileName, 0));
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileOutputStream'))->new($context->openFileOutput($fileName, 0));
 }
 
 
@@ -77,10 +77,10 @@ sub getContext {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::content::Context ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::AbFileOutputStream ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::io::AbFileInputStream ();
+# lazy: use org::allbinary::logic::io::AbFileOutputStream ();
 
 1;
 

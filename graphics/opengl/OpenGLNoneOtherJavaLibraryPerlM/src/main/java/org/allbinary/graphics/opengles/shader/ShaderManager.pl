@@ -48,13 +48,13 @@ sub new {
 
 sub load {
     my ($self, $gl, $resource, $shaderAsStringArray, $shaderType) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub loadShader {
     my ($self, $gl, $resource, $stringList, $shaderType) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 use java::lang::Object ();

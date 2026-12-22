@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $hashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
+tie our $hashMap, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap() };
 
 sub _init_fields {
     my ($self) = @_;
@@ -40,8 +40,8 @@ sub new {
         $self->setGameSkillType($gameSkillType);
         $self->setExtra($extra);
         $self->setTime($time);
-        $self->{vector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->getGameSkillType()->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($extra)), $self);
+        $self->{vector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->getGameSkillType()->getName())->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE})->append($extra)), $self);
     return $self;
 }
 
@@ -72,7 +72,7 @@ sub setExtra {
 
 sub getTime {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{time}) & 0xffffffff));
+        return $self->{time};
 }
 
 
@@ -96,14 +96,14 @@ sub getProperties {
 
 sub getInstance {
     my ($class, $gameSkillType, $extra) = @_;
-        return $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->get(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($gameSkillType->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($extra)));
+        return $org::allbinary::input::automation::module::game::skill::GameSkill::hashMap->get(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($gameSkillType->getName())->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE})->append($extra)));
 }
 
 
 sub toString {
     my ($self) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{GAME_SKILL_LABEL});
         $stringBuffer->append(java::lang::Object::jstring($self->getGameSkillType()));
         $stringBuffer->append($commonSeps->{SPACE});
@@ -118,11 +118,11 @@ sub toString {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

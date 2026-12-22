@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{HTML} = 'org::allbinary::logic::communication::http::AcceptableResponse'->new("text/html", "html", 0);
-    $self->{WML} = 'org::allbinary::logic::communication::http::AcceptableResponse'->new("text/wml", "wml", 1);
-    $self->{VXML} = 'org::allbinary::logic::communication::http::AcceptableResponse'->new("text/vxml", "vxml", 2);
+    $self->{HTML} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::AcceptableResponse'} // java::lang::Object::jload('org::allbinary::logic::communication::http::AcceptableResponse'))->new("text/html", "html", 0);
+    $self->{WML} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::AcceptableResponse'} // java::lang::Object::jload('org::allbinary::logic::communication::http::AcceptableResponse'))->new("text/wml", "wml", 1);
+    $self->{VXML} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::AcceptableResponse'} // java::lang::Object::jload('org::allbinary::logic::communication::http::AcceptableResponse'))->new("text/vxml", "vxml", 2);
 }
 
 sub new {
@@ -43,7 +43,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::http::AcceptableResponse ();
+# lazy: use org::allbinary::logic::communication::http::AcceptableResponse ();
 
 1;
 

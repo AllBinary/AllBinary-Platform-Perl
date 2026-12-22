@@ -19,9 +19,9 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerTypeInterface';
 
-tie our $hashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
+tie our $hashMap, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap() };
 tie our $SAVED_CAPTURE, 'java::lang::LazyStatic', sub { ($org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType::SAVED_CAPTURE // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType', 'SAVED_CAPTURE')) };
-tie our $SCREEN_CAPTURE, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'->new("Screen " . ($org::allbinary::input::media::image::InputImageType::CAPTURE // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'CAPTURE'))->getName()) };
+tie our $SCREEN_CAPTURE, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'->new("Screen " . (($org::allbinary::input::media::image::InputImageType::CAPTURE // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'CAPTURE'))->getName() // 'null')) };
 tie our $COMPARISON, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'->new(($org::allbinary::input::media::image::InputImageType::COMPARISON // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'COMPARISON'))->getName()) };
 tie our $MOTION, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'->new(($org::allbinary::input::media::image::InputImageType::MOTION // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'MOTION'))->getName()) };
 
@@ -56,32 +56,32 @@ sub setName {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData', 'NAME')), $self->{name});
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createTextNode($document, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData', 'NAME')), $self->{name});
         return $node;
 }
 
 
 sub toString {
     my ($self) = @_;
-        return "GenericProfileDataWorkerType: " . $self->getName();
+        return "GenericProfileDataWorkerType: " . ($self->getName() // 'null');
 }
 
 
 sub getInstance {
     my ($class, $node) = @_;
-        my $name = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
+        my $name = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($node);
         return $org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::hashMap->get($name);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
 use org::allbinary::input::media::image::InputImageType ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerTypeInterface ();
 use org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType ();
 use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData ();

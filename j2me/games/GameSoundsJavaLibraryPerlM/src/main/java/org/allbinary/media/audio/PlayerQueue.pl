@@ -44,9 +44,11 @@ sub add {
             if (!($self->{list}->contains($sound))) {
                 $self->{list}->add($sound);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD});
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -66,14 +68,16 @@ sub process {
                 $played = 1;
             }
             return $played;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $resource = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
             if (defined($sound)) {
                 $resource = $sound->getResource();
             }
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append($resource)), $self, $self->{commonStrings}->{PROCESS});
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 

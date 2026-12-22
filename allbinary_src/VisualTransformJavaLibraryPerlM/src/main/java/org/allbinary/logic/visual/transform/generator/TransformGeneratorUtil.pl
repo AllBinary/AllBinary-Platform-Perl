@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -45,25 +45,27 @@ sub new {
 sub generate_j3_1 {
     my ($self, $abeClientInformation, $transformInfoInterface, $ownerTransformInfoInterface) = @_;
         try {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Generating View: " . $transformInfoInterface->getName(), $self, "generate()");
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                $self->{logUtil}->putF("Generating View: " . ($transformInfoInterface->getName() // 'null'), $self, "generate()");
             }
-            my $componentInterface = 'org::allbinary::logic::visual::transform::TransformFactory'->getInstance()->getInstance($abeClientInformation, $transformInfoInterface->getName(), $ownerTransformInfoInterface);
+            my $componentInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::TransformFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::TransformFactory'))->getInstance()->getInstance($abeClientInformation, $transformInfoInterface->getName(), $ownerTransformInfoInterface);
             my $result = $componentInterface->view();
             my $httpTransformInfoInterface = $componentInterface->getTransformInfoInterface();
-            my $inputOutputTypeData = 'org::allbinary::logic::io::InputOutputTypeData'->getInstance();
+            my $inputOutputTypeData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::InputOutputTypeData'} // java::lang::Object::jload('org::allbinary::logic::io::InputOutputTypeData'))->getInstance();
             if (index($result, "<HTML>") >= 0) {
                 $httpTransformInfoInterface->getPropertiesHashMap()->put($inputOutputTypeData->{NAME}, $inputOutputTypeData->{DEFAULT});
             } else {
                 $httpTransformInfoInterface->getPropertiesHashMap()->put($inputOutputTypeData->{NAME}, $inputOutputTypeData->{DEFAULT_FRAGMENT});
             }
-            'org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'->new($componentInterface->getTransformInfoInterface())->process($result);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+            ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'))->new($componentInterface->getTransformInfoInterface())->process($result);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate a view", $self, "generate()", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -87,16 +89,16 @@ sub generate_j3 {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::InputOutputTypeData ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::TransformFactory ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoDomNode ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::InputOutputTypeData ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::visual::transform::TransformFactory ();
+# lazy: use org::allbinary::logic::visual::transform::TransformInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoDomNode ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

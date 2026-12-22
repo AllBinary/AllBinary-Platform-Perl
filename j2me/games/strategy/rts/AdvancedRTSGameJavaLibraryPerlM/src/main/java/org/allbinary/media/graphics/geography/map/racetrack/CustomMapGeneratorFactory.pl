@@ -31,12 +31,12 @@ sub new {
 sub create {
     my ($self, $raceTrackGeographicMap) = @_;
     return $self->SUPER::create(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::create');
-        return 'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator'->new($raceTrackGeographicMap);
+        return ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator'))->new($raceTrackGeographicMap);
 }
 
 use java::lang::Object ();
 use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBaseFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator ();
 
 1;
 

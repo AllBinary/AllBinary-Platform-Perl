@@ -30,7 +30,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 

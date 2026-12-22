@@ -47,7 +47,7 @@ sub getKey_j0 {
 
 sub getKey_j2 {
     my ($class, $point, $colorDelta) = @_;
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->appendint(int('org::allbinary::TsUtil'->getInstance()->hashCode($point)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append(java::lang::Object::jstring($colorDelta->getKey())));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->appendint(($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($point))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{UNDERSCORE})->append(java::lang::Object::jstring($colorDelta->getKey())));
 }
 
 sub getKey {
@@ -84,16 +84,16 @@ sub setColorDelta {
 
 sub toString {
     my ($self) = @_;
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("PixelDelta: Point: ")->append(java::lang::Object::jstring($self->{point}))->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append(java::lang::Object::jstring($self->{colorDelta})));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("PixelDelta: Point: ")->append(java::lang::Object::jstring($self->{point}))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE})->append(java::lang::Object::jstring($self->{colorDelta})));
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::util::cache::CacheableInterface ();
-use org::allbinary::media::image::comparison::color::ColorDelta ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::media::image::comparison::color::ColorDelta ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

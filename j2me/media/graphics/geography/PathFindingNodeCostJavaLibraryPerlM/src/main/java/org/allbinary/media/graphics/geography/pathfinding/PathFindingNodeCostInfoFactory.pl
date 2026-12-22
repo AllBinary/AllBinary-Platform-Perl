@@ -48,7 +48,7 @@ sub getInstance_j4 {
     my ($self, $goingToGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd) = @_;
         my $pathFindingNodeCostInfo = $self->getInstance($goingToGeographicMapCellPosition, $geographicMapCellPosition);
         if (!defined($pathFindingNodeCostInfo)) {
-            $pathFindingNodeCostInfo = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo'->new($costFromStart, $costToEnd);
+            $pathFindingNodeCostInfo = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo'))->new($costFromStart, $costToEnd);
             $pathFindingNodeCostInfo->setCalculatedTotalCost();
             $self->{pathFindingNodeCostInfoAdjacencyList}->[$geographicMapCellPosition->getId()]->[$goingToGeographicMapCellPosition->getId()] = $pathFindingNodeCostInfo;
         } else {
@@ -81,10 +81,10 @@ sub getTotalCost {
 }
 
 use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo ();
 
 1;
 

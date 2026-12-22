@@ -29,7 +29,7 @@ sub process {
     die "abstract method process";
 }
 
-use org::allbinary::business::user::commerce::money::payment::PaymentException ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::PaymentException ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
 
 1;

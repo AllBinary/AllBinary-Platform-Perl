@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::system::security::licensing::TestClientInformation'->new() };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::TestClientInformation'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::TestClientInformation'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -35,7 +35,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::system::security::licensing::TestClientInformation ();
+# lazy: use org::allbinary::logic::system::security::licensing::TestClientInformation ();
 
 1;
 

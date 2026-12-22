@@ -38,20 +38,22 @@ sub doStartTag {
                     $self->setName("Validation Gateway View");
                     $self->setObjectFile("views.admin.payment.gateway.GatewayValidationView");
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    die java::lang::Throwable::jnew('java::lang::Exception', "No Such View Command: " . ($self->getCommand() // 'null'));
                 }
-                return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
+                return (((($self->SUPER::doStartTag()) & 4294967295) ^ 2147483648) - 2147483648);
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::admin::payment::gateway::ViewTag', 'SKIP_BODY')) & 0xffffffff));
-        }
+            die java::lang::Throwable::jnew('java::lang::Exception', "Command Null");
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('tags::admin::payment::gateway::ViewTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 # use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
+# lazy: use org::allbinary::logic::communication::http::request::AbResponseHandler ();
 use tags::StoreValidationTransformTag ();
 use org::allbinary::globals::GLOBALS2 ();
 

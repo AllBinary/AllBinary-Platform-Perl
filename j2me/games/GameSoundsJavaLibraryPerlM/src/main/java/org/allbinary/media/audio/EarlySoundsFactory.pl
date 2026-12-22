@@ -34,8 +34,8 @@ sub getSoundInterfaceArray {
     return $self->SUPER::getSoundInterfaceArray(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSoundInterfaceArray');
         my $soundInterfaceArray = [(undef) x (2)];
         my $index = 0;
-        $soundInterfaceArray->[$index++] = ($java::lang::Object::jloaded{'org::allbinary::media::audio::SelectSound'} // java::lang::Object::jload('org::allbinary::media::audio::SelectSound'))->getInstance();
-        $soundInterfaceArray->[$index++] = ($java::lang::Object::jloaded{'org::allbinary::media::audio::ErrorSound'} // java::lang::Object::jload('org::allbinary::media::audio::ErrorSound'))->getInstance();
+        $soundInterfaceArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = ($java::lang::Object::jloaded{'org::allbinary::media::audio::SelectSound'} // java::lang::Object::jload('org::allbinary::media::audio::SelectSound'))->getInstance();
+        $soundInterfaceArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = ($java::lang::Object::jloaded{'org::allbinary::media::audio::ErrorSound'} // java::lang::Object::jload('org::allbinary::media::audio::ErrorSound'))->getInstance();
         return $soundInterfaceArray;
 }
 

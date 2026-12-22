@@ -23,8 +23,8 @@ tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -44,22 +44,22 @@ sub getInstance {
 sub start {
     my ($self, $pathFindingLayerInterface) = @_;
     return $self->SUPER::start(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::start');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{START_RUNNABLE})), $self, $self->{commonStrings}->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{START_RUNNABLE})), $self, $self->{commonStrings}->{RUN});
 }
 
 
 sub end {
     my ($self, $pathFindingLayerInterface) = @_;
     return $self->SUPER::end(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::end');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{END_RUNNABLE})), $self, $self->{commonStrings}->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{END_RUNNABLE})), $self, $self->{commonStrings}->{RUN});
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper ();
 
 1;

@@ -35,7 +35,7 @@ sub initAllBinaryLayerCircularPool {
         $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($total);
         $self->{OBJECT_ARRAY} = [(undef) x ($total)];
         for (my $localIndex = 0; $localIndex < $total; $localIndex++) {
-            $self->{OBJECT_ARRAY}->[$localIndex] = $allbinaryLayerFactoryInterface->getInstance();
+            do { my $ja = $self->{OBJECT_ARRAY}; my $ji = $localIndex; $ja->[$ji] = $allbinaryLayerFactoryInterface->getInstance() };
         }
 }
 

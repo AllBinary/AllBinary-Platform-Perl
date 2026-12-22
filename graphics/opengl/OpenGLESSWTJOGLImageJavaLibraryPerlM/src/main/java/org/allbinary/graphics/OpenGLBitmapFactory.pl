@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::Op
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{ARGB_8888} = 'org::allbinary::graphics::OpenGLBitmapConfig'->new(undef);
+    $self->{ARGB_8888} = ($java::lang::Object::jloaded{'org::allbinary::graphics::OpenGLBitmapConfig'} // java::lang::Object::jload('org::allbinary::graphics::OpenGLBitmapConfig'))->new(undef);
 }
 
 sub new {
@@ -30,7 +30,7 @@ sub getInstance {
 
 sub createBitmap_j3 {
     my ($self, $width, $height, $config) = @_;
-        return 'org::allbinary::graphics::OpenGLBitmap'->new('javax::microedition::lcdui::Image'->createImage($width, $height));
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::OpenGLBitmap'} // java::lang::Object::jload('org::allbinary::graphics::OpenGLBitmap'))->new(($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($width, $height));
 }
 
 
@@ -38,13 +38,13 @@ sub createBitmap_j3 {
 sub decodeStream {
     my ($self, $inputStream) = @_;
     return $self->SUPER::decodeStream(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::decodeStream');
-        return 'org::allbinary::graphics::OpenGLBitmap'->new('org::allbinary::image::ImageFactory'->getInstance()->createImageFromInputStream($inputStream));
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::OpenGLBitmap'} // java::lang::Object::jload('org::allbinary::graphics::OpenGLBitmap'))->new(($java::lang::Object::jloaded{'org::allbinary::image::ImageFactory'} // java::lang::Object::jload('org::allbinary::image::ImageFactory'))->getInstance()->createImageFromInputStream($inputStream));
 }
 
 
 sub createBitmap_j1 {
     my ($self, $image) = @_;
-        return 'org::allbinary::graphics::OpenGLBitmap'->new($image);
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::OpenGLBitmap'} // java::lang::Object::jload('org::allbinary::graphics::OpenGLBitmap'))->new($image);
 }
 
 sub createBitmap {
@@ -59,12 +59,12 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::IOException ();
 use java::io::InputStream ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::ImageFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::image::ImageFactory ();
 use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
-use org::allbinary::platform::graphics::PlatformBitmapBase ();
-use org::allbinary::graphics::OpenGLBitmapConfig ();
-use org::allbinary::graphics::OpenGLBitmap ();
+# lazy: use org::allbinary::platform::graphics::PlatformBitmapBase ();
+# lazy: use org::allbinary::graphics::OpenGLBitmapConfig ();
+# lazy: use org::allbinary::graphics::OpenGLBitmap ();
 
 1;
 

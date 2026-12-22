@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::canvas::Game
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{stringBuffer} = 'org::allbinary::logic::string::StringMaker'->new();
+    $self->{stringBuffer} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
 }
 
 sub new {
@@ -55,12 +55,12 @@ sub add {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self))->append(java::lang::Object::jstring($self->{stringBuffer})));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->SUPER::toString())->append(java::lang::Object::jstring($self->{stringBuffer})));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::canvas::BaseGameStatistics ();
 
 1;

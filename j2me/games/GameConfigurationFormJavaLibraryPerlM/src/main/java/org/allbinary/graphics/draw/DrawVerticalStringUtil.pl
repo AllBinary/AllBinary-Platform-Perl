@@ -52,21 +52,21 @@ sub updateMeasurement {
         $self->{charHeight} = $font->getHeight();
         $self->{offsetY} = 0;
         if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
-            $self->{charHeight} += 1;
+            $self->{charHeight} = (((($self->{charHeight} + (1)) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($openGLFeatureUtil->isAnyThreed()) {
-            $self->{charHeight} += 2;
+            $self->{charHeight} = (((($self->{charHeight} + (2)) & 4294967295) ^ 2147483648) - 2147483648);
             if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
             } else {
-                $self->{offsetY} = 2 + (int($self->{charHeight} * 2 / 3));
+                $self->{offsetY} = ((((2 + (int((((($self->{charHeight} * 2) & 4294967295) ^ 2147483648) - 2147483648) / 3))) & 4294967295) ^ 2147483648) - 2147483648);
             }
         }
         my $size = length($string);
         my $aChar = "\0";
         my $offsetXArray = [(0) x ($size)];
-        for (my $index = $size - 1; $index >= 0; $index--) {
-            $aChar = substr($string, $index, 1);
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            $aChar = (($index) >= 0 && ($index) < length($string) ? substr($string, $index, 1) : java::lang::Object::jsioobe($index, $string));
             if ($openGLFeatureUtil->isAnyThreed()) {
-                $offsetXArray->[$index] = $font->charWidth($aChar) / 2;
+                $offsetXArray->[$index] = int($font->charWidth($aChar) / 2);
             }
         }
         $self->{offsetXArray} = $offsetXArray;
@@ -77,21 +77,23 @@ sub paintVerticle {
     my ($self, $graphics, $string, $x, $y, $anchor) = @_;
         my $size = length($string);
         my $aChar = "\0";
-        for (my $index = $size - 1; $index >= 0; $index--) {
-            $aChar = substr($string, $index, 1);
-            $graphics->drawChar($aChar, $x + $self->{offsetXArray}->[$index], $y + ($self->{charHeight} * $index) + $self->{offsetY}, $anchor);
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            $aChar = (($index) >= 0 && ($index) < length($string) ? substr($string, $index, 1) : java::lang::Object::jsioobe($index, $string));
+            $graphics->drawChar($aChar, (((($x + $self->{offsetXArray}->[$index]) & 4294967295) ^ 2147483648) - 2147483648), (((($y + ((((($self->{charHeight} * $index) & 4294967295) ^ 2147483648) - 2147483648)) + $self->{offsetY}) & 4294967295) ^ 2147483648) - 2147483648), $anchor);
         }
 }
 
 
 sub drawCenterString {
     my ($self, $graphics, $string, $offset, $length, $x, $y) = @_;
-        my $width = (POSIX::floor(($graphics->getFont()->substringWidth($string, $offset, $length)) / (2 ** (1))));
+        my $width = (do { use integer; $graphics->getFont()->substringWidth($string, $offset, $length) >> 1 });
         try {
-            $graphics->drawSubstring($string, $offset, $length, $x - $width, $y, $self->{anchor});
-        } catch ($e) {
+            $graphics->drawSubstring($string, $offset, $length, (((($x - $width) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{anchor});
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Exception: stringLength: ")->appendint(length($string))->append(" offset: ")->appendint($offset)->append(" currentLength: ")->appendint($length)), $self, "drawCenterString");
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -104,29 +106,29 @@ sub drawCenterStrings {
                 my $width = $graphics->getFont()->stringWidth($string);
                 my $minTotalLines = 1;
                 if ($width > $maxWidth) {
-                    $minTotalLines = (int($width / $maxWidth)) + 1;
+                    $minTotalLines = (((((((((int($width / $maxWidth)) & 4294967295) ^ 2147483648) - 2147483648)) + 1) & 4294967295) ^ 2147483648) - 2147483648);
                 }
-                my $linePortion = int(length($string) / $minTotalLines);
+                my $linePortion = ((((int(length($string) / $minTotalLines)) & 4294967295) ^ 2147483648) - 2147483648);
                 my $offset = 0;
                 my $currentLength = $linePortion;
                 my $size = length($string);
                 while ($offset < $size) {
-                    if ($offset + $currentLength > $size) {
-                        $currentLength = $size - $offset;
+                    if ((((($offset + $currentLength) & 4294967295) ^ 2147483648) - 2147483648) > $size) {
+                        $currentLength = (((($size - $offset) & 4294967295) ^ 2147483648) - 2147483648);
                     }
-                    if ($offset + $currentLength != $size) {
+                    if ((((($offset + $currentLength) & 4294967295) ^ 2147483648) - 2147483648) != $size) {
                         while ($currentLength > 0 && java::lang::Object::jchar_at($stringArray->[$index], $offset + $currentLength) ne " ") {
-                            $currentLength--;
+                            (--$currentLength < -2147483648 && ($currentLength = 2147483647));
                         }
                         if ($currentLength <= 4) {
                             $currentLength = $linePortion;
                         }
                     }
-                    $self->drawCenterString($graphics, $string, $offset, $currentLength, $x, $y + (($index + $extraLines++) * $self->{charHeight}));
-                    $offset = $offset + $currentLength;
+                    $self->drawCenterString(do { my $jc = $graphics; $jc }, do { my $jc = $string; $jc }, do { my $jc = $offset; $jc }, do { my $jc = $currentLength; $jc }, do { my $jc = $x; $jc }, ((((do { my $jc = $y; $jc } + ((((((((((do { my $jc = $index; $jc } + ($extraLines++ + 0 * ($extraLines > 2147483647 && ($extraLines = -2147483648)))) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{charHeight}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
+                    $offset = (((($offset + $currentLength) & 4294967295) ^ 2147483648) - 2147483648);
                     $currentLength = $linePortion;
                 }
-                $extraLines--;
+                (--$extraLines < -2147483648 && ($extraLines = 2147483647));
             }
         }
 }

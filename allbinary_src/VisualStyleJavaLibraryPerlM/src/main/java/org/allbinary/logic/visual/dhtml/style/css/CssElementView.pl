@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::Dom
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{TITLE} = "title";
     $self->{DESCRIPTION} = "description";
     $self->{value} = undef unless exists $self->{value};
@@ -45,8 +45,8 @@ sub _new0 {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{cssPropertyVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        $self->{cssPropertyVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $self->{title} = $stringUtil->{EMPTY_STRING};
         $self->{description} = $stringUtil->{EMPTY_STRING};
         $self->{value} = $stringUtil->{EMPTY_STRING};
@@ -59,37 +59,39 @@ sub _new1 {
     my $self = bless({}, $class);
     _init_fields($self);
         try {
-            my $valueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $node->getChildNodes());
-            $self->{value} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($valueNode);
-            my $titleValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($self->{TITLE}, $node->getChildNodes());
+            my $valueNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $node->getChildNodes());
+            $self->{value} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($valueNode);
+            my $titleValueNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow($self->{TITLE}, $node->getChildNodes());
             if (defined($titleValueNode)) {
-                $self->{title} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($titleValueNode);
+                $self->{title} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($titleValueNode);
             } else {
-                my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+                my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
                 $self->{title} = $stringUtil->{EMPTY_STRING};
             }
-            my $descriptionValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow($self->{DESCRIPTION}, $node->getChildNodes());
+            my $descriptionValueNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow($self->{DESCRIPTION}, $node->getChildNodes());
             if (defined($descriptionValueNode)) {
-                $self->{description} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($descriptionValueNode);
+                $self->{description} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($descriptionValueNode);
             } else {
-                $self->{description} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+                $self->{description} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
             }
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})), $self, $self->{commonStrings}->{CONSTRUCTOR});
             }
-            my $cssElementStyleNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::visual::dhtml::style::css::CssElementData'->getInstance()->{NAME}, $node->getChildNodes());
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            my $cssElementStyleNodeVector = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getAllNodes(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::CssElementData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::CssElementData'))->getInstance()->{NAME}, $node->getChildNodes());
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Child Css Elements: " . $cssElementStyleNodeVector->size(), $self, "CssElementView()");
             }
-            $self->{cssElementVector} = 'org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'->getInstance($cssElementStyleNodeVector);
+            $self->{cssElementVector} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'))->getInstance($cssElementStyleNodeVector);
             my $nodeList = $node->getChildNodes();
-            $self->{cssPropertyVector} = 'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory'->getInstance($nodeList);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
-                $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            $self->{cssPropertyVector} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory'))->getInstance($nodeList);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
+                $self->{logUtil}->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Value: ")->append($self->{value})->append("\nTitle: ")->append($self->{title})->append("\nDescription: ")->append($self->{description})), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             }
-            die ("CssElementView");
-        }
+            die java::lang::Throwable::jnew('java::lang::Exception', "CssElementView");
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -102,7 +104,7 @@ sub getValue {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $self->{value});
         $hashMap->put($self->{TITLE}, $self->{title});
         $hashMap->put($self->{DESCRIPTION}, $self->{description});
@@ -114,10 +116,10 @@ sub toHashMap {
 sub toXmlNode {
     my ($self, $document) = @_;
         my $hashMap = $self->toHashMap();
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("CssView HashMap: " . java::lang::Object::jstring($hashMap), $self, "toXmlNode");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("CssView HashMap: " . (java::lang::Object::jstring($hashMap) // 'null'), $self, "toXmlNode");
         }
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::css::CssElementData'->getInstance()->{NAME}, $hashMap);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNodeWithValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::CssElementData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::CssElementData'))->getInstance()->{NAME}, $hashMap);
         my $size = $self->{cssPropertyVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $cssPropertyDomNodeInterface = $self->{cssPropertyVector}->get($index);
@@ -133,26 +135,26 @@ sub toXmlNode {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::data::tree::dom::DomData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertiesValidationFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::visual::dhtml::style::css::CssElementData ();
-use org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::css::CssElementData ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory ();
 
 1;
 

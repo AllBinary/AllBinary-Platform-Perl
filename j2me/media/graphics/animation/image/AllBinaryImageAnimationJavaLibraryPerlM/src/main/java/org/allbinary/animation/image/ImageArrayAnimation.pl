@@ -43,7 +43,7 @@ sub new {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 
@@ -71,14 +71,14 @@ sub setFrame {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{circularIndexUtil}->getIndex()) & 0xffffffff));
+        return $self->{circularIndexUtil}->getIndex();
 }
 
 
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{totalFrames}) & 0xffffffff));
+        return $self->{totalFrames};
 }
 
 

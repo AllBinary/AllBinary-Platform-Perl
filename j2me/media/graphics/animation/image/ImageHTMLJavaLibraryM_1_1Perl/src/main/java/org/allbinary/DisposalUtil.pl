@@ -48,8 +48,8 @@ sub disposeResource {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-BEGIN { require org::eclipse::swt::graphics::Resource if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Resource.pm" } @INC; }
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::eclipse::swt::graphics::Resource ();
 
 1;
 

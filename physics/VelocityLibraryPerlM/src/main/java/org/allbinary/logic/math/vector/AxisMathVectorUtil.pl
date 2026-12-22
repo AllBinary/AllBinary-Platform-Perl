@@ -42,19 +42,19 @@ sub getInstance {
 
 sub calculateX {
     my ($self, $magnitude, $angle) = @_;
-        return $magnitude * $self->{noDecimalTrigTable}->cos($angle) / 10;
+        return do { use integer; do { use integer; $magnitude * $self->{noDecimalTrigTable}->cos($angle) } / 10 };
 }
 
 
 sub calculateY {
     my ($self, $magnitude, $angle) = @_;
-        return $magnitude * $self->{noDecimalTrigTable}->sin($angle) / 10;
+        return do { use integer; do { use integer; $magnitude * $self->{noDecimalTrigTable}->sin($angle) } / 10 };
 }
 
 
 sub calculateZ {
     my ($self, $magnitude, $otherAngle) = @_;
-        return $magnitude * $self->{noDecimalTrigTable}->sin($otherAngle) / 10;
+        return do { use integer; do { use integer; $magnitude * $self->{noDecimalTrigTable}->sin($otherAngle) } / 10 };
 }
 
 use java::lang::Object ();

@@ -23,12 +23,12 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::us
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{SALE} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Sale");
-    $self->{CREDIT} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Credit");
-    $self->{AUTHORIZATION} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Authorization");
-    $self->{DELAYEDCAPTURE} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Delayed Capture");
-    $self->{VOID} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Void");
-    $self->{INQUIRY} = 'org::allbinary::business::user::commerce::money::payment::types::TransactionType'->new("Inquiry");
+    $self->{SALE} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TransactionType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TransactionType'))->new("Sale");
+    $self->{CREDIT} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TransactionType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TransactionType'))->new("Credit");
+    $self->{AUTHORIZATION} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TransactionType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TransactionType'))->new("Authorization");
+    $self->{DELAYEDCAPTURE} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TransactionType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TransactionType'))->new("Delayed Capture");
+    $self->{VOID} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TransactionType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TransactionType'))->new("Void");
+    $self->{INQUIRY} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TransactionType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TransactionType'))->new("Inquiry");
 }
 
 sub new {
@@ -46,7 +46,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::types::TransactionType ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::TransactionType ();
 
 1;
 

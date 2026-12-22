@@ -41,11 +41,11 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $TOTAL_ANGLE = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
-        my $MAX_VALUE = (int(2147483647));
+        my $TOTAL_ANGLE = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
+        my $MAX_VALUE = (2147483647);
         $self->{noDecimalSin} = [(0) x ($TOTAL_ANGLE)];
         $self->{noDecimalCos} = [(0) x ($TOTAL_ANGLE)];
-        $self->{noDecimalTan} = [(0) x ($TOTAL_ANGLE + 1)];
+        $self->{noDecimalTan} = [(0) x ((((($TOTAL_ANGLE + 1) & 4294967295) ^ 2147483648) - 2147483648))];
         $self->{noDecimalSin}->[0] = 0;
         $self->{noDecimalSin}->[1] = 174;
         $self->{noDecimalSin}->[2] = 348;
@@ -1152,12 +1152,12 @@ sub tan {
 # throws Exception
 sub antiTan {
     my ($self, $dx, $dy) = @_;
-        my $MAX_VALUE = (int(2147483647));
-        my $MIN_VALUE = (int((-2147483648)));
-        my $ratio = ($MAX_VALUE - 1);
+        my $MAX_VALUE = (2147483647);
+        my $MIN_VALUE = ((-2147483648));
+        my $ratio = (do { use integer; $MAX_VALUE - 1 });
         if ($dy != 0) {
             my $dxl = ($dx);
-            $ratio = int($self->{SCALE} * $dxl / $dy);
+            $ratio = do { use integer; do { use integer; $self->{SCALE} * $dxl } / $dy };
             if ($dx <= 0 && $dy < 0) {
                 $ratio = $self->{mathUtil}->abslong($ratio);
             }
@@ -1179,7 +1179,7 @@ sub antiTan {
                 }
             }
         } elsif (($dx < 0 && $dy > 0)) {
-            for (my $index = (scalar(@{$self->{noDecimalTan}}) - 1); $index > 270; $index--) {
+            for (my $index = (((((scalar(@{$self->{noDecimalTan}}) - 1) & 4294967295) ^ 2147483648) - 2147483648)); $index > 270; $index--) {
                 if ($ratio < $self->{noDecimalTan}->[$index]) {
                     if ($ratio >= $self->{noDecimalTan}->[$index - 1]) {
                         return (((int($index) + 32768) % 65536 - 32768));
@@ -1204,7 +1204,7 @@ sub antiTan {
         $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{DX_LABEL});
         $stringBuffer->appendint($dy);
-        die (java::lang::Object::jstring($stringBuffer));
+        die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring($stringBuffer));
 }
 
 
@@ -1215,20 +1215,20 @@ sub antiTanDebug {
         my $TARGET_ANGLE = " Targeting angle: ";
         my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring($stringMaker->append("screenX: ")->appendint($screenX)->append(" screenY: ")->appendint($screenY)->append(" targetX: ")->appendint($targetX)->append(" targetY: ")->appendint($targetY)), $self, $METHOD_NAME);
-        my $targetX2 = -$targetX;
-        my $targetY2 = -$targetY;
-        my $screenX2 = -$screenX;
-        my $screenY2 = -$screenY;
+        my $targetX2 = ((((-($targetX)) & 4294967295) ^ 2147483648) - 2147483648);
+        my $targetY2 = ((((-($targetY)) & 4294967295) ^ 2147483648) - 2147483648);
+        my $screenX2 = ((((-($screenX)) & 4294967295) ^ 2147483648) - 2147483648);
+        my $screenY2 = ((((-($screenY)) & 4294967295) ^ 2147483648) - 2147483648);
         my $dx = [(0) x (4)];
-        $dx->[0] = ($screenX - $targetX);
-        $dx->[1] = ($screenX - $targetX2);
-        $dx->[2] = ($screenX2 - $targetX);
-        $dx->[3] = ($screenX2 - $targetX2);
+        $dx->[0] = ((((($screenX - $targetX) & 4294967295) ^ 2147483648) - 2147483648));
+        $dx->[1] = ((((($screenX - $targetX2) & 4294967295) ^ 2147483648) - 2147483648));
+        $dx->[2] = ((((($screenX2 - $targetX) & 4294967295) ^ 2147483648) - 2147483648));
+        $dx->[3] = ((((($screenX2 - $targetX2) & 4294967295) ^ 2147483648) - 2147483648));
         my $dy = [(0) x (4)];
-        $dy->[0] = ($screenY - $targetY);
-        $dy->[1] = ($screenY - $targetY2);
-        $dy->[2] = ($screenY2 - $targetY);
-        $dy->[3] = ($screenY2 - $targetY2);
+        $dy->[0] = ((((($screenY - $targetY) & 4294967295) ^ 2147483648) - 2147483648));
+        $dy->[1] = ((((($screenY - $targetY2) & 4294967295) ^ 2147483648) - 2147483648));
+        $dy->[2] = ((((($screenY2 - $targetY) & 4294967295) ^ 2147483648) - 2147483648));
+        $dy->[3] = ((((($screenY2 - $targetY2) & 4294967295) ^ 2147483648) - 2147483648));
         my $angleOfTarget = 0;
         my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
         my $angle = undef;

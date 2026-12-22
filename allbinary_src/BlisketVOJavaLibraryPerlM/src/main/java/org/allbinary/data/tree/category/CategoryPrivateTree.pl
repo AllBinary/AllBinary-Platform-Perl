@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{categoryFactoryInterface} = undef unless exists $self->{categoryFactoryInterface};
 }
 
@@ -31,8 +31,8 @@ sub new {
     my ($class, $categoryFactoryInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->putF($commonStrings->{START}, $self, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)");
         }
         $self->{categoryFactoryInterface} = $categoryFactoryInterface;
@@ -43,13 +43,13 @@ sub new {
 # throws Exception
 sub save {
     my ($self, $categoryInterface) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-            $self->{logUtil}->putF("Saving Category File: " . $categoryInterface->getFilePath(), $self, "save()");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+            $self->{logUtil}->putF("Saving Category File: " . ($categoryInterface->getFilePath() // 'null'), $self, "save()");
         }
-        my $document = 'org::allbinary::business::category::CategoryComponent'->new($categoryInterface)->toXmlDoc();
-        my $cryptFileWriter = 'org::allbinary::logic::control::crypt::file::CryptFileWriter'->new('org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::business::category::CategoryData'->getInstance()->{ENCRYPTED_EXTENSION});
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryComponent'} // java::lang::Object::jload('org::allbinary::business::category::CategoryComponent'))->new($categoryInterface)->toXmlDoc();
+        my $cryptFileWriter = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileWriter'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileWriter'))->new(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{UNCRYPTED_EXTENSION}, ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{ENCRYPTED_EXTENSION});
         $cryptFileWriter->write($categoryInterface->getFilePath(), $document);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
             $self->{logUtil}->putF("end", $self, "save()");
         }
 }
@@ -59,30 +59,30 @@ sub save {
 sub delete {
     my ($self, $categoryInterface) = @_;
         if ($categoryInterface->isLeaf()) {
-            my $categoryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($categoryInterface->getFilePath());
+            my $categoryFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($categoryInterface->getFilePath());
             if ($categoryFile->delete()) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF("Removed: " . $categoryInterface->getFilePath(), $self, "delete(CategoryInterface)");
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                    $self->{logUtil}->putF("Removed: " . ($categoryInterface->getFilePath() // 'null'), $self, "delete(CategoryInterface)");
                 }
             }
         } else {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF("Not a leaf unable to remove", $self, "delete(CategoryInterface)");
             }
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::business::category::CategoryComponent ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileWriter ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::business::category::CategoryComponent ();
+# lazy: use org::allbinary::business::category::CategoryData ();
+# lazy: use org::allbinary::business::category::CategoryFactoryInterface ();
+# lazy: use org::allbinary::business::category::CategoryInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::crypt::file::CryptFileWriter ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

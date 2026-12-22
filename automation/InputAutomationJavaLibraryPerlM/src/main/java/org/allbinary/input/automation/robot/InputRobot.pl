@@ -23,7 +23,7 @@ our $NAME = "Java Robot";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{robot} = undef unless exists $self->{robot};
 }
 
@@ -59,9 +59,9 @@ sub getMousePoint {
 # throws Exception
 sub mouseMoveToTarget_j3 {
     my ($self, $rectangle, $x, $y) = @_;
-        my $point = 'org::allbinary::input::automation::PointHelper'->getCenterPoint($rectangle);
+        my $point = ($java::lang::Object::jloaded{'org::allbinary::input::automation::PointHelper'} // java::lang::Object::jload('org::allbinary::input::automation::PointHelper'))->getCenterPoint($rectangle);
         $self->{robot}->mouseMove($point->{x} + $x, $point->{y} + $y);
-        my $message = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Moved Mouse To: x: ")->appendint(int($point->{x}))->append(" y: ")->appendint(int($point->{y}))->append(" in the middle of: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($rectangle)));
+        my $message = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Moved Mouse To: x: ")->appendint(int($point->{x}))->append(" y: ")->appendint(int($point->{y}))->append(" in the middle of: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($rectangle)));
         $self->{logUtil}->putF($message, $self, "moveMouseToTarget");
 }
 
@@ -75,7 +75,7 @@ sub mouseMove_j1 {
 sub mouseMove_j2_1 {
     my ($self, $x, $y) = @_;
         $self->{robot}->mouseMove($x, $y);
-        my $message = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Moved Mouse To: x: ")->appendint($x)->append(" y: ")->appendint($y));
+        my $message = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Moved Mouse To: x: ")->appendint($x)->append(" y: ")->appendint($y));
         $self->{logUtil}->putF($message, $self, "moveMouse");
 }
 
@@ -215,10 +215,10 @@ use java::lang::Object ();
 # use java::awt::Color ();
 # use java::awt::image::BufferedImage ();
 # use javax::help::HelpSet ();
-use org::allbinary::input::automation::PointHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::input::automation::PointHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::input::automation::robot::InputRobotInterface ();
 
 1;

@@ -31,8 +31,8 @@ sub new {
 sub getInstance {
     my ($self, $raceTrackInfo, $raceTrackData) = @_;
         my $allbinaryTiledLayer = undef;
-        my $tiledLayer = 'org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'->new()->getInstance($raceTrackData);
-        $allbinaryTiledLayer = 'org::allbinary::game::layer::AllBinaryJ2METiledLayer'->new($raceTrackData->getId(), $tiledLayer, $raceTrackData->getMapArray(), int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}));
+        my $tiledLayer = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'))->new()->getInstance($raceTrackData);
+        $allbinaryTiledLayer = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryJ2METiledLayer'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryJ2METiledLayer'))->new($raceTrackData->getId(), $tiledLayer, $raceTrackData->getMapArray(), int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}));
         $allbinaryTiledLayer->setCells($raceTrackData->getMapArray());
         return $allbinaryTiledLayer;
 }
@@ -41,22 +41,22 @@ sub getInstance {
 # throws Exception
 sub getMiniInstance {
     my ($self, $raceTrackData) = @_;
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-        my $tiledLayer = 'org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'->new()->getMiniInstance($raceTrackData);
-        my $allbinaryTiledLayer = 'org::allbinary::game::layer::AllBinaryJ2METiledLayer'->new($smallIntegerSingletonFactory->getAt(int($raceTrackData->getId()) + 100 + 1), $tiledLayer, $raceTrackData->getMapArray(), int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}));
+        my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
+        my $tiledLayer = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'))->new()->getMiniInstance($raceTrackData);
+        my $allbinaryTiledLayer = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryJ2METiledLayer'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryJ2METiledLayer'))->new($smallIntegerSingletonFactory->getAt(int($raceTrackData->getId()) + 100 + 1), $tiledLayer, $raceTrackData->getMapArray(), int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}));
         $allbinaryTiledLayer->setCells($raceTrackData->getMapArray());
         return $allbinaryTiledLayer;
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::game::TiledLayer ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use javax::microedition::lcdui::game::TiledLayer ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
 use org::allbinary::media::graphics::geography::map::racetrack::AllBinaryTiledLayerFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackInfo ();
-use org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory ();
-use org::allbinary::game::layer::AllBinaryJ2METiledLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackInfo ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory ();
+# lazy: use org::allbinary::game::layer::AllBinaryJ2METiledLayer ();
 
 1;
 

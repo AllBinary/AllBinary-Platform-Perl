@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -37,22 +37,22 @@ sub new {
 sub delete {
     my ($self, $prePath, $current, $total) = @_;
         try {
-            if ('org::allbinary::logic::io::AbIOSystem'->getInstance()->isType("com.vobject.appengine.java.io")) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-                $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::io::AbIOSystem'} // java::lang::Object::jload('org::allbinary::logic::io::AbIOSystem'))->getInstance()->isType("com.vobject.appengine.java.io")) {
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath());
                 $stringBuffer->append($prePath);
-                my $path = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-                my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($path);
-                my $fileBasicArrayList = 'org::allbinary::logic::io::file::directory::Directory'->getInstance()->search($file, 1);
+                my $path = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($stringBuffer), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+                my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($path);
+                my $fileBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::Directory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::Directory'))->getInstance()->search($file, 1);
                 my $size = $fileBasicArrayList->size();
                 $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append("Searched: ");
                 $stringBuffer->append($path->toFileSystemString());
                 $stringBuffer->append(" BasicArrayList: ");
                 $stringBuffer->appendint($size);
-                my $portion = int($size / $total) + 1;
-                my $start = $portion * $current;
-                my $end = $start + $portion;
+                my $portion = ((((((((int($size / $total)) & 4294967295) ^ 2147483648) - 2147483648) + 1) & 4294967295) ^ 2147483648) - 2147483648);
+                my $start = (((($portion * $current) & 4294967295) ^ 2147483648) - 2147483648);
+                my $end = (((($start + $portion) & 4294967295) ^ 2147483648) - 2147483648);
                 if ($end > $size) {
                     $end = $size;
                 }
@@ -65,32 +65,37 @@ sub delete {
                 for (my $index = $start; $index < $end; $index++) {
                     $nextFile = $fileBasicArrayList->get($index);
                     try {
-                        if ($nextFile->getPath()->indexOf('org::allbinary::logic::communication::http::file::upload::FileUploadData'->getInstance()->{FILE}) < 0) {
+                        if ($nextFile->getPath()->indexOf(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::FileUploadData'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::FileUploadData'))->getInstance()->{FILE}) < 0) {
                             $nextFile->delete();
                         }
-                    } catch ($e) {
-                    }
+                    } catch ($jexception) {
+                        $jexception = java::lang::Throwable::jwrap($jexception);
+                        if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                        } else { die $jexception; }
+                }
                 }
                 $self->{logUtil}->putF("Deleted Files From Cloud", $self, "initialize()");
             }
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Unable to copy installer files into cloud", $self, "initialize()", $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::file::upload::FileUploadData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbIOSystem ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::communication::http::file::upload::FileUploadData ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::AbIOSystem ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::directory::Directory ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

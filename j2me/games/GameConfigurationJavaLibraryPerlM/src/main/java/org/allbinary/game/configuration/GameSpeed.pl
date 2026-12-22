@@ -31,14 +31,14 @@ sub new {
 sub getSpeed {
     my ($self) = @_;
         my $speedGameConfiguration = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SPEED};
-        return unpack('l', pack('L', ((int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()) + 1)) & 0xffffffff));
+        return (((((int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()) + 1)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getDelay {
     my ($self) = @_;
         my $speedGameConfiguration = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SPEED};
-        return unpack('l', pack('L', (19 * (int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()))) & 0xffffffff));
+        return ((((19 * (int($speedGameConfiguration->getMaxValue()) - int($speedGameConfiguration->getValue()))) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

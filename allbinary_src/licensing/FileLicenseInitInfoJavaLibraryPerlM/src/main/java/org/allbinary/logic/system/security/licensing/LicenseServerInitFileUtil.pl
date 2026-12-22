@@ -45,9 +45,11 @@ sub init {
             } else {
                 $self->write();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -69,13 +71,15 @@ sub write {
                     last;
                 }
                 $fileOutputStream->write($b);
-                $index++;
+                (++$index > 2147483647 && ($index = -2147483648));
             }
             $self->{logUtil}->putF("Wrote Bytes: " . $index, $self, $self->{commonStrings}->{INIT});
             $fileOutputStream->flush();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
-        } finally {
+            } else { die $jexception; }} finally {
             ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($fileOutputStream);
         }
 }

@@ -43,8 +43,8 @@ sub new {
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         my $commonButtonSize = 128;
         while ($commonButtonSize > 64) {
-            my $totalColumns = $displayInfo->getLastWidth() / $commonButtonSize;
-            my $totalRows = $displayInfo->getLastHeight() / $commonButtonSize;
+            my $totalColumns = ((((int($displayInfo->getLastWidth() / $commonButtonSize)) & 4294967295) ^ 2147483648) - 2147483648);
+            my $totalRows = ((((int($displayInfo->getLastHeight() / $commonButtonSize)) & 4294967295) ^ 2147483648) - 2147483648);
             my $max = $totalColumns;
             if ($totalRows > $max) {
                 $max = $totalRows;
@@ -52,11 +52,11 @@ sub new {
             if ($max > 9) {
                 last;
             }
-            $commonButtonSize = POSIX::floor(($commonButtonSize) / (2 ** (1)));
+            $commonButtonSize = do { use integer; $commonButtonSize >> 1 };
         }
         $self->{STANDARD_BUTTON_SIZE} = $commonButtonSize;
         $self->{NORMAL_BUTTON} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, $self->{STANDARD_BUTTON_SIZE}, $self->{STANDARD_BUTTON_SIZE});
-        $self->{LARGE_BUTTON} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, $self->{STANDARD_BUTTON_SIZE} << 1, $self->{STANDARD_BUTTON_SIZE} << 1);
+        $self->{LARGE_BUTTON} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, (((($self->{STANDARD_BUTTON_SIZE} << 1) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{STANDARD_BUTTON_SIZE} << 1) & 4294967295) ^ 2147483648) - 2147483648));
     return $self;
 }
 

@@ -33,9 +33,9 @@ our $REAL_SIZE = "realSize";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{graphicsStrings} = 'org::allbinary::graphics::GraphicsStrings'->getInstance();
+    $self->{graphicsStrings} = ($java::lang::Object::jloaded{'org::allbinary::graphics::GraphicsStrings'} // java::lang::Object::jload('org::allbinary::graphics::GraphicsStrings'))->getInstance();
     $self->{graphicItemHashMap} = undef unless exists $self->{graphicItemHashMap};
-    $self->{angle} = undef unless exists $self->{angle};
+    $self->{angle} = 0.0 unless exists $self->{angle};
     $self->{dimension} = undef unless exists $self->{dimension};
     $self->{grid} = undef unless exists $self->{grid};
 }
@@ -58,48 +58,48 @@ sub _new1_1 {
     my ($class, $canvasNode) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{grid} = 'org::allbinary::graphics::j2me::workarea::canvas::Grid'->new();
-        $self->{grid}->{grid} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY(0, 0);
-        $self->{dimension} = 'org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'->new(0, 0);
+        $self->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::Grid'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::Grid'))->new();
+        do { my $jo = $self->{grid}; $jo->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(0, 0) };
+        $self->{dimension} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'))->new(0, 0);
         my $name = $canvasNode->getNodeName();
         if (($name cmp $org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::FRAME) == 0) {
-            $self->{graphicItemHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            my $angleNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::ROTATE, $canvasNode->getChildNodes());
+            $self->{graphicItemHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+            my $angleNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::ROTATE, $canvasNode->getChildNodes());
             my $angleTextNode = $angleNode->getFirstChild();
             my $angle = $angleTextNode->getNodeValue();
             $self->setAngle($angle);
-            my $sizeNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::SIZE, $canvasNode->getChildNodes());
-            my $xNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::X, $sizeNode->getChildNodes());
+            my $sizeNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::SIZE, $canvasNode->getChildNodes());
+            my $xNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::X, $sizeNode->getChildNodes());
             my $xTextNode = $xNode->getFirstChild();
             my $x = int($xTextNode->getNodeValue());
-            my $yNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::Y, $sizeNode->getChildNodes());
+            my $yNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::Y, $sizeNode->getChildNodes());
             my $yTextNode = $yNode->getFirstChild();
             my $y = int($yTextNode->getNodeValue());
             $self->setWorkArea($x, $y);
-            my $zoomNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::ZOOM, $canvasNode->getChildNodes());
+            my $zoomNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::ZOOM, $canvasNode->getChildNodes());
             my $zoomTextNode = $zoomNode->getFirstChild();
             $self->{grid}->setZoom(int($zoomTextNode->getNodeValue()));
-            my $gridNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::GRID, $canvasNode->getChildNodes());
-            my $gridSizeNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::SIZE, $gridNode->getChildNodes());
-            my $gridXNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::X, $gridSizeNode->getChildNodes());
+            my $gridNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::GRID, $canvasNode->getChildNodes());
+            my $gridSizeNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::SIZE, $gridNode->getChildNodes());
+            my $gridXNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::X, $gridSizeNode->getChildNodes());
             my $gridXTextNode = $gridXNode->getFirstChild();
             my $gridX = int($gridXTextNode->getNodeValue());
-            my $gridYNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::Y, $gridSizeNode->getChildNodes());
+            my $gridYNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::Y, $gridSizeNode->getChildNodes());
             my $gridYTextNode = $gridYNode->getFirstChild();
             my $gridY = int($gridYTextNode->getNodeValue());
             $self->setGrid($gridX, $gridY);
-            my $enableNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::ENABLED, $gridNode->getChildNodes());
+            my $enableNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::ENABLED, $gridNode->getChildNodes());
             my $enableTextNode = $enableNode->getFirstChild();
             $self->{grid}->showGrid($enableTextNode->getNodeValue());
-            my $possibleNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::POSSIBLE, $gridNode->getChildNodes());
+            my $possibleNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::POSSIBLE, $gridNode->getChildNodes());
             my $possibleTextNode = $possibleNode->getFirstChild();
-            $self->{grid}->{isGridPossible} = $possibleTextNode->getNodeValue();
-            my $graphicItemNodeList = 'org::allbinary::dom::DomHelper'->getInstance()->getChildrenWithoutTextNodes($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::GRAPHICITEMS, $canvasNode->getChildNodes());
+            do { my $jo = $self->{grid}; $jo->{isGridPossible} = $possibleTextNode->getNodeValue() };
+            my $graphicItemNodeList = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->getChildrenWithoutTextNodes($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::GRAPHICITEMS, $canvasNode->getChildNodes());
             if (defined($graphicItemNodeList)) {
-                $self->{graphicItemHashMap} = 'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'->getInstance()->getInstance($graphicItemNodeList);
+                $self->{graphicItemHashMap} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'))->getInstance()->getInstance($graphicItemNodeList);
             }
         } else {
-            die ("Frame Element Not Found but Found: " . $name);
+            die java::lang::Throwable::jnew('java::lang::Exception', "Frame Element Not Found but Found: " . ($name // 'null'));
         }
     return $self;
 }
@@ -112,7 +112,7 @@ sub _new1_2 {
         $self->{angle} = $canvasJPanel->getAngle();
         $self->{graphicItemHashMap} = $canvasJPanel->getGraphicItemHashMap();
         $self->{dimension} = $canvasJPanel->getCanvasDimension();
-        $self->{grid} = 'org::allbinary::graphics::j2me::workarea::canvas::Grid'->new($canvasJPanel->getGrid());
+        $self->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::Grid'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::Grid'))->new($canvasJPanel->getGrid());
         $self->{angle} = $canvasJPanel->getAngle();
     return $self;
 }
@@ -139,20 +139,20 @@ sub setAngle {
 # throws Exception
 sub setWorkArea {
     my ($self, $x, $y) = @_;
-        $self->setDimension('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'->new($x, $y));
+        $self->setDimension(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'))->new($x, $y));
 }
 
 
 # throws Exception
 sub setGrid {
     my ($self, $gridX, $gridY) = @_;
-        $self->{grid}->{grid} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($gridX, $gridY);
+        do { my $jo = $self->{grid}; $jo->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($gridX, $gridY) };
 }
 
 
 sub getPointNode {
     my ($self, $point, $pointName) = @_;
-        my $document = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->getDocument();
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'))->getDocument();
         my $pointNode = $document->createElement($pointName);
         my $xNode = $document->createElement($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::X);
         my $xTextNode = $document->createTextNode(("" . ($point->getX())));
@@ -169,12 +169,12 @@ sub getPointNode {
 # throws Exception
 sub toDom {
     my ($self) = @_;
-        my $document = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->getDocument();
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'))->getDocument();
         my $frameNode = $document->createElement($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::FRAME);
         my $angleNode = $document->createElement($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::ROTATE);
         my $angleTextNode = $document->createTextNode(java::lang::Object::jstring($self->getAngle()));
         $angleNode->appendChild($angleTextNode);
-        my $sizeNode = $self->getPointNode('org::allbinary::graphics::PointFactory'->getInstance()->createXY($self->getDimension()->getWidth(), $self->getDimension()->getHeight()), $org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::SIZE);
+        my $sizeNode = $self->getPointNode(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($self->getDimension()->getWidth(), $self->getDimension()->getHeight()), $org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::SIZE);
         my $zoomNode = $document->createElement($org::allbinary::graphics::j2me::workarea::canvas::CanvasDom::ZOOM);
         my $zoomTextNode = $document->createTextNode(java::lang::Object::jstring($self->getGrid()->getZoom()));
         $zoomNode->appendChild($zoomTextNode);
@@ -190,7 +190,7 @@ sub toDom {
         $possibleNode->appendChild($possibleTextNode);
         $gridNode->appendChild($possibleNode);
         my $realSizeNode = $document->createElement($REAL_SIZE);
-        my $vectorCenterGenerator = 'org::allbinary::animation::vector::VectorCenterGenerator'->new();
+        my $vectorCenterGenerator = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::VectorCenterGenerator'} // java::lang::Object::jload('org::allbinary::animation::vector::VectorCenterGenerator'))->new();
         $vectorCenterGenerator->calculate($self->getGraphicItemHashMap());
         my $widthNode = $document->createElement($self->{graphicsStrings}->{WIDTH});
         my $widthTextNode = $document->createTextNode(("" . ($vectorCenterGenerator->getWidth())));
@@ -210,7 +210,7 @@ sub toDom {
         my $size = scalar(@{$graphicItemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $self->{graphicItemHashMap}->get($graphicItemArray->[$index]);
-            if ($item->getName() eq 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName()) {
+            if ($item->getName() eq ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName()) {
                 if ($item->isValid()) {
                     $graphicItemNode->appendChild($item->toDom($self));
                 }
@@ -240,21 +240,21 @@ sub getGrid {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::animation::vector::VectorCenterGenerator ();
-use org::allbinary::dom::DomHelper ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::GraphicsStrings ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::Document ();
-use org::allbinary::graphics::j2me::workarea::canvas::Grid ();
-use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
+# lazy: use org::allbinary::animation::vector::VectorCenterGenerator ();
+# lazy: use org::allbinary::dom::DomHelper ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::GraphicsStrings ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::Grid ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
 
 1;
 

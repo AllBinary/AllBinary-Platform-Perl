@@ -20,14 +20,14 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventListener';
 
 our $frame = 0;
-tie our $gridColor, 'java::lang::LazyStatic', sub { 'java::awt::Color'->new(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE})) };
-tie our $backgroundColor, 'java::lang::LazyStatic', sub { 'java::awt::Color'->new(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{CLEAR_COLOR})) };
+tie our $gridColor, 'java::lang::LazyStatic', sub { 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE})) };
+tie our $backgroundColor, 'java::lang::LazyStatic', sub { 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{CLEAR_COLOR})) };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{guiLog} = 'org::allbinary::logic::communication::log::GuiLog'->getInstance();
-    $self->{gameInputStrings} = 'org::allbinary::game::input::GameInputStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{guiLog} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::GuiLog'} // java::lang::Object::jload('org::allbinary::logic::communication::log::GuiLog'))->getInstance();
+    $self->{gameInputStrings} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputStrings'} // java::lang::Object::jload('org::allbinary::game::input::GameInputStrings'))->getInstance();
     $self->{selectedTool} = undef;
     $self->{graphicItemHashMap} = undef unless exists $self->{graphicItemHashMap};
     $self->{canvasDimension} = undef unless exists $self->{canvasDimension};
@@ -50,18 +50,20 @@ sub _new4 {
     my ($class, $workAreaJTreeJPanel, $dimension, $x, $y) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{grid} = 'org::allbinary::graphics::j2me::workarea::canvas::Grid'->new();
+        $self->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::Grid'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::Grid'))->new();
         try {
             $self->{workAreaJTreeJPanel} = $workAreaJTreeJPanel;
             $self->initComponents();
             $self->initMyComponents();
             $self->setSize($dimension);
             $self->setCanvasSize($x, $y);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::GRAPHICSCREATION // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'GRAPHICSCREATION')))) {
                 $self->{guiLog}->put("Constructor Error", $self, "contructor", $e);
             }
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -70,7 +72,7 @@ sub _new3 {
     my ($class, $workAreaJTreeJPanel, $dimension, $canvasDom) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{grid} = 'org::allbinary::graphics::j2me::workarea::canvas::Grid'->new($canvasDom->getGrid());
+        $self->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::Grid'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::Grid'))->new($canvasDom->getGrid());
         try {
             $self->{workAreaJTreeJPanel} = $workAreaJTreeJPanel;
             $self->initComponents();
@@ -89,11 +91,13 @@ sub _new3 {
             $self->{workAreaJTreeJPanel}->updateTree();
             $self->{workAreaJTreeJPanel}->expand();
             $self->{workAreaJTreeJPanel}->repaint();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::GRAPHICSCREATION // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'GRAPHICSCREATION')))) {
                 $self->{guiLog}->put("Constructor Error", $self, "contructor", $e);
             }
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -102,18 +106,18 @@ sub _new3 {
 sub initMyComponents {
     my ($self) = @_;
     return $self->SUPER::initMyComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initMyComponents');
-        $self->{frameLabel} = 'org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'->new("FrameLabel" . java::lang::Object::jstring($org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::frame));
+        $self->{frameLabel} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))->new("FrameLabel" . (java::lang::Object::jstring($org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::frame) // 'null'));
         $self->{canvasTreeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new($self->{frameLabel});
         $org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::frame++;
         $self->{workAreaJTreeJPanel}->add($self->getTreeNode());
-        $self->{graphicItemHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{grid}->{grid} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY(0, 0);
-        $self->setCanvasDimension('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'->new(0, 0));
+        $self->{graphicItemHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        do { my $jo = $self->{grid}; $jo->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(0, 0) };
+        $self->setCanvasDimension(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'))->new(0, 0));
         $self->{selectedTool} = undef;
         $self->addKeyListener($self);
         $self->addMouseListener($self);
         $self->addMouseMotionListener($self);
-        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->addListener($self);
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'))->addListener($self);
 }
 
 
@@ -138,11 +142,11 @@ sub setCanvasSize {
         $self->{grid}->{isGridPossible} = 1;
         if ($x <= 0) {
             $self->{grid}->{isGridPossible} = 0;
-            die ("X Size Error: " . $x, $self, "setWorkAreaSize");
+            die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->new("X Size Error: " . $x, $self, "setWorkAreaSize");
         }
         if ($y <= 0) {
             $self->{grid}->{isGridPossible} = 0;
-            die ("Y Size Error: " . $y, $self, "setWorkAreaSize");
+            die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->new("Y Size Error: " . $y, $self, "setWorkAreaSize");
         }
         if ($x > $self->getWidth()) {
             $self->{grid}->{isGridPossible} = 0;
@@ -150,7 +154,7 @@ sub setCanvasSize {
         if ($y > $self->getHeight()) {
             $self->{grid}->{isGridPossible} = 0;
         }
-        $self->setCanvasDimension('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'->new($x, $y));
+        $self->setCanvasDimension(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension'))->new($x, $y));
         $self->{grid}->{isChanged} = 1;
 }
 
@@ -164,16 +168,18 @@ sub setGrid_j1 {
 sub setGrid_j2 {
     my ($self, $xSize, $ySize) = @_;
         try {
-            if ($xSize >= $self->getCanvasDimension()->getWidth() / 2 || $xSize < 1) {
-                die ("X Size Error: " . $xSize . " WorkArea X: " . $self->getCanvasDimension()->getWidth(), $self, "setGrid");
+            if ($xSize >= int($self->getCanvasDimension()->getWidth() / 2) || $xSize < 1) {
+                die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->new("X Size Error: " . $xSize . " WorkArea X: " . $self->getCanvasDimension()->getWidth(), $self, "setGrid");
             }
-            if ($ySize >= $self->getCanvasDimension()->getHeight() / 2 || $ySize < 1) {
-                die ("Y Size Error" . $ySize . " WorkArea Y: " . $self->getCanvasDimension()->getHeight(), $self, "setGrid");
+            if ($ySize >= int($self->getCanvasDimension()->getHeight() / 2) || $ySize < 1) {
+                die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->new("Y Size Error" . $ySize . " WorkArea Y: " . $self->getCanvasDimension()->getHeight(), $self, "setGrid");
             }
-            $self->{grid}->{grid} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($xSize, $ySize);
+            do { my $jo = $self->{grid}; $jo->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($xSize, $ySize) };
             $self->{grid}->{isChanged} = 1;
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 sub setGrid {
@@ -220,17 +226,17 @@ sub addAngle {
 sub explodeAll {
     my ($self) = @_;
     return $self->SUPER::explodeAll(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::explodeAll');
-        my $newPoints = 'org::allbinary::util::BasicArrayListD'->new();
+        my $newPoints = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $graphicItemArray = $self->getGraphicItemHashMap()->keySet()->toArray();
         my $size = scalar(@{$graphicItemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $graphicItemNode = $graphicItemArray->[$index];
             my $graphicItem = $self->getGraphicItemHashMap()->get($graphicItemNode);
-            if ($graphicItem->getName() eq 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName()) {
+            if ($graphicItem->getName() eq ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName()) {
                 while ($graphicItem->getPointsInterface()->getSize() > 2) {
-                    my $newGraphicItem = 'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'->getInstance()->getInstance($graphicItem->getName())->getInstance($self);
-                    my $pointOne = 'org::allbinary::graphics::GPoint'->getInstance($graphicItem->removePoint());
-                    my $pointTwo = 'org::allbinary::graphics::GPoint'->getInstance($graphicItem->removePoint());
+                    my $newGraphicItem = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'))->getInstance()->getInstance($graphicItem->getName())->getInstance($self);
+                    my $pointOne = ($java::lang::Object::jloaded{'org::allbinary::graphics::GPoint'} // java::lang::Object::jload('org::allbinary::graphics::GPoint'))->getInstance($graphicItem->removePoint());
+                    my $pointTwo = ($java::lang::Object::jloaded{'org::allbinary::graphics::GPoint'} // java::lang::Object::jload('org::allbinary::graphics::GPoint'))->getInstance($graphicItem->removePoint());
                     if (defined($pointOne) && defined($pointTwo)) {
                         $newGraphicItem->addPoint($pointOne);
                         $newGraphicItem->addPoint($pointTwo);
@@ -259,11 +265,11 @@ sub explode {
         my $size = scalar(@{$graphicItemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $self->getGraphicItemHashMap()->get($graphicItemArray->[$index]);
-            my $basicArrayList = 'org::allbinary::animation::VectorExplosionGenerator'->getInstance()->createList($item->getPointsInterface()->getPoints(), $howMuch, 'org::allbinary::animation::VectorExplosionGenerator'->getInstance()->{RANDOM});
-            my $newPoints = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
+            my $basicArrayList = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorExplosionGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorExplosionGenerator'))->getInstance()->createList($item->getPointsInterface()->getPoints(), $howMuch, ($java::lang::Object::jloaded{'org::allbinary::animation::VectorExplosionGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorExplosionGenerator'))->getInstance()->{RANDOM});
+            my $newPoints = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::Points'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::Points'))->new();
             $newPoints->addPoints($basicArrayList);
             $item->setPointsInterface($newPoints);
-            my $angleDelta = 'org::allbinary::graphics::pipeline::RandomRotationFactory'->getInstance()->getNextRandomAngle($howMuch);
+            my $angleDelta = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::RandomRotationFactory'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::RandomRotationFactory'))->getInstance()->getNextRandomAngle($howMuch);
             $item->setAngle($angleDelta);
         }
         $self->repaint();
@@ -279,8 +285,8 @@ sub mirror {
         my $size = scalar(@{$graphicItemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $self->getGraphicItemHashMap()->get($graphicItemArray->[$index]);
-            my $basicArrayList = 'org::allbinary::animation::VectorMirrorGenerator'->getInstance()->getInstance($item->getPointsInterface()->getPoints(), $width);
-            my $newPoints = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
+            my $basicArrayList = ($java::lang::Object::jloaded{'org::allbinary::animation::VectorMirrorGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorMirrorGenerator'))->getInstance()->getInstance($item->getPointsInterface()->getPoints(), $width);
+            my $newPoints = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::Points'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::Points'))->new();
             $newPoints->addPoints($basicArrayList);
             $item->setPointsInterface($newPoints);
         }
@@ -292,7 +298,7 @@ sub mirror {
 sub center {
     my ($self) = @_;
     return $self->SUPER::center(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::center');
-        'org::allbinary::animation::vector::VectorCenterGenerator'->new()->transform($self->getGraphicItemHashMap());
+        ($java::lang::Object::jloaded{'org::allbinary::animation::vector::VectorCenterGenerator'} // java::lang::Object::jload('org::allbinary::animation::vector::VectorCenterGenerator'))->new()->transform($self->getGraphicItemHashMap());
         $self->repaint();
 }
 
@@ -301,16 +307,18 @@ sub setNewTool {
     my ($self) = @_;
     return $self->SUPER::setNewTool(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setNewTool');
         try {
-            'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Tool Selected");
-            $self->{selectedTool} = 'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->getSelectedToolFactory()->getInstance($self);
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Tool Selected");
+            $self->{selectedTool} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->getSelectedToolFactory()->getInstance($self);
             my $newNode = $self->{selectedTool}->getTreeNode();
             $self->getGraphicItemHashMap()->put($newNode, $self->{selectedTool});
             $self->{canvasTreeNode}->add($newNode);
             if (!defined($self->getSelectedTool())) {
-                die ("No Tool Selected", $self, "setSelectedTool");
+                die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->new("No Tool Selected", $self, "setSelectedTool");
             }
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 
@@ -352,7 +360,7 @@ sub getXPixelsPerWorkAreaPixel {
         if ($self->getGrid()->getZoom() == 1) {
             return 1;
         } else {
-            return unpack('l', pack('L', ($x) & 0xffffffff));
+            return $x;
         }
 }
 
@@ -364,7 +372,7 @@ sub getYPixelsPerWorkAreaPixel {
         if ($self->getGrid()->getZoom() == 1) {
             return 1;
         } else {
-            return unpack('l', pack('L', ($y) & 0xffffffff));
+            return $y;
         }
 }
 
@@ -399,10 +407,10 @@ sub drawGrid {
         my $xRight = $self->getWidth() - $xAdjust;
         my $yLower = $self->getHeight() - $yAdjust;
         $graphics->setColor($org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::gridColor);
-        for (my $value = $yAdjust; $value <= $self->getHeight() - $yAdjust; $value += $self->getYPixelsPerWorkAreaPixel()) {
+        for (my $value = $yAdjust; $value <= $self->getHeight() - $yAdjust; $value = (((($value + ($self->getYPixelsPerWorkAreaPixel())) & 4294967295) ^ 2147483648) - 2147483648)) {
             $graphics->drawLine($xLeft, $value, $xRight, $value);
         }
-        for (my $value = $xAdjust; $value <= $self->getWidth() - $xAdjust; $value += $self->getYPixelsPerWorkAreaPixel()) {
+        for (my $value = $xAdjust; $value <= $self->getWidth() - $xAdjust; $value = (((($value + ($self->getYPixelsPerWorkAreaPixel())) & 4294967295) ^ 2147483648) - 2147483648)) {
             $graphics->drawLine($value, $yUpper, $value, $yLower);
         }
 }
@@ -423,8 +431,10 @@ sub paint {
                 $graphics->drawString(java::lang::Object::jstring($self->getAngle()), $self->getWidth() - 75, $self->getHeight() - 15);
                 $self->{grid}->{isChanged} = 0;
             }
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 
@@ -442,7 +452,7 @@ sub repaint {
 sub toDom {
     my ($self) = @_;
     return $self->SUPER::toDom(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toDom');
-        return 'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'->new($self)->toDom();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'))->new($self)->toDom();
 }
 
 
@@ -456,7 +466,7 @@ sub changed {
 sub mouseClicked {
     my ($self, $mouseEvent) = @_;
     return $self->SUPER::mouseClicked(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseClicked');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_CLICKED_LABEL} + $self->logMouseEvent($mouseEvent));
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatusNoLog((($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'))->getInstance()->{MOUSE_CLICKED_LABEL} // 'null') . ($self->logMouseEvent($mouseEvent) // 'null'));
         if (defined($self->getSelectedTool()) && $self->getSelectedTool()->isActive()) {
             my $graphicItem = $self->getSelectedTool();
             $graphicItem->mouseClicked($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
@@ -478,21 +488,21 @@ sub mouseClicked {
 sub mouseEntered {
     my ($self, $mouseEvent) = @_;
     return $self->SUPER::mouseEntered(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseEntered');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog($self->logMouseEvent($mouseEvent));
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatusNoLog($self->logMouseEvent($mouseEvent));
 }
 
 
 sub mouseExited {
     my ($self, $mouseEvent) = @_;
     return $self->SUPER::mouseExited(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseExited');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog($self->logMouseEvent($mouseEvent));
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatusNoLog($self->logMouseEvent($mouseEvent));
 }
 
 
 sub mousePressed {
     my ($self, $mouseEvent) = @_;
     return $self->SUPER::mousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mousePressed');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_PRESSED_LABEL} + $self->logMouseEvent($mouseEvent));
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatusNoLog((($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'))->getInstance()->{MOUSE_PRESSED_LABEL} // 'null') . ($self->logMouseEvent($mouseEvent) // 'null'));
         if (defined($self->getSelectedTool())) {
             my $graphicItem = $self->getSelectedTool();
             $graphicItem->mousePressed($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
@@ -506,7 +516,7 @@ sub mousePressed {
 sub mouseReleased {
     my ($self, $mouseEvent) = @_;
     return $self->SUPER::mouseReleased(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseReleased');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_RELEASED_LABEL} + $self->logMouseEvent($mouseEvent));
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatusNoLog((($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'))->getInstance()->{MOUSE_RELEASED_LABEL} // 'null') . ($self->logMouseEvent($mouseEvent) // 'null'));
         my $graphicItem = $self->getSelectedTool();
         if (defined($graphicItem)) {
             $graphicItem->mouseReleased($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
@@ -520,7 +530,7 @@ sub mouseReleased {
 sub mouseDragged {
     my ($self, $mouseEvent) = @_;
     return $self->SUPER::mouseDragged(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseDragged');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_DRAGGED_LABEL} + $self->logMouseEvent($mouseEvent));
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatusNoLog((($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'))->getInstance()->{MOUSE_DRAGGED_LABEL} // 'null') . ($self->logMouseEvent($mouseEvent) // 'null'));
         my $graphicItem = $self->getSelectedTool();
         if (defined($graphicItem)) {
             $graphicItem->mouseDragged($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
@@ -534,7 +544,7 @@ sub mouseDragged {
 sub mouseMoved {
     my ($self, $mouseEvent) = @_;
     return $self->SUPER::mouseMoved(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseMoved');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatusNoLog('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_MOVED_LABEL} + $self->logMouseEvent($mouseEvent));
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatusNoLog((($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'))->getInstance()->{MOUSE_MOVED_LABEL} // 'null') . ($self->logMouseEvent($mouseEvent) // 'null'));
         if (defined($self->getSelectedTool()) && $self->getSelectedTool()->isActive()) {
             my $graphicItem = $self->getSelectedTool();
             $graphicItem->mouseMoved($mouseEvent, $self->getXPixelsPerWorkAreaPixel(), $self->getYPixelsPerWorkAreaPixel());
@@ -548,11 +558,11 @@ sub mouseMoved {
 sub logMouseEvent {
     my ($self, $mouseEvent) = @_;
     return $self->SUPER::logMouseEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::logMouseEvent');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::math::PositionStrings'->getInstance()->{X_LABEL});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{X_LABEL});
         $stringBuffer->appendint(int($mouseEvent->getX() / $self->getXPixelsPerWorkAreaPixel()));
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $stringBuffer->append('org::allbinary::math::PositionStrings'->getInstance()->{Y_LABEL});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{Y_LABEL});
         $stringBuffer->appendint(int($mouseEvent->getY() / $self->getYPixelsPerWorkAreaPixel()));
         return java::lang::Object::jstring($stringBuffer);
 }
@@ -561,7 +571,7 @@ sub logMouseEvent {
 sub keyPressed {
     my ($self, $keyEvent) = @_;
     return $self->SUPER::keyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPressed');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Key Pressed");
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Key Pressed");
         try {
             my $graphicItemArray = $self->{graphicItemHashMap}->keySet()->toArray();
             my $size = scalar(@{$graphicItemArray});
@@ -580,12 +590,14 @@ sub keyPressed {
                     }
                 }
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $self->{gameInputStrings}->{KEY_PRESSED}, $e);
-        }
+            } else { die $jexception; }}
         if (defined($self->getSelectedTool()) && $self->getSelectedTool()->isActive()) {
-            'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Key Pressed for Tool");
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Key Pressed for Tool");
             my $graphicItem = $self->getSelectedTool();
             $graphicItem->keyPressed($keyEvent);
         } else {
@@ -717,37 +729,37 @@ use java::lang::LazyStatic ();
 use java::util::HashMap ();
 # use javax::swing::tree::DefaultMutableTreeNode ();
 # use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::animation::VectorExplosionGenerator ();
-use org::allbinary::animation::VectorMirrorGenerator ();
-use org::allbinary::animation::vector::VectorCenterGenerator ();
-use org::allbinary::game::input::GameInputStrings ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::j2me::GraphicsException ();
-use org::allbinary::graphics::j2me::StatusFactory ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-use org::allbinary::graphics::j2me::workarea::tools::MouseStrings ();
-use org::allbinary::graphics::j2me::workarea::tools::Points ();
-use org::allbinary::graphics::j2me::workarea::tools::ToolFactory ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent ();
+# lazy: use org::allbinary::animation::VectorExplosionGenerator ();
+# lazy: use org::allbinary::animation::VectorMirrorGenerator ();
+# lazy: use org::allbinary::animation::vector::VectorCenterGenerator ();
+# lazy: use org::allbinary::game::input::GameInputStrings ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::j2me::GraphicsException ();
+# lazy: use org::allbinary::graphics::j2me::StatusFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::MouseStrings ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::Points ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::ToolFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent ();
 use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventListener ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService ();
-use org::allbinary::graphics::pipeline::RandomRotationFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService ();
+# lazy: use org::allbinary::graphics::pipeline::RandomRotationFactory ();
 use org::allbinary::log::LOGGING ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::GuiLog ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::GuiLog ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::w3c::dom::Node ();
 # use java::awt::GridLayout ();
 # use java::awt::event::KeyEvent ();
 # use java::awt::event::KeyListener ();
@@ -755,10 +767,10 @@ use org::w3c::dom::Node ();
 # use java::awt::event::MouseListener ();
 # use java::awt::event::MouseMotionListener ();
 # use javax::swing::JPanel ();
-use org::allbinary::graphics::j2me::workarea::canvas::Grid ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel ();
-use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::Grid ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
 
 1;
 

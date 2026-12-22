@@ -19,11 +19,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'views::admin::inventory::InventoryItemView','org::allbinary::logic::control::validate::ValidationComponentInterface';
 
-tie our $UPDATEPRODUCT, 'java::lang::LazyStatic', sub { 'org::allbinary::string::CommonStrings'->getInstance()->{UPDATE} };
+tie our $UPDATEPRODUCT, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{UPDATE} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -41,53 +41,55 @@ sub isValid_j0 {
         try {
             my $command = $self->getRequestHashMap()->get(($org::allbinary::globals::GLOBALS2::ADMINCOMMAND // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'ADMINCOMMAND')));
             if (!defined($command) || ($command cmp $views::admin::inventory::UpdateFileValidationView::UPDATEPRODUCT) != 0) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Invalid AdminCommand=" . $command, $self, $self->{commonStrings}->{IS_VALID});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                    $self->{logUtil}->putF("Invalid AdminCommand=" . ($command // 'null'), $self, $self->{commonStrings}->{IS_VALID});
                 }
                 return 0;
             }
-            if (java::lang::Object::jsame('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'->new($self->{itemInterface})->isValid(), 0)
+            if (java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'))->new($self->{itemInterface})->isValid(), 0)
             ) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("BasicItem is not valid", $self, $self->{commonStrings}->{IS_VALID});
                 }
                 return 0;
             }
-            my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getWeblisketSession()->getStoreName());
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
+            my $storeFrontInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->getWeblisketSession()->getStoreName());
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath());
             $stringBuffer->append($storeFrontInterface->getCurrentHostNamePath());
             $stringBuffer->append($self->{itemInterface}->getCategory());
             my $fullCategory = java::lang::Object::jstring($stringBuffer);
-            my $categoryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($fullCategory);
+            my $categoryFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($fullCategory);
             if (!($categoryFile->isDirectory())) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("Category Does Not Exist: " . $fullCategory, $self, $self->{commonStrings}->{IS_VALID});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                    $self->{logUtil}->putF("Category Does Not Exist: " . ($fullCategory // 'null'), $self, $self->{commonStrings}->{IS_VALID});
                 }
                 return 0;
             }
-            my $inventoryEntity = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
+            my $inventoryEntity = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance();
             if (!defined($inventoryEntity->getItem($self->{itemInterface}->getId()))) {
                 return 0;
             }
             my $anyType = $self->getRequestHashMap()->get($self->{basicItemData}->{IMAGE});
-            if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($anyType)) {
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->getInstance()->isValid($anyType)) {
                 my $fileItem = $anyType;
                 my $size = $fileItem->getSize();
                 my $fileName = $fileItem->getName();
-                'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->log($fileItem);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->log($fileItem);
                 if (java::lang::Object::jsame($self->isValid($fileName, $size), 0)
             ) {
                     return 0;
                 }
             }
             return 1;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->put("Exception in validation", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -108,28 +110,30 @@ sub toValidationInfoNode {
 # throws Exception
 sub validationInfo_j0 {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $command = $self->getRequestHashMap()->get(($org::allbinary::globals::GLOBALS2::ADMINCOMMAND // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'ADMINCOMMAND')));
         if (!defined($command) || ($command cmp $views::admin::inventory::UpdateFileValidationView::UPDATEPRODUCT) != 0) {
-            return 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE};
+            return ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE};
         }
-        $stringBuffer->append('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'->new($self->{itemInterface})->validationInfo());
-        my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getWeblisketSession()->getStoreName());
-        my $fullCategory = 'org::allbinary::globals::URLGLOBALS'->getWebappPath() + $storeFrontInterface->getCurrentHostNamePath() + $self->{itemInterface}->getCategory();
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("Category: " . $fullCategory, $self, "validationInfo()");
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'))->new($self->{itemInterface})->validationInfo());
+        my $storeFrontInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->getWeblisketSession()->getStoreName());
+        my $fullCategory = ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath() . ($storeFrontInterface->getCurrentHostNamePath() // 'null') . ($self->{itemInterface}->getCategory() // 'null');
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("Category: " . ($fullCategory // 'null'), $self, "validationInfo()");
         }
         try {
-            if (!defined('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{itemInterface}->getId()))) {
+            if (!defined(($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance()->getItem($self->{itemInterface}->getId()))) {
                 $stringBuffer->append("Item does not exist.<br>");
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::business::user::commerce::money::MoneyException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Existing Item With MoneyException", $self, "validationInfo()");
             }
-        }
+            } else { die $jexception; }}
         my $anyType = $self->getRequestHashMap()->get($self->{basicItemData}->{IMAGE});
-        if ('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'->getInstance()->isValid($anyType)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->getInstance()->isValid($anyType)) {
             my $fileItem = $anyType;
             my $size = $fileItem->getSize();
             my $fileName = $fileItem->getName();
@@ -143,19 +147,19 @@ sub validationInfo_j0 {
 # throws Exception
 sub isValid_j2 {
     my ($self, $fileName, $size) = @_;
-        my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
+        my $fileData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileData'))->getInstance();
         if ($size > $fileData->{MINIMAGEFILESIZE}) {
             if ($size < $fileData->{MAXIMAGEFILESIZE}) {
-                if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($fileName, $fileData->{MINLEN}, $fileData->{MAXLEN}))) {
+                if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isValidRequired($fileName, $fileData->{MINLEN}, $fileData->{MAXLEN}))) {
                     return 0;
                 }
             } else {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                    my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                     $stringBuffer->append("File Size To Large: ");
                     $stringBuffer->appendlong($size);
                     $stringBuffer->append(">");
-                    $stringBuffer->appendint(int($fileData->{MAXIMAGEFILESIZE}));
+                    $stringBuffer->appendint($fileData->{MAXIMAGEFILESIZE});
                     $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{IS_VALID});
                 }
                 return 0;
@@ -176,22 +180,22 @@ sub isValid {
 
 sub validationInfo_j4 {
     my ($self, $stringBuffer, $fileName, $fileItemFieldName, $size) = @_;
-        my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
+        my $fileData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileData'))->getInstance();
         if ($size > $fileData->{MINIMAGEFILESIZE}) {
             if (($fileItemFieldName cmp $self->{basicItemData}->{IMAGE}) == 0) {
                 if ($size < $fileData->{MAXIMAGEFILESIZE}) {
-                    if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($fileName, $fileData->{MINLEN}, $fileData->{MAXLEN}))) {
+                    if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isValidRequired($fileName, $fileData->{MINLEN}, $fileData->{MAXLEN}))) {
                         $stringBuffer->append("FileName must be >");
-                        $stringBuffer->appendint(int($fileData->{MINLEN}));
+                        $stringBuffer->appendint($fileData->{MINLEN});
                         $stringBuffer->append("and <");
-                        $stringBuffer->appendint(int($fileData->{MAXLEN}));
+                        $stringBuffer->appendint($fileData->{MAXLEN});
                         $stringBuffer->append("<br />");
                     }
                 } else {
                     $stringBuffer->append("Image File Is Not The Right Size. ");
-                    $stringBuffer->appendint(int($fileData->{MINIMAGEFILESIZE}));
+                    $stringBuffer->appendint($fileData->{MINIMAGEFILESIZE});
                     $stringBuffer->append("< > ");
-                    $stringBuffer->appendint(int($fileData->{MAXIMAGEFILESIZE}));
+                    $stringBuffer->appendint($fileData->{MAXIMAGEFILESIZE});
                     $stringBuffer->append("<br />");
                 }
             }
@@ -216,29 +220,29 @@ sub getTransformInfoInterface {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemValidation ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemValidation ();
+# lazy: use org::allbinary::business::user::commerce::money::MoneyException ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
 use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::apache::commons::fileupload::FileItem ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FileData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::apache::commons::fileupload::FileItem ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use views::admin::inventory::InventoryItemView ();
 

@@ -56,7 +56,7 @@ sub setDx {
 sub getDx {
     my ($self) = @_;
     return $self->SUPER::getDx(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDx');
-        return unpack('l', pack('L', ($self->{dx}) & 0xffffffff));
+        return $self->{dx};
 }
 
 
@@ -70,21 +70,21 @@ sub setDy {
 sub getDy {
     my ($self) = @_;
     return $self->SUPER::getDy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDy');
-        return unpack('l', pack('L', ($self->{dy}) & 0xffffffff));
+        return $self->{dy};
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $self->SUPER::paintXY($graphics, $x + $self->{dx}, $y + $self->{dy});
+        $self->SUPER::paintXY($graphics, (((($x + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::math::AngleInfo ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::math::AngleInfo ();
 use org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation ();
 
 1;

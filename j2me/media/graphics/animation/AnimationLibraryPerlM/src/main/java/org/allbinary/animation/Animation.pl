@@ -101,13 +101,13 @@ sub changeBasicColor {
 
 sub getChangeColor {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{changeColorP}) & 0xffffffff));
+        return $self->{changeColorP};
 }
 
 
 sub getColor {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{colorP}) & 0xffffffff));
+        return $self->{colorP};
 }
 
 

@@ -43,7 +43,7 @@ sub onMotionGestureCompleted {
         my $configuration = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::configuration::MotionGestureConfigurationFactory'))->getInstance();
         my $commandActionsList = $configuration->getAssociateCommandActionsList();
         my $size = $commandActionsList->size();
-        for (my $index = $size - 1; $index >= 0; $index--) {
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $association = $commandActionsList->{objectArray}->[$index];
             if ($association->isMotionGestureArrayEquals($list) == 1) {
                 my $completeMotionGestureInputEvent = $association->getCommandAction();

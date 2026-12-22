@@ -51,7 +51,7 @@ sub setDamage {
 
 sub getDamage {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{damage}) & 0xffffffff));
+        return $self->{damage};
 }
 
 
@@ -69,7 +69,7 @@ sub getDissipation {
 
 sub getRange {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{range}) & 0xffffffff));
+        return $self->{range};
 }
 
 

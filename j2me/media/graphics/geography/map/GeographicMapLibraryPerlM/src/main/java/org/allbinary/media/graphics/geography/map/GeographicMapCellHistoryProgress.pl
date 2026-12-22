@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::media::graphics::geography::map::Geograph
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{totalVisitedArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
+    $self->{totalVisitedArray} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY};
     $self->{geographicMapCellHistoryArray} = ($org::allbinary::media::graphics::geography::map::GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::GeographicMapCellHistory', 'NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY'));
 }
 
@@ -63,7 +63,7 @@ sub isAnyProgress {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
 

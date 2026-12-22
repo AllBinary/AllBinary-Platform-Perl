@@ -45,7 +45,7 @@ sub getInstance {
 
 sub makeFloatBuffer3 {
     my ($self, $p_a, $p_b, $p_c) = @_;
-        my $b = 'java::nio::ByteBuffer'->allocateDirect(3 * $self->{BYTES_PER_FLOAT});
+        my $b = 'java::nio::ByteBuffer'->allocateDirect(((((3 * $self->{BYTES_PER_FLOAT}) & 4294967295) ^ 2147483648) - 2147483648));
         $b->order('java::nio::ByteOrder'->nativeOrder());
         my $buffer = $b->asFloatBuffer();
         $buffer->put($p_a);
@@ -58,7 +58,7 @@ sub makeFloatBuffer3 {
 
 sub makeFloatBuffer4 {
     my ($self, $p_a, $p_b, $p_c, $p_d) = @_;
-        my $b = 'java::nio::ByteBuffer'->allocateDirect(4 * $self->{BYTES_PER_FLOAT});
+        my $b = 'java::nio::ByteBuffer'->allocateDirect(((((4 * $self->{BYTES_PER_FLOAT}) & 4294967295) ^ 2147483648) - 2147483648));
         $b->order('java::nio::ByteOrder'->nativeOrder());
         my $buffer = $b->asFloatBuffer();
         $buffer->put($p_a);
@@ -78,8 +78,8 @@ sub makeFloatBuffer {
         my $unsigned = 0;
         my $v = 0.0;
         while ($byteBuffer->hasRemaining()) {
-            $unsigned = (int($byteBuffer->get())) & 0xFF;
-            $v = ($unsigned) / 255;
+            $unsigned = (((((int($byteBuffer->get())) & 0xFF) & 4294967295) ^ 2147483648) - 2147483648);
+            $v = do { my $jl = ($unsigned); my $jr = 255; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
             $buffer->put($v);
         }
         $self->position($buffer, 0);
@@ -98,7 +98,7 @@ sub rotateUVs {
         my $angleRad = (($angleDegrees) * 3.14159265358979 / 180);
         my $cosA = cos($angleRad);
         my $sinA = sin($angleRad);
-        for (my $i = 0; $i < scalar(@{$uvs}); $i += 2) {
+        for (my $i = 0; $i < scalar(@{$uvs}); $i = (((($i + (2)) & 4294967295) ^ 2147483648) - 2147483648)) {
             my $u = $uvs->[$i];
             my $v = $uvs->[$i + 1];
             my $du = $u - $pivotU;

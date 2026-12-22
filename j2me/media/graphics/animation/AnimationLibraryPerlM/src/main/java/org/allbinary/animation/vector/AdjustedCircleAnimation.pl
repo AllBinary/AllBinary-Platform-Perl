@@ -65,11 +65,11 @@ sub init {
     my ($self, $innerWidth) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
-            my $widthPortion = (int(((int($innerWidth / 3)) * 10) / 7));
-            $self->{xAdjustment} = -((POSIX::floor(($self->{width}) / (2 ** (1)))) - $widthPortion);
+            my $widthPortion = (int(((((((int($innerWidth / 3)) * 10) & 4294967295) ^ 2147483648) - 2147483648)) / 7));
+            $self->{xAdjustment} = ((((-(((((((do { use integer; $self->{width} >> 1 }) - $widthPortion) & 4294967295) ^ 2147483648) - 2147483648)))) & 4294967295) ^ 2147483648) - 2147483648);
             $self->{yAdjustment} = $self->{xAdjustment};
         } else {
-            $self->{xAdjustment} = -((POSIX::floor(($self->{width}) / (2 ** (1)))) - $innerWidth);
+            $self->{xAdjustment} = ((((-(((((((do { use integer; $self->{width} >> 1 }) - $innerWidth) & 4294967295) ^ 2147483648) - 2147483648)))) & 4294967295) ^ 2147483648) - 2147483648);
             $self->{yAdjustment} = $self->{xAdjustment};
         }
 }
@@ -79,7 +79,7 @@ sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
-        $graphics->drawArc($x + $self->{xAdjustment}, $y + $self->{yAdjustment}, $self->{width}, $self->{height}, 0, $self->{TOTAL_ANGLE});
+        $graphics->drawArc((((($x + $self->{xAdjustment}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{yAdjustment}) & 4294967295) ^ 2147483648) - 2147483648), $self->{width}, $self->{height}, 0, $self->{TOTAL_ANGLE});
 }
 
 use java::lang::Object ();

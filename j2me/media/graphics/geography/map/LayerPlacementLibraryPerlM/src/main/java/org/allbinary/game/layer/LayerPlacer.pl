@@ -66,9 +66,9 @@ sub process {
         while ($self->{enumerationUtil}->hasMoreElements($enumeration)) {
             $point = $self->{enumerationUtil}->nextElement($enumeration);
             $layerHashtable = $hashtable->get($point);
-            $x = $point->getX() + $relativePoint->getX();
-            $y = $point->getY() + $relativePoint->getY();
-            $z = $point->getZ() + $relativePoint->getZ();
+            $x = (((($point->getX() + $relativePoint->getX()) & 4294967295) ^ 2147483648) - 2147483648);
+            $y = (((($point->getY() + $relativePoint->getY()) & 4294967295) ^ 2147483648) - 2147483648);
+            $z = (((($point->getZ() + $relativePoint->getZ()) & 4294967295) ^ 2147483648) - 2147483648);
             $layerInterface = $layerInterfaceFactory->getNexInstance($layerHashtable, $x, $y, $z);
             $self->{layerInterfaceVisitor}->visit($layerInterface);
         }
@@ -84,18 +84,18 @@ sub getPoint {
             ) {
             my $width = $layerPlacementInterface->getWidth();
             my $height = $layerPlacementInterface->getHeight();
-            my $x = (($self->{dimension}->getX() - $width) / 2);
-            my $y = (($self->{dimension}->getY() - $height) / 2);
+            my $x = (int(((((($self->{dimension}->getX() - $width) & 4294967295) ^ 2147483648) - 2147483648)) / 2));
+            my $y = (int(((((($self->{dimension}->getY() - $height) & 4294967295) ^ 2147483648) - 2147483648)) / 2));
             return $pointFactory->createXY($x, $y);
         } elsif (java::lang::Object::jsame($layerPlacementType, ($java::lang::Object::jloaded{'org::allbinary::game::layer::LayerPlacementTypeFactory'} // java::lang::Object::jload('org::allbinary::game::layer::LayerPlacementTypeFactory'))->getInstance()->{UP})
             ) {
             my $width = $layerPlacementInterface->getWidth();
             my $height = $layerPlacementInterface->getHeight();
-            my $x = (($self->{dimension}->getX() - $width) / 2);
-            my $y = -$height;
+            my $x = (int(((((($self->{dimension}->getX() - $width) & 4294967295) ^ 2147483648) - 2147483648)) / 2));
+            my $y = ((((-($height)) & 4294967295) ^ 2147483648) - 2147483648);
             return $pointFactory->createXY($x, $y);
         } else {
-            die ("PlacementType Not Recognized");
+            die java::lang::Throwable::jnew('java::lang::Exception', "PlacementType Not Recognized");
         }
 }
 

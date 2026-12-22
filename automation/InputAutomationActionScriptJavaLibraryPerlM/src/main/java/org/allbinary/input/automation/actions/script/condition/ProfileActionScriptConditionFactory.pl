@@ -32,25 +32,25 @@ sub new {
 sub getInstance {
     my ($class, $node) = @_;
         my $profileActionScriptConditionInterface = undef;
-        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
-            $profileActionScriptConditionInterface = 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'->new($node);
-        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
-            $profileActionScriptConditionInterface = 'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'->new($node);
-        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
-            $profileActionScriptConditionInterface = 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'->new($node);
+        if (defined(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
+            $profileActionScriptConditionInterface = ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'))->new($node);
+        } elsif (defined(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
+            $profileActionScriptConditionInterface = ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'))->new($node);
+        } elsif (defined(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'NAME')), $node->getChildNodes()))) {
+            $profileActionScriptConditionInterface = ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'))->new($node);
         }
         return $profileActionScriptConditionInterface;
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData ();
 use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData ();
 use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition ();
 
 1;
 

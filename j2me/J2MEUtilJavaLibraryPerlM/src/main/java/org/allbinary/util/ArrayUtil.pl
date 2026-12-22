@@ -108,7 +108,7 @@ sub copyOfboolean {
 
 sub reverse {
     my ($self, $intArray) = @_;
-        my $length = scalar(@{$intArray}) - 1;
+        my $length = ((((scalar(@{$intArray}) - 1) & 4294967295) ^ 2147483648) - 2147483648);
         my $temp = 0;
         my $size = int($length / 2);
         for (my $index = 0; $index <= $size; $index++) {
@@ -121,14 +121,14 @@ sub reverse {
 
 sub flip {
     my ($self, $intArray, $width, $height) = @_;
-        my $length = $height - 1;
+        my $length = (((($height - 1) & 4294967295) ^ 2147483648) - 2147483648);
         my $temp = 0;
         my $index = 0;
         my $rowIndex = 0;
         for (my $y = 0; $y <= int($length / 2); $y++) {
             for (my $x = 0; $x < $width; $x++) {
-                $rowIndex = (($length - $y) * $width);
-                $index = $x + ($y * $width);
+                $rowIndex = (((((((((($length - $y) & 4294967295) ^ 2147483648) - 2147483648)) * $width) & 4294967295) ^ 2147483648) - 2147483648));
+                $index = (((($x + ((((($y * $width) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
                 $temp = $intArray->[$index];
                 $intArray->[$index] = $intArray->[$rowIndex + $x];
                 $intArray->[$rowIndex + $x] = $temp;

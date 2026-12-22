@@ -36,21 +36,21 @@ sub getInstance {
 
 sub addCommands {
     my ($self, $canvas) = @_;
-        my $operatingSystemInterface = 'org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
-        my $gameCommandsFactory = 'org::allbinary::game::commands::GameCommandsFactory'->getInstance();
+        my $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
+        my $gameCommandsFactory = ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance();
         if (!($operatingSystemInterface->isOverScan())) {
             $canvas->addCommand($gameCommandsFactory->{TOGGLE_KEYBOARD});
         }
-        'org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory'->getInstance()->addCommands($canvas);
+        ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory'))->getInstance()->addCommands($canvas);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::commands::GameCommandsFactory ();
-use org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory ();
-use org::allbinary::graphics::displayable::MyCanvas ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystemFactory ();
+# lazy: use org::allbinary::game::commands::GameCommandsFactory ();
+# lazy: use org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemFactory ();
 
 1;
 

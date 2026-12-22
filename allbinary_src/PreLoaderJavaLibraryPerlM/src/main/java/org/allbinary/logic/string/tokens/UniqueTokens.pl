@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{specialCharacters} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{specialCharacters} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -32,12 +32,12 @@ sub new {
     _init_fields($self);
         $self->{specialCharacters}->add("!");
         $self->{specialCharacters}->add("\@");
-        $self->{specialCharacters}->add('org::allbinary::string::CommonPhoneStrings'->getInstance()->{POUND});
+        $self->{specialCharacters}->add(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{POUND});
         $self->{specialCharacters}->add("\$");
         $self->{specialCharacters}->add("%");
         $self->{specialCharacters}->add("^");
-        $self->{specialCharacters}->add('org::allbinary::string::CommonSeps'->getInstance()->{AMPERSAND});
-        $self->{specialCharacters}->add('org::allbinary::string::CommonPhoneStrings'->getInstance()->{STAR});
+        $self->{specialCharacters}->add(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{AMPERSAND});
+        $self->{specialCharacters}->add(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{STAR});
         $self->{specialCharacters}->add("(");
         $self->{specialCharacters}->add(")");
         $self->{specialCharacters}->add("-");
@@ -46,7 +46,7 @@ sub new {
         $self->{specialCharacters}->add("=");
         $self->{specialCharacters}->add("\\");
         $self->{specialCharacters}->add("|");
-        $self->{specialCharacters}->add('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
+        $self->{specialCharacters}->add(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP});
         $self->{specialCharacters}->add(",");
         $self->{specialCharacters}->add("<");
         $self->{specialCharacters}->add(">");
@@ -64,21 +64,21 @@ sub getWhithoutDashesAndSkipNumberOnlyTokens {
         try {
             my $hashSet = 'java::util::HashSet'->new();
             my $index = 0;
-            my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+            my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
             while ($index < $stringVector->size()) {
                 my $keywords = $stringVector->get($index);
-                my $tokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new($commonSeps->{COMMA});
-                my $keywordVector = $tokenizer->getTokensFromString($keywords, 'org::allbinary::util::BasicArrayListD'->new());
+                my $tokenizer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::tokens::Tokenizer'} // java::lang::Object::jload('org::allbinary::logic::string::tokens::Tokenizer'))->new($commonSeps->{COMMA});
+                my $keywordVector = $tokenizer->getTokensFromString($keywords, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
                 for (my $forIndex = 0; $forIndex < $keywordVector->size(); $forIndex++) {
                     my $cleanString = $keywordVector->get($forIndex);
                     $cleanString = ($cleanString =~ s/^\s+|\s+$//gr);
                     if (index($cleanString, "-") != -1) {
-                        $cleanString = 'org::allbinary::logic::string::regex::replace::Replace'->new("-", $commonSeps->{SPACE})->all($cleanString);
+                        $cleanString = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new("-", $commonSeps->{SPACE})->all($cleanString);
                     }
                     $hashSet->add($cleanString);
                     if (index($cleanString, " ") != -1) {
-                        my $spaceTokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new($commonSeps->{SPACE});
-                        my $subKeywordVector = $spaceTokenizer->getTokensFromString($cleanString, 'org::allbinary::util::BasicArrayListD'->new());
+                        my $spaceTokenizer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::tokens::Tokenizer'} // java::lang::Object::jload('org::allbinary::logic::string::tokens::Tokenizer'))->new($commonSeps->{SPACE});
+                        my $subKeywordVector = $spaceTokenizer->getTokensFromString($cleanString, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
                         for (my $spaceIndex = 0; $spaceIndex < $subKeywordVector->size(); $spaceIndex++) {
                             my $subCleanString = $subKeywordVector->get($spaceIndex);
                             if (!($self->isSpecialCharacter($subCleanString)) && !($self->numberOnly($subCleanString))) {
@@ -87,12 +87,14 @@ sub getWhithoutDashesAndSkipNumberOnlyTokens {
                         }
                     }
                 }
-                $index++;
+                (++$index > 2147483647 && ($index = -2147483648));
             }
             return $hashSet;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -101,9 +103,11 @@ sub numberOnly {
         try {
             java::lang::Object::jparse_int($subCleaningString);
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::NumberFormatException')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -119,13 +123,13 @@ sub isSpecialCharacter {
 
 use java::lang::Object ();
 use java::util::HashSet ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::string::tokens::Tokenizer ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::regex::replace::Replace ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::string::tokens::Tokenizer ();
 
 1;
 

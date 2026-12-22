@@ -20,7 +20,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::configuration::ApplicationConfiguration::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::configuration::ApplicationConfiguration::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::configuration::ApplicationConfiguration::instance = 'org::allbinary::configuration::ApplicationConfiguration'->new();
         }
@@ -34,10 +34,12 @@ sub new {
     _init_fields($self);
         try {
             $self->read();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -48,7 +50,7 @@ sub read {
         $self->setFullscreen(1);
         $self->setProgressBarView(0);
         $self->setShowTitleBar(0);
-        $self->{logUtil}->putF("Read Configuration: " . java::lang::Object::jstring($self), $self, "read");
+        $self->{logUtil}->putF("Read Configuration: " . (java::lang::Object::jstring($self) // 'null'), $self, "read");
 }
 
 

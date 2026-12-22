@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageCreationUtil} = 'org::allbinary::media::image::ImageCreationUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{imageCreationUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCreationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCreationUtil'))->getInstance();
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
@@ -58,7 +58,7 @@ sub createImage {
             $image->getGraphics()->drawImage($originalImage, 0, 0, $self->{anchor});
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
@@ -66,8 +66,8 @@ sub createImage {
 # throws Exception
 sub createImageScale {
     my ($self, $originalImage, $canvasScale, $resize) = @_;
-        my $newWidth = int(($originalImage->getWidth() * $canvasScale));
-        my $newHeight = int(($originalImage->getHeight() * $canvasScale));
+        my $newWidth = java::lang::Object::jd2i(($originalImage->getWidth() * $canvasScale));
+        my $newHeight = java::lang::Object::jd2i(($originalImage->getHeight() * $canvasScale));
         if ($resize) {
             if ($newWidth < $newHeight) {
                 $newWidth = $newHeight;
@@ -78,26 +78,26 @@ sub createImageScale {
         }
         my $image = $self->{imageCreationUtil}->getInstance($newWidth, $newHeight);
         if ($image->isMutable()) {
-            my $halfWidthDelta = ($newWidth - $originalImage->getWidth()) / 2;
-            my $halfHeightDelta = ($newHeight - $originalImage->getHeight()) / 2;
+            my $halfWidthDelta = int(((((($newWidth - $originalImage->getWidth()) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
+            my $halfHeightDelta = int(((((($newHeight - $originalImage->getHeight()) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
             my $graphics = $image->getGraphics();
             $graphics->drawImage($originalImage, $halfWidthDelta, $halfHeightDelta, $self->{anchor});
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::color::BasicColorSetUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::ImageCreationUtil ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorSetUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::image::ImageCreationUtil ();
 
 1;
 

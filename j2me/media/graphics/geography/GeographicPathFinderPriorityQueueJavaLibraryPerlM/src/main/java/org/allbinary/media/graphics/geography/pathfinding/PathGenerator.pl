@@ -52,7 +52,7 @@ sub getInstanceNoCache {
 # throws Exception
 sub createList {
     my ($self, $geographicMapInterface, $geographicMapCellHistory, $pathFindingInfo, $totalPaths) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -81,14 +81,14 @@ sub createN {
 # throws Exception
 sub isValid {
     my ($self, $pathList, $geographicMapCellHistory) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::media::graphics::geography::pathfinding::PathGeneratorInterface ();
 
 1;

@@ -53,11 +53,11 @@ sub getInstance {
         $stringBuffer->append(" + 1");
         my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $commonStrings->{GET_INSTANCE});
-        if (scalar(@{$artificialIntelligenceInterface}) - 1 > $list->size()) {
-            die ("Not enough AI properties.");
+        if (((((scalar(@{$artificialIntelligenceInterface}) - 1) & 4294967295) ^ 2147483648) - 2147483648) > $list->size()) {
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not enough AI properties.");
         }
-        if (scalar(@{$artificialIntelligenceInterface}) - 1 < $list->size()) {
-            die ("Too Many AI properties.");
+        if (((((scalar(@{$artificialIntelligenceInterface}) - 1) & 4294967295) ^ 2147483648) - 2147483648) < $list->size()) {
+            die java::lang::Throwable::jnew('java::lang::Exception', "Too Many AI properties.");
         }
         my $numberOnSameTeam = [(undef) x ($list->size())];
         for (my $index = 0; $index < scalar(@{$numberOnSameTeam}); $index++) {

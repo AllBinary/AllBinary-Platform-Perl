@@ -37,24 +37,24 @@ sub getInstance {
             my $genericProfileDataWorkerType = $vector->get($index);
             if (java::lang::Object::jsame($genericProfileDataWorkerType, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'SCREEN_CAPTURE')))
             ) {
-                return 'org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'->new();
+                return ($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'))->new();
             } elsif (java::lang::Object::jsame($genericProfileDataWorkerType, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SAVED_CAPTURE // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'SAVED_CAPTURE')))
             ) {
-                return 'org::allbinary::input::automation::module::generic::SavedCaptureImagesWorker'->new($genericProfileDataWorkerType);
+                return ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::SavedCaptureImagesWorker'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::SavedCaptureImagesWorker'))->new($genericProfileDataWorkerType);
             }
         }
-        die ("No CaptureWorkerInterface specified in GenericProfile");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No CaptureWorkerInterface specified in GenericProfile");
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
 use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType ();
-use org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType ();
-use org::allbinary::input::media::image::capture::CaptureWorkerInterface ();
-use org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker ();
-use org::allbinary::input::automation::module::generic::SavedCaptureImagesWorker ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType ();
+# lazy: use org::allbinary::input::media::image::capture::CaptureWorkerInterface ();
+# lazy: use org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker ();
+# lazy: use org::allbinary::input::automation::module::generic::SavedCaptureImagesWorker ();
 
 1;
 

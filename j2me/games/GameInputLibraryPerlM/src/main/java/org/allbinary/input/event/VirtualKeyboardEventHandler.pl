@@ -58,9 +58,11 @@ sub open {
         try {
             'java::lang::Thread'->sleep(120);
             $self->fireEvent($self->{SHOW_EVENT});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "open", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -71,9 +73,11 @@ sub close {
         try {
             'java::lang::Thread'->sleep(120);
             $self->fireEvent($self->{HIDE_EVENT});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CLOSE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

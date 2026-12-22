@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::form::RTSFormInput'->new('org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY}) };
+tie our $SINGLETON, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::game::input::form::RTSFormInput'} // java::lang::Object::jload('org::allbinary::game::input::form::RTSFormInput'))->new(($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance()->{NONE_ARRAY}) };
 
 sub new {
     my ($class) = @_;
@@ -35,8 +35,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::input::form::RTSFormInput ();
+# lazy: use org::allbinary::game::identification::BasicGroupFactory ();
+# lazy: use org::allbinary::game::input::form::RTSFormInput ();
 
 1;
 

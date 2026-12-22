@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{className} = undef unless exists $self->{className};
     $self->{name} = undef unless exists $self->{name};
     $self->{inputAutomationModuleInterface} = undef unless exists $self->{inputAutomationModuleInterface};
@@ -82,15 +82,15 @@ sub init_j2 {
     my ($self, $abeClientInformation, $node) = @_;
         my $nodeList = $node->getChildNodes();
         if (defined($nodeList)) {
-            my $classNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $nodeList);
+            my $classNameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $nodeList);
             if (defined($classNameNode)) {
-                $self->setClassName('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($classNameNode));
+                $self->setClassName(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($classNameNode));
                 $self->init($abeClientInformation);
             } else {
                 $self->{logUtil}->putF("Class Node Null", $self, $self->{commonStrings}->{INIT});
             }
         } else {
-            $self->{logUtil}->putF(($org::allbinary::input::automation::InputAutomationData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::InputAutomationData', 'NAME')) . " Node Has No Children", $self, "Contructor");
+            $self->{logUtil}->putF((($org::allbinary::input::automation::InputAutomationData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::InputAutomationData', 'NAME')) // 'null') . " Node Has No Children", $self, "Contructor");
         }
 }
 
@@ -98,13 +98,15 @@ sub init_j2 {
 sub init_j1 {
     my ($self, $abeClientInformation) = @_;
         try {
-            $self->{logUtil}->putF("Name: " . $self->getName(), $self, $self->{commonStrings}->{INIT});
-            $self->{logUtil}->putF("ClassName: " . $self->{className}, $self, $self->{commonStrings}->{INIT});
-            $self->setInputAutomationModuleInterface('org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance()->getInstance($abeClientInformation, $self->getClassName()));
-        } catch ($e) {
+            $self->{logUtil}->putF("Name: " . ($self->getName() // 'null'), $self, $self->{commonStrings}->{INIT});
+            $self->{logUtil}->putF("ClassName: " . ($self->{className} // 'null'), $self, $self->{commonStrings}->{INIT});
+            $self->setInputAutomationModuleInterface(($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance()->getInstance()->getInstance($abeClientInformation, $self->getClassName()));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
-            die ("RuntimeException");
-        }
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
+            } else { die $jexception; }}
 }
 
 sub init {
@@ -119,7 +121,7 @@ sub init {
 sub toDomNode {
     my ($self, $document) = @_;
         my $node = $document->createElement(($org::allbinary::input::automation::module::InputAutomationModuleData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'NAME')));
-        my $classNameNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $self->getClassName());
+        my $classNameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createTextNode($document, ($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $self->getClassName());
         $node->appendChild($classNameNode);
         return $node;
 }
@@ -133,7 +135,7 @@ sub getName {
 
 sub setName {
     my ($self, $name) = @_;
-        $self->{logUtil}->putF("Name: " . $name, $self, "setName");
+        $self->{logUtil}->putF("Name: " . ($name // 'null'), $self, "setName");
         $self->{name} = $name;
 }
 
@@ -146,7 +148,7 @@ sub getClassName {
 
 sub setClassName {
     my ($self, $className) = @_;
-        $self->{logUtil}->putF("ClassName : " . $className, $self, "setClassName");
+        $self->{logUtil}->putF("ClassName : " . ($className // 'null'), $self, "setClassName");
         $self->{className} = $className;
 }
 
@@ -159,7 +161,7 @@ sub getInputAutomationModuleInterface {
 
 sub setInputAutomationModuleInterface {
     my ($self, $inputAutomationModuleInterface) = @_;
-        $self->{logUtil}->putF("InputAutomationModuleFactoryInterface : " . $inputAutomationModuleInterface, $self, "setInputAutomationModuleInterface");
+        $self->{logUtil}->putF("InputAutomationModuleFactoryInterface : " . ($inputAutomationModuleInterface // 'null'), $self, "setInputAutomationModuleInterface");
         $self->{inputAutomationModuleInterface} = $inputAutomationModuleInterface;
         $self->setName($self->{inputAutomationModuleInterface}->getName());
 }
@@ -171,19 +173,19 @@ use java::lang::Object ();
 # use javax::xml::bind::annotation::XmlRootElement ();
 # use javax::xml::bind::annotation::XmlType ();
 use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
 use org::allbinary::input::automation::InputAutomationData ();
 use org::allbinary::input::automation::module::InputAutomationModuleData ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::loader::AbeFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 
 1;
 

@@ -29,7 +29,7 @@ sub new {
 
 sub createBehavior {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

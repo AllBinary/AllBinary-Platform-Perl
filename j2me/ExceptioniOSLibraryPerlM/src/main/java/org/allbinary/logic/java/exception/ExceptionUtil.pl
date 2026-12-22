@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::java:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{PRETEND_EXCEPTION} = ("Not Really An Exception");
+    $self->{PRETEND_EXCEPTION} = java::lang::Throwable::jnew('java::lang::Exception', "Not Really An Exception");
     $self->{NONE} = "No Stack Trace";
 }
 
@@ -45,11 +45,13 @@ sub new {
 
 sub getStackTrace {
     my ($self, $e) = @_;
-        my $bs = 'java::io::ByteArrayOutputStream'->new();
-        print(STDERR $e, "\n");
-        my $output = java::lang::Object::jstring($bs);
-        if (defined($output)) {
-            return ("" . $output);
+        if (defined($e)) {
+            my $bs = 'java::io::ByteArrayOutputStream'->new();
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            my $output = java::lang::Object::jstring($bs);
+            if (defined($output)) {
+                return ("" . $output);
+            }
         }
         return $self->{NONE};
 }

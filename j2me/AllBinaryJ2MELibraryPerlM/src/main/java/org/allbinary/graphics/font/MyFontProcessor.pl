@@ -30,13 +30,13 @@ sub new {
 
 sub defaultCharWidth {
     my ($class, $font) = @_;
-        return unpack('l', pack('L', ($font->charWidth("C")) & 0xffffffff));
+        return $font->charWidth("C");
 }
 
 
 sub defaultStringWidth {
     my ($class, $font, $size) = @_;
-        return unpack('l', pack('L', ('org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font) * $size) & 0xffffffff));
+        return (((('org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font) * $size) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

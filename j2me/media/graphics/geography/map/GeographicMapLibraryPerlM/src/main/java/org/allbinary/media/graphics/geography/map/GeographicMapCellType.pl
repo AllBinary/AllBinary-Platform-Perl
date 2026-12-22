@@ -24,8 +24,8 @@ tie our $NULL_GEOGRAPHIC_MAP_CELL_TYPE, 'java::lang::LazyStatic', sub { 'org::al
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{type} = undef unless exists $self->{type};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{type} = 0 unless exists $self->{type};
 }
 
 
@@ -35,13 +35,13 @@ sub new {
     _init_fields($self);
         $self->{type} = $type;
         if ($type != (-2147483648)) {
-            my $geographicMapCellTypeFactory = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
+            my $geographicMapCellTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'))->getInstance();
             my $geographicMapCellTypeArray = $geographicMapCellTypeFactory->getGeographicMapCellTypeArray();
             if (!defined($geographicMapCellTypeArray->[$type]) || $reset == 1) {
                 $geographicMapCellTypeArray->[$type] = $self;
             } else {
                 if ($reset != -1) {
-                    die ("RuntimeException");
+                    die java::lang::Throwable::jnew('java::lang::RuntimeException');
                 }
             }
         }
@@ -51,20 +51,20 @@ sub new {
 
 sub getType {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{type}) & 0xffffffff));
+        return $self->{type};
 }
 
 
 sub toString {
     my ($self) = @_;
-        return java::lang::Object::jstring('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($self->{type}));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($self->{type}));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
 
 1;
 

@@ -35,10 +35,10 @@ sub getDepth {
     return $self->SUPER::getDepth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDepth');
         if ($self->{image}->isMutable()) {
             my $mutableImage = $self->{image};
-            return unpack('l', pack('L', ($mutableImage->getDepth()) & 0xffffffff));
+            return (((($mutableImage->getDepth()) & 4294967295) ^ 2147483648) - 2147483648);
         } else {
             my $immutableImage = $self->{image};
-            return unpack('l', pack('L', ($immutableImage->getDepth()) & 0xffffffff));
+            return (((($immutableImage->getDepth()) & 4294967295) ^ 2147483648) - 2147483648);
         }
 }
 
@@ -66,29 +66,29 @@ sub setPixels {
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', ($self->{image}->getWidth()) & 0xffffffff));
+        return $self->{image}->getWidth();
 }
 
 
 sub getHeight {
     my ($self) = @_;
     return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
-        return unpack('l', pack('L', ($self->{image}->getHeight()) & 0xffffffff));
+        return $self->{image}->getHeight();
 }
 
 
 sub recycle {
     my ($self) = @_;
     return $self->SUPER::recycle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::recycle');
-        'org::allbinary::DisposalUtil'->getInstance()->disposeImage($self->{image});
+        ($java::lang::Object::jloaded{'org::allbinary::DisposalUtil'} // java::lang::Object::jload('org::allbinary::DisposalUtil'))->getInstance()->disposeImage($self->{image});
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::DisposalUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::DisposalUtil ();
 use org::allbinary::platform::graphics::PlatformBitmapBase ();
-use org::microemu::device::swt::SwtImmutableImage ();
-use org::microemu::device::swt::SwtMutableImage ();
+# lazy: use org::microemu::device::swt::SwtImmutableImage ();
+# lazy: use org::microemu::device::swt::SwtMutableImage ();
 
 1;
 

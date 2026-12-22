@@ -50,7 +50,7 @@ sub _init_fields {
             $self->{pathFindingThreadPool} = ($java::lang::Object::jloaded{'org::allbinary::thread::PathFindingThreadPool'} // java::lang::Object::jload('org::allbinary::thread::PathFindingThreadPool'))->getInstance();
         }
         }
-        my $anonymous = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'->can('new') ? 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'->new() : bless({}, 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'); $anonymous->{jouter} = $self; $anonymous->_init_anonymous_fields(); $anonymous
+        my $anonymous = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'->can('new') ? 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'->new() : bless({}, 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas::AnonymousN66866'); $anonymous->_init_anonymous_fields(); $anonymous
     };
     $self->{inGameProcessor} = 'org::allbinary::canvas::Processor'->getInstance();
     $self->{progressEndListener} = ($org::allbinary::graphics::canvas::transition::progress::ProgressEndListener::instance // java::lang::Object::jstatic('org::allbinary::graphics::canvas::transition::progress::ProgressEndListener', 'instance'));
@@ -67,7 +67,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{backgroundBasicColor} = $backgroundBasicColor;
-        $self->{gauge} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::ABCustomGaugeItem'} // java::lang::Object::jload('org::allbinary::graphics::form::item::ABCustomGaugeItem'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, int($self->{maxValue}), 0, $backgroundBasicColor, $foregroundBasicColor);
+        $self->{gauge} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::ABCustomGaugeItem'} // java::lang::Object::jload('org::allbinary::graphics::form::item::ABCustomGaugeItem'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, java::lang::Object::jd2i($self->{maxValue}), 0, $backgroundBasicColor, $foregroundBasicColor);
     return $self;
 }
 
@@ -76,7 +76,7 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{gauge}->setHeight($font->getHeight() + 2);
+        $self->{gauge}->setHeight((((($font->getHeight() + 2) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
@@ -194,7 +194,7 @@ sub addEarlyPortion {
     my ($self, $value, $text, $index) = @_;
     return $self->SUPER::addEarlyPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addEarlyPortion');
         $self->setText(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($text)->append(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($index)))));
-        $self->{gauge}->setValue($self->{gauge}->getValue() + $self->getMaxValue() / $value);
+        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
 }
 
 
@@ -203,7 +203,7 @@ sub addPortion {
     return $self->SUPER::addPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addPortion');
         $self->setText(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($text)->append(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($index)))));
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{text}, $self, $self->{ADD_PORTION});
-        $self->{gauge}->setValue($self->{gauge}->getValue() + $self->getMaxValue() / $value);
+        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
 }
 
 
@@ -214,7 +214,7 @@ sub addNormalPortion {
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($text, $self, $self->{ADD_PORTION});
         }
         $self->setText($text);
-        $self->{gauge}->setValue($self->{gauge}->getValue() + $self->getMaxValue() / $value);
+        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
 }
 
 

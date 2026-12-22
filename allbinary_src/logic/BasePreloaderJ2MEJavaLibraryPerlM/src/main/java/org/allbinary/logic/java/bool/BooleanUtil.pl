@@ -55,7 +55,7 @@ sub getFromString {
         } elsif ($self->{tsUtil}->compareTo($booleanStringLowerCase, $booleanFactory->{FALSE_STRING}) == 0) {
             return 0;
         } else {
-            die ("Invalid booleanString - Must be true or false");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Invalid booleanString - Must be true or false");
         }
 }
 

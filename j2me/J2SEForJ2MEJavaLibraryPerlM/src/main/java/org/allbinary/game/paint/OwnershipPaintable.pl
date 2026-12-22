@@ -54,8 +54,8 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{COPYRIGHT_Y} = 2 * $font->getHeight();
-        $self->{beginWidth} = (POSIX::floor(($font->stringWidth($self->{COPYRIGHT})) / (2 ** (1))));
+        $self->{COPYRIGHT_Y} = ((((2 * $font->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{beginWidth} = (do { use integer; $font->stringWidth($self->{COPYRIGHT}) >> 1 });
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
@@ -82,7 +82,7 @@ sub paint {
         $graphics->setColor($self->{color});
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
         my $height = $self->{displayInfo}->getLastHeight();
-        $graphics->drawString($self->{COPYRIGHT}, $halfWidth - $self->{beginWidth}, $height - $self->{COPYRIGHT_Y}, $self->{anchor});
+        $graphics->drawString($self->{COPYRIGHT}, (((($halfWidth - $self->{beginWidth}) & 4294967295) ^ 2147483648) - 2147483648), (((($height - $self->{COPYRIGHT_Y}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
 }
 
 use java::lang::Object ();

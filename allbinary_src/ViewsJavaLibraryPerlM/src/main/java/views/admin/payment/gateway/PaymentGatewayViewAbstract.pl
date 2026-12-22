@@ -41,7 +41,7 @@ sub getFormData {
     return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getFormData');
         my $storeName = $self->getWeblisketSession()->getStoreName();
         my $gatewayName = $request->getParameter(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))));
-        $self->setPaymentGatewayPrimaryKey('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey'->new($storeName, $gatewayName));
+        $self->setPaymentGatewayPrimaryKey(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey'))->new($storeName, $gatewayName));
 }
 
 
@@ -61,9 +61,9 @@ sub setPaymentGatewayPrimaryKey {
 use java::lang::Object ();
 # use javax::servlet::http::HttpServletRequest ();
 use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey ();
 use org::allbinary::logic::visual::transform::info::TransformInfoHttpComposite ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
 
 1;
 

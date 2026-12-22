@@ -42,16 +42,18 @@ sub updateRectangle {
     return $self->SUPER::updateRectangle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateRectangle');
         try {
             my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
-            my $x = $self->{rawRectangle}->getWidth() * $self->{cellPositionP}->getColumn();
-            my $y = $self->{rawRectangle}->getHeight() * $self->{cellPositionP}->getRow();
-            $self->{rectangleP} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY($x, $y), $self->{rawRectangle}->getWidth() + (2 * $self->{xBorder}), $self->{rawRectangle}->getHeight() + (2 * $self->{yBorder}));
+            my $x = (((($self->{rawRectangle}->getWidth() * $self->{cellPositionP}->getColumn()) & 4294967295) ^ 2147483648) - 2147483648);
+            my $y = (((($self->{rawRectangle}->getHeight() * $self->{cellPositionP}->getRow()) & 4294967295) ^ 2147483648) - 2147483648);
+            $self->{rectangleP} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY($x, $y), (((($self->{rawRectangle}->getWidth() + (((((2 * $self->{xBorder}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{rawRectangle}->getHeight() + (((((2 * $self->{yBorder}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
             my $point = $self->{rectangleP}->getPoint();
-            $self->{animationX} = $point->getX() + $self->{xBorder};
-            $self->{animationY} = $point->getY() + $self->{yBorder};
-            $self->{hintAnimationY} = POSIX::floor(($self->{animationY} - $self->{rectangleP}->getHeight()) / (2 ** (1)));
-        } catch ($e) {
+            $self->{animationX} = (((($point->getX() + $self->{xBorder}) & 4294967295) ^ 2147483648) - 2147483648);
+            $self->{animationY} = (((($point->getY() + $self->{yBorder}) & 4294967295) ^ 2147483648) - 2147483648);
+            $self->{hintAnimationY} = do { use integer; (((((0 + $self->{animationY}) - $self->{rectangleP}->getHeight()) & 4294967295) ^ 2147483648) - 2147483648) >> 1 };
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "updateRectangle", $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::state::GameStateFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::state::GameStateFactory::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::state::GameStateFactory::instance = 'org::allbinary::game::state::GameStateFactory'->new();
         }
@@ -51,7 +51,7 @@ sub new {
 
 sub createGameState {
     my ($self, $name) = @_;
-        return ($java::lang::Object::jloaded{'org::allbinary::game::state::GameState'} // java::lang::Object::jload('org::allbinary::game::state::GameState'))->new($name, $self->{index}++);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::state::GameState'} // java::lang::Object::jload('org::allbinary::game::state::GameState'))->new(do { my $jc = $name; $jc }, ($self->{index}++ + 0 * ($self->{index} > 2147483647 && ($self->{index} = -2147483648))));
 }
 
 use java::lang::Object ();

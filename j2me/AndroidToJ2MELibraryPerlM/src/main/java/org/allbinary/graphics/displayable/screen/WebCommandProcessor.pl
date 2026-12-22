@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::di
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{aboutCommandProcessor} = 'org::allbinary::graphics::displayable::screen::AboutCommandProcessor'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{aboutCommandProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::AboutCommandProcessor'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::AboutCommandProcessor'))->getInstance();
     $self->{WEB_VIEW_ACTIVITY} = "org.allbinary.android.activity.WebViewActivity";
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 sub new {
@@ -47,29 +47,31 @@ sub process {
     my ($self, $midletCommandListener, $command, $canvas) = @_;
         try {
             my $context = $self->{aboutCommandProcessor}->getContext();
-            my $intent = 'android::content::Intent'->new($context, 'org::allbinary::TsUtil'->getInstance()->getClassClassLoader($self)->loadClass($self->{WEB_VIEW_ACTIVITY}));
+            my $intent = 'android::content::Intent'->new($context, ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->getClassClassLoader($self)->loadClass($self->{WEB_VIEW_ACTIVITY}));
             $intent->putExtra($self->{aboutCommandProcessor}->{URL}, $self->{list}->removeAt(0));
             $intent->setFlags(($android::content::Intent::FLAG_ACTIVITY_NEW_TASK // java::lang::Object::jstatic('android::content::Intent', 'FLAG_ACTIVITY_NEW_TASK')));
             $context->startActivity($intent);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::ClassNotFoundException')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "process", $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::content::Context ();
-use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Command ();
-use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Canvas ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
 # use android::content::Intent ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::displayable::screen::AboutCommandProcessor ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::displayable::screen::AboutCommandProcessor ();
 
 1;
 

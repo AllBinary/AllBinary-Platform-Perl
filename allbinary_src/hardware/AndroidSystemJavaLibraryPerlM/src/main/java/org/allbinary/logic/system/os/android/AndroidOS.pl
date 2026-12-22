@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::system::os::GenericOperatingSystem
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{stringBuffer} = 'org::allbinary::logic::string::StringMaker'->new();
+    $self->{stringBuffer} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
     $self->{DEVICE_ID} = "DeviceId";
     $self->{DEVICE_SOFTWARE_VERSION} = "DeviceSoftwareVersion";
     $self->{LINE_1_NUMBER} = "Line1Number";
@@ -34,12 +34,12 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
+        my $SDK_VERSION = ($java::lang::Object::jloaded{'org::allbinary::android::AndroidInfoFactory'} // java::lang::Object::jload('org::allbinary::android::AndroidInfoFactory'))->getInstance()->getVersion();
         if ($SDK_VERSION > 10) {
             $self->{scalable} = 1;
         }
-        my $properties = 'org::allbinary::logic::system::os::android::AndroidSystemProperties'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $properties = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::android::AndroidSystemProperties'} // java::lang::Object::jload('org::allbinary::logic::system::os::android::AndroidSystemProperties'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         $self->{stringBuffer}->append($self->{DEVICE_ID});
         $self->{stringBuffer}->append($commonStrings->{EQUALS});
         $self->{stringBuffer}->append($properties->getDeviceId());
@@ -66,11 +66,11 @@ sub new {
         $self->{stringBuffer}->append($commonStrings->{SPACE});
         $self->{stringBuffer}->append("NetworkType");
         $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->appendint(int($properties->getNetworkType()));
+        $self->{stringBuffer}->appendint($properties->getNetworkType());
         $self->{stringBuffer}->append($commonStrings->{SPACE});
         $self->{stringBuffer}->append("PhoneType");
         $self->{stringBuffer}->append($commonStrings->{EQUALS});
-        $self->{stringBuffer}->appendint(int($properties->getPhoneType()));
+        $self->{stringBuffer}->appendint($properties->getPhoneType());
         $self->{stringBuffer}->append($commonStrings->{SPACE});
         $self->{stringBuffer}->append("SimCountryIso");
         $self->{stringBuffer}->append($commonStrings->{EQUALS});
@@ -107,7 +107,7 @@ sub new {
 sub isOverScan {
     my ($self) = @_;
     return $self->SUPER::isOverScan(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isOverScan');
-        my $properties = 'org::allbinary::logic::system::os::android::AndroidSystemProperties'->getInstance();
+        my $properties = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::android::AndroidSystemProperties'} // java::lang::Object::jload('org::allbinary::logic::system::os::android::AndroidSystemProperties'))->getInstance();
         if (index(java::lang::Object::jstring_call($properties->getDevice(), 'toLowerCase'), $self->{OUYA}) >= 0) {
             return 1;
         }
@@ -132,20 +132,20 @@ sub getOverScanYPercent {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $osBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $osBuffer->append(java::lang::Object::jstring($self));
-        $osBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+        my $osBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $osBuffer->append($self->SUPER::toString());
+        $osBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         $osBuffer->append("Other System Info: \n");
         $osBuffer->append(java::lang::Object::jstring($self->{stringBuffer}));
         return java::lang::Object::jstring($osBuffer);
 }
 
 use java::lang::Object ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::android::AndroidInfoFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::system::os::android::AndroidSystemProperties ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::system::os::android::AndroidSystemProperties ();
 
 1;
 

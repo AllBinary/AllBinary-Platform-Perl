@@ -33,7 +33,7 @@ sub new {
 sub processInput {
     my ($self, $key) = @_;
     return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processInput');
-        return unpack('l', pack('L', ($self->SUPER::processInput($key)) & 0xffffffff));
+        return (((($self->SUPER::processInput($key)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

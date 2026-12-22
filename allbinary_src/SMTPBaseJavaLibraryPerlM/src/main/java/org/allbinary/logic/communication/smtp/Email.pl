@@ -28,12 +28,12 @@ our $SMTP_LOCAL_HOST = "mail.smtp.localhost";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{msg} = undef unless exists $self->{msg};
     $self->{properties} = undef unless exists $self->{properties};
     $self->{bs} = undef unless exists $self->{bs};
-    $self->{isDebug} = undef unless exists $self->{isDebug};
+    $self->{isDebug} = 0 unless exists $self->{isDebug};
 }
 
 sub new {
@@ -68,7 +68,7 @@ sub _new8 {
 sub init_j7 {
     my ($self, $from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase) = @_;
         try {
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+            my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
             my $mimeBodyParts = [(undef) x ((!($stringValidationUtil->isEmpty($htmlAttachment)) ? 2 : 1))];
             $mimeBodyParts->[0] = 'javax::mail::internet::MimeBodyPart'->new();
             $mimeBodyParts->[0]->setText($textBody);
@@ -81,13 +81,15 @@ sub init_j7 {
                 $mimeBodyParts->[1] = 'javax::mail::internet::MimeBodyPart'->new($internetHeaders, [unpack("C*", $htmlAttachment)]);
             }
             $self->init($server, undef, ['javax::mail::internet::InternetAddress'->new($from)], ['javax::mail::internet::InternetAddress'->new($to)], undef, undef, $subject, $mimeBodyParts);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGINGERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGINGERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "emailConstructor", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -97,19 +99,21 @@ sub init_j8 {
         $self->{properties} = 'java::util::Properties'->new();
         $self->{properties}->put($org::allbinary::logic::communication::smtp::Email::SMTP_HOST, $server);
         try {
-            my $hostName = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($hostName)) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGINGERROR})) {
+            my $hostName = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($hostName)) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGINGERROR})) {
                     $self->{logUtil}->putF("Unable to get HostName so using fake", $self, "init()");
                 }
                 $self->{properties}->put($org::allbinary::logic::communication::smtp::Email::SMTP_LOCAL_HOST, "FakeHostName");
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGINGERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGINGERROR})) {
                 $self->{logUtil}->put("Continuing on Exception: Unable to get HostName", $self, "init()", $e);
             }
             $self->{properties}->put($org::allbinary::logic::communication::smtp::Email::SMTP_LOCAL_HOST, "FakeHostName");
-        }
+            } else { die $jexception; }}
         if ($self->{isDebug}) {
             $self->{properties}->put($org::allbinary::logic::communication::smtp::Email::DEBUG, "true");
         }
@@ -160,7 +164,7 @@ sub getDebugInfo {
 # throws Exception
 sub log {
     my ($self) = @_;
-        return "\nHashMap: " . java::lang::Object::jstring($self->toHashMap());
+        return "\nHashMap: " . (java::lang::Object::jstring($self->toHashMap()) // 'null');
 }
 
 
@@ -168,7 +172,7 @@ sub log {
 sub toHashMap {
     my ($self) = @_;
         try {
-            my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+            my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
             $hashMap->put(($org::allbinary::logic::communication::smtp::EmailData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::EmailData', 'SERVER')), $self->{properties}->get($org::allbinary::logic::communication::smtp::Email::SMTP_HOST));
             my $addresses = $self->{msg}->getFrom();
             if (defined($addresses)) {
@@ -203,19 +207,21 @@ sub toHashMap {
                 }
             }
             return $hashMap;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGINGERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toHashMap()", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::communication::smtp::EmailData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::EmailData', 'NAME')), $self->toHashMap());
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::communication::smtp::EmailData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::EmailData', 'NAME')), $self->toHashMap());
         return $node;
 }
 
@@ -223,7 +229,7 @@ sub toXmlNode {
 # throws Exception
 sub toXmlDoc {
     my ($self) = @_;
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED});
 }
 
 use java::lang::Object ();
@@ -241,15 +247,15 @@ use java::util::Properties ();
 # use javax::mail::internet::MimeBodyPart ();
 # use javax::mail::internet::MimeMessage ();
 # use javax::mail::internet::MimeMultipart ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::communication::smtp::EmailInterface ();
 use org::allbinary::logic::communication::smtp::EmailData ();

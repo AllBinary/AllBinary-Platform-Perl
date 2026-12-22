@@ -29,7 +29,7 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
+# lazy: use org::allbinary::business::init::db::DbConnectionInfo ();
 use org::allbinary::logic::communication::sql::AbSqlBasic ();
 
 1;

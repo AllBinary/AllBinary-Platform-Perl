@@ -25,9 +25,9 @@ our $MIN = 4;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abPathData} = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-    $self->{filePathData} = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{abPathData} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
+    $self->{filePathData} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance();
 }
 
 
@@ -63,12 +63,12 @@ sub getExtension_j1_2 {
 sub getExtension_j1_3 {
     my ($self, $filePath) = @_;
         if (length($filePath) < $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN) {
-            die ("Could not be a file path since its less that 4 characters");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Could not be a file path since its less that 4 characters");
         }
         my $beginIndex = length($filePath) - $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN;
-        my $extension = substr($filePath, $beginIndex + 1);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("FileExtension: " . $extension, $self, "getExtension()");
+        my $extension = (($beginIndex + 1) >= 0 && ($beginIndex + 1) <= length($filePath) ? substr($filePath, ($beginIndex + 1)) : java::lang::Object::jsubstring($filePath, ($beginIndex + 1)));
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("FileExtension: " . ($extension // 'null'), $self, "getExtension()");
         }
         return $extension;
 }
@@ -105,12 +105,12 @@ sub getWithoutExtension_j1_2 {
 sub getWithoutExtension_j1_3 {
     my ($self, $filePath) = @_;
         if (length($filePath) < $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN) {
-            die ("Could not be a file path since its less that 4 characters");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Could not be a file path since its less that 4 characters");
         }
         my $endIndex = length($filePath) - $org::allbinary::logic::io::file::path::AbPathUtilOld::MIN;
-        my $pathWithoutExtension = substr($filePath, 0, ($endIndex) - (0));
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("FileWithoutExtension: " . $pathWithoutExtension, $self, "getWithoutExtension()");
+        my $pathWithoutExtension = (($endIndex) <= length($filePath) && ($endIndex) >= 0 ? substr($filePath, 0, ($endIndex)) : java::lang::Object::jsubstring($filePath, 0, ($endIndex)));
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("FileWithoutExtension: " . ($pathWithoutExtension // 'null'), $self, "getWithoutExtension()");
         }
         return $pathWithoutExtension;
 }
@@ -142,7 +142,7 @@ sub isValid {
 
 sub isValidStart {
     my ($self, $path) = @_;
-        if (substr($path, 0, 1) eq $self->{abPathData}->{SEPARATORCHAR}) {
+        if ((0 < length($path) ? substr($path, 0, 1) : java::lang::Object::jsioobe(0, $path)) eq $self->{abPathData}->{SEPARATORCHAR}) {
             return 1;
         } else {
             return 0;
@@ -152,10 +152,10 @@ sub isValidStart {
 
 sub isValidEnd {
     my ($self, $path) = @_;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($path)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($path)) {
             return 0;
         }
-        if (substr($path, length($path) - 1, 1) eq $self->{abPathData}->{SEPARATORCHAR}) {
+        if (((length($path) - 1) >= 0 && (length($path) - 1) < length($path) ? substr($path, length($path) - 1, 1) : java::lang::Object::jsioobe(length($path) - 1, $path)) eq $self->{abPathData}->{SEPARATORCHAR}) {
             return 1;
         } else {
             return 0;
@@ -166,7 +166,7 @@ sub isValidEnd {
 sub adjustStart {
     my ($self, $path) = @_;
         if (!($self->isValidStart($path))) {
-            $path = $self->{abPathData}->{SEPARATOR} . $path;
+            $path = ($self->{abPathData}->{SEPARATOR} // 'null') . ($path // 'null');
         }
         return $path;
 }
@@ -175,7 +175,7 @@ sub adjustStart {
 sub adjustEnd {
     my ($self, $path) = @_;
         if (!($self->isValidEnd($path))) {
-            $path = $path . $self->{abPathData}->{SEPARATOR};
+            $path = ($path // 'null') . ($self->{abPathData}->{SEPARATOR} // 'null');
         }
         return $path;
 }
@@ -183,7 +183,7 @@ sub adjustEnd {
 
 sub adjust {
     my ($self, $path) = @_;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($path)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($path)) {
             return $self->{abPathData}->{SEPARATOR};
         }
         if (index($path, "\\") >= 0) {
@@ -202,11 +202,11 @@ sub getNameFromPath {
         if ($endIndex < 0) {
             return $categoryPath;
         }
-        if (length($categoryPath) == $endIndex + 1) {
-            my $categoryName = substr($categoryPath, 0, ($endIndex) - (0));
+        if (length($categoryPath) == (((($endIndex + 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+            my $categoryName = (($endIndex) <= length($categoryPath) && ($endIndex) >= 0 ? substr($categoryPath, 0, ($endIndex)) : java::lang::Object::jsubstring($categoryPath, 0, ($endIndex)));
             return $self->getNameFromPath($categoryName);
         } else {
-            my $categoryName = substr($categoryPath, $endIndex + 1);
+            my $categoryName = (($endIndex + 1) >= 0 && ($endIndex + 1) <= length($categoryPath) ? substr($categoryPath, ($endIndex + 1)) : java::lang::Object::jsubstring($categoryPath, ($endIndex + 1)));
             return $categoryName;
         }
 }
@@ -220,26 +220,26 @@ sub removeNameFromPath {
             $endIndex = rindex($categoryPath, $self->{filePathData}->{SEPARATORCHAR});
         }
         if ($endIndex < 0) {
-            return 'org::allbinary::logic::io::path::AbPath'->createAbPath();
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->createAbPath();
         }
-        if (length($categoryPath) == $endIndex + 1) {
-            return $self->removeNameFromPath(substr($categoryPath, 0, ($endIndex - 1) - (0)));
+        if (length($categoryPath) == (((($endIndex + 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+            return $self->removeNameFromPath((($endIndex - 1) <= length($categoryPath) && ($endIndex - 1) >= 0 ? substr($categoryPath, 0, ($endIndex - 1)) : java::lang::Object::jsubstring($categoryPath, 0, ($endIndex - 1))));
         } else {
-            my $categoryName = substr($categoryPath, 0, ($endIndex) - (0));
-            return 'org::allbinary::logic::io::path::AbPath'->new($categoryName, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            my $categoryName = (($endIndex) <= length($categoryPath) && ($endIndex) >= 0 ? substr($categoryPath, 0, ($endIndex)) : java::lang::Object::jsubstring($categoryPath, 0, ($endIndex)));
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($categoryName, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::path::AbFilePath ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::io::path::AbFilePath ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

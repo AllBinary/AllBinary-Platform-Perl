@@ -41,16 +41,16 @@ sub new {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("getAvgRed(): ");
         $stringBuffer->appendfloat($self->getAvgRed());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append("getAvgRed(): ");
         $stringBuffer->appendfloat($self->getAvgRed());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append("getAvgGreen(): ");
         $stringBuffer->appendfloat($self->getAvgGreen());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         return java::lang::Object::jstring($stringBuffer);
 }
 
@@ -91,8 +91,8 @@ sub setAvgBlue {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

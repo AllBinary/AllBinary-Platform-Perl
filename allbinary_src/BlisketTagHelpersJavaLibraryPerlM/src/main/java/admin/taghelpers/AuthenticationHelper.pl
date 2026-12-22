@@ -22,7 +22,7 @@ use parent -norequire,'admin::taghelpers::TagHelper';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{weblisketSession} = undef unless exists $self->{weblisketSession};
     $self->{authenticated} = undef unless exists $self->{authenticated};
     $self->{sessionUserName} = undef unless exists $self->{sessionUserName};
@@ -57,9 +57,9 @@ sub _new2_2 {
     my ($class, $hashMap, $httpServletRequest) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{weblisketSession} = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $httpServletRequest);
+        $self->{weblisketSession} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::session::WeblisketSession'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::session::WeblisketSession'))->new($hashMap, $httpServletRequest);
         $self->getFormData();
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATION})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATION})) {
             $self->{logUtil}->putF($self->outputSessionInfo(), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
@@ -85,12 +85,14 @@ sub invalidateSession {
         try {
             $self->{weblisketSession}->clear();
             return ($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'));
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATIONERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATIONERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "invalidateSession()", $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -103,8 +105,8 @@ sub isSessionOld {
             my $calendar = 'java::util::Calendar'->getInstance();
             my $timeFirst = $calendar->getTimeInMillis() - $sessionTimout;
             if ($timeFirst > $timeCreated) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATION})) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATION})) {
+                    my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                     $stringBuffer->append("Session Is Old - Timeout: ");
                     $stringBuffer->appendlong($sessionTimout);
                     $stringBuffer->append(" Eval: ");
@@ -116,7 +118,7 @@ sub isSessionOld {
                 return 1;
             }
         } else {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATION})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATION})) {
                 $self->{logUtil}->putF("Role Is Not In Session", $self, "isSessionOld()");
             }
         }
@@ -133,8 +135,8 @@ sub isRarelyUsedSession {
             my $inactivityAllowed = $self->{role}->getSessionInactivityTimeout();
             my $calendar = 'java::util::Calendar'->getInstance();
             my $timeFirst = $calendar->getTimeInMillis() - $lastAccess;
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATION})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATION})) {
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Session Is Rarely Used - Timeout: ");
                 $stringBuffer->appendlong($lastAccess);
                 $stringBuffer->append(" Eval: ");
@@ -144,7 +146,7 @@ sub isRarelyUsedSession {
                 $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "isRarelyUsedSession()");
             }
         } else {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATION})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATION})) {
                 $self->{logUtil}->putF("Role Is Not In Session", $self, "isRarelyUsedSession()");
             }
         }
@@ -156,16 +158,18 @@ sub validRole {
     my ($self) = @_;
     return $self->SUPER::validRole(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validRole');
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Trying New login<p/>");
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $error = "Failed to set valid role";
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATIONERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATIONERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "validRole()", $e);
             }
             return $error;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -174,17 +178,19 @@ sub invalidRole {
     return $self->SUPER::invalidRole(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::invalidRole');
         try {
             $self->{weblisketSession}->setAuthenticated(0);
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Sorry your username and password is invalid on this page. ");
             $stringBuffer->append("Trying New login<p/>");
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $error = "Failed to set role invalid";
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATIONERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATIONERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "invalidRole()", $e);
             }
             return $error;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -192,7 +198,7 @@ sub invalidRole {
 sub isAuthenticated {
     my ($self) = @_;
     return $self->SUPER::isAuthenticated(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isAuthenticated');
-        if ('org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($self->{authenticated})) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanUtil'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanUtil'))->getInstance()->getFromString($self->{authenticated})) {
             return 1;
         } else {
             return 0;
@@ -213,8 +219,8 @@ sub isAuthenticationSessionValid {
                         for (my $index = 0; $index < $size; $index++) {
                             my $mustBeOfRole = $basicUserRoleArray->[$index];
                             if (java::lang::Object::jequals($basicUserRole, $mustBeOfRole)) {
-                                if (java::lang::Object::jequals($basicUserRole, 'org::allbinary::business::user::role::UserRoleFactory'->getInstance()->{CUSTOMER})) {
-                                    my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
+                                if (java::lang::Object::jequals($basicUserRole, ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleFactory'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleFactory'))->getInstance()->{CUSTOMER})) {
+                                    my $userEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::UserEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::UserEntityFactory'))->getInstance();
                                     my $userInterface = $userEntityInterface->getUser($self->{sessionUserName});
                                     if (!($userInterface->isSessionValid())) {
                                         return 0;
@@ -227,17 +233,19 @@ sub isAuthenticationSessionValid {
                     return 0;
                 }
             } else {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATION})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATION})) {
                     $self->{logUtil}->putF("Role Is Not In Session", $self, "isAuthenticationSessionValid()");
                 }
             }
             return 0;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATIONERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATIONERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isAuthenticatedSessionValid()", $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -256,12 +264,12 @@ sub processIfNewLogin {
     my ($self, $userName, $password) = @_;
     return $self->SUPER::processIfNewLogin(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::processIfNewLogin');
         try {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATIONERROR})) {
-                $self->{logUtil}->putF("Starting: " . $userName, $self, "processIfNewLogin()");
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATIONERROR})) {
+                $self->{logUtil}->putF("Starting: " . ($userName // 'null'), $self, "processIfNewLogin()");
             }
-            if (defined($userName) && ($userName cmp 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) != 0 && defined($password) && ($password cmp 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) != 0) {
+            if (defined($userName) && ($userName cmp ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) != 0 && defined($password) && ($password cmp ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) != 0) {
                 my $login = undef;
-                my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
+                my $userEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::UserEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::UserEntityFactory'))->getInstance();
                 $login = $userEntityInterface->login($userName, $password);
                 if (($login cmp ($org::allbinary::globals::GLOBALS2::LOGINSUCCESS // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'LOGINSUCCESS'))) == 0) {
                     my $userInterface = $userEntityInterface->getUser($userName);
@@ -275,12 +283,14 @@ sub processIfNewLogin {
             }
             $self->nextAttempt();
             return 0;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATIONERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATIONERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processIfNewLogin()", $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -288,20 +298,22 @@ sub processInvalidation {
     my ($self) = @_;
     return $self->SUPER::processInvalidation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processInvalidation');
         try {
-            if ('org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($self->{timeout})) {
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanUtil'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanUtil'))->getInstance()->getFromString($self->{timeout})) {
                 $self->invalidateSession();
                 return 1;
             }
             {;
-                $self->{weblisketSession}->setTimeout('org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
+                $self->{weblisketSession}->setTimeout(($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE_STRING});
                 return 0;
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{AUTHENTICATIONERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATIONERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processInvalidation()", $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -311,7 +323,7 @@ sub outputSessionInfo {
         try {
             my $calendar = 'java::util::Calendar'->getInstance();
             my $timeCreated = $self->{weblisketSession}->getCreationTime();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             my $lastAccess = $self->{weblisketSession}->getLastAccessedTime();
             $stringBuffer->append("Time Since Last Access: " . ($calendar->getTimeInMillis() - $lastAccess) . "<br/>\n");
             if (defined($self->{role})) {
@@ -326,18 +338,20 @@ sub outputSessionInfo {
                 $stringBuffer->appendlong(int(($self->{role}->getSessionTimeout() - ($calendar->getTimeInMillis() - $timeCreated))));
                 $stringBuffer->append("<br/>\n");
                 $stringBuffer->append("Inactivity Time Allowed: ");
-                $stringBuffer->appendlong(int($self->{role}->getSessionTimeout()));
+                $stringBuffer->appendlong($self->{role}->getSessionTimeout());
                 $stringBuffer->append("<br/>\n");
                 $stringBuffer->append("Inactivity Time Allowed: ");
-                $stringBuffer->appendlong(int($self->{role}->getSessionInactivityTimeout()));
+                $stringBuffer->appendlong($self->{role}->getSessionInactivityTimeout());
                 $stringBuffer->append("<br/>\n");
             } else {
                 $stringBuffer->append("Role Is Not Set<br/>\n");
             }
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return "Error";
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -350,25 +364,25 @@ sub getRole {
 use java::lang::Object ();
 use java::util::Calendar ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::jsp::PageContext ();
 # use javax::servlet::jsp::tagext::TagSupport ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::role::BasicUserRole ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::business::user::role::UserRoleFactory ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::data::tables::user::UserEntityInterface ();
+# lazy: use org::allbinary::business::user::UserInterface ();
+# lazy: use org::allbinary::business::user::role::BasicUserRole ();
+# lazy: use org::allbinary::business::user::role::UserRole ();
+# lazy: use org::allbinary::business::user::role::UserRoleFactory ();
+# lazy: use org::allbinary::data::tables::user::UserEntityFactory ();
+# lazy: use org::allbinary::data::tables::user::UserEntityInterface ();
 use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::java::bool::BooleanUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::java::bool::BooleanUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use admin::taghelpers::TagHelper ();
 

@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{LEFT} = 'org::allbinary::string::CommonStrings'->getInstance()->{LEFT};
-    $self->{RIGHT} = 'org::allbinary::string::CommonStrings'->getInstance()->{RIGHT};
+    $self->{LEFT} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{LEFT};
+    $self->{RIGHT} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{RIGHT};
     $self->{NONE} = "none";
     $self->{TOP} = "top";
     $self->{BOTTOM} = "bottom";
@@ -52,7 +52,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

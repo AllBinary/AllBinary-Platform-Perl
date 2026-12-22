@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -47,8 +47,8 @@ sub init {
 
         sub _init_fields {
             my ($self) = @_;
-            $self->{startLineId} = undef unless exists $self->{startLineId};
-            $self->{finishLineId} = undef unless exists $self->{finishLineId};
+            $self->{startLineId} = 0 unless exists $self->{startLineId};
+            $self->{finishLineId} = 0 unless exists $self->{finishLineId};
             $self->{pathFindingInfoFactory} = undef unless exists $self->{pathFindingInfoFactory};
             $self->{geographicMapInterface} = undef unless exists $self->{geographicMapInterface};
             $self->{pathFindingInfo} = undef unless exists $self->{pathFindingInfo};
@@ -90,16 +90,19 @@ sub init {
                         }
                     }
                     my $raceTrackGeographicMapCellTypeFactory = $self->{geographicMapInterface}->getGeographicMapCellTypeFactory();
-                    my $geographicMapCellTypeFactory = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
+                    my $geographicMapCellTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'))->getInstance();
                     if ($raceTrackGeographicMapCellTypeFactory->isPath($geographicMapCellTypeFactory->get($geographicCellType))) {
-                        'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'->getInstance()->track($cellPosition);
+                        ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'))->getInstance()->track($cellPosition);
                     } else {
                     }
-                } catch ($e) {
-                    my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-                    $self->{pathFindingInfoFactory}->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonSeps->{BRACKET_OPEN})->appendint($row)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($column)->append("] in [")->appendint(scalar(@{$self->{mapArray}}))->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint(scalar(@{$self->{mapArray}->[0]}))->append($commonSeps->{BRACKET_CLOSE})), $self, "visit", $e);
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                    my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+                    $self->{pathFindingInfoFactory}->{logUtil}->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($commonSeps->{BRACKET_OPEN})->appendint($row)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($column)->append("] in [")->appendint(scalar(@{$self->{mapArray}}))->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint(scalar(@{$self->{mapArray}->[0]}))->append($commonSeps->{BRACKET_CLOSE})), $self, "visit", $e);
                     die $e;
-                }
+                    } else { die $jexception; }
+        }
         }
         }
 
@@ -110,36 +113,36 @@ sub init {
 # throws Exception
 sub addStartPathFindingNode {
     my ($self, $pathFindingInfo, $startGeographicMapCellPosition) = @_;
-        $pathFindingInfo->addStartPathFindingNode('org::allbinary::media::graphics::geography::pathfinding::PathFindingNode'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, $startGeographicMapCellPosition));
+        $pathFindingInfo->addStartPathFindingNode(($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingNode'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingNode'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT}, $startGeographicMapCellPosition));
 }
 
 
 # throws Exception
 sub addEndPathFindingNode {
     my ($self, $pathFindingInfo, $endGeographicMapCellPosition) = @_;
-        $pathFindingInfo->addEndPathFindingNode('org::allbinary::media::graphics::geography::pathfinding::PathFindingNode'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, $endGeographicMapCellPosition));
+        $pathFindingInfo->addEndPathFindingNode(($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingNode'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingNode'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT}, $endGeographicMapCellPosition));
 }
 
 
 # throws Exception
 sub getInstancePathFindingInfo {
     my ($self, $geographicMapInterface, $graphArray) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInitVisitorInterface ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory ();
 
 1;
 

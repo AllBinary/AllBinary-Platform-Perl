@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::input::RTSLayerFormFactory';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{scrollSelectionForm} = undef unless exists $self->{scrollSelectionForm};
 }
 
@@ -31,14 +31,16 @@ sub new {
     my ($class, $label, $itemArrayFactoryInterface) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $scrollSelectionForm = 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionForm();
+        my $scrollSelectionForm = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionForm'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionForm'))->getNullScrollSelectionForm();
         try {
             my $items = $itemArrayFactoryInterface->getItems();
-            $scrollSelectionForm = 'org::allbinary::game::layer::RTSScrollSelectionFormFactory'->getInstance($label, $items);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            $scrollSelectionForm = ($java::lang::Object::jloaded{'org::allbinary::game::layer::RTSScrollSelectionFormFactory'} // java::lang::Object::jload('org::allbinary::game::layer::RTSScrollSelectionFormFactory'))->getInstance($label, $items);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
         $self->{scrollSelectionForm} = $scrollSelectionForm;
     return $self;
 }
@@ -52,12 +54,12 @@ sub getInstance {
 
 use java::lang::Object ();
 use org::allbinary::game::input::RTSLayerFormFactory ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::graphics::form::item::ItemArraySingletonFactoryInterface ();
-use org::allbinary::game::layer::RTSScrollSelectionFormFactory ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::graphics::form::item::ItemArraySingletonFactoryInterface ();
+# lazy: use org::allbinary::game::layer::RTSScrollSelectionFormFactory ();
 
 1;
 

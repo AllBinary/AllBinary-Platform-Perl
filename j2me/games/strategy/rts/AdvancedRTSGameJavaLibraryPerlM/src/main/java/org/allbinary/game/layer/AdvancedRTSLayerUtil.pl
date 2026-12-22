@@ -35,18 +35,18 @@ sub getInstance {
 
 sub createFakeRTSLayerHashtable {
     my ($self, $baseRaceTrackGeographicMap) = @_;
-        my $hashtable = 'org::allbinary::game::layer::RTSLayerUtil'->getInstance()->createFakeRTSLayerHashtable($baseRaceTrackGeographicMap);
-        $hashtable->put(($org::allbinary::game::layer::waypoint::WorkWaypoint::ID // java::lang::Object::jstatic('org::allbinary::game::layer::waypoint::WorkWaypoint', 'ID')), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(50));
+        my $hashtable = ($java::lang::Object::jloaded{'org::allbinary::game::layer::RTSLayerUtil'} // java::lang::Object::jload('org::allbinary::game::layer::RTSLayerUtil'))->getInstance()->createFakeRTSLayerHashtable($baseRaceTrackGeographicMap);
+        $hashtable->put(($org::allbinary::game::layer::waypoint::WorkWaypoint::ID // java::lang::Object::jstatic('org::allbinary::game::layer::waypoint::WorkWaypoint', 'ID')), ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(50));
         return $hashtable;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::game::layer::waypoint::WorkWaypoint ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::layer::RTSLayerUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::layer::RTSLayerUtil ();
 
 1;
 

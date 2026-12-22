@@ -57,7 +57,7 @@ sub init {
 
 sub getDamage {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{damage}) & 0xffffffff));
+        return $self->{damage};
 }
 
 
@@ -69,7 +69,7 @@ sub setDamage {
 
 sub getHealth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{health}) & 0xffffffff));
+        return $self->{health};
 }
 
 
@@ -81,7 +81,7 @@ sub setHealth {
 
 sub getReload {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{reload}) & 0xffffffff));
+        return $self->{reload};
 }
 
 
@@ -93,7 +93,7 @@ sub setReload {
 
 sub getRepair {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{repair}) & 0xffffffff));
+        return $self->{repair};
 }
 
 
@@ -105,7 +105,7 @@ sub setRepair {
 
 sub getSpeed {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{speed}) & 0xffffffff));
+        return $self->{speed};
 }
 
 

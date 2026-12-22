@@ -23,10 +23,10 @@ use parent -norequire,'org::allbinary::game::layer::AdvancedRTSGameLayer';
 
 sub new {
     my ($class, $remoteInfo, $parentLayer, $groupInterface, $rootName, $name, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y) = @_;
-    my $self = $class->SUPER::new($remoteInfo, $parentLayer, 'org::allbinary::game::layer::AdvancedRTSProperties'->createProperties(), $groupInterface, $rootName, $name, 'org::allbinary::game::health::Health'->new(1000), 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance(), $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y, 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
+    my $self = $class->SUPER::new($remoteInfo, $parentLayer, ($java::lang::Object::jloaded{'org::allbinary::game::layer::AdvancedRTSProperties'} // java::lang::Object::jload('org::allbinary::game::layer::AdvancedRTSProperties'))->createProperties(), $groupInterface, $rootName, $name, ($java::lang::Object::jloaded{'org::allbinary::game::health::Health'} // java::lang::Object::jload('org::allbinary::game::health::Health'))->new(1000), ($java::lang::Object::jloaded{'org::allbinary::game::input::form::NullRTSFormInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::form::NullRTSFormInputFactory'))->getInstance(), $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y, ($java::lang::Object::jloaded{'org::allbinary::game::view::TileLayerPositionIntoViewPosition'} // java::lang::Object::jload('org::allbinary::game::view::TileLayerPositionIntoViewPosition'))->new());
         # super(...) made $self above
-        $self->setCollidableInferface('org::allbinary::game::layer::waypoint::CollidableWaypointBehavior'->new(1));
-        $self->getWaypointBehavior()->setWaypoint('org::allbinary::game::layer::waypoint::Waypoint'->new($self, 'org::allbinary::media::audio::AttackSound'->getInstance()));
+        $self->setCollidableInferface(($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::CollidableWaypointBehavior'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::CollidableWaypointBehavior'))->new(1));
+        $self->getWaypointBehavior()->setWaypoint(($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::Waypoint'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::Waypoint'))->new($self, ($java::lang::Object::jloaded{'org::allbinary::media::audio::AttackSound'} // java::lang::Object::jload('org::allbinary::media::audio::AttackSound'))->getInstance()));
         $self->setAnimationInterface($self->{indexedButShouldBeRotationAnimationInterface});
     return $self;
 }
@@ -54,9 +54,11 @@ sub processTick {
     return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
         try {
             $self->{indexedButShouldBeRotationAnimationInterface}->nextFrame();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processTick", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -80,7 +82,7 @@ sub setDestroyed {
     return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->SUPER::setDestroyed($destroyed);
         if ($self->isDestroyed()) {
-            'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'->getInstance()->removeLayer($self);
+            ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'))->getInstance()->removeLayer($self);
         }
 }
 
@@ -88,7 +90,7 @@ sub setDestroyed {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ('org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType()) & 0xffffffff));
+        return 'org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType();
 }
 
 
@@ -105,24 +107,24 @@ sub isSelfUpgradeable {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::game::health::Health ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::input::form::NullRTSFormInputFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::game::health::Health ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::input::form::NullRTSFormInputFactory ();
 use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::AdvancedRTSProperties ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::media::audio::AttackSound ();
-use org::allbinary::game::layer::waypoint::CollidableWaypointBehavior ();
-use org::allbinary::game::layer::waypoint::Waypoint ();
-use org::allbinary::game::layer::waypoint::WaypointCellPositionHistory ();
+# lazy: use org::allbinary::game::layer::AdvancedRTSProperties ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::game::layer::RTSPlayerLayerInterface ();
+# lazy: use org::allbinary::game::multiplayer::layer::RemoteInfo ();
+# lazy: use org::allbinary::media::audio::AttackSound ();
+# lazy: use org::allbinary::game::layer::waypoint::CollidableWaypointBehavior ();
+# lazy: use org::allbinary::game::layer::waypoint::Waypoint ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointCellPositionHistory ();
 
 1;
 

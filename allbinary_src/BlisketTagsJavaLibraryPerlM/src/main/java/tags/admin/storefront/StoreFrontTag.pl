@@ -38,7 +38,7 @@ sub doStartTag {
                     $self->setName("Add Validation StoreFront View");
                     $self->setObjectFile("views.admin.storefront.AddValidationStoreFrontView");
                 } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
-                    die ("View not implemented");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
                 } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
                     $self->setName("Edit Validation StoreFront View");
                     $self->setObjectFile("views.admin.storefront.EditValidationStoreFrontView");
@@ -49,29 +49,35 @@ sub doStartTag {
                     $self->setName("Delete Validation StoreFront View");
                     $self->setObjectFile("views.admin.storefront.DeleteValidationStoreFrontView");
                 } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
-                    die ("View not implemented");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
                 } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
-                    die ("View not implemented");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DROP}) == 0) {
-                    die ("View not implemented");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
                 } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) == 0) {
-                    die ("View not implemented");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
                 } else {
-                    die ("No Such View Command: " . $self->getCommand());
+                    die java::lang::Throwable::jnew('java::lang::Exception', "No Such View Command: " . ($self->getCommand() // 'null'));
                 }
-                return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
+                return (((($self->SUPER::doStartTag()) & 4294967295) ^ 2147483648) - 2147483648);
             }
-            die ("Command Null");
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::admin::storefront::StoreFrontTag', 'SKIP_BODY')) & 0xffffffff));
-        }
+            die java::lang::Throwable::jnew('java::lang::Exception', "Command Null");
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagLicensingRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('tags::admin::storefront::StoreFrontTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('tags::admin::storefront::StoreFrontTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 # use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::communication::http::request::AbResponseHandler ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 use tags::StoreValidationTransformTag ();
 use org::allbinary::globals::GLOBALS2 ();
 

@@ -33,23 +33,23 @@ sub getInstance {
     my ($class, $hashMap) = @_;
         if (defined($hashMap)) {
             my $roleString = $hashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
-            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($roleString))) {
-                my $role = 'org::allbinary::business::user::role::UserRoleB'->getRole($roleString);
+            if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($roleString))) {
+                my $role = ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleB'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleB'))->getRole($roleString);
                 return $role->getUserFactory()->getInstance($hashMap);
             } else {
-                die ("No Role Specified");
+                die java::lang::Throwable::jnew('java::lang::Exception', "No Role Specified");
             }
         } else {
-            die ("Null HashMap");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Null HashMap");
         }
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::business::user::role::UserRoleB ();
+# lazy: use org::allbinary::business::user::role::UserRole ();
+# lazy: use org::allbinary::business::user::role::UserRoleB ();
 use org::allbinary::business::user::role::UserRoleData ();
-use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
 
 1;
 

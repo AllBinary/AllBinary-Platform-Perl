@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,15 +44,15 @@ sub new {
 # throws Exception
 sub getEventHandler {
     my ($self, $abeClientInformation, $userEmailEventNameData, $userVector) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGING})) {
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Returning UserEmailEventHandler for ");
             $stringBuffer->appendint($userVector->size());
             $stringBuffer->append(" users.");
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "getEventHandler");
         }
-        my $userEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler'->new();
-        $userEmailEventHandler->addListener('org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'->new());
+        my $userEmailEventHandler = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler'))->new();
+        $userEmailEventHandler->addListener(($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'))->new());
         my $size = $userVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $userInterface = $userVector->get($index);
@@ -70,29 +70,29 @@ sub getUserEmailEventListenerVector {
         my $userEmailConfigurationInterface = $userConfigurationInterface->getUserEmailConfigurationInterface();
         my $userEmailEventsConfigurationInterface = $userEmailConfigurationInterface->getUserEmailEventsConfigurationInterface();
         my $userEmailEventListenerInterface = $userEmailEventsConfigurationInterface->getEventListener($abeClientInformation, $userEmailEventNameData, $userInterface);
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $vector->add($userEmailEventListenerInterface);
         return $vector;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::UserInterface ();
+# lazy: use org::allbinary::business::user::modules::configuration::UserConfigurationInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
+# lazy: use org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
+# lazy: use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
 
 1;
 

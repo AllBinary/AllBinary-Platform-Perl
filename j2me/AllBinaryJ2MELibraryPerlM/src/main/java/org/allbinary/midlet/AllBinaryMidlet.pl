@@ -60,6 +60,9 @@ sub setDisplay {
         if (!java::lang::Object::jsame($newDisplay, ($javax::microedition::lcdui::NullCanvas::NULL_CANVAS // java::lang::Object::jstatic('javax::microedition::lcdui::NullCanvas', 'NULL_CANVAS')))
             ) {
             $title = $newDisplay->getTitle();
+            if (!defined($title)) {
+                $title = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+            }
             $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{SETTING_})->append($title)->append($self->{_DISPLAY_})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($newDisplay))), $self, $self->{SET_DISPLAY});
         }
         my $display = $self->getDisplay();
@@ -124,9 +127,11 @@ sub destroyApp {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $METHOD_NAME);
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(($java::lang::Object::jloaded{'org::allbinary::system::Memory'} // java::lang::Object::jload('org::allbinary::system::Memory'))->getInfo(), $self, $METHOD_NAME);
             $self->setDestroyed(1);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $METHOD_NAME, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

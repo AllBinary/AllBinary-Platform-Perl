@@ -63,23 +63,23 @@ sub updateMeasurement {
         $self->{drawStringUtil}->updateMeasurement($graphics, $self->{label});
         my $BORDER = 0;
         if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML() || $isOpenGL) {
-            $BORDER = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font) / 2;
+            $BORDER = int(($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font) / 2);
         } elsif (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid() || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2SE() || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) {
             $BORDER = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font);
         } else {
-            $BORDER = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font) * 2;
+            $BORDER = ((((($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font) * 2) & 4294967295) ^ 2147483648) - 2147483648);
         }
         $self->{BORDER} = $BORDER;
-        $self->{heightOffset} = $self->{rectangle}->getHeight() - ($font->getHeight() * java::lang::Object::jstring_call($org::allbinary::game::displayable::canvas::BasicPopupMenuPaintable::NAME, 'length'));
+        $self->{heightOffset} = (((($self->{rectangle}->getHeight() - ((((($font->getHeight() * java::lang::Object::jstring_call($org::allbinary::game::displayable::canvas::BasicPopupMenuPaintable::NAME, 'length')) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         if (($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance()->isAnyThreed()) {
-            $self->{heightOffset} -= $font->getHeight() + 2;
+            $self->{heightOffset} = (((((0 + $self->{heightOffset}) - ((((($font->getHeight() + 2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
             if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
                 $self->{heightOffset} = $font->getHeight();
             } else {
-                $self->{heightOffset} -= $font->getHeight() + 2;
+                $self->{heightOffset} = (((((0 + $self->{heightOffset}) - ((((($font->getHeight() + 2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
             }
         }
-        $self->{offset} = (POSIX::floor(($self->{heightOffset}) / (2 ** (1)))) + ((($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance()->isJOGL() ? 4 : 0));
+        $self->{offset} = (((((do { use integer; $self->{heightOffset} >> 1 }) + ((($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance()->isJOGL() ? 4 : 0))) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
@@ -111,7 +111,7 @@ sub paint {
         my $height = $self->{rectangle}->getHeight();
         $self->{animationInterface}->paintXY($graphics, $x, $y);
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->{foregroundBasicColor});
-        $self->{drawStringUtil}->paintVerticle($graphics, $self->{label}, $x + $self->{BORDER}, $y + $self->{offset}, 0);
+        $self->{drawStringUtil}->paintVerticle($graphics, $self->{label}, (((($x + $self->{BORDER}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{offset}) & 4294967295) ^ 2147483648) - 2147483648), 0);
         $graphics->drawRect($x, $y, $width, $height);
 }
 

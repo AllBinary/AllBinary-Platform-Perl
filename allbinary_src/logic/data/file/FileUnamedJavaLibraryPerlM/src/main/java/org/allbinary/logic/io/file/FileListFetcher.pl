@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::f
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{subDirectory} = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance();
+    $self->{subDirectory} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::SubDirectory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::SubDirectory'))->getInstance();
 }
 
 sub new {
@@ -43,12 +43,14 @@ sub getInstance {
 sub getFiles_j1 {
     my ($self, $path) = @_;
         try {
-            my $files = $self->{subDirectory}->search('org::allbinary::logic::io::file::AbFile'->createAbFile($path));
+            my $files = $self->{subDirectory}->search(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path));
             return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            print("Error: " . ($e // 'null') . "\nMsg: " . (java::lang::Object::jmessage($e) // 'null'), "\n");
+            } else { die $jexception; }}
         return undef;
 }
 
@@ -56,18 +58,20 @@ sub getFiles_j1 {
 sub getFiles_j2_1 {
     my ($self, $path, $includeExtensions) = @_;
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+            my $includeExtensionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $size = scalar(@{$includeExtensions});
             for (my $index = 0; $index < $size; $index++) {
                 $includeExtensionBasicArrayList->add($includeExtensions->[$index]);
             }
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'->new($includeExtensionBasicArrayList));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
+            my $visitorFileFilter = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::filter::VisitorFileFilter'} // java::lang::Object::jload('org::allbinary::logic::io::file::filter::VisitorFileFilter'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'))->new($includeExtensionBasicArrayList));
+            my $files = $self->{subDirectory}->search($visitorFileFilter, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path));
             return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            print("Error: " . ($e // 'null') . "\nMsg: " . (java::lang::Object::jmessage($e) // 'null'), "\n");
+            } else { die $jexception; }}
         return undef;
 }
 
@@ -75,15 +79,17 @@ sub getFiles_j2_1 {
 sub getFiles_j2_2 {
     my ($self, $path, $includeExtension) = @_;
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+            my $includeExtensionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $includeExtensionBasicArrayList->add($includeExtension);
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'->new($includeExtensionBasicArrayList));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
+            my $visitorFileFilter = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::filter::VisitorFileFilter'} // java::lang::Object::jload('org::allbinary::logic::io::file::filter::VisitorFileFilter'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'))->new($includeExtensionBasicArrayList));
+            my $files = $self->{subDirectory}->search($visitorFileFilter, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path));
             return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            print("Error: " . ($e // 'null') . "\nMsg: " . (java::lang::Object::jmessage($e) // 'null'), "\n");
+            } else { die $jexception; }}
         return undef;
 }
 
@@ -91,15 +97,17 @@ sub getFiles_j2_2 {
 sub getFiles_j3 {
     my ($self, $path, $pathIncludes, $includeExtension) = @_;
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+            my $includeExtensionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $includeExtensionBasicArrayList->add($includeExtension);
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'->new($includeExtensionBasicArrayList, $pathIncludes));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
+            my $visitorFileFilter = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::filter::VisitorFileFilter'} // java::lang::Object::jload('org::allbinary::logic::io::file::filter::VisitorFileFilter'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor'))->new($includeExtensionBasicArrayList, $pathIncludes));
+            my $files = $self->{subDirectory}->search($visitorFileFilter, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path));
             return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            print("Error: " . ($e // 'null') . "\nMsg: " . (java::lang::Object::jmessage($e) // 'null'), "\n");
+            } else { die $jexception; }}
         return undef;
 }
 
@@ -121,18 +129,20 @@ sub getFiles_j2 {
 sub getTrackedFiles_j2_1 {
     my ($self, $path, $includeExtensions) = @_;
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+            my $includeExtensionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $size = scalar(@{$includeExtensions});
             for (my $index = 0; $index < $size; $index++) {
                 $includeExtensionBasicArrayList->add($includeExtensions->[$index]);
             }
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'->new($includeExtensionBasicArrayList));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
+            my $visitorFileFilter = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::filter::VisitorFileFilter'} // java::lang::Object::jload('org::allbinary::logic::io::file::filter::VisitorFileFilter'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'))->new($includeExtensionBasicArrayList));
+            my $files = $self->{subDirectory}->search($visitorFileFilter, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path));
             return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            print("Error: " . ($e // 'null') . "\nMsg: " . (java::lang::Object::jmessage($e) // 'null'), "\n");
+            } else { die $jexception; }}
         return undef;
 }
 
@@ -140,15 +150,17 @@ sub getTrackedFiles_j2_1 {
 sub getTrackedFiles_j2_2 {
     my ($self, $path, $includeExtension) = @_;
         try {
-            my $includeExtensionBasicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+            my $includeExtensionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $includeExtensionBasicArrayList->add($includeExtension);
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'->new($includeExtensionBasicArrayList));
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
+            my $visitorFileFilter = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::filter::VisitorFileFilter'} // java::lang::Object::jload('org::allbinary::logic::io::file::filter::VisitorFileFilter'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'))->new($includeExtensionBasicArrayList));
+            my $files = $self->{subDirectory}->search($visitorFileFilter, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path));
             return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            print("Error: " . ($e // 'null') . "\nMsg: " . (java::lang::Object::jmessage($e) // 'null'), "\n");
+            } else { die $jexception; }}
         return undef;
 }
 
@@ -168,26 +180,28 @@ sub getTrackedFiles_j2 {
 sub getDirectories {
     my ($self, $path) = @_;
         try {
-            my $visitorFileFilter = 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new('org::allbinary::logic::io::file::directory::DirectoryBooleanFileVisitor'->new());
-            my $files = $self->{subDirectory}->search($visitorFileFilter, 'org::allbinary::logic::io::file::AbFile'->createAbFile($path));
+            my $visitorFileFilter = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::filter::VisitorFileFilter'} // java::lang::Object::jload('org::allbinary::logic::io::file::filter::VisitorFileFilter'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::DirectoryBooleanFileVisitor'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::DirectoryBooleanFileVisitor'))->new());
+            my $files = $self->{subDirectory}->search($visitorFileFilter, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path));
             return $files;
-        } catch ($e) {
-            print(STDERR $e, "\n");
-            print("Error: " . $e . "\nMsg: " . ("" . $e), "\n");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            print("Error: " . ($e // 'null') . "\nMsg: " . (java::lang::Object::jmessage($e) // 'null'), "\n");
+            } else { die $jexception; }}
         return undef;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::directory::DirectoryBooleanFileVisitor ();
-use org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ();
-use org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::io::file::filter::VisitorFileFilter ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::directory::DirectoryBooleanFileVisitor ();
+# lazy: use org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor ();
+# lazy: use org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionBooleanFileVisitor ();
+# lazy: use org::allbinary::logic::io::file::directory::SubDirectory ();
+# lazy: use org::allbinary::logic::io::file::filter::VisitorFileFilter ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
 use java::lang::System ();
 
 1;

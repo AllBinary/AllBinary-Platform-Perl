@@ -36,7 +36,7 @@ sub initAllBinaryEventCircularPool {
         $self->{circularIndexUtil}->setIndex(0);
         my $size = $self->{circularIndexUtil}->getSize();
         for (my $index = 0; $index < $size; $index++) {
-            $self->{OBJECT_ARRAY}->[$index] = $allBinaryEventObjectFactoryInterface->getInstance();
+            do { my $ja = $self->{OBJECT_ARRAY}; my $ji = $index; $ja->[$ji] = $allBinaryEventObjectFactoryInterface->getInstance() };
         }
 }
 

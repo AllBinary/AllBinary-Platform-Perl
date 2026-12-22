@@ -29,13 +29,13 @@ sub new {
 
 sub getInstance {
     my ($self, $canvasJPanel) = @_;
-        return 'org::allbinary::graphics::j2me::workarea::tools::SelectionTool'->new($canvasJPanel);
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::SelectionTool'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::SelectionTool'))->new($canvasJPanel);
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
 use org::allbinary::graphics::j2me::workarea::tools::GraphicsItemInterfaceFactoryInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::SelectionTool ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::SelectionTool ();
 
 1;
 

@@ -61,10 +61,10 @@ sub nextFrame {
         $self->{frameProcessingTimeElapsed} = int(Time::HiRes::time() * 1000) - $self->{frameProcessingTimeElapsed};
         if ($self->{firstTime} != 1) {
             if ($self->{frameProcessingTimeElapsed} > $self->{worstFrameProcessingTime}) {
-                $self->{worstFrameProcessingTime} = $self->{frameProcessingTimeElapsed};
+                $self->{worstFrameProcessingTime} = (((($self->{frameProcessingTimeElapsed}) & 4294967295) ^ 2147483648) - 2147483648);
             }
             if ($self->{frameProcessingTimeElapsed} < $self->{bestFrameProcessingTime}) {
-                $self->{bestFrameProcessingTime} = $self->{frameProcessingTimeElapsed};
+                $self->{bestFrameProcessingTime} = (((($self->{frameProcessingTimeElapsed}) & 4294967295) ^ 2147483648) - 2147483648);
             }
         } else {
             $self->{firstTime} = 0;
@@ -76,13 +76,13 @@ sub nextFrame {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self))->append(" Worst: ")->appendint($self->{worstFrameProcessingTime})->append(" Best: ")->appendint($self->{bestFrameProcessingTime}));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->SUPER::toString())->append(" Worst: ")->appendint($self->{worstFrameProcessingTime})->append(" Best: ")->appendint($self->{bestFrameProcessingTime}));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::view::View ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::canvas::AndroidGameStatistics ();
 use java::lang::System ();
 

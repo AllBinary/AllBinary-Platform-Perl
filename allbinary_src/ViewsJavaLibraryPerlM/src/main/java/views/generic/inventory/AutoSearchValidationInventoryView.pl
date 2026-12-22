@@ -57,9 +57,9 @@ sub validationInfo {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::control::search::SearchRequest ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::generic::inventory::InventorySearch ();
 
 1;

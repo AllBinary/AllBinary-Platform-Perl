@@ -23,7 +23,7 @@ tie our $pickedUpLayerInterfaceFactoryInterface, 'java::lang::LazyStatic', sub {
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{pool} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool'))->new(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory'))->new(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->getCompetitionValue() * 20000), 1);
+    $self->{pool} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsLayerCircularStaticPool'))->new(($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory'} // java::lang::Object::jload('org::allbinary::game::ag::layer::pickup::points::PointsLayerFactory'))->new(((((($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->getCompetitionValue() * 20000) & 4294967295) ^ 2147483648) - 2147483648)), 1);
 }
 
 

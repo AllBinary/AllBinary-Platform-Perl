@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::communication
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{emailEventHashMap} = undef unless exists $self->{emailEventHashMap};
 }
 
@@ -55,8 +55,8 @@ sub _new1 {
 
 sub init {
     my ($self) = @_;
-        $self->{emailEventHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        $self->{emailEventHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, " Constructor");
         }
 }
@@ -70,8 +70,8 @@ sub getEventConfigurationHashMap {
 
 sub addUserEmailEventConfiguration {
     my ($self, $userEmailEventConfigurationInterface) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
-            $self->{logUtil}->putF("Adding: " . $userEmailEventConfigurationInterface->log(), $self, "addUserEmailEventConfiguration");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGING})) {
+            $self->{logUtil}->putF("Adding: " . ($userEmailEventConfigurationInterface->log() // 'null'), $self, "addUserEmailEventConfiguration");
         }
         $self->{emailEventHashMap}->put($userEmailEventConfigurationInterface->getName(), $userEmailEventConfigurationInterface);
 }
@@ -81,22 +81,22 @@ sub addUserEmailEventConfiguration {
 sub getEventListener {
     my ($self, $abeClientInformation, $userEmailEventNameData, $userInterface) = @_;
         my $userEmailEventConfigurationInterface = $self->{emailEventHashMap}->get(java::lang::Object::jstring($userEmailEventNameData));
-        return 'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventListenerFactory'->getInstance($abeClientInformation, $userEmailEventConfigurationInterface, $userInterface);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventListenerFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventListenerFactory'))->getInstance($abeClientInformation, $userEmailEventConfigurationInterface, $userInterface);
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::business::user::UserInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventListenerFactory ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventListenerFactory ();
 
 1;
 

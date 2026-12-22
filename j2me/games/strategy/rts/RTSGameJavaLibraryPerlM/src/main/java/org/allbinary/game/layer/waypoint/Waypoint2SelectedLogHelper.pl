@@ -23,10 +23,10 @@ tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{positionStrings} = 'org::allbinary::math::PositionStrings'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{positionStrings} = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
     $self->{ENEMY_POSSIBLE_TARGET} = " Enemy Possible Target: ";
     $self->{CLOSE_RANGE} = "closeRange: ";
     $self->{SENSOR_RANGE} = " sensorRange: ";
@@ -54,7 +54,7 @@ sub getInstance {
 sub initRange {
     my ($self, $associatedAdvancedRTSGameLayer, $closeRange, $sensorRange) = @_;
     return $self->SUPER::initRange(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::initRange');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{CLOSE_RANGE});
         $stringBuffer->appendint($closeRange);
@@ -68,7 +68,7 @@ sub processPossibleTarget {
     my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $layerInterface, $anotherTargetDistance, $isShorterThanCurrentTargetDistance, $isCurrentTargetDestroyed) = @_;
     return $self->SUPER::processPossibleTarget(@_[1..$#_]) if (@_ != 7 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::processPossibleTarget');
         if ($waypointBehaviorBase->isWaypointListEmptyOrOnlyTargets() && $waypointBehaviorBase->isInSensorRange($layerInterface, $anotherTargetDistance)) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
             $stringBuffer->append($self->{ONLY_TARGETS});
             $stringBuffer->appendboolean($waypointBehaviorBase->isWaypointListEmptyOrOnlyTargets());
@@ -86,7 +86,7 @@ sub processPossibleTarget {
 sub processSetTarget {
     my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $layerInterface, $anotherTargetDistance) = @_;
     return $self->SUPER::processSetTarget(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::processSetTarget');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{commonSeps}->{SPACE});
         $stringBuffer->append($waypointBehaviorBase->getCurrentTargetingStateString());
@@ -101,7 +101,7 @@ sub processSetTarget {
 sub processPossibleTargetCloser {
     my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $layerInterface, $anotherTargetDistance) = @_;
     return $self->SUPER::processPossibleTargetCloser(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::processPossibleTargetCloser');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{commonSeps}->{SPACE});
         $stringBuffer->append($waypointBehaviorBase->getCurrentTargetingStateString());
@@ -116,7 +116,7 @@ sub processPossibleTargetCloser {
 sub setTarget {
     my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $layerInterface, $anotherTargetDistance) = @_;
     return $self->SUPER::setTarget(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::setTarget');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{commonSeps}->{SPACE});
         $stringBuffer->append($waypointBehaviorBase->getName());
@@ -140,7 +140,7 @@ sub setTargetPath {
 sub setTargetPathIgnoreNewPath {
     my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase) = @_;
     return $self->SUPER::setTargetPathIgnoreNewPath(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase'))) && __PACKAGE__->can('SUPER::setTargetPathIgnoreNewPath');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" Set Path To Target: ");
         $stringBuffer->append($waypointBehaviorBase->getCurrentTargetLayerInterface()->getName());
@@ -153,7 +153,7 @@ sub setTargetPathIgnoreNewPath {
 sub processWaypoint {
     my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $targetLayer, $size) = @_;
     return $self->SUPER::processWaypoint(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::processWaypoint');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" Size: ");
         $stringBuffer->appendint($size);
@@ -172,7 +172,7 @@ sub processWaypoint {
 sub processWaypointTracked {
     my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase) = @_;
     return $self->SUPER::processWaypointTracked(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase'))) && __PACKAGE__->can('SUPER::processWaypointTracked');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" currentPathGeographicMapCellPosition: ");
         $stringBuffer->append($self->{stringUtil}->toString($waypointBehaviorBase->getCurrentPathGeographicMapCellPosition()));
@@ -187,7 +187,7 @@ sub processWaypointTracked {
 sub processWaypointTrackedVisit {
     my ($self, $associatedAdvancedRTSGameLayer, $geographicMapCellPosition) = @_;
     return $self->SUPER::processWaypointTrackedVisit(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::processWaypointTrackedVisit');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" Visited: ");
         $stringBuffer->append($self->{stringUtil}->toString($geographicMapCellPosition));
@@ -198,7 +198,7 @@ sub processWaypointTrackedVisit {
 sub processWaypointTrackedWithoutProgress {
     my ($self, $associatedAdvancedRTSGameLayer, $reason) = @_;
     return $self->SUPER::processWaypointTrackedWithoutProgress(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::processWaypointTrackedWithoutProgress');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append($reason)), $self, "turnTo");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($associatedAdvancedRTSGameLayer->getName())->append($reason)), $self, "turnTo");
 }
 
 
@@ -212,14 +212,14 @@ sub wander {
 sub targetDestroyed {
     my ($self, $associatedAdvancedRTSGameLayer) = @_;
     return $self->SUPER::targetDestroyed(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::targetDestroyed');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Target Destroyed")), $self, "selected: processTargeting");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Target Destroyed")), $self, "selected: processTargeting");
 }
 
 
 sub processTargeting {
     my ($self, $associatedAdvancedRTSGameLayer, $dx, $dy) = @_;
     return $self->SUPER::processTargeting(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::processTargeting');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{commonSeps}->{SPACE});
         $stringBuffer->append($self->{positionStrings}->{DX_LABEL});
@@ -234,7 +234,7 @@ sub processTargeting {
 sub processTargetingNonWayPoint {
     my ($self, $associatedAdvancedRTSGameLayer, $dx, $dy) = @_;
     return $self->SUPER::processTargetingNonWayPoint(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::processTargetingNonWayPoint');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" Targeting Non Waypoint ");
         $stringBuffer->append($self->{positionStrings}->{DX_LABEL});
@@ -249,7 +249,7 @@ sub processTargetingNonWayPoint {
 sub removeWaypoint {
     my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $waypointLayer, $reason) = @_;
     return $self->SUPER::removeWaypoint(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::removeWaypoint');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{commonSeps}->{SPACE});
         $stringBuffer->append($unitWaypointBehavior2->getName());
@@ -264,7 +264,7 @@ sub removeWaypoint {
 sub removeWaypointList {
     my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $list) = @_;
     return $self->SUPER::removeWaypointList(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::WaypointBehaviorBase')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::removeWaypointList');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append($self->{commonSeps}->{SPACE});
         $stringBuffer->append($unitWaypointBehavior2->getName());
@@ -277,21 +277,21 @@ sub removeWaypointList {
 sub removeWaypointClear {
     my ($self, $associatedAdvancedRTSGameLayer) = @_;
     return $self->SUPER::removeWaypointClear(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::removeWaypointClear');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Clearing removed waypoint")), $self, "selected: removeWaypoint");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Clearing removed waypoint")), $self, "selected: removeWaypoint");
 }
 
 
 sub clearTarget {
     my ($self, $associatedAdvancedRTSGameLayer) = @_;
     return $self->SUPER::clearTarget(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::clearTarget');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Cleared Target")), $self, "selected: clearTarget");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Cleared Target")), $self, "selected: clearTarget");
 }
 
 
 sub addWaypointFromUser {
     my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
     return $self->SUPER::addWaypointFromUser(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::addWaypointFromUser');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
         $stringBuffer->append(" Adding Waypoint to Selected: ");
         $stringBuffer->append($advancedRTSGameLayer->getName());
@@ -306,21 +306,21 @@ sub addWaypointFromUser {
 sub targetMovedSoRetarget {
     my ($self, $associatedAdvancedRTSGameLayer) = @_;
     return $self->SUPER::targetMovedSoRetarget(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'))) && __PACKAGE__->can('SUPER::targetMovedSoRetarget');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" - target moved so retargeting")), $self, "turnTo");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" - target moved so retargeting")), $self, "turnTo");
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::game::layer::WaypointBehaviorBase ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::layer::waypoint::Waypoint2LogHelper ();
 
 1;

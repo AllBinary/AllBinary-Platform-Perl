@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{componentFactory} = 'org::allbinary::logic::system::hardware::components::ComponentFactory'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{componentFactory} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::ComponentFactory'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::ComponentFactory'))->getInstance();
 }
 
 
@@ -47,31 +47,33 @@ sub getInstance_j2 {
         try {
             if (defined($component)) {
                 if (($component cmp java::lang::Object::jstring($self->{componentFactory}->{ETHERNET})) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Ethernet'->new($componentData);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::Ethernet'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::Ethernet'))->new($componentData);
                 } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{BRIDGE})) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Bridge'->new($componentData);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::Bridge'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::Bridge'))->new($componentData);
                 } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{IDE})) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::HardDriveController'->new($componentData);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::HardDriveController'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::HardDriveController'))->new($componentData);
                 } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{MULTIMEDIA})) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Media'->new($componentData);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::Media'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::Media'))->new($componentData);
                 } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{SCSI})) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::HardDriveController'->new($componentData);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::HardDriveController'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::HardDriveController'))->new($componentData);
                 } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{USB})) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Usb'->new($componentData);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::Usb'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::Usb'))->new($componentData);
                 } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{VGA})) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::Video'->new($componentData);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::Video'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::Video'))->new($componentData);
                 } elsif (($component cmp java::lang::Object::jstring($self->{componentFactory}->{PCI})) == 0) {
-                    return 'org::allbinary::logic::system::hardware::components::linux::PCI'->new($componentData);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::PCI'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::PCI'))->new($componentData);
                 }
             }
-            return 'org::allbinary::logic::system::hardware::components::linux::Unknown'->new($componentData);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{FACTORYERROR})) {
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::Unknown'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::Unknown'))->new($componentData);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{FACTORYERROR})) {
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
             }
-            return 'org::allbinary::logic::system::hardware::components::linux::Unknown'->new($commonStrings->{EXCEPTION});
-        }
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::linux::Unknown'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::linux::Unknown'))->new($commonStrings->{EXCEPTION});
+            } else { die $jexception; }}
 }
 
 sub getInstance {
@@ -106,20 +108,20 @@ sub getComponentType {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::system::hardware::components::ComponentFactory ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::linux::Bridge ();
-use org::allbinary::logic::system::hardware::components::linux::Ethernet ();
-use org::allbinary::logic::system::hardware::components::linux::HardDriveController ();
-use org::allbinary::logic::system::hardware::components::linux::Media ();
-use org::allbinary::logic::system::hardware::components::linux::PCI ();
-use org::allbinary::logic::system::hardware::components::linux::Unknown ();
-use org::allbinary::logic::system::hardware::components::linux::Usb ();
-use org::allbinary::logic::system::hardware::components::linux::Video ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::hardware::components::ComponentFactory ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::Bridge ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::Ethernet ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::HardDriveController ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::Media ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::PCI ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::Unknown ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::Usb ();
+# lazy: use org::allbinary::logic::system::hardware::components::linux::Video ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

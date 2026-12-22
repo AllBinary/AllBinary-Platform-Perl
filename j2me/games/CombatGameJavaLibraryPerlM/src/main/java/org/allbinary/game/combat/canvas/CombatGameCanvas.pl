@@ -56,11 +56,11 @@ sub initConfigurablePortion {
         my $gameFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance();
         if ($features->isFeature($gameFeatureFactory->{DROPPED_ITEMS}) && $features->isFeature($gameFeatureFactory->{DROPPED_ITEMS_FROM_DEATH})) {
             $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor = [(undef) x (2)];
-            $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor->[0] = ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::DestroyedLayerProcessor'))->getInstance();
-            $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor->[1] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::drop::DropLayerProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::drop::DropLayerProcessor'))->getInstance();
+            do { my $ja = $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor; my $ji = 0; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::DestroyedLayerProcessor'))->getInstance() };
+            do { my $ja = $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor; my $ji = 1; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::drop::DropLayerProcessor'} // java::lang::Object::jload('org::allbinary::game::layer::drop::DropLayerProcessor'))->getInstance() };
         } else {
             $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor = [(undef) x (1)];
-            $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor->[0] = ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::DestroyedLayerProcessor'))->getInstance();
+            do { my $ja = $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor; my $ji = 0; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::DestroyedLayerProcessor'))->getInstance() };
         }
 }
 
@@ -70,7 +70,7 @@ sub processPlayingGame {
     my ($self) = @_;
     return $self->SUPER::processPlayingGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processPlayingGame');
         $self->SUPER::processPlayingGame();
-        for (my $index = scalar(@{$org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor}); --$index >= 0; ) {
+        for (my $index = scalar(@{$org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor->[$index]->process($self->{gameLayerManager});
         }
 }
@@ -81,7 +81,7 @@ sub cleanupGame {
     my ($self) = @_;
     return $self->SUPER::cleanupGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::cleanupGame');
         $self->SUPER::cleanupGame();
-        for (my $index = scalar(@{$org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor}); --$index >= 0; ) {
+        for (my $index = scalar(@{$org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $org::allbinary::game::combat::canvas::CombatGameCanvas::basicLayerProcessor->[$index]->getList()->clear();
         }
         ($java::lang::Object::jloaded{'org::allbinary::game::layer::identification::GroupLayerManagerListener'} // java::lang::Object::jload('org::allbinary::game::layer::identification::GroupLayerManagerListener'))->getInstance()->clear();

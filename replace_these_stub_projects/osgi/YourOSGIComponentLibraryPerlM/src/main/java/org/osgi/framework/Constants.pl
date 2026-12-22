@@ -7,10 +7,10 @@ use warnings;
 use feature 'try';
 no warnings 'experimental::try';
 
-tie our $BUNDLE_SYMBOLICNAME, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING} };
+tie our $BUNDLE_SYMBOLICNAME, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING} };
 
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

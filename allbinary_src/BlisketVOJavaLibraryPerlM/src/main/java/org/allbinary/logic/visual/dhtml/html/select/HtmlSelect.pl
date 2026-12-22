@@ -49,7 +49,7 @@ sub new {
         $self->{size} = $size;
         $self->{name} = $name;
         $self->{after} = $after;
-        $self->{options} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{options} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -65,14 +65,16 @@ sub addOptions {
     my ($self, $fileName) = @_;
     return $self->SUPER::addOptions(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addOptions');
         try {
-            my $lineReader = 'org::allbinary::logic::io::LineReader'->new($fileName);
+            my $lineReader = ($java::lang::Object::jloaded{'org::allbinary::logic::io::LineReader'} // java::lang::Object::jload('org::allbinary::logic::io::LineReader'))->new($fileName);
             while ($lineReader->hasNext()) {
                 my $option = $lineReader->next();
                 $self->addOption($option);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->addOption("Error");
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -100,7 +102,7 @@ sub setMultiple {
 sub getOptions {
     my ($self) = @_;
     return $self->SUPER::getOptions(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOptions');
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $result = $stringUtil->{EMPTY_STRING};
         my $optionsArray = $self->{options}->toArray();
         my $optionsSize = scalar(@{$optionsArray});
@@ -120,7 +122,7 @@ sub getOptions {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $result = $stringUtil->{EMPTY_STRING};
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
         my $attributeSize = scalar(@{$attributeKeys});
@@ -143,7 +145,7 @@ sub toString {
             }
         }
         if ($self->isMultiple()) {
-            $result .= " " . $self->{multiple} . " ";
+            $result .= " " . ($self->{multiple} // 'null') . " ";
         }
         $result .= $self->{END};
         $result .= $self->getOptions();
@@ -153,11 +155,11 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::LineReader ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::io::LineReader ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::visual::dhtml::html::HtmlTag ();
 
 1;

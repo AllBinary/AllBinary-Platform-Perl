@@ -42,7 +42,7 @@ sub _new1 {
         $self->{basicPaymentType} = $basicPaymentType;
         $self->{paymentTransactionInterfaceFactoryInterface} = undef;
         $self->{paymentProcessorInterfaceFactoryInterface} = undef;
-        'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'->getInstance()->add($self);
+        ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'))->getInstance()->add($self);
     return $self;
 }
 
@@ -54,7 +54,7 @@ sub _new3 {
         $self->{basicPaymentType} = $basicPaymentType;
         $self->{paymentTransactionInterfaceFactoryInterface} = $paymentTransactionInterfaceFactoryInterface;
         $self->{paymentProcessorInterfaceFactoryInterface} = $paymentProcessorInterfaceFactoryInterface;
-        'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'->getInstance()->add($self);
+        ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'))->getInstance()->add($self);
     return $self;
 }
 
@@ -63,7 +63,7 @@ sub _new3 {
 sub getPaymentTransactionInterfaceFactoryInterface {
     my ($self) = @_;
         if (!defined($self->{paymentTransactionInterfaceFactoryInterface})) {
-            die ("PaymentTransactionInterfaceFactoryInterface is Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "PaymentTransactionInterfaceFactoryInterface is Null");
         }
         return $self->{paymentTransactionInterfaceFactoryInterface};
 }
@@ -73,7 +73,7 @@ sub getPaymentTransactionInterfaceFactoryInterface {
 sub getPaymentProcessorInterfaceFactoryInterface {
     my ($self) = @_;
         if (!defined($self->{paymentProcessorInterfaceFactoryInterface})) {
-            die ("PaymentProcessorInterfaceFactoryInterface is Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "PaymentProcessorInterfaceFactoryInterface is Null");
         }
         return $self->{paymentProcessorInterfaceFactoryInterface};
 }
@@ -81,7 +81,7 @@ sub getPaymentProcessorInterfaceFactoryInterface {
 
 sub toVector {
     my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $vector->addAllList($self->getBasicPaymentType()->toVector());
         if (defined($self->{paymentTransactionInterfaceFactoryInterface})) {
             $vector->add(ref($self->{paymentTransactionInterfaceFactoryInterface}));
@@ -95,7 +95,7 @@ sub toVector {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->putAll($self->getBasicPaymentType()->toHashMap());
         if (defined($self->{paymentTransactionInterfaceFactoryInterface})) {
             $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'))), ref($self->{paymentTransactionInterfaceFactoryInterface}));
@@ -114,13 +114,13 @@ sub getBasicPaymentType {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::processor::PaymentProcessorInterfaceFactoryInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterfaceFactoryInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::gateway::processor::PaymentProcessorInterfaceFactoryInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::gateway::transaction::PaymentTransactionInterfaceFactoryInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil ();
 
 1;
 

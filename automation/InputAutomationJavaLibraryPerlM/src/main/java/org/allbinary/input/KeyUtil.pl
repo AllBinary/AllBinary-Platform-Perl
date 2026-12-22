@@ -30,7 +30,7 @@ sub new {
 
 sub isNormallyDisplayed {
     my ($class, $keyCode) = @_;
-        SWITCH_N65637: for my $switch_value ($keyCode) {
+        for my $switch_value ($keyCode) {
             my $switch_start = 1;
                 $switch_start = 0 if $switch_value == ($java::awt::event::KeyEvent::VK_SPACE // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_SPACE'));
                 $switch_start = 0 if $switch_value == ($java::awt::event::KeyEvent::VK_COMMA // java::lang::Object::jstatic('java::awt::event::KeyEvent', 'VK_COMMA'));

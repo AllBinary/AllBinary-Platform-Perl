@@ -22,7 +22,7 @@ use parent -norequire,'views::business::context::modules::storefront::HttpStoreC
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{paymentGatewayInterface} = undef unless exists $self->{paymentGatewayInterface};
 }
 
@@ -41,7 +41,7 @@ sub new {
 sub addDomNodeInterfaces {
     my ($self) = @_;
     return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
-        my $paymentType = 'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'->getInstance()->get($self->{paymentGatewayInterface}->getName());
+        my $paymentType = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'))->getInstance()->get($self->{paymentGatewayInterface}->getName());
         my $paymentGatewayDomNodeFactoryInterface = $paymentType->getPaymentGatewayDomNodeFactoryInterface();
         my $domNodeInterface = $paymentGatewayDomNodeFactoryInterface->getInstance($self->{paymentGatewayInterface});
         $self->addDomNodeInterface($domNodeInterface);
@@ -54,25 +54,27 @@ sub view {
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $error = "Failed to view payment gateway";
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             return $error;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::modules::gateway::PaymentGatewayDomNodeFactoryInterface ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentType ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil ();
-use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::gateway::modules::gateway::PaymentGatewayDomNodeFactoryInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentType ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
 use views::business::context::modules::storefront::HttpStoreComponentView ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

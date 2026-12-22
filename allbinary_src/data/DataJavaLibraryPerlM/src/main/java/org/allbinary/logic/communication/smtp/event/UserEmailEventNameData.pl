@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $userNameEvenNameHashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
+tie our $userNameEvenNameHashMap, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap() };
 our $nextId = 0;
 tie our $INSTALLER, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::smtp::event::UserEmailEventNameData'->new("Installer") };
 tie our $EXCEPTION, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::smtp::event::UserEmailEventNameData'->new("Exception") };
@@ -82,7 +82,7 @@ sub getInstance {
     my ($class, $userEmailEventNameString) = @_;
         my $userEmailEventNameData = $org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::userNameEvenNameHashMap->get($userEmailEventNameString);
         if (!defined($userEmailEventNameData)) {
-            die ("Exception");
+            die java::lang::Throwable::jnew('java::lang::Exception');
         } else {
             return $userEmailEventNameData;
         }
@@ -98,7 +98,7 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::HashMap ();
 use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
 
 1;
 

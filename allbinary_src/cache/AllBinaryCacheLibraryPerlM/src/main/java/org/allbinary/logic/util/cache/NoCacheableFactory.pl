@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $key) = @_;
-        die ("This Factory Does Not");
+        die java::lang::Throwable::jnew('java::lang::Exception', "This Factory Does Not");
 }
 
 use java::lang::Object ();

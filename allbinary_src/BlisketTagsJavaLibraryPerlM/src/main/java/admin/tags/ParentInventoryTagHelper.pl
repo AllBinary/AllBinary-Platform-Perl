@@ -39,22 +39,22 @@ sub getInstance {
 sub isValid {
     my ($self, $tagClass, $parentTag) = @_;
         if (!defined($parentTag)) {
-            die ("Must have parent tag.");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Must have parent tag.");
         } elsif (!(((Scalar::Util::blessed($parentTag) && $parentTag->isa('tags::HelperTag'))))) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Must have at least a ");
             $stringBuffer->append("tags.HelperTag");
             $stringBuffer->append(" as parent");
             $stringBuffer->append("and not: ");
             $stringBuffer->append(ref($parentTag));
-            die (java::lang::Object::jstring($stringBuffer));
+            die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring($stringBuffer));
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use javax::servlet::jsp::tagext::Tag ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use tags::HelperTag ();
 
 1;

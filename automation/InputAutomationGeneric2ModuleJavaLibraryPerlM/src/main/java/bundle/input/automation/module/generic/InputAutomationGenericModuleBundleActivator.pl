@@ -32,13 +32,13 @@ sub new {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        my $inputAutomationGenericModuleServiceFactory = 'org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory'->getInstance();
+        my $inputAutomationGenericModuleServiceFactory = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory'))->getInstance();
         $self->setInputAutomationModuleInterface($inputAutomationGenericModuleServiceFactory->getInputAutomationModuleInterfaceArray());
         $self->setServiceFactory($inputAutomationGenericModuleServiceFactory);
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory ();
+# lazy: use org::allbinary::input::automation::module::generic::InputAutomationGenericModuleServiceFactory ();
 use org::allbinary::input::automation::module::osgi::InputAutomationModuleBundleActivator ();
 
 1;

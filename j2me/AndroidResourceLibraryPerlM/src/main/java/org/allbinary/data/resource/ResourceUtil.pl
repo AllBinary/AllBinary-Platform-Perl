@@ -24,10 +24,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::resour
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{context} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
-    $self->{resources} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
-    $self->{hashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{context} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
+    $self->{resources} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
+    $self->{hashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
 }
 
 
@@ -47,7 +47,7 @@ sub new {
 
 sub setLoadingPaths {
     my ($self, $path, $ext) = @_;
-        $self->{logUtil}->putF('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED}, $self, "setLoadingPaths");
+        $self->{logUtil}->putF(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED}, $self, "setLoadingPaths");
 }
 
 
@@ -72,9 +72,9 @@ sub setContext {
 sub getResourceId {
     my ($self, $resource) = @_;
         my $value = $self->{hashMap}->get($resource);
-        if (!java::lang::Object::jsame('org::allbinary::debug::DebugFactory'->getInstance(), 'org::allbinary::debug::NoDebug'->getInstance())
+        if (!java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::debug::DebugFactory'} // java::lang::Object::jload('org::allbinary::debug::DebugFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::debug::NoDebug'} // java::lang::Object::jload('org::allbinary::debug::NoDebug'))->getInstance())
             ) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($resource)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(("" . ($value)))), $self, "getResourceId");
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($resource)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append(("" . ($value)))), $self, "getResourceId");
         }
         return $value;
 }
@@ -82,11 +82,11 @@ sub getResourceId {
 
 sub addResource {
     my ($self, $resource, $value) = @_;
-        if (!java::lang::Object::jsame('org::allbinary::debug::DebugFactory'->getInstance(), 'org::allbinary::debug::NoDebug'->getInstance())
+        if (!java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::debug::DebugFactory'} // java::lang::Object::jload('org::allbinary::debug::DebugFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::debug::NoDebug'} // java::lang::Object::jload('org::allbinary::debug::NoDebug'))->getInstance())
             ) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($resource)->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON})->append(("" . ($value)))), $self, "addResource");
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($resource)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append(("" . ($value)))), $self, "addResource");
             if ($self->containsDuplicate($resource, $value)) {
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Found Duplicate Resource: ")->append($resource)), $self);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Found Duplicate Resource: ")->append($resource)), $self);
             }
         }
         $self->{hashMap}->put($resource, $value);
@@ -95,8 +95,8 @@ sub addResource {
 
 sub containsDuplicate {
     my ($self, $resource, $value) = @_;
-        my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($self->{hashMap});
-        for (my $index = scalar(@{$objectArray}); --$index >= 0; ) {
+        my $objectArray = ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->getKeysAsArray($self->{hashMap});
+        for (my $index = scalar(@{$objectArray}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $integer = $self->{hashMap}->get($objectArray->[$index]);
             if ($resource ne $objectArray->[$index]) {
                 if (!java::lang::Object::jsame($value, $integer)
@@ -114,7 +114,7 @@ sub containsDuplicate {
 
 sub setResources {
     my ($self, $resources) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Resource Loader: ")->append(ref($resources))), $self, "setResources");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Resource Loader: ")->append(ref($resources))), $self, "setResources");
         $self->{resources} = $resources;
 }
 
@@ -138,18 +138,18 @@ use java::io::InputStream ();
 # use android::app::Activity ();
 # use android::content::Context ();
 # use android::content::res::Resources ();
-use org::allbinary::debug::DebugFactory ();
-use org::allbinary::debug::NoDebug ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::HashtableUtil ();
+# lazy: use org::allbinary::debug::DebugFactory ();
+# lazy: use org::allbinary::debug::NoDebug ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::HashtableUtil ();
 
 1;
 

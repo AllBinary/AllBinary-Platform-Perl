@@ -32,14 +32,14 @@ sub sizeChanged {
 sub getCommandStack {
     my ($self) = @_;
     return $self->SUPER::getCommandStack(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCommandStack');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub isCommand {
     my ($self, $command) = @_;
     return $self->SUPER::isCommand(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isCommand');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -70,14 +70,14 @@ sub setCommandListener {
 sub getCustomCommandListener {
     my ($self) = @_;
     return $self->SUPER::getCustomCommandListener(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCustomCommandListener');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub isPaused {
     my ($self) = @_;
     return $self->SUPER::isPaused(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isPaused');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -121,7 +121,7 @@ sub destroy {
 sub setPaused {
     my ($self, $isPaused) = @_;
     return $self->SUPER::setPaused(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setPaused');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 

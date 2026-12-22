@@ -52,22 +52,22 @@ sub new {
         $self->{UP} = ($java::lang::Object::jloaded{'org::allbinary::math::NamedAngle'} // java::lang::Object::jload('org::allbinary::math::NamedAngle'))->new(((int(0) + 32768) % 65536 - 32768), $commonPhoneStrings->{UP});
         $self->{angleArray}->[0] = $self->{UP};
         for (my $index = 1; $index < 90; $index++) {
-            $self->{angleArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::math::Angle'} // java::lang::Object::jload('org::allbinary::math::Angle'))->new(((int($index) + 32768) % 65536 - 32768));
+            do { my $ja = $self->{angleArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::math::Angle'} // java::lang::Object::jload('org::allbinary::math::Angle'))->new(((int($index) + 32768) % 65536 - 32768)) };
         }
         $self->{RIGHT} = ($java::lang::Object::jloaded{'org::allbinary::math::NamedAngle'} // java::lang::Object::jload('org::allbinary::math::NamedAngle'))->new(((int(90) + 32768) % 65536 - 32768), $commonPhoneStrings->{RIGHT});
         $self->{angleArray}->[90] = $self->{RIGHT};
         for (my $index = 91; $index < 180; $index++) {
-            $self->{angleArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::math::Angle'} // java::lang::Object::jload('org::allbinary::math::Angle'))->new(((int($index) + 32768) % 65536 - 32768));
+            do { my $ja = $self->{angleArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::math::Angle'} // java::lang::Object::jload('org::allbinary::math::Angle'))->new(((int($index) + 32768) % 65536 - 32768)) };
         }
         $self->{DOWN} = ($java::lang::Object::jloaded{'org::allbinary::math::NamedAngle'} // java::lang::Object::jload('org::allbinary::math::NamedAngle'))->new(((int(180) + 32768) % 65536 - 32768), $commonPhoneStrings->{DOWN});
         $self->{angleArray}->[180] = $self->{DOWN};
         for (my $index = 181; $index < 270; $index++) {
-            $self->{angleArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::math::Angle'} // java::lang::Object::jload('org::allbinary::math::Angle'))->new(((int($index) + 32768) % 65536 - 32768));
+            do { my $ja = $self->{angleArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::math::Angle'} // java::lang::Object::jload('org::allbinary::math::Angle'))->new(((int($index) + 32768) % 65536 - 32768)) };
         }
         $self->{LEFT} = ($java::lang::Object::jloaded{'org::allbinary::math::NamedAngle'} // java::lang::Object::jload('org::allbinary::math::NamedAngle'))->new(((int(270) + 32768) % 65536 - 32768), $commonPhoneStrings->{LEFT});
         $self->{angleArray}->[270] = $self->{LEFT};
         for (my $index = 271; $index < $total; $index++) {
-            $self->{angleArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::math::Angle'} // java::lang::Object::jload('org::allbinary::math::Angle'))->new(((int($index) + 32768) % 65536 - 32768));
+            do { my $ja = $self->{angleArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::math::Angle'} // java::lang::Object::jload('org::allbinary::math::Angle'))->new(((int($index) + 32768) % 65536 - 32768)) };
         }
     return $self;
 }
@@ -75,7 +75,7 @@ sub new {
 
 sub getAt {
     my ($self, $index) = @_;
-        my $adjustedIndex = int($self->{frameUtil}->adjustAngleToFrameAngle($index));
+        my $adjustedIndex = $self->{frameUtil}->adjustAngleToFrameAngle($index);
         return $self->{angleArray}->[$adjustedIndex];
 }
 
@@ -91,7 +91,7 @@ sub getClosestDirection {
         } elsif ($angle >= 225 && $angle < 315) {
             return $self->{LEFT};
         }
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -106,7 +106,7 @@ sub main {
         my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $angleFactory = 'org::allbinary::math::AngleFactory'->getInstance();
         for (my $index = 0; $index < 360; $index++) {
-            $stringMaker->appendint($index)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{FORWARD_SLASH})->appendshort(((int($angleFactory->getClosestDirection($index)->getValue()) + 32768) % 65536 - 32768))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
+            $stringMaker->appendint($index)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{FORWARD_SLASH})->appendshort($angleFactory->getClosestDirection($index)->getValue())->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         }
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance()->putF(java::lang::Object::jstring($stringMaker), "main", "main");
 }

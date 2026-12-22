@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::op
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{anyThreed} = undef unless exists $self->{anyThreed};
+    $self->{anyThreed} = 0 unless exists $self->{anyThreed};
 }
 
 
@@ -37,9 +37,9 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $openGLConfiguration = 'org::allbinary::graphics::opengles::OpenGLConfiguration'->getInstance();
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
+        my $openGLConfiguration = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLConfiguration'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLConfiguration'))->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
         $self->{anyThreed} = $openGLConfiguration->isOpenGL() && ($features->isFeature($openGLFeatureFactory->{OPENGL_2D_AND_3D}) || $features->isFeature($openGLFeatureFactory->{OPENGL_3D}));
     return $self;
 }
@@ -52,9 +52,9 @@ sub isAnyThreed {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::opengles::OpenGLConfiguration ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLConfiguration ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
 
 1;
 

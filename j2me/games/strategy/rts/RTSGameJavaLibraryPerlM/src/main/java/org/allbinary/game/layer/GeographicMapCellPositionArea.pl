@@ -22,13 +22,13 @@ use parent -norequire,'org::allbinary::game::layer::GeographicMapCellPositionAre
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{cellPositionsUtil} = 'org::allbinary::media::graphics::geography::map::CellPositionsUtil'->getInstance();
-    $self->{layerCoveringCellPositionsUtil} = 'org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil'->getInstance();
-    $self->{reusableOccupyingGeographicMapCellPositionList} = 'org::allbinary::util::BasicArrayListS'->new(4);
-    $self->{reusableSurroundingGeographicMapCellPositionList} = 'org::allbinary::util::BasicArrayListS'->new(12);
-    $self->{surroundingCircularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(0);
+    $self->{cellPositionsUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::CellPositionsUtil'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::CellPositionsUtil'))->getInstance();
+    $self->{layerCoveringCellPositionsUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil'} // java::lang::Object::jload('org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil'))->getInstance();
+    $self->{reusableOccupyingGeographicMapCellPositionList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(4);
+    $self->{reusableSurroundingGeographicMapCellPositionList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(12);
+    $self->{surroundingCircularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(0);
     $self->{layerInterface} = undef unless exists $self->{layerInterface};
-    $self->{LIST} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    $self->{LIST} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
     $self->{occupyingGeographicMapCellPositionList} = $self->{LIST};
     $self->{surroundingGeographicMapCellPositionList} = $self->{LIST};
 }
@@ -76,15 +76,15 @@ sub getNextSurroundingGeographicMapCellPosition {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::CircularIndexUtil ();
-use org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::CellPositionsUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::CellPositionsUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::game::layer::GeographicMapCellPositionAreaBase ();
 
 1;

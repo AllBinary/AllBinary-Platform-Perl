@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::business::user::modu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{contextConfigurationInterface} = undef unless exists $self->{contextConfigurationInterface};
 }
 
@@ -47,7 +47,7 @@ sub _new0 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance(($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData', 'CONTEXTNAME')));
+        $self->{contextConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'))->getInstance()->getInstance(($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData', 'CONTEXTNAME')));
     return $self;
 }
 
@@ -57,7 +57,7 @@ sub _new1_1 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->getFormData('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
+        $self->getFormData(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($request)->toHashMap());
     return $self;
 }
 
@@ -76,16 +76,16 @@ sub _new1_2 {
 sub getFormData {
     my ($self, $storeHashMap) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getFormData");
-        $self->setContextConfigurationInterface('org::allbinary::business::context::configuration::ContextConfiguration'->new($storeHashMap));
+        $self->setContextConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfiguration'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfiguration'))->new($storeHashMap));
 }
 
 
 # throws Exception
 sub write {
     my ($self) = @_;
-        my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
-        my $cryptFileWriter = 'org::allbinary::logic::control::crypt::file::CryptFileWriter'->new('org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{ENCRYPTED_EXTENSION});
-        $cryptFileWriter->write('org::allbinary::business::context::configuration::ContextConfigurationPathUtil'->getAbPath(($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData', 'CONTEXTNAME'))), $contextConfigurationDomDocumentMapping->toXmlDoc());
+        my $contextConfigurationDomDocumentMapping = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'))->new($self->getContextConfigurationInterface());
+        my $cryptFileWriter = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileWriter'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileWriter'))->new(($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationData'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationData'))->getInstance()->{UNCRYPTED_EXTENSION}, ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationData'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationData'))->getInstance()->{ENCRYPTED_EXTENSION});
+        $cryptFileWriter->write(($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationPathUtil'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationPathUtil'))->getAbPath(($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData', 'CONTEXTNAME'))), $contextConfigurationDomDocumentMapping->toXmlDoc());
 }
 
 
@@ -103,16 +103,16 @@ sub setContextConfigurationInterface {
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::context::configuration::ContextConfiguration ();
-use org::allbinary::business::context::configuration::ContextConfigurationData ();
-use org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory ();
-use org::allbinary::business::context::configuration::ContextConfigurationPathUtil ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileWriter ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfiguration ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationData ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationPathUtil ();
+# lazy: use org::allbinary::logic::communication::http::request::RequestParams ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::crypt::file::CryptFileWriter ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::business::user::modules::admin::configuration::AdminConfigurationInterface ();
 use org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData ();
 

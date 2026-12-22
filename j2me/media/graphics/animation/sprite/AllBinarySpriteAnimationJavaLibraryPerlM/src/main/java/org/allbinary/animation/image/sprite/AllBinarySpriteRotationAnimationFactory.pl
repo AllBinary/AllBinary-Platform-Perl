@@ -30,7 +30,7 @@ sub _init_fields {
 # throws Exception
 sub createWHDY {
     my ($class, $image, $dx, $dy, $animationBehaviorFactory) = @_;
-        my $spriteRotationAnimationFactory = 'org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), (POSIX::floor(($image->getHeight()) / (2 ** (2)))), (POSIX::floor(($image->getHeight()) / (2 ** (2)))), 0, 0, $animationBehaviorFactory);
+        my $spriteRotationAnimationFactory = 'org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), (do { use integer; $image->getHeight() >> 2 }), (do { use integer; $image->getHeight() >> 2 }), 0, 0, $animationBehaviorFactory);
         $spriteRotationAnimationFactory->initWH($dx, $dy);
         return $spriteRotationAnimationFactory;
 }
@@ -55,7 +55,7 @@ sub createDXY {
 # throws Exception
 sub createDXYQ {
     my ($class, $image, $dx, $dy, $animationBehaviorFactory) = @_;
-        my $spriteRotationAnimationFactory = 'org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), (POSIX::floor(($image->getHeight()) / (2 ** (2)))), (POSIX::floor(($image->getHeight()) / (2 ** (2)))), 0, 0, $animationBehaviorFactory);
+        my $spriteRotationAnimationFactory = 'org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), (do { use integer; $image->getHeight() >> 2 }), (do { use integer; $image->getHeight() >> 2 }), 0, 0, $animationBehaviorFactory);
         $spriteRotationAnimationFactory->init($dx, $dy);
         return $spriteRotationAnimationFactory;
 }
@@ -64,7 +64,7 @@ sub createDXYQ {
 # throws Exception
 sub createQ {
     my ($class, $image, $animationBehaviorFactory) = @_;
-        return 'org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), (POSIX::floor(($image->getHeight()) / (2 ** (2)))), (POSIX::floor(($image->getHeight()) / (2 ** (2)))), 0, 0, $animationBehaviorFactory);
+        return 'org::allbinary::animation::image::sprite::AllBinarySpriteRotationAnimationFactory'->new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), (do { use integer; $image->getHeight() >> 2 }), (do { use integer; $image->getHeight() >> 2 }), 0, 0, $animationBehaviorFactory);
 }
 
 
@@ -100,8 +100,8 @@ sub initWH {
     my ($self, $dx, $dy) = @_;
     return $self->SUPER::initWH(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::initWH');
         $self->init($dx, $dy);
-        $self->{animationFactoryInitializationVisitor}->{dx} += -$self->{animationFactoryInitializationVisitor}->{width} / 5;
-        $self->{animationFactoryInitializationVisitor}->{dy} += -$self->{animationFactoryInitializationVisitor}->{height} / 5;
+        do { my $jo = $self->{animationFactoryInitializationVisitor}; $jo->{dx} = (((($jo->{dx} + (int(((((-($self->{animationFactoryInitializationVisitor}->{width})) & 4294967295) ^ 2147483648) - 2147483648) / 5))) & 4294967295) ^ 2147483648) - 2147483648) };
+        do { my $jo = $self->{animationFactoryInitializationVisitor}; $jo->{dy} = (((($jo->{dy} + (int(((((-($self->{animationFactoryInitializationVisitor}->{height})) & 4294967295) ^ 2147483648) - 2147483648) / 5))) & 4294967295) ^ 2147483648) - 2147483648) };
 }
 
 

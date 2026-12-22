@@ -67,11 +67,11 @@ sub update {
 }
 
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::jsp::PageContext ();
 use org::allbinary::data::tables::BasicDataTableInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
 
 1;
 

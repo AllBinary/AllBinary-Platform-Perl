@@ -51,8 +51,11 @@ sub new {
                     my ($self, $evt) = @_;
                     try {
                         $self->{jouter}->disposeNewDialog();
-                    } catch ($e) {
-                    }
+                    } catch ($jexception) {
+                        $jexception = java::lang::Throwable::jwrap($jexception);
+                        if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                        } else { die $jexception; }
+            }
                 }
                 }
                 my $anonymous = 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406'->can('new') ? 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406'->new() : bless({}, 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406'); $anonymous->{jouter} = $self; $anonymous
@@ -69,9 +72,11 @@ sub new {
             $self->getContentPane()->add($self->{ySizeJTextField});
             $self->getContentPane()->add($submitButton);
             $self->show();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -85,15 +90,17 @@ sub disposeNewDialog {
             my $canvasHeight = $self->{ySizeJTextField}->getText();
             my $newName = $self->{nameJTextField}->getText();
             if (!defined($newName)) {
-                die ("No Name", $self, "disposeNewDialog");
+                die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->new("No Name", $self, "disposeNewDialog");
             }
-            my $workAreaJPanel = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->new($newName, $self->{dimension}, int($canvasWidth), int($canvasHeight));
+            my $workAreaJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'))->new($newName, $self->{dimension}, int($canvasWidth), int($canvasHeight));
             $workAreaJPanel->setLayout('java::awt::GridLayout'->new(1, 1));
             $self->{parent}->add($workAreaJPanel);
             $self->dispose();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -126,9 +133,11 @@ sub closeDialog {
 sub main {
     my ($class, $args) = @_;
         try {
-            'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog'->new('org::allbinary::graphics::j2me::MyFrame'->new(), 1, 'java::awt::Dimension'->new(100, 100), "testing")->show();
-        } catch ($e) {
-        }
+            'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog'->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::MyFrame'} // java::lang::Object::jload('org::allbinary::graphics::j2me::MyFrame'))->new(), 1, 'java::awt::Dimension'->new(100, 100), "testing")->show();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -139,10 +148,10 @@ use java::lang::Object ();
 # use javax::swing::JTextField ();
 # use javax::swing::JButton ();
 # use javax::swing::JLabel ();
-use org::allbinary::graphics::j2me::GraphicsException ();
-use org::allbinary::graphics::j2me::MyFrame ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface ();
+# lazy: use org::allbinary::graphics::j2me::GraphicsException ();
+# lazy: use org::allbinary::graphics::j2me::MyFrame ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface ();
 # use java::awt::Frame ();
 # use java::awt::event::WindowAdapter ();
 # use java::awt::event::WindowEvent ();

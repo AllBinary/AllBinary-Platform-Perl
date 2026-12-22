@@ -61,9 +61,12 @@ sub new {
             try {
                 $self->initMenu();
                 $self->{repaintProcessor}->process();
-            } catch ($e) {
-                die ("RuntimeException");
-            }
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                die java::lang::Throwable::jnew('java::lang::RuntimeException');
+                } else { die $jexception; }
+        }
         }
     return $self;
 }
@@ -74,14 +77,16 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         try {
             my $font = $graphics->getFont();
-            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->append($self->{canvasStrings}->{FD_WIDTH})->appendint(int(($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font)))->append($self->{canvasStrings}->{FD_HEIGHT})->appendint(int($font->getHeight()))), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->append($self->{canvasStrings}->{FD_WIDTH})->appendint(($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font))->append($self->{canvasStrings}->{FD_HEIGHT})->appendint($font->getHeight())), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
             $self->{fontHeight} = $font->getHeight();
             my $rectangle = $self->createRectangle($self->{menuForm}->size());
             $self->{menuForm}->init($rectangle, ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance()->{VERTICAL_CENTER_FORM});
             $self->update();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT}, $e);
-        }
+            } else { die $jexception; }}
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
@@ -138,10 +143,10 @@ sub createForm {
 sub createRectangle {
     my ($self, $size) = @_;
     return $self->SUPER::createRectangle(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createRectangle');
-        my $height = $size * $self->{fontHeight};
-        my $startY = ($self->{displayInfo}->getLastHeight() * 2 / 3) - $height;
+        my $height = (((($size * $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648);
+        my $startY = (((((int((((($self->{displayInfo}->getLastHeight() * 2) & 4294967295) ^ 2147483648) - 2147483648) / 3)) - $height) & 4294967295) ^ 2147483648) - 2147483648);
         my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
-        my $rectangle = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(30, $startY), $self->{displayInfo}->getLastWidth() - 30, $startY);
+        my $rectangle = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(30, $startY), (((($self->{displayInfo}->getLastWidth() - 30) & 4294967295) ^ 2147483648) - 2147483648), $startY);
         return $rectangle;
 }
 
@@ -178,7 +183,7 @@ sub update {
 sub getSourceId {
     my ($self) = @_;
     return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
-        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::GameCommandCanvas::id) & 0xffffffff));
+        return (((($org::allbinary::game::displayable::canvas::GameCommandCanvas::id) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -240,9 +245,11 @@ sub addGameKeyEvent {
             } else {
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{ADD_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -259,9 +266,11 @@ sub removeGameKeyEvent {
             } else {
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

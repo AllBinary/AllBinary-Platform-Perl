@@ -31,13 +31,13 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $node) = @_;
-        return 'org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyValidation'->new($node);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyValidation'))->new($node);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyValidation ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::control::validate::ValidationInterface ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyValidation ();
+# lazy: use org::w3c::dom::Node ();
 
 1;
 

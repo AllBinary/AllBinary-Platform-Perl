@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::us
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -47,19 +47,21 @@ sub getInstance_j1 {
         try {
             my $gatewayName = $orderReview->getPaymentMethod();
             if (defined($gatewayName)) {
-                my $paymentType = 'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'->getInstance()->get($gatewayName);
+                my $paymentType = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil'))->getInstance()->get($gatewayName);
                 my $paymentTransactionInterfaceFactoryInterface = $paymentType->getPaymentTransactionInterfaceFactoryInterface();
                 my $paymentTransactionInterface = $paymentTransactionInterfaceFactoryInterface->getInstance($orderReview);
                 return $paymentTransactionInterface;
             }
-            die ("Failed to create PaymentTransactionInterface: " . "GatewayName is: " . $gatewayName);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PAYMENTERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            die java::lang::Throwable::jnew('java::lang::Exception', "Failed to create PaymentTransactionInterface: " . "GatewayName is: " . ($gatewayName // 'null'));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PAYMENTERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put("Failed to generate test data", $self, $commonStrings->{GET_INSTANCE}, $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 sub getInstance {
@@ -71,12 +73,12 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
-use org::allbinary::business::user::commerce::money::payment::types::PaymentType ();
-use org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderHistory ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::PaymentType ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::PaymentTypeUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

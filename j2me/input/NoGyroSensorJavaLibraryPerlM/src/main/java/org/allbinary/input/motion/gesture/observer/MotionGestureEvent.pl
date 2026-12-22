@@ -96,7 +96,7 @@ sub toString {
         $stringBuffer->append($org::allbinary::input::motion::gesture::observer::MotionGestureEvent::PREVIOUS);
         $stringBuffer->append($stringUtil->toString($self->{previousPoint}));
         $stringBuffer->append($org::allbinary::input::motion::gesture::observer::MotionGestureEvent::HASHCODE);
-        $stringBuffer->appendint(int(($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($self)));
+        $stringBuffer->appendint(($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($self));
         return java::lang::Object::jstring($stringBuffer);
 }
 
@@ -104,7 +104,7 @@ sub toString {
 sub getId {
     my ($self) = @_;
     return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
-        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
+        return $self->{id};
 }
 
 use java::lang::Object ();

@@ -39,7 +39,7 @@ sub new {
         $self->{location} = $location;
         my $basicHudFactory = ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance();
         if ($self->{location} != $basicHudFactory->{TOPLEFT} && $self->{location} != $basicHudFactory->{BOTTOMLEFT}) {
-            die ("Location Not Valid");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Location Not Valid");
         }
         if ($layerInterface->getWidth() > 40) {
             $self->{thickness} = 3;
@@ -56,11 +56,11 @@ sub onHealthChange {
     my ($self, $newX2) = @_;
     return $self->SUPER::onHealthChange(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onHealthChange');
         $self->{x2} = $newX2;
-        my $quarter = (POSIX::floor(($self->{allbinaryLayer}->getWidth()) / (2 ** (2))));
-        if ($self->{x2} > $quarter * 3) {
+        my $quarter = (do { use integer; $self->{allbinaryLayer}->getWidth() >> 2 });
+        if ($self->{x2} > (((($quarter * 3) & 4294967295) ^ 2147483648) - 2147483648)) {
             $self->{basicColor} = $self->{basicColorFactory}->{GREEN};
             $self->{colorP} = int($self->{basicColor});
-        } elsif ($self->{x2} > $quarter * 2) {
+        } elsif ($self->{x2} > (((($quarter * 2) & 4294967295) ^ 2147483648) - 2147483648)) {
             $self->{basicColor} = $self->{basicColorFactory}->{YELLOW};
             $self->{colorP} = int($self->{basicColor});
         } elsif ($self->{x2} > $quarter) {
@@ -78,11 +78,11 @@ sub getY {
     return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
         my $basicHudFactory = ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance();
         if ($self->{location} == $basicHudFactory->{TOPLEFT}) {
-            return unpack('l', pack('L', ($self->{allbinaryLayer}->getViewPosition()->getY() - 4) & 0xffffffff));
+            return (((($self->{allbinaryLayer}->getViewPosition()->getY() - 4) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($self->{location} == $basicHudFactory->{BOTTOMLEFT}) {
-            return unpack('l', pack('L', ($self->{allbinaryLayer}->getViewPosition()->getY2() + 4) & 0xffffffff));
+            return (((($self->{allbinaryLayer}->getViewPosition()->getY2() + 4) & 4294967295) ^ 2147483648) - 2147483648);
         }
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 use java::lang::Object ();

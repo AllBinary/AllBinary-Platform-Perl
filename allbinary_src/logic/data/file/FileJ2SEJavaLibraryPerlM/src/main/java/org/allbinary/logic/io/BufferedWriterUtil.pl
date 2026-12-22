@@ -48,7 +48,7 @@ sub overwrite_j2_1 {
     my ($self, $path, $data) = @_;
         my $abFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path);
         if ($abFile->exists()) {
-            $self->{logUtil}->putF($self->{REMOVING_OLD} . $path, $self, $self->{commonStrings}->{CREATE});
+            $self->{logUtil}->putF(($self->{REMOVING_OLD} // 'null') . ($path // 'null'), $self, $self->{commonStrings}->{CREATE});
             $abFile->delete();
         } else {
             my $name = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->removeNameFromPath($path);
@@ -70,7 +70,7 @@ sub overwrite_j2_1 {
 sub overwrite_j2_2 {
     my ($self, $abFile, $data) = @_;
         if ($abFile->exists()) {
-            $self->{logUtil}->putF($self->{REMOVING_OLD} . $abFile->getPath(), $self, $self->{commonStrings}->{CREATE});
+            $self->{logUtil}->putF(($self->{REMOVING_OLD} // 'null') . ($abFile->getPath() // 'null'), $self, $self->{commonStrings}->{CREATE});
             $abFile->delete();
         } else {
             my $name = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->removeNameFromPath($abFile->getAbsolutePath());

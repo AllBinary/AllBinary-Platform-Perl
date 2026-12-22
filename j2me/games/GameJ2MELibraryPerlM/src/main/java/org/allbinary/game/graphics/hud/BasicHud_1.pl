@@ -63,23 +63,25 @@ sub updateMeasurement {
             $self->{hudGraphicsPosition} = $self->getHudGraphicsPositionWH($self->{displayInfo}->getLastWidth(), $self->{displayInfo}->getLastHeight(), $self->{updateMaxWidth}, $self->{updateMaxHeight});
             $self->{x} = $self->{hudGraphicsPosition}->getPoint()->getX();
             $self->setY($self->{hudGraphicsPosition}->getPoint()->getY());
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT}, $e);
-        }
+            } else { die $jexception; }}
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
 sub getLocation {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{location}) & 0xffffffff));
+        return $self->{location};
 }
 
 
 sub getDirection {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{direction}) & 0xffffffff));
+        return $self->{direction};
 }
 
 
@@ -91,29 +93,29 @@ sub getHudGraphicsPositionWH {
         my $anchor = 0;
         my $basicHudFactory = ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance();
         if ($basicHudFactory->{BOTTOMLEFT} == $self->getLocation()) {
-            $x = $self->{bufferZone} + 2;
-            $y = $height - $maxHeight - $self->{bufferZone};
-            $anchor = ($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'LEFT'));
+            $x = (((($self->{bufferZone} + 2) & 4294967295) ^ 2147483648) - 2147483648);
+            $y = (((($height - $maxHeight - $self->{bufferZone}) & 4294967295) ^ 2147483648) - 2147483648);
+            $anchor = ((((($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'LEFT'))) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($basicHudFactory->{BOTTOMRIGHT} == $self->getLocation()) {
-            $x = $width - $maxWidth;
-            $y = $height - $maxHeight - $self->{bufferZone};
-            $anchor = ($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'RIGHT'));
+            $x = (((($width - $maxWidth) & 4294967295) ^ 2147483648) - 2147483648);
+            $y = (((($height - $maxHeight - $self->{bufferZone}) & 4294967295) ^ 2147483648) - 2147483648);
+            $anchor = ((((($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'RIGHT'))) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($basicHudFactory->{TOPLEFT} == $self->getLocation()) {
-            $x = $self->{bufferZone} + 2;
-            $y = $self->{bufferZone} + 5;
+            $x = (((($self->{bufferZone} + 2) & 4294967295) ^ 2147483648) - 2147483648);
+            $y = (((($self->{bufferZone} + 5) & 4294967295) ^ 2147483648) - 2147483648);
             $anchor = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
         } elsif ($basicHudFactory->{TOPRIGHT} == $self->getLocation()) {
-            $x = $width - $maxWidth;
-            $y = $self->{bufferZone} + 5;
-            $anchor = ($javax::microedition::lcdui::Graphics::TOP // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'TOP')) & ($javax::microedition::lcdui::Graphics::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'RIGHT'));
+            $x = (((($width - $maxWidth) & 4294967295) ^ 2147483648) - 2147483648);
+            $y = (((($self->{bufferZone} + 5) & 4294967295) ^ 2147483648) - 2147483648);
+            $anchor = ((((($javax::microedition::lcdui::Graphics::TOP // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'TOP')) & ($javax::microedition::lcdui::Graphics::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'RIGHT'))) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($basicHudFactory->{TOPCENTER} == $self->getLocation()) {
-            $x = (int(($width - $maxWidth) / 2));
-            $y = $self->{bufferZone} + 5;
-            $anchor = ($javax::microedition::lcdui::Graphics::TOP // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'TOP')) & ($javax::microedition::lcdui::Graphics::HCENTER // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'HCENTER'));
+            $x = (int(((((($width - $maxWidth) & 4294967295) ^ 2147483648) - 2147483648)) / 2));
+            $y = (((($self->{bufferZone} + 5) & 4294967295) ^ 2147483648) - 2147483648);
+            $anchor = ((((($javax::microedition::lcdui::Graphics::TOP // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'TOP')) & ($javax::microedition::lcdui::Graphics::HCENTER // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'HCENTER'))) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($basicHudFactory->{BOTTOMCENTER} == $self->getLocation()) {
-            $x = (int(($width - $maxWidth) / 2));
-            $y = $height - $maxHeight - $self->{bufferZone};
-            $anchor = ($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::HCENTER // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'HCENTER'));
+            $x = (int(((((($width - $maxWidth) & 4294967295) ^ 2147483648) - 2147483648)) / 2));
+            $y = (((($height - $maxHeight - $self->{bufferZone}) & 4294967295) ^ 2147483648) - 2147483648);
+            $anchor = ((((($javax::microedition::lcdui::Graphics::BOTTOM // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'BOTTOM')) & ($javax::microedition::lcdui::Graphics::HCENTER // java::lang::Object::jstatic('javax::microedition::lcdui::Graphics', 'HCENTER'))) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($basicHudFactory->{ABSOLUTE} == $self->getLocation()) {
             $x = $maxHeight;
             $y = $maxWidth;
@@ -143,7 +145,7 @@ sub getPoint {
 
 sub getBufferZone {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{bufferZone}) & 0xffffffff));
+        return $self->{bufferZone};
 }
 
 
@@ -173,13 +175,13 @@ sub getHudGraphicsPosition {
 
 sub getColor {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{color}) & 0xffffffff));
+        return $self->{color};
 }
 
 
 sub getX {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
+        return $self->{x};
 }
 
 
@@ -209,7 +211,7 @@ sub setY {
 
 sub getY {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{y}) & 0xffffffff));
+        return $self->{y};
 }
 
 
@@ -218,7 +220,7 @@ sub paintSSO {
         $self->{myFontProcessor}->process($graphics);
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->getBasicColorP());
         $graphics->drawString($string, $self->{x}, $self->getY(), $self->{hudGraphicsPosition}->getAnchor());
-        $graphics->drawString($string2, $self->{x} + $offset, $self->getY(), $self->{hudGraphicsPosition}->getAnchor());
+        $graphics->drawString($string2, (((($self->{x} + $offset) & 4294967295) ^ 2147483648) - 2147483648), $self->getY(), $self->{hudGraphicsPosition}->getAnchor());
 }
 
 
@@ -226,8 +228,8 @@ sub paintSSOO {
     my ($self, $graphics, $string, $string2, $offset, $offset2) = @_;
         $self->{myFontProcessor}->process($graphics);
         $graphics->setColor($self->getColor());
-        $graphics->drawString($string, $self->{x} + $offset, $self->getY(), $self->{hudGraphicsPosition}->getAnchor());
-        $graphics->drawString($string2, $self->{x} + $offset2, $self->getY(), $self->{hudGraphicsPosition}->getAnchor());
+        $graphics->drawString($string, (((($self->{x} + $offset) & 4294967295) ^ 2147483648) - 2147483648), $self->getY(), $self->{hudGraphicsPosition}->getAnchor());
+        $graphics->drawString($string2, (((($self->{x} + $offset2) & 4294967295) ^ 2147483648) - 2147483648), $self->getY(), $self->{hudGraphicsPosition}->getAnchor());
 }
 
 
@@ -236,8 +238,8 @@ sub paintDXY {
         $self->{myFontProcessor}->process($graphics);
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->getBasicColorP());
         my $y = $self->getY();
-        $graphics->drawChars($charArray, $offset, $len, $self->{x} + $xOffset, $y, $self->{hudGraphicsPosition}->getAnchor());
-        $graphics->drawChars($charArray2, $offset2, $len2, $self->{x} + $xOffset2, $y, $self->{hudGraphicsPosition}->getAnchor());
+        $graphics->drawChars($charArray, $offset, $len, (((($self->{x} + $xOffset) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{hudGraphicsPosition}->getAnchor());
+        $graphics->drawChars($charArray2, $offset2, $len2, (((($self->{x} + $xOffset2) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{hudGraphicsPosition}->getAnchor());
 }
 
 
@@ -247,7 +249,7 @@ sub paintDX {
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->getBasicColorP());
         my $y = $self->getY();
         $graphics->drawChars($charArray, $offset, $len, $self->{x}, $y, $self->{hudGraphicsPosition}->getAnchor());
-        $graphics->drawChars($charArray2, $offset2, $len2, $self->{x} + $xOffset, $y, $self->{hudGraphicsPosition}->getAnchor());
+        $graphics->drawChars($charArray2, $offset2, $len2, (((($self->{x} + $xOffset) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{hudGraphicsPosition}->getAnchor());
 }
 
 
@@ -264,7 +266,7 @@ sub paintString {
     my ($self, $graphics, $string) = @_;
         $self->{myFontProcessor}->process($graphics);
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->getBasicColorP());
-        my $y = $self->getY() + $self->{offsetY};
+        my $y = (((($self->getY() + $self->{offsetY}) & 4294967295) ^ 2147483648) - 2147483648);
         $graphics->drawString($string, $self->{x}, $y, $self->{hudGraphicsPosition}->getAnchor());
 }
 

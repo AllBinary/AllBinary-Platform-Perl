@@ -38,7 +38,7 @@ sub new {
 # throws Exception
 sub getInstance_j3 {
     my ($self, $databaseHashMap, $propertiesHashMap, $pageContext) = @_;
-        return 'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'->new($databaseHashMap, $propertiesHashMap, $pageContext);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'))->new($databaseHashMap, $propertiesHashMap, $pageContext);
 }
 
 sub getInstance {
@@ -53,7 +53,7 @@ use java::lang::LazyStatic ();
 use java::util::HashMap ();
 # use javax::servlet::jsp::PageContext ();
 use org::allbinary::logic::visual::transform::info::TransformInfoFactoryInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStore ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoHttpStore ();
 
 1;
 

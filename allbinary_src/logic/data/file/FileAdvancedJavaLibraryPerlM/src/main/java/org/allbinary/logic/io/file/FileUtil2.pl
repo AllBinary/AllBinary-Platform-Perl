@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::f
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{streamUtil} = 'org::allbinary::logic::io::StreamUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{streamUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance();
 }
 
 
@@ -47,21 +47,23 @@ sub loadFileAsList {
     my ($self, $file, $max, $byteArray1) = @_;
         my $inputStream = undef;
         try {
-            $inputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
-        } catch ($e) {
+            $inputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->createFromAbFile($file);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD}, $e);
-        }
-        return 'org::allbinary::logic::io::file::SimpleFileUtil'->getInstance()->loadFileAsList($inputStream, $max, $byteArray1);
+            } else { die $jexception; }}
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::SimpleFileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::SimpleFileUtil'))->getInstance()->loadFileAsList($inputStream, $max, $byteArray1);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::io::file::SimpleFileUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::AbFileInputStream ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::io::file::SimpleFileUtil ();
 
 1;
 

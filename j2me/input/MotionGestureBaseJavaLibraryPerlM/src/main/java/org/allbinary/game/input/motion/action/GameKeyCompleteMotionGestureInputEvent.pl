@@ -45,7 +45,7 @@ sub new {
 sub getSourceId {
     my ($self) = @_;
     return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
-        return unpack('l', pack('L', ($self->{SOURCE_ID}) & 0xffffffff));
+        return $self->{SOURCE_ID};
 }
 
 
@@ -55,10 +55,12 @@ sub update {
         try {
             $self->setGameKey($self->{inputToGameKeyMapping}->getInstance($self->getMotionGestureInput()->getId()));
             $self->setGameKeyEvent($self->{gameKeyEventFactory}->getInstanceForInput($self, $self->getGameKey()));
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

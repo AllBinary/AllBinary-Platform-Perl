@@ -58,7 +58,7 @@ sub createImageForRotation {
 sub createImage {
     my ($self, $originalImage) = @_;
         if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
-            $self->{logUtil}->put($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR}, ("Exception"));
+            $self->{logUtil}->put($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR}, java::lang::Throwable::jnew('java::lang::Exception'));
             return $originalImage;
         }
         my $image = $self->{imageCreationUtil}->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
@@ -66,7 +66,7 @@ sub createImage {
             $image->getGraphics()->drawImage($originalImage, 0, 0, $self->{anchor});
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
@@ -75,11 +75,11 @@ sub createImage {
 sub createImageScale {
     my ($self, $originalImage, $canvasScale, $resize) = @_;
         if (!($self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION}))) {
-            $self->{logUtil}->put($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR}, ("Exception"));
+            $self->{logUtil}->put($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR}, java::lang::Throwable::jnew('java::lang::Exception'));
             return $originalImage;
         }
-        my $newWidth = int(($originalImage->getWidth() * $canvasScale));
-        my $newHeight = int(($originalImage->getHeight() * $canvasScale));
+        my $newWidth = java::lang::Object::jd2i(($originalImage->getWidth() * $canvasScale));
+        my $newHeight = java::lang::Object::jd2i(($originalImage->getHeight() * $canvasScale));
         if ($resize) {
             if ($newWidth < $newHeight) {
                 $newWidth = $newHeight;
@@ -90,13 +90,13 @@ sub createImageScale {
         }
         my $image = $self->{imageCreationUtil}->createImageWH($newWidth, $newHeight);
         if ($image->isMutable()) {
-            my $halfWidthDelta = ($newWidth - $originalImage->getWidth()) / 2;
-            my $halfHeightDelta = ($newHeight - $originalImage->getHeight()) / 2;
+            my $halfWidthDelta = int(((((($newWidth - $originalImage->getWidth()) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
+            my $halfHeightDelta = int(((((($newHeight - $originalImage->getHeight()) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
             my $graphics = $image->getGraphics();
             $graphics->drawImage($originalImage, $halfWidthDelta, $halfHeightDelta, $self->{anchor});
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 

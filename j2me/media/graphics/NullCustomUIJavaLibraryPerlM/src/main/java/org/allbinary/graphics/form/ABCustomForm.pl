@@ -65,7 +65,7 @@ sub delete {
 sub append {
     my ($self, $item) = @_;
     return $self->SUPER::append(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::append');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
@@ -91,7 +91,7 @@ sub get {
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 

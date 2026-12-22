@@ -31,16 +31,16 @@ our $NAME = "Line Tool";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{gameInputStrings} = 'org::allbinary::game::input::GameInputStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{gameInputStrings} = ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputStrings'} // java::lang::Object::jload('org::allbinary::game::input::GameInputStrings'))->getInstance();
     $self->{treeNode} = undef unless exists $self->{treeNode};
     $self->{pointTreeNodeVector} = undef unless exists $self->{pointTreeNodeVector};
     $self->{currentMousePoint} = undef unless exists $self->{currentMousePoint};
     $self->{fulcrumPoint} = undef unless exists $self->{fulcrumPoint};
     $self->{active} = 0;
     $self->{theta} = 0.0;
-    $self->{color} = 'java::awt::Color'->new(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}));
+    $self->{color} = 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}));
     $self->{points} = undef unless exists $self->{points};
 }
 
@@ -56,13 +56,15 @@ sub _new0 {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{points} = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
+        $self->{points} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::Points'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::Points'))->new();
         try {
             $self->init();
             $self->{active} = 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -71,23 +73,23 @@ sub _new1 {
     my ($class, $linesNode) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{points} = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
+        $self->{points} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::Points'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::Points'))->new();
         $self->init();
         $self->{active} = 0;
-        my $lineNodes = 'org::allbinary::dom::DomHelper'->getInstance()->getWithoutTextNodes($linesNode->getChildNodes());
+        my $lineNodes = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->getWithoutTextNodes($linesNode->getChildNodes());
         my $numberOfLines = $lineNodes->size();
         for (my $index = 0; $index < $numberOfLines; $index++) {
             my $lineNode = $lineNodes->get($index);
-            my $pointNodes = 'org::allbinary::dom::DomHelper'->getInstance()->getWithoutTextNodes($lineNode->getChildNodes());
-            my $pointOneNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->{POINTONE}, $pointNodes);
+            my $pointNodes = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->getWithoutTextNodes($lineNode->getChildNodes());
+            my $pointOneNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->{POINTONE}, $pointNodes);
             $self->addPoint($pointOneNode->getChildNodes());
-            if ($index == $numberOfLines - 1) {
-                my $pointTwoNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->{POINTTWO}, $pointNodes);
+            if ($index == (((($numberOfLines - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+                my $pointTwoNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->{POINTTWO}, $pointNodes);
                 $self->addPoint($pointTwoNode->getChildNodes());
             }
         }
         if ($numberOfLines == 0) {
-            die ("Lines node does not contain a line");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Lines node does not contain a line");
         }
     return $self;
 }
@@ -96,21 +98,21 @@ sub _new1 {
 # throws Exception
 sub init {
     my ($self) = @_;
-        $self->{treeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->{LINES} + $org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem::item);
+        $self->{treeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new((($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->{LINES} // 'null') . ($org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem::item // 'null'));
         $org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem::item++;
         $self->{points}->init();
-        $self->{pointTreeNodeVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{fulcrumPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY(0, 0);
+        $self->{pointTreeNodeVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->{fulcrumPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(0, 0);
 }
 
 
 # throws Exception
 sub translate {
     my ($self, $x, $y) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Translating: " . $self->{points}->getPoints());
-        my $basicGraphicsPipeline = 'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'->new($self->{points}->getPoints());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Translating: " . ($self->{points}->getPoints() // 'null'));
+        my $basicGraphicsPipeline = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::BasicGraphicsPipeline'))->new($self->{points}->getPoints());
         $basicGraphicsPipeline->translate($x, $y);
-        $self->{points} = 'org::allbinary::graphics::j2me::workarea::tools::Points'->new();
+        $self->{points} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::Points'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::Points'))->new();
         $self->{points}->addPoints($basicGraphicsPipeline->getMatrix());
 }
 
@@ -166,14 +168,14 @@ sub getStaticName {
 # throws Exception
 sub addPoint_j1_1 {
     my ($self, $pointNodes) = @_;
-        my $list = 'org::allbinary::dom::DomHelper'->getInstance()->getWithoutTextNodes($pointNodes);
-        my $xNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList('org::allbinary::math::PositionStrings'->getInstance()->{X}, $list);
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->getWithoutTextNodes($pointNodes);
+        my $xNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{X}, $list);
         my $xTextNode = $xNode->getFirstChild();
         my $xInteger = $xTextNode->getNodeValue();
-        my $yNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList('org::allbinary::math::PositionStrings'->getInstance()->{Y}, $list);
+        my $yNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{Y}, $list);
         my $yTextNode = $yNode->getFirstChild();
         my $yInteger = $yTextNode->getNodeValue();
-        my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY(int($xInteger), int($yInteger));
+        my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(int($xInteger), int($yInteger));
         $self->addPoint($point);
 }
 
@@ -183,7 +185,7 @@ sub addPoint_j1_2 {
         $self->{points}->getPoints()->add($point);
         $self->{logUtil}->putF(java::lang::Object::jstring($point), $self, "addPoint");
         $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new(java::lang::Object::jstring($point)));
-        $self->{treeNode}->add($self->{pointTreeNodeVector}->get($self->{pointTreeNodeVector}->size() - 1));
+        $self->{treeNode}->add($self->{pointTreeNodeVector}->get((((($self->{pointTreeNodeVector}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648)));
 }
 
 sub addPoint {
@@ -203,9 +205,9 @@ sub removePoint {
     my ($self) = @_;
         my $point = undef;
         if ($self->{points}->getSize() > 0) {
-            my $lastPoint = $self->{points}->getSize() - 1;
+            my $lastPoint = (((($self->{points}->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648);
             $point = $self->{points}->getPoints()->removeAt($lastPoint);
-            my $index = $self->{pointTreeNodeVector}->size() - 1;
+            my $index = (((($self->{pointTreeNodeVector}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648);
             if ($index > 0) {
                 $self->{treeNode}->remove($self->{pointTreeNodeVector}->get($index));
                 $self->{pointTreeNodeVector}->remove($index);
@@ -240,9 +242,9 @@ sub duplicatePoints {
         for (my $index = 0; $index < $size; $index++) {
             my $point = $list->get($index);
             if (defined($point)) {
-                $self->{points}->getPoints()->add('org::allbinary::graphics::PointFactory'->getInstance()->createXY($point->getX(), $point->getY()));
+                $self->{points}->getPoints()->add(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($point->getX(), $point->getY()));
                 $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new(java::lang::Object::jstring($point)));
-                $self->{treeNode}->add($self->{pointTreeNodeVector}->get($self->{pointTreeNodeVector}->size() - 1));
+                $self->{treeNode}->add($self->{pointTreeNodeVector}->get((((($self->{pointTreeNodeVector}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648)));
             }
         }
 }
@@ -279,9 +281,9 @@ sub paint {
             if ($self->isActive() && defined($self->{currentMousePoint})) {
                 $self->{points}->getPoints()->add($self->{currentMousePoint});
             }
-            my $tempPointVector = 'org::allbinary::graphics::j2me::workarea::tools::PointsUtil'->getInstance()->doTransforms($self->{points}->getPoints(), $canvasAngle, 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($dimension->getWidth(), $dimension->getHeight()));
+            my $tempPointVector = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsUtil'))->getInstance()->doTransforms($self->{points}->getPoints(), $canvasAngle, ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($dimension->getWidth(), $dimension->getHeight()));
             if ($self->isActive() && defined($self->{currentMousePoint})) {
-                $self->{currentMousePoint} = $self->{points}->getPoints()->removeAt($self->{points}->getSize() - 1);
+                $self->{currentMousePoint} = $self->{points}->getPoints()->removeAt((((($self->{points}->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648));
             }
             my $size = $tempPointVector->size();
             my $firstPoint = undef;
@@ -290,19 +292,21 @@ sub paint {
             }
             for (my $index = 1; $index < $size; $index++) {
                 my $secondPoint = $tempPointVector->get($index);
-                $graphics->drawLine(($firstPoint->getX() * $x) - (int($x / 4)), ($firstPoint->getY() * $y) - (int($y / 4)), ($secondPoint->getX() * $x) - (int($x / 4)), ($secondPoint->getY() * $y) - (int($y / 4)));
+                $graphics->drawLine(((((((((($firstPoint->getX() * $x) & 4294967295) ^ 2147483648) - 2147483648)) - (int($x / 4))) & 4294967295) ^ 2147483648) - 2147483648), ((((((((($firstPoint->getY() * $y) & 4294967295) ^ 2147483648) - 2147483648)) - (int($y / 4))) & 4294967295) ^ 2147483648) - 2147483648), ((((((((($secondPoint->getX() * $x) & 4294967295) ^ 2147483648) - 2147483648)) - (int($x / 4))) & 4294967295) ^ 2147483648) - 2147483648), ((((((((($secondPoint->getY() * $y) & 4294967295) ^ 2147483648) - 2147483648)) - (int($y / 4))) & 4294967295) ^ 2147483648) - 2147483648));
                 $firstPoint = $secondPoint;
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "mouseMoved", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub toDom {
     my ($self, $canvasDom) = @_;
-        return 'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->toDom($canvasDom, $self->{points}->getPoints());
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->toDom($canvasDom, $self->{points}->getPoints());
 }
 
 
@@ -339,21 +343,23 @@ sub setColor {
 sub mouseClicked {
     my ($self, $mouseEvent, $x, $y) = @_;
         try {
-            my $mousePoint = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getPoint()->{x}, $mouseEvent->getPoint()->{y});
+            my $mousePoint = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($mouseEvent->getPoint()->{x}, $mouseEvent->getPoint()->{y});
             if (java::lang::Object::jsame(($mouseEvent->getModifiers() & $mouseEvent->{BUTTON1_MASK}), $mouseEvent->{BUTTON1_MASK})
             ) {
-                my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mousePoint->getX() / $x, $mousePoint->getY() / $y);
-                'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Line Point Added: " . java::lang::Object::jstring($point));
+                my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(((((int($mousePoint->getX() / $x)) & 4294967295) ^ 2147483648) - 2147483648), ((((int($mousePoint->getY() / $y)) & 4294967295) ^ 2147483648) - 2147483648));
+                ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Line Point Added: " . (java::lang::Object::jstring($point) // 'null'));
                 $self->addPoint($point);
             } elsif (java::lang::Object::jsame(($mouseEvent->getModifiers() & $mouseEvent->{BUTTON3_MASK}), $mouseEvent->{BUTTON3_MASK})
             ) {
-                'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Line Point Removed");
+                ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Line Point Removed");
                 $self->removePoint();
             }
             $self->{currentMousePoint} = $mousePoint;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "mouseMoved", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -385,12 +391,14 @@ sub mouseDragged {
 sub mouseMoved {
     my ($self, $mouseEvent, $x, $y) = @_;
         try {
-            my $mousePoint = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getPoint()->{x}, $mouseEvent->getPoint()->{y});
-            my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mousePoint->getX() / $x, $mousePoint->getY() / $y);
+            my $mousePoint = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($mouseEvent->getPoint()->{x}, $mouseEvent->getPoint()->{y});
+            my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(((((int($mousePoint->getX() / $x)) & 4294967295) ^ 2147483648) - 2147483648), ((((int($mousePoint->getY() / $y)) & 4294967295) ^ 2147483648) - 2147483648));
             $self->{currentMousePoint} = $point;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "mouseMoved", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -399,7 +407,7 @@ sub keyPressed {
         try {
             my $keyCode = $keyEvent->getKeyCode();
             if ($keyCode == $keyEvent->{VK_ESCAPE}) {
-                'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Deactivated");
+                ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Deactivated");
                 $self->deactivate();
             } elsif ($keyCode == $keyEvent->{VK_UP}) {
                 $self->translate(0, -1);
@@ -410,9 +418,11 @@ sub keyPressed {
             } elsif ($keyCode == $keyEvent->{VK_RIGHT}) {
                 $self->translate(1, 0);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{KEY_PRESSED}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -430,32 +440,32 @@ use java::lang::Object ();
 # use java::awt::Graphics2D ();
 # use java::awt::BasicStroke ();
 # use java::awt::Graphics ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::swing::tree::DefaultMutableTreeNode ();
 # use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::dom::DomHelper ();
-use org::allbinary::game::input::GameInputStrings ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::j2me::StatusFactory ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
-use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::dom::DomHelper ();
+# lazy: use org::allbinary::game::input::GameInputStrings ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::j2me::StatusFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
+# lazy: use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 # use java::awt::event::KeyEvent ();
 # use java::awt::event::MouseEvent ();
 use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::Points ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsUtil ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::Points ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::PointsUtil ();
 
 1;
 

@@ -34,8 +34,8 @@ our $NEW_IMAGE_OUTPUT = "Image";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{jPopupMenu} = undef unless exists $self->{jPopupMenu};
 }
 
@@ -53,7 +53,7 @@ sub _new2 {
     _init_fields($self);
         # super(...) made $self above
         $self->init();
-        $self->{logUtil}->putF("Label: " . $label, $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF("Label: " . ($label // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
     return $self;
 }
 
@@ -64,7 +64,7 @@ sub _new1 {
     _init_fields($self);
         # super(...) made $self above
         $self->init();
-        $self->{logUtil}->putF("Label: " . $label, $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF("Label: " . ($label // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
     return $self;
 }
 
@@ -86,7 +86,7 @@ sub init {
 sub process {
     my ($self, $frame) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -100,7 +100,7 @@ sub getJPopupMenu {
 sub showDialog {
     my ($self) = @_;
     return $self->SUPER::showDialog(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::showDialog');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -125,9 +125,9 @@ use java::lang::Object ();
 # use javax::swing::JPopupMenu ();
 # use javax::swing::JMenuItem ();
 # use javax::swing::tree::DefaultMutableTreeNode ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::input::automation::actions::script::ProfileActionScriptItemInterface ();
 
 1;

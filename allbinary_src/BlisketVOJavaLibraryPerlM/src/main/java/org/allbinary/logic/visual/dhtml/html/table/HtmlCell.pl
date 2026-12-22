@@ -59,7 +59,7 @@ sub addText {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $result = $stringUtil->{EMPTY_STRING};
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
         my $attributeSize = scalar(@{$attributeKeys});
@@ -84,7 +84,7 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::visual::dhtml::html::HtmlTag ();
 
 1;

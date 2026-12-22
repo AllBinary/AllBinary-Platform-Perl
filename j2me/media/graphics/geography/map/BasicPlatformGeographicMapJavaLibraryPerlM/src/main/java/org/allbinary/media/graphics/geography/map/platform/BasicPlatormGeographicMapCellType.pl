@@ -28,8 +28,8 @@ sub _init_fields {
 
 sub createType {
     my ($class, $type) = @_;
-        my $types = 'org::allbinary::util::BasicArrayListS'->new(1);
-        $types->add('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($type));
+        my $types = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1);
+        $types->add(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($type));
         my $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'->new($types);
         return $basicPlatormGeographicMapCellType;
 }
@@ -46,7 +46,7 @@ sub new {
         for (my $index = 0; $index < $size; $index++) {
             $typeAsInteger = ($types->get($index));
             $type = int($typeAsInteger);
-            'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new($type, 0);
+            ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellType'))->new($type, 0);
             $typeArray->[$index] = $type;
         }
         $self->{types} = $typeArray;
@@ -72,10 +72,10 @@ sub hasType {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
 
 1;
 

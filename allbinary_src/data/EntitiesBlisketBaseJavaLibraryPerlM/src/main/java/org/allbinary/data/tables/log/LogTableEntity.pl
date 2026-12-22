@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::LogDbInitInfo'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::business::init::db::LogDbInitInfo'} // java::lang::Object::jload('org::allbinary::business::init::db::LogDbInitInfo'))->new());
     _init_fields($self);
         # super(...) made $self above
         $self->setTableName($self->{tableName});
@@ -39,9 +39,9 @@ sub new {
 sub createTableStatement {
     my ($self) = @_;
     return $self->SUPER::createTableStatement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTableStatement');
-        my $abeHttpRequestInfoData = 'org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{sqlStrings}->{ID})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{HTTP_USER_AGENT})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REMOTE_HOST})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($abeHttpRequestInfoData->{REMOTE_ADDRESS})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REQUEST_FILE_PATH})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REMOTE_PORT})->append($self->{sqlTypeStrings}->{MAX_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{sqlStrings}->{ID})->append($self->{sqlStrings}->{END});
+        my $abeHttpRequestInfoData = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{sqlStrings}->{ID})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{HTTP_USER_AGENT})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REMOTE_HOST})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN})->append($abeHttpRequestInfoData->{REMOTE_ADDRESS})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REQUEST_FILE_PATH})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($abeHttpRequestInfoData->{REMOTE_PORT})->append($self->{sqlTypeStrings}->{MAX_INT_UNSIGNED_NOT_NULL})->append(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{sqlStrings}->{ID})->append($self->{sqlStrings}->{END});
         return java::lang::Object::jstring($stringBuffer);
 }
 
@@ -74,12 +74,12 @@ sub dropTable {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::LogDbInitInfo ();
-use org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::init::db::LogDbInitInfo ();
+# lazy: use org::allbinary::logic::communication::http::request::AbeHttpRequestInfoData ();
 use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::data::tables::log::LogTableEntityInterface ();
 
 1;

@@ -46,17 +46,19 @@ sub update {
         try {
             my $gameKey = $inputToGameKeyMapping->getInstance($self->getId());
             $self->{gameKeyEvent} = $self->{gameKeyEventFactory}->getInstanceForInput($self, $gameKey);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getSourceId {
     my ($self) = @_;
     return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
-        return unpack('l', pack('L', ($self->{TOUCH_BUTTON_SOURCE_ID}) & 0xffffffff));
+        return $self->{TOUCH_BUTTON_SOURCE_ID};
 }
 
 

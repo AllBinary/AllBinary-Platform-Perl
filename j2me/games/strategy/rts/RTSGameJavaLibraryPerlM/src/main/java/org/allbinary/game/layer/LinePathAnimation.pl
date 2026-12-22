@@ -41,9 +41,9 @@ sub paint {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::layer::Layer ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::layer::Layer ();
 
 1;
 

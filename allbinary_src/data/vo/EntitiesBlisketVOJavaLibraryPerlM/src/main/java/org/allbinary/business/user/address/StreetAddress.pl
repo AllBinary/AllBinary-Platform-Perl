@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{id} = undef unless exists $self->{id};
     $self->{name} = undef unless exists $self->{name};
     $self->{street} = undef unless exists $self->{street};
@@ -65,18 +65,18 @@ sub _new1_1 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $nameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')), $node->getChildNodes());
-        $self->{name} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($nameNode);
-        my $streetNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::address::StreetAddressData::STREET // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'STREET')), $node->getChildNodes());
-        $self->{street} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($streetNode);
-        my $cityNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::address::StreetAddressData::CITY // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'CITY')), $node->getChildNodes());
-        $self->{city} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($cityNode);
-        my $stateNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::address::StreetAddressData::STATE // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'STATE')), $node->getChildNodes());
-        $self->{state} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($stateNode);
-        my $codeNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::address::StreetAddressData::CODE // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'CODE')), $node->getChildNodes());
-        $self->{code} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($codeNode);
-        my $countryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::address::StreetAddressData::COUNTRY // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'COUNTRY')), $node->getChildNodes());
-        $self->{country} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($countryNode);
+        my $nameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')), $node->getChildNodes());
+        $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($nameNode);
+        my $streetNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::address::StreetAddressData::STREET // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'STREET')), $node->getChildNodes());
+        $self->{street} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($streetNode);
+        my $cityNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::address::StreetAddressData::CITY // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'CITY')), $node->getChildNodes());
+        $self->{city} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($cityNode);
+        my $stateNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::address::StreetAddressData::STATE // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'STATE')), $node->getChildNodes());
+        $self->{state} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($stateNode);
+        my $codeNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::address::StreetAddressData::CODE // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'CODE')), $node->getChildNodes());
+        $self->{code} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($codeNode);
+        my $countryNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::address::StreetAddressData::COUNTRY // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'COUNTRY')), $node->getChildNodes());
+        $self->{country} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($countryNode);
         $self->log();
     return $self;
 }
@@ -154,8 +154,8 @@ sub _new1_4 {
 
 sub log {
     my ($self) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-            $self->{logUtil}->putF("Created Address: \n" . $self->toHashMap(), $self, "log");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+            $self->{logUtil}->putF("Created Address: \n" . ($self->toHashMap() // 'null'), $self, "log");
         }
 }
 
@@ -252,7 +252,7 @@ sub isDefault {
 
 sub isEmpty {
     my ($self) = @_;
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         if (!defined($self->getName()) && $self->getName()->compareTo($EMPTY_STRING) == 0 && !defined($self->getStreet()) && $self->getStreet()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCity()) && $self->getCity()->compareTo($EMPTY_STRING) == 0 && !defined($self->getState()) && $self->getState()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCode()) && $self->getCode()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCountry()) && $self->getCountry()->compareTo($EMPTY_STRING) == 0) {
             return 1;
         }
@@ -262,7 +262,7 @@ sub isEmpty {
 
 sub isValid {
     my ($self) = @_;
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         if (!defined($self->getName()) || $self->getName()->compareTo($EMPTY_STRING) == 0 || !defined($self->getStreet()) || $self->getStreet()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCity()) || $self->getCity()->compareTo($EMPTY_STRING) == 0 || !defined($self->getState()) || $self->getState()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCode()) || $self->getCode()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCountry()) || $self->getCountry()->compareTo($EMPTY_STRING) == 0) {
             return 0;
         }
@@ -272,9 +272,9 @@ sub isValid {
 
 sub validationInfo {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Address Failed To Validate - All fields must contain data.<br></br>");
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if (!($stringValidationUtil->isValidRequired($self->getName(), ($org::allbinary::business::user::address::StreetAddressData::MIN // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'MIN')), ($org::allbinary::business::user::address::StreetAddressData::MAX // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'MAX'))))) {
             $stringBuffer->append("Please enter a valid name");
             $stringBuffer->append("<br></br>");
@@ -315,19 +315,21 @@ sub toValidationInfoNode {
             my $node = $document->createElement(($org::allbinary::business::user::address::StreetAddressData::FORM // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'FORM')));
             $node->appendChild($self->toXmlNode($document));
             return $node;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "toValidationInfoNode", $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(($org::allbinary::business::user::address::StreetAddressData::ID // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'ID')), $self->{id});
         $hashMap->put(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')), $self->{name});
         $hashMap->put(($org::allbinary::business::user::address::StreetAddressData::STREET // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'STREET')), $self->{street});
@@ -342,7 +344,7 @@ sub toHashMap {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $hashMap = $self->toHashMap();
         my $keySet = $hashMap->keySet();
         my $keyArray = $keySet->toArray();
@@ -351,7 +353,7 @@ sub toXmlNode {
         for (my $i = 0; $i < $size; $i++) {
             my $name = $keyArray->[$i];
             my $value = $stringUtil->getNonNull($hashMap->get($name));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+            $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, $name, $value));
         }
         return $node;
 }
@@ -360,18 +362,18 @@ use java::lang::Object ();
 use java::util::HashMap ();
 use java::util::Set ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::business::user::address::StreetAddressData ();
 

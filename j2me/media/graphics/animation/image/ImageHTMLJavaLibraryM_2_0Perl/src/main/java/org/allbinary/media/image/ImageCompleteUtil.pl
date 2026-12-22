@@ -52,18 +52,18 @@ sub isReady {
     my ($self, $image, $name, $timeDelayHelper) = @_;
         my $playnImage = $image;
         my $playnCoreImage = $playnImage->getImage();
-        if (!($playnCoreImage->isReady()) || $playnCoreImage->width() + $playnCoreImage->height() <= 0) {
+        if (!($playnCoreImage->isReady()) || $playnCoreImage->width() + $playnCoreImage->height() <= 0.0) {
             $self->handleTimeout($name);
             return 0;
         }
         if (!($image->isReady())) {
             $image->init($image->getImage());
             if (!($image->isReady())) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("Waiting for Not Ready Image: " . $image->getName(), $self, $self->{ISREADY});
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Waiting for Not Ready Image: " . ($image->getName() // 'null'), $self, $self->{ISREADY});
             }
         }
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{COMPLETE} . $image->getName(), $self, $commonStrings->{SUCCESS});
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(($self->{COMPLETE} // 'null') . ($image->getName() // 'null'), $self, $commonStrings->{SUCCESS});
         return 1;
 }
 
@@ -81,11 +81,11 @@ sub waitForAll {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::microemu::device::playn::PlaynImage ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::microemu::device::playn::PlaynImage ();
 use playn::core::CoreImage ();
 
 1;

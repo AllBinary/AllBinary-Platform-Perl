@@ -24,18 +24,18 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{timeStampUtil} = 'org::allbinary::time::TimeStampUtil'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
+    $self->{timeStampUtil} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeStampUtil'} // java::lang::Object::jload('org::allbinary::time::TimeStampUtil'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
     $self->{LOG_ERROR} = "\nLog-Error: ";
     $self->{EMPTY} = "Empty";
     $self->{STACK_TRACE} = "\nStack Trace: ";
     $self->{TIME} = "Time: ";
     $self->{CLASS_NAME} = $self->{commonSeps}->{SPACE};
-    $self->{FUNCTION_CALL} = 'org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP};
+    $self->{FUNCTION_CALL} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COLON_SEP};
     $self->{SPECIAL_MESSAGE} = "> ";
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{exceptionUtil} = 'org::allbinary::logic::java::exception::ExceptionUtil'->getInstance();
-    $self->{nullUtil} = 'org::allbinary::logic::NullUtil'->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+    $self->{exceptionUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::exception::ExceptionUtil'} // java::lang::Object::jload('org::allbinary::logic::java::exception::ExceptionUtil'))->getInstance();
+    $self->{nullUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
 }
 
 
@@ -76,7 +76,7 @@ sub getS {
 
 sub getF {
     my ($self, $className, $functionName) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{TIME});
         $stringBuffer->append($self->{timeStampUtil}->getAsString());
         $stringBuffer->append($self->{CLASS_NAME});
@@ -91,7 +91,7 @@ sub getO {
     my ($self, $exception) = @_;
         if (!java::lang::Object::jsame($exception, $self->{nullUtil}->{NULL_OBJECT})
             ) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->{LOG_ERROR});
             my $exceptionAsString = java::lang::Object::jstring($exception);
             if (defined($exceptionAsString)) {
@@ -108,19 +108,19 @@ sub getO {
             }
             return java::lang::Object::jstring($stringBuffer);
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::time::TimeStampUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::java::exception::ExceptionUtil ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::time::TimeStampUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::java::exception::ExceptionUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
 
 1;
 

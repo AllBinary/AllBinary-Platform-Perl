@@ -103,10 +103,13 @@ sub fireEvent {
             try {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $self->process($eventObject, $eventListenerInterface);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{eventStrings}->{FIRE_EVENT}, $e);
-            }
-            $index++;
+                } else { die $jexception; }
+        }
+            (++$index > 2147483647 && ($index = -2147483648));
         }
 }
 
@@ -136,10 +139,13 @@ sub toString {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $stringBuffer->append($self->{eventStrings}->{LISTENER_LABEL});
                 $stringBuffer->append(java::lang::Object::jstring($eventListenerInterface));
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{TOSTRING}, $e);
-            }
-            $index++;
+                } else { die $jexception; }
+        }
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         return java::lang::Object::jstring($stringBuffer);
 }

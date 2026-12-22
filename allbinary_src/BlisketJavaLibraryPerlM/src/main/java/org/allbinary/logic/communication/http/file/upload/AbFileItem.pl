@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::apache::commons::fileupload::Fi
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{name} = undef unless exists $self->{name};
     $self->{fieldName} = undef unless exists $self->{fieldName};
     $self->{byteArray} = undef unless exists $self->{byteArray};
@@ -44,7 +44,7 @@ sub new {
 # throws IOException
 sub getInputStream {
     my ($self) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::io::IOException', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -88,13 +88,15 @@ sub getString_j1 {
 sub getString_j0 {
     my ($self) = @_;
         try {
-            return 'org::apache::commons::fileupload::FileItemUtil'->getInstance()->getString($self->{byteArray});
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPERROR})) {
+            return ($java::lang::Object::jloaded{'org::apache::commons::fileupload::FileItemUtil'} // java::lang::Object::jload('org::apache::commons::fileupload::FileItemUtil'))->getInstance()->getString($self->{byteArray});
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTPERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "getString", $e);
             }
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        }
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+            } else { die $jexception; }}
 }
 
 sub getString {
@@ -108,14 +110,14 @@ sub getString {
 # throws Exception
 sub write_j1_1 {
     my ($self, $file) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 # throws Exception
 sub write_j1_2 {
     my ($self, $file) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 sub write {
@@ -133,7 +135,7 @@ sub write_j1 {
 
 sub delete {
     my ($self) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, "delete()");
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log($self->{commonStrings}->{NOT_IMPLEMENTED}, "delete()");
 }
 
 
@@ -151,7 +153,7 @@ sub setFieldName {
 
 sub isFormField {
     my ($self) = @_;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{fieldName})) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($self->{fieldName})) {
             return 0;
         } else {
             return 1;
@@ -167,19 +169,19 @@ sub setFormField {
 # throws IOException
 sub getOutputStream {
     my ($self) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::io::IOException', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 sub getHeaders {
     my ($self) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::RuntimeException', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 sub setHeaders {
     my ($self, $fih) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::RuntimeException', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 use java::lang::Object ();
@@ -188,16 +190,16 @@ use java::io::File ();
 use java::io::InputStream ();
 # use java::io::OutputStream ();
 # use java::io::UnsupportedEncodingException ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::apache::commons::fileupload::FileItem ();
-use org::apache::commons::fileupload::FileItemHeaders ();
-use org::apache::commons::fileupload::FileItemUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::apache::commons::fileupload::FileItemHeaders ();
+# lazy: use org::apache::commons::fileupload::FileItemUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

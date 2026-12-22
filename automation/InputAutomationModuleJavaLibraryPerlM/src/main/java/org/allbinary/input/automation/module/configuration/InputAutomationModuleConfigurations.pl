@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{hashMap} = undef unless exists $self->{hashMap};
 }
 
@@ -52,14 +52,14 @@ sub _new2_1 {
         my $length = $idFile->read($bytes);
         my $data = pack("C*", @{$bytes});
         my $endIndex = rindex($data, ">");
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create(substr($data, 0, ($endIndex + 1) - (0)));
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create((($endIndex + 1) <= length($data) && ($endIndex + 1) >= 0 ? substr($data, 0, ($endIndex + 1)) : java::lang::Object::jsubstring($data, 0, ($endIndex + 1))));
         my $nodeList = $document->getElementsByTagName(($org::allbinary::input::automation::module::NewInputAutomationModulesData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::NewInputAutomationModulesData', 'NAME')));
         if ($nodeList->getLength() > 0) {
             my $nameNodeList = $document->getElementsByTagName(($org::allbinary::input::automation::module::InputAutomationModuleData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'NAME')));
             $self->{logUtil}->putF("Number Of Module(s) Specified: " . $nameNodeList->getLength(), $self, "Contructor");
             for (my $index = 0; $index < $nameNodeList->getLength(); $index++) {
                 my $node = $nameNodeList->item($index);
-                $self->add('org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'->new($abeClientInformation, $node));
+                $self->add(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'} // java::lang::Object::jload('org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'))->new($abeClientInformation, $node));
             }
         }
     return $self;
@@ -75,7 +75,7 @@ sub _new2_2 {
         $self->{logUtil}->putF("Number Of Module(s) Specified: " . $nameNodeList->getLength(), $self, "Contructor");
         for (my $index = 0; $index < $nameNodeList->getLength(); $index++) {
             my $node = $nameNodeList->item($index);
-            $self->add('org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'->new($abeClientInformation, $node));
+            $self->add(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'} // java::lang::Object::jload('org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'))->new($abeClientInformation, $node));
         }
     return $self;
 }
@@ -133,15 +133,15 @@ use java::io::File ();
 use java::io::FileInputStream ();
 use java::util::HashMap ();
 # use java::util::List ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
 use org::allbinary::input::automation::module::InputAutomationModuleData ();
 use org::allbinary::input::automation::module::NewInputAutomationModulesData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
 
 1;
 

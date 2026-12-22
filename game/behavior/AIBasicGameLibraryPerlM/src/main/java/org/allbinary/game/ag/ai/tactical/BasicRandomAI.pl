@@ -61,7 +61,7 @@ sub processAI {
                     my $key = $self->{keyArray}->[$index];
                     $likelyhoodIntegerKeyArray = $likelyhoodIntegerArray->[$key];
                     if (scalar(@{$likelyhoodIntegerArray}) >= $key && defined($likelyhoodIntegerKeyArray->[0])) {
-                        if ($self->{i_random} >= int($likelyhoodIntegerKeyArray->[0]) && $self->{i_random} < int($likelyhoodIntegerKeyArray->[1])) {
+                        if ((0 + $self->{i_random}) >= int($likelyhoodIntegerKeyArray->[0]) && (0 + $self->{i_random}) < int($likelyhoodIntegerKeyArray->[1])) {
                             $self->setLastKey($key);
                             last;
                         }

@@ -48,7 +48,7 @@ sub _new1 {
     _init_fields($self);
         $self->{basket} = $basket;
         $self->{id} = undef;
-        $self->{shippingType} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        $self->{shippingType} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     return $self;
 }
 
@@ -69,7 +69,7 @@ sub _new6 {
 
 sub isIdValid {
     my ($self) = @_;
-        if (!defined($self->getId()) || $self->getId()->compareTo('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) == 0 || java::lang::Object::jstring_call($self->getId(), 'length') > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->getId()))) {
+        if (!defined($self->getId()) || $self->getId()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) == 0 || java::lang::Object::jstring_call($self->getId(), 'length') > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($self->getId()))) {
             return 0;
         }
         return 1;
@@ -84,8 +84,8 @@ sub isValid {
 
 sub getIdValidationInfo {
     my ($self) = @_;
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        if (!defined($self->getId()) || $self->getId()->compareTo($EMPTY_STRING) == 0 || java::lang::Object::jstring_call($self->getId(), 'length') > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->getId()))) {
+        my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+        if (!defined($self->getId()) || $self->getId()->compareTo($EMPTY_STRING) == 0 || java::lang::Object::jstring_call($self->getId(), 'length') > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($self->getId()))) {
             return "Please enter a valid order Id < " . ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) . " digits in length.<br>";
         }
         return $EMPTY_STRING;
@@ -226,11 +226,11 @@ sub emailOrder {
 
 sub toHashMapOrder {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'METHOD')), $self->{paymentMethod});
         $hashMap->put(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'NAME')), $self->{shippingType});
-        $hashMap->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{SPECIAL}, $self->{special});
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}, $self->{storeName});
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{SPECIAL}, $self->{special});
         $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'ID')), $self->{id});
         $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCOMMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'CUSTOMERCOMMENT')), $self->{userComment});
         $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderData::CUSTOMERCANCELCOMMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderData', 'CUSTOMERCANCELCOMMENT')), $self->{userCancelComment});
@@ -251,8 +251,8 @@ sub toXmlNode {
         for (my $i = 0; $i < $size; $i++) {
             my $name = $keyArray->[$i];
             my $value = $hashMap->get($name);
-            $value = 'org::allbinary::logic::string::StringUtil'->getInstance()->getNonNull($value);
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+            $value = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getNonNull($value);
+            $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, $name, $value));
         }
         return $node;
 }
@@ -261,18 +261,18 @@ use java::lang::Object ();
 # use java::io::Serializable ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
 use org::allbinary::business::user::commerce::money::payment::PaymentData ();
 use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
 use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
 use org::allbinary::business::user::commerce::inventory::order::OrderData ();

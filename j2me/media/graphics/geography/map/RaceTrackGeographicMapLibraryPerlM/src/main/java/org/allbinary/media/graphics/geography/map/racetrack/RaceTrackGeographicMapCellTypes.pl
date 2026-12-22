@@ -44,20 +44,20 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{BOTTOM_LEFT_TURN_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Bottom Left Turn", 1, 1, 0);
-        $self->{BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Bottom Right Turn", 2, 1, 0);
-        $self->{TOP_LEFT_TURN_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Top Left Turn", 3, 1, 0);
-        $self->{TOP_RIGHT_TURN_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Top Right Turne", 4, 1, 0);
-        $self->{HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Horizontal Straight", 5, 1, 0);
-        $self->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Vertical Straight", 6, 1, 0);
-        $self->{START_LINE_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Start Line", 7, 1, 0);
-        $self->{DEFAULT_FINISH_LINE_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Finish Line", 8, 1, 0);
+        $self->{BOTTOM_LEFT_TURN_ROAD_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Bottom Left Turn", 1, 1, 0);
+        $self->{BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Bottom Right Turn", 2, 1, 0);
+        $self->{TOP_LEFT_TURN_ROAD_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Top Left Turn", 3, 1, 0);
+        $self->{TOP_RIGHT_TURN_ROAD_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Top Right Turne", 4, 1, 0);
+        $self->{HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Horizontal Straight", 5, 1, 0);
+        $self->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Vertical Straight", 6, 1, 0);
+        $self->{START_LINE_ROAD_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Start Line", 7, 1, 0);
+        $self->{DEFAULT_FINISH_LINE_ROAD_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Finish Line", 8, 1, 0);
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
 
 1;
 

@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,13 +44,13 @@ sub new {
 # throws Exception
 sub get {
     my ($self, $httpServletRequest) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         try {
-            my $acceptableResponseUtil = 'org::allbinary::logic::communication::http::AcceptableResponseUtil'->getInstance();
+            my $acceptableResponseUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::AcceptableResponseUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::AcceptableResponseUtil'))->getInstance();
             my $acceptable = $httpServletRequest->getHeader("accept");
             my $result = $acceptableResponseUtil->getTagName(0);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTP})) {
-                $self->{logUtil}->putF("Request Type: " . $acceptable, $self, $commonStrings->{GET});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTP})) {
+                $self->{logUtil}->putF("Request Type: " . ($acceptable // 'null'), $self, $commonStrings->{GET});
             }
             if (defined($acceptable)) {
                 my $size = $acceptableResponseUtil->size();
@@ -60,26 +60,28 @@ sub get {
                     }
                 }
             }
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTP})) {
-                $self->{logUtil}->putF("Response Type: " . $result, $self, $commonStrings->{GET});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTP})) {
+                $self->{logUtil}->putF("Response Type: " . ($result // 'null'), $self, $commonStrings->{GET});
             }
             return $result;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTPERROR})) {
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET}, $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::communication::http::AcceptableResponseUtil ();
+# lazy: use org::allbinary::logic::communication::http::AcceptableResponseUtil ();
 
 1;
 

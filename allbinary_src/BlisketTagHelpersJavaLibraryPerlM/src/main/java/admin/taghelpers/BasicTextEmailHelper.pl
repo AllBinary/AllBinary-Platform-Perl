@@ -22,7 +22,7 @@ use parent -norequire,'admin::taghelpers::TagHelper';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{abeClientInformation} = 'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'->getInstance();
+    $self->{abeClientInformation} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'))->getInstance();
     $self->{hashMap} = undef unless exists $self->{hashMap};
     $self->{pageContext} = undef unless exists $self->{pageContext};
 }
@@ -44,9 +44,9 @@ sub send {
     return $self->SUPER::send(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::send');
         my $adminEmailSubject = $self->{hashMap}->get("Subject");
         my $adminEmailTextBody = $self->{hashMap}->get("Body");
-        my $adminBasicEmailInfo = 'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'->new($adminEmailSubject, $adminEmailTextBody);
-        my $adminEmailInfo = 'org::allbinary::logic::communication::smtp::info::EmailInfo'->new($adminBasicEmailInfo);
-        my $adminUserEmailEventHandler = 'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'->getInstance()->getInstance($self->{abeClientInformation}, ($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'INSTALLER')));
+        my $adminBasicEmailInfo = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::info::AdminEmailInfo'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::info::AdminEmailInfo'))->new($adminEmailSubject, $adminEmailTextBody);
+        my $adminEmailInfo = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::info::EmailInfo'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::info::EmailInfo'))->new($adminBasicEmailInfo);
+        my $adminUserEmailEventHandler = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons'))->getInstance()->getInstance($self->{abeClientInformation}, ($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'INSTALLER')));
         $adminUserEmailEventHandler->receiveEmailInfo(($org::allbinary::logic::communication::smtp::event::UserEmailEventNameData::INSTALLER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::event::UserEmailEventNameData', 'INSTALLER')), $adminEmailInfo);
 }
 
@@ -54,13 +54,13 @@ use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::jsp::PageContext ();
 use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
-use org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons ();
-use org::allbinary::logic::communication::smtp::info::AdminEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
+# lazy: use org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler ();
+# lazy: use org::allbinary::logic::communication::smtp::event::handler::factory::AdminUserEmailEventHandlerSingletons ();
+# lazy: use org::allbinary::logic::communication::smtp::info::AdminEmailInfo ();
+# lazy: use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
+# lazy: use org::allbinary::logic::communication::smtp::info::EmailInfo ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory ();
 use admin::taghelpers::TagHelper ();
 
 1;

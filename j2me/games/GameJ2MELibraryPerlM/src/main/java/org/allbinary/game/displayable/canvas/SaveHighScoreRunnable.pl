@@ -47,11 +47,13 @@ sub run {
             } else {
                 $self->{textBox}->saveHighScore();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $self, "run", $e);
             $self->{progressCanvas}->end();
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

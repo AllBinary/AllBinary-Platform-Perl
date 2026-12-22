@@ -20,7 +20,7 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
 our $INITFILENAME = "logConfig.xml";
-tie our $PACKAGE, 'java::lang::LazyStatic', sub { 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH} };
+tie our $PACKAGE, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} };
 our $logConfigInfoList = undef;
 our $hasRead = 0;
 
@@ -35,10 +35,10 @@ sub new {
 # throws Exception
 sub getDoc {
     my ($class) = @_;
-        my $path = 'org::allbinary::globals::URLGLOBALS'->getWebappPath() + $org::allbinary::logic::communication::log::config::LoggingInitInfo::PACKAGE;
-        my $FILEABPATH = 'org::allbinary::logic::io::path::AbPath'->new($path, $INITFILENAME);
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($FILEABPATH);
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create('org::allbinary::logic::io::AbFileLocalInputStream'->new($file));
+        my $path = (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath() // 'null') . ($org::allbinary::logic::communication::log::config::LoggingInitInfo::PACKAGE // 'null');
+        my $FILEABPATH = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($path, $INITFILENAME);
+        my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($FILEABPATH);
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileLocalInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileLocalInputStream'))->new($file));
         return $document;
 }
 
@@ -48,9 +48,11 @@ sub write {
     my ($class) = @_;
         try {
             $org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead = 0;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -59,19 +61,21 @@ sub read {
     my ($class) = @_;
         try {
             my $document = 'org::allbinary::logic::communication::log::config::LoggingInitInfo'->getDoc();
-            my $logConfigsNodeList = $document->getElementsByTagName('org::allbinary::logic::communication::log::config::LogConfigsData'->getInstance()->{NAME});
+            my $logConfigsNodeList = $document->getElementsByTagName(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::LogConfigsData'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::LogConfigsData'))->getInstance()->{NAME});
             my $logConfigsNode = $logConfigsNodeList->item(0);
-            my $logConfigNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::communication::log::config::LogConfigData'->getInstance()->{NAME}, $logConfigsNode->getChildNodes());
-            $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList = 'org::allbinary::util::BasicArrayListD'->new();
+            my $logConfigNodeVector = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getAllNodes(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::LogConfigData'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::LogConfigData'))->getInstance()->{NAME}, $logConfigsNode->getChildNodes());
+            $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $size = $logConfigNodeVector->size();
             for (my $i = 0; $i < $size; $i++) {
                 my $node = $logConfigNodeVector->get($i);
-                my $logConfigInfo = 'org::allbinary::logic::communication::log::config::LogConfig'->new($node);
+                my $logConfigInfo = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::LogConfig'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::LogConfig'))->new($node);
                 $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->add($logConfigInfo);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -88,7 +92,7 @@ sub updateIfNeeded {
             'org::allbinary::logic::communication::log::config::LoggingInitInfo'->read();
             $org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead = 1;
             if (!defined($org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList)) {
-                die ("Read Failed");
+                die java::lang::Throwable::jnew('java::lang::Exception', "Read Failed");
             }
         }
 }
@@ -98,9 +102,11 @@ sub isValid {
     my ($self) = @_;
         try {
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -122,7 +128,7 @@ sub get {
 sub getTypeNameList {
     my ($class) = @_;
         'org::allbinary::logic::communication::log::config::LoggingInitInfo'->updateIfNeeded();
-        my $allLogTypeVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $allLogTypeVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
         for (my $index = 0; $index < $size; $index++) {
             my $logConfigInfo = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->{objectArray}->[$index];
@@ -139,7 +145,7 @@ sub getTypeNameList {
 sub getTypeList {
     my ($class) = @_;
         'org::allbinary::logic::communication::log::config::LoggingInitInfo'->updateIfNeeded();
-        my $allLogTypeVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $allLogTypeVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
         for (my $index = 0; $index < $size; $index++) {
             my $logConfigInfo = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->{objectArray}->[$index];
@@ -155,7 +161,7 @@ sub getTypeList {
 # throws Exception
 sub getNumberOfLogConfigs {
     my ($self) = @_;
-        return unpack('l', pack('L', ($org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size()) & 0xffffffff));
+        return $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
 }
 
 
@@ -163,30 +169,32 @@ sub toString {
     my ($self) = @_;
         try {
             my $document = 'org::allbinary::logic::communication::log::config::LoggingInitInfo'->getDoc();
-            return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document);
-        } catch ($e) {
+            return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($document);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return "Error";
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::io::AbFileLocalInputStream ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::log::config::LogConfigsData ();
-use org::allbinary::logic::communication::log::config::LogConfigData ();
-use org::allbinary::logic::communication::log::config::LogConfig ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
+# lazy: use org::allbinary::globals::PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::io::AbFileLocalInputStream ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::communication::log::config::LogConfigsData ();
+# lazy: use org::allbinary::logic::communication::log::config::LogConfigData ();
+# lazy: use org::allbinary::logic::communication::log::config::LogConfig ();
 
 1;
 

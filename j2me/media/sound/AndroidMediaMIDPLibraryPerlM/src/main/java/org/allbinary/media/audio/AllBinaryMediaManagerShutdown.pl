@@ -31,13 +31,13 @@ sub new {
 # throws Exception
 sub shutdown {
     my ($class, $soundsFactoryInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         $logUtil->putF("No Media Shutdown for Android Process", $org::allbinary::media::audio::AllBinaryMediaManagerShutdown::instance, "shutdown");
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

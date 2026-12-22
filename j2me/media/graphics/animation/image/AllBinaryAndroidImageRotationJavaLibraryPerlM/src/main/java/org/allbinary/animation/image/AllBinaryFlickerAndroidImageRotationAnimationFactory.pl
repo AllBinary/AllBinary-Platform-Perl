@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::animation::Animation
 sub _init_fields {
     my ($self) = @_;
     $self->{image} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
-    $self->{angleIncrement} = undef unless exists $self->{angleIncrement};
+    $self->{angleIncrement} = 0 unless exists $self->{angleIncrement};
     $self->{animationBehaviorFactory} = undef unless exists $self->{animationBehaviorFactory};
 }
 
@@ -42,8 +42,8 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $instanceId) = @_;
-        my $image = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImage($self->getImage());
-        return 'org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation'->new($self->getImage(), $image, 'org::allbinary::math::AngleInfo'->getInstance($self->{angleIncrement}), 'org::allbinary::math::AngleFactory'->getInstance()->{TOTAL_ANGLE}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCopyUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCopyUtil'))->getInstance()->createImage($self->getImage());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation'))->new($self->getImage(), $image, ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance($self->{angleIncrement}), ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE}, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 
@@ -70,17 +70,17 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::media::image::ImageCopyUtil ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::animation::image::AllBinaryFlickerAndroidImageRotationAnimation ();
 
 1;
 

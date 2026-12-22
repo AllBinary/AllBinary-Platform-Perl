@@ -24,9 +24,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::p
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{EXTENSION_SEP} = 'org::allbinary::string::CommonSeps'->getInstance()->{PERIOD};
+    $self->{EXTENSION_SEP} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{PERIOD};
     $self->{SEPARATORCHAR} = "/";
-    $self->{SEPARATOR} = 'org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH};
+    $self->{SEPARATOR} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{FORWARD_SLASH};
 }
 
 
@@ -49,21 +49,21 @@ sub getExtensionIndex {
         my $indexOfFileExtensionDelmiter = rindex($filePath, $self->{EXTENSION_SEP});
         my $indexOfLatDelimiter = rindex($filePath, $self->{SEPARATORCHAR});
         if ($indexOfFileExtensionDelmiter < 0) {
-            return unpack('l', pack('L', (-1) & 0xffffffff));
+            return -1;
         }
         if ($indexOfFileExtensionDelmiter < $indexOfLatDelimiter) {
-            return unpack('l', pack('L', (-1) & 0xffffffff));
+            return -1;
         }
-        return unpack('l', pack('L', ($indexOfFileExtensionDelmiter) & 0xffffffff));
+        return $indexOfFileExtensionDelmiter;
 }
 
 
 sub getExtensionWithDot {
     my ($self, $filePath) = @_;
         my $indexOfFileExtensionDelmiter = $self->getExtensionIndex($filePath);
-        my $extension = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $extension = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         if ($indexOfFileExtensionDelmiter >= 0) {
-            $extension = substr($filePath, $indexOfFileExtensionDelmiter);
+            $extension = (($indexOfFileExtensionDelmiter) >= 0 && ($indexOfFileExtensionDelmiter) <= length($filePath) ? substr($filePath, ($indexOfFileExtensionDelmiter)) : java::lang::Object::jsubstring($filePath, ($indexOfFileExtensionDelmiter)));
         }
         return $extension;
 }
@@ -72,9 +72,9 @@ sub getExtensionWithDot {
 sub getExtension {
     my ($self, $filePath) = @_;
         my $indexOfFileExtensionDelmiter = $self->getExtensionIndex($filePath);
-        my $extension = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $extension = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         if ($indexOfFileExtensionDelmiter >= 0) {
-            $extension = substr($filePath, $indexOfFileExtensionDelmiter + 1);
+            $extension = (($indexOfFileExtensionDelmiter + 1) >= 0 && ($indexOfFileExtensionDelmiter + 1) <= length($filePath) ? substr($filePath, ($indexOfFileExtensionDelmiter + 1)) : java::lang::Object::jsubstring($filePath, ($indexOfFileExtensionDelmiter + 1)));
         }
         return $extension;
 }
@@ -84,16 +84,16 @@ sub getNameFromPath {
     my ($self, $path) = @_;
         my $endIndex = rindex($path, $self->{SEPARATORCHAR});
         if ($endIndex < 0) {
-            $endIndex = rindex($path, 'org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR});
+            $endIndex = rindex($path, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance()->{SEPARATORCHAR});
         }
         if ($endIndex < 0) {
             return $path;
         }
-        if (length($path) == $endIndex + 1) {
-            my $categoryName = substr($path, 0, ($endIndex) - (0));
+        if (length($path) == (((($endIndex + 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+            my $categoryName = (($endIndex) <= length($path) && ($endIndex) >= 0 ? substr($path, 0, ($endIndex)) : java::lang::Object::jsubstring($path, 0, ($endIndex)));
             return $self->getNameFromPath($categoryName);
         } else {
-            my $categoryName = substr($path, $endIndex + 1);
+            my $categoryName = (($endIndex + 1) >= 0 && ($endIndex + 1) <= length($path) ? substr($path, ($endIndex + 1)) : java::lang::Object::jsubstring($path, ($endIndex + 1)));
             return $categoryName;
         }
 }
@@ -103,15 +103,15 @@ sub removeNameFromPath {
     my ($self, $path) = @_;
         my $endIndex = rindex($path, $self->{SEPARATORCHAR});
         if ($endIndex < 0) {
-            $endIndex = rindex($path, 'org::allbinary::logic::io::file::FilePathData'->getInstance()->{SEPARATORCHAR});
+            $endIndex = rindex($path, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance()->{SEPARATORCHAR});
         }
         if ($endIndex < 0) {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
-        if (length($path) == $endIndex + 1) {
-            return $self->removeNameFromPath(substr($path, 0, ($endIndex - 1) - (0)));
+        if (length($path) == (((($endIndex + 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+            return $self->removeNameFromPath((($endIndex - 1) <= length($path) && ($endIndex - 1) >= 0 ? substr($path, 0, ($endIndex - 1)) : java::lang::Object::jsubstring($path, 0, ($endIndex - 1))));
         } else {
-            my $pathWithoutName = substr($path, 0, ($endIndex) - (0));
+            my $pathWithoutName = (($endIndex) <= length($path) && ($endIndex) >= 0 ? substr($path, 0, ($endIndex)) : java::lang::Object::jsubstring($path, 0, ($endIndex)));
             return $pathWithoutName;
         }
 }
@@ -119,9 +119,9 @@ sub removeNameFromPath {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

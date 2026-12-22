@@ -30,7 +30,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{otherAttributes} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        $self->{otherAttributes} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
     return $self;
 }
 
@@ -42,7 +42,7 @@ sub addAttribute {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
 
 1;
 

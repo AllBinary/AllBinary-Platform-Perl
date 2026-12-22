@@ -33,9 +33,11 @@ sub createLife {
     my ($class) = @_;
         try {
             return 'org::allbinary::game::ag::life::Life'->new(((int(0) + 32768) % 65536 - 32768), ((int(0) + 32768) % 65536 - 32768));
-        } catch ($e) {
-            die ("RuntimeException");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
+            } else { die $jexception; }}
 }
 
 
@@ -45,7 +47,7 @@ sub new {
     _init_fields($self);
         $self->{maxlives} = $maxlives;
         if ($lives > $self->{maxlives}) {
-            die ("To Many Lives");
+            die java::lang::Throwable::jnew('java::lang::Exception', "To Many Lives");
         }
         $self->{lives} = $lives;
         $self->{startLives} = $lives;
@@ -74,8 +76,8 @@ sub reset {
 sub add {
     my ($self, $lives) = @_;
         if (!($self->reachedLimit())) {
-            if ($self->{lives} + $lives <= $self->getMaxlives()) {
-                $self->{lives} = ((int(($self->{lives} + $lives)) + 32768) % 65536 - 32768);
+            if ((((($self->{lives} + $lives) & 4294967295) ^ 2147483648) - 2147483648) <= $self->getMaxlives()) {
+                $self->{lives} = ((int(((((($self->{lives} + $lives) & 4294967295) ^ 2147483648) - 2147483648))) + 32768) % 65536 - 32768);
             } else {
                 $self->{lives} = $self->getMaxlives();
             }
@@ -112,8 +114,8 @@ sub reachedLimit {
 sub deaths {
     my ($self, $lives) = @_;
         if (!($self->reachedLimit())) {
-            if ($self->{lives} - $lives >= 0) {
-                $self->{lives} = ((int(($self->{lives} - $lives)) + 32768) % 65536 - 32768);
+            if ((((($self->{lives} - $lives) & 4294967295) ^ 2147483648) - 2147483648) >= 0) {
+                $self->{lives} = ((int(((((($self->{lives} - $lives) & 4294967295) ^ 2147483648) - 2147483648))) + 32768) % 65536 - 32768);
             } else {
                 $self->{lives} = 0;
             }

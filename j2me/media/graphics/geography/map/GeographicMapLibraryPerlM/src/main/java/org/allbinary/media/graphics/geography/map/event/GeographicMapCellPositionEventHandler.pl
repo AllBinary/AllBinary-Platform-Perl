@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graph
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -70,13 +70,16 @@ sub removeListener {
 sub fireEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::fireEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::fireEvent');
-        for (my $index = $self->{list}->size(); --$index >= 0; ) {
+        for (my $index = $self->{list}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             try {
                 my $miniMapLayer = $self->{list}->get($index);
                 $miniMapLayer->onGeographicMapCellPositionEvent($eventObject);
-            } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
-            }
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
+                } else { die $jexception; }
+        }
         }
         $self->SUPER::fireEvent($eventObject);
 }
@@ -87,13 +90,16 @@ sub fireRemoveEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::fireRemoveEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::fireRemoveEvent');
         my $list = $self->{eventListenerInterfaceList};
-        for (my $index = $self->{list}->size(); --$index >= 0; ) {
+        for (my $index = $self->{list}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             try {
                 my $miniMapLayer = $self->{list}->get($index);
                 $miniMapLayer->onRemoveGeographicMapCellPositionEvent($eventObject);
-            } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
-            }
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
+                } else { die $jexception; }
+        }
         }
         my $eventListenerInterface = undef;
         my $geographicMapCellPositionEventListenerInterface = undef;
@@ -103,9 +109,12 @@ sub fireRemoveEvent {
                 $eventListenerInterface = $list->get($index);
                 $geographicMapCellPositionEventListenerInterface = ($eventListenerInterface);
                 $geographicMapCellPositionEventListenerInterface->onRemoveGeographicMapCellPositionEvent($eventObject);
-            } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
-            }
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
+                } else { die $jexception; }
+        }
         }
 }
 
@@ -120,12 +129,12 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::layer::geographic::map::MiniMapLayer ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::layer::geographic::map::MiniMapLayer ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventListenerInterface ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
 use org::allbinary::logic::util::event::handler::BasicEventHandler ();
 
 1;

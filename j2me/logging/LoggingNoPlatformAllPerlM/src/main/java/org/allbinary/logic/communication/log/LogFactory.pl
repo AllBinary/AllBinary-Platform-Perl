@@ -30,19 +30,19 @@ sub new {
 
 sub getInstanceNoF {
     my ($class, $specialMessage, $anyType, $exception) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getInstance {
     my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getInstanceF {
     my ($class, $specialMessage, $anyType, $functionName) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

@@ -33,7 +33,7 @@ sub getInstance {
     my ($class, $x, $y) = @_;
         my $point = $org::allbinary::input::automation::PointFactory::pointArray->[$x]->[$y];
         if (!defined($point)) {
-            $org::allbinary::input::automation::PointFactory::pointArray->[$x]->[$y] = 'java::awt::Point'->new($x, $y);
+            do { my $ja = $org::allbinary::input::automation::PointFactory::pointArray->[$x]; my $ji = $y; $ja->[$ji] = 'java::awt::Point'->new($x, $y) };
             $point = $org::allbinary::input::automation::PointFactory::pointArray->[$x]->[$y];
         }
         return $point;

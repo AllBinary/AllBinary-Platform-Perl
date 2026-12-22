@@ -140,10 +140,10 @@ sub targetMovedSoRetarget {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::game::layer::WaypointBehaviorBase ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

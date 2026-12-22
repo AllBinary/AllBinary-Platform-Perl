@@ -22,12 +22,12 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::image::analys
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{minRed} = undef unless exists $self->{minRed};
-    $self->{maxRed} = undef unless exists $self->{maxRed};
-    $self->{minGreen} = undef unless exists $self->{minGreen};
-    $self->{maxGreen} = undef unless exists $self->{maxGreen};
-    $self->{minBlue} = undef unless exists $self->{minBlue};
-    $self->{maxBlue} = undef unless exists $self->{maxBlue};
+    $self->{minRed} = 0 unless exists $self->{minRed};
+    $self->{maxRed} = 0 unless exists $self->{maxRed};
+    $self->{minGreen} = 0 unless exists $self->{minGreen};
+    $self->{maxGreen} = 0 unless exists $self->{maxGreen};
+    $self->{minBlue} = 0 unless exists $self->{minBlue};
+    $self->{maxBlue} = 0 unless exists $self->{maxBlue};
 }
 
 
@@ -47,7 +47,7 @@ sub new {
 
 sub getMinRed {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{minRed}) & 0xffffffff));
+        return $self->{minRed};
 }
 
 
@@ -59,7 +59,7 @@ sub setMinRed {
 
 sub getMaxRed {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{maxRed}) & 0xffffffff));
+        return $self->{maxRed};
 }
 
 
@@ -71,7 +71,7 @@ sub setMaxRed {
 
 sub getMinGreen {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{minGreen}) & 0xffffffff));
+        return $self->{minGreen};
 }
 
 
@@ -83,7 +83,7 @@ sub setMinGreen {
 
 sub getMaxGreen {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{maxGreen}) & 0xffffffff));
+        return $self->{maxGreen};
 }
 
 
@@ -95,7 +95,7 @@ sub setMaxGreen {
 
 sub getMinBlue {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{minBlue}) & 0xffffffff));
+        return $self->{minBlue};
 }
 
 
@@ -107,7 +107,7 @@ sub setMinBlue {
 
 sub getMaxBlue {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{maxBlue}) & 0xffffffff));
+        return $self->{maxBlue};
 }
 
 
@@ -129,22 +129,22 @@ sub isInRange {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("getMinRed(): ");
         $stringBuffer->appendint($self->getMinRed());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append("getMaxRed(): ");
         $stringBuffer->appendint($self->getMaxRed());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append("getMinGreen(): ");
         $stringBuffer->appendint($self->getMinGreen());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append("getMaxGreen(): ");
         $stringBuffer->appendint($self->getMaxGreen());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append("getMinBlue(): ");
         $stringBuffer->appendint($self->getMinGreen());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append("getMaxBlue(): ");
         $stringBuffer->appendint($self->getMaxBlue());
         return java::lang::Object::jstring($stringBuffer);
@@ -152,8 +152,8 @@ sub toString {
 
 use java::lang::Object ();
 # use java::awt::Color ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::media::image::analysis::ColorRangeInterface ();
 
 1;

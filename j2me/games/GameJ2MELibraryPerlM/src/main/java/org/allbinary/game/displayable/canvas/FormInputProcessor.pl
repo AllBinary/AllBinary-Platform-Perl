@@ -50,9 +50,11 @@ sub keyPressedByDevice {
             my $input = $self->{inputFactory}->getInstanceById($keyCode);
             my $gameKeyEvent = $self->{gameKeyEventFactory}->getInstanceForInput($self->{allBinaryGameCanvas}, $input);
             $self->{downKeyEventHandler}->fireEventForGameKeyEvent($gameKeyEvent);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{ADD_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -69,9 +71,11 @@ sub keyReleasedByDevice {
                 $self->{upGameKeyEventHandler}->fireEvent($gameKeyEvent);
                 $self->{upGameKeyEventHandler}->getInstanceForDevice($deviceId)->fireEvent($gameKeyEvent);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{ADD_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

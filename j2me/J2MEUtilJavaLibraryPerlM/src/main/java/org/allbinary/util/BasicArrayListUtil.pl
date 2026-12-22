@@ -51,21 +51,21 @@ sub getRandom {
 
 sub getRandomIndex {
     my ($self, $list) = @_;
-        return unpack('l', pack('L', ($self->{myRandomFactory}->getAbsoluteNextInt($list->size())) & 0xffffffff));
+        return $self->{myRandomFactory}->getAbsoluteNextInt($list->size());
 }
 
 
 sub reverse {
     my ($self, $list) = @_;
-        my $lastMinusOneIndex = $list->size() - 2;
+        my $lastMinusOneIndex = (((($list->size() - 2) & 4294967295) ^ 2147483648) - 2147483648);
         my $temp = undef;
         my $size = int($lastMinusOneIndex / 2);
         my $secondSwapIndex = 0;
         for (my $index = 0; $index <= $size; $index++) {
-            $secondSwapIndex = $lastMinusOneIndex - $index;
+            $secondSwapIndex = (((($lastMinusOneIndex - $index) & 4294967295) ^ 2147483648) - 2147483648);
             $temp = $list->removeAt($index);
             $list->addAt($index, $list->removeAt($secondSwapIndex));
-            $list->addAt($secondSwapIndex + 1, $temp);
+            $list->addAt((((($secondSwapIndex + 1) & 4294967295) ^ 2147483648) - 2147483648), $temp);
         }
 }
 
@@ -77,7 +77,7 @@ sub log {
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL});
         $stringBuffer->appendint($size);
-        for (my $index = $size - 1; $index >= 0; $index--) {
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $usedList = $list->{objectArray}->[$index];
             $stringBuffer->append($S_LABEL);
             $stringBuffer->appendint($usedList->size());

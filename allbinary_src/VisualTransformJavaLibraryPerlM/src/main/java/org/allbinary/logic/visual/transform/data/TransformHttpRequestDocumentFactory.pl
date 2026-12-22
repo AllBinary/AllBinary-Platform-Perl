@@ -31,13 +31,13 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $pageContext, $weblisketSession) = @_;
-        return 'org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument'->new($pageContext, $weblisketSession);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument'))->new($pageContext, $weblisketSession);
 }
 
 use java::lang::Object ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument ();
 
 1;
 

@@ -25,8 +25,8 @@ sub _init_fields {
     my ($self) = @_;
     $self->{NEGATIVE_MAX} = 500;
     $self->{POSITIVE_MAX} = 0x2D1;
-    $self->{INTEGER_ARRAY} = [(undef) x ($self->{NEGATIVE_MAX} + $self->{POSITIVE_MAX})];
-    $self->{STRING_ARRAY} = [(undef) x ($self->{NEGATIVE_MAX} + $self->{POSITIVE_MAX})];
+    $self->{INTEGER_ARRAY} = [(undef) x ((((($self->{NEGATIVE_MAX} + $self->{POSITIVE_MAX}) & 4294967295) ^ 2147483648) - 2147483648))];
+    $self->{STRING_ARRAY} = [(undef) x ((((($self->{NEGATIVE_MAX} + $self->{POSITIVE_MAX}) & 4294967295) ^ 2147483648) - 2147483648))];
     $self->{MIN} = 0;
     $self->{lastMin} = 0;
     $self->{lastNegativeMin} = 0;
@@ -56,9 +56,9 @@ sub getMin {
         }
         if ($self->{MIN} <= $minAllowed) {
             my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
-            $logUtil->put("This means you loaded the InputFactory before determining the platform input size requirements.", $self, "getMin", ("Exception"));
+            $logUtil->put("This means you loaded the InputFactory before determining the platform input size requirements.", $self, "getMin", java::lang::Throwable::jnew('java::lang::Exception'));
         }
-        return unpack('l', pack('L', ($self->{MIN}) & 0xffffffff));
+        return $self->{MIN};
 }
 
 
@@ -78,11 +78,11 @@ sub getMinAllowed {
 
 sub initWithRange {
     my ($self, $value, $negativeValue) = @_;
-        for (my $index = $value - 1; $index >= $self->{lastMin}; $index--) {
-            $self->{INTEGER_ARRAY}->[$index + $self->{NEGATIVE_MAX}] = $index;
+        for (my $index = (((($value - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= $self->{lastMin}; $index--) {
+            do { my $ja = $self->{INTEGER_ARRAY}; my $ji = $index + $self->{NEGATIVE_MAX}; $ja->[$ji] = $index };
         }
-        for (my $index = $negativeValue - 1; $index >= $self->{lastNegativeMin}; $index--) {
-            $self->{INTEGER_ARRAY}->[$index] = -$index;
+        for (my $index = (((($negativeValue - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= $self->{lastNegativeMin}; $index--) {
+            do { my $ja = $self->{INTEGER_ARRAY}; my $ji = $index; $ja->[$ji] = ((((-($index)) & 4294967295) ^ 2147483648) - 2147483648) };
         }
         if ($self->{lastMin} < $value) {
             $self->{lastMin} = $value;
@@ -97,11 +97,11 @@ sub initWithRange {
 sub init {
     my ($self) = @_;
         if ($self->{lastMin} < $self->{POSITIVE_MAX} || $self->{lastNegativeMin} < $self->{NEGATIVE_MAX}) {
-            for (my $index = $self->{POSITIVE_MAX} - 1; $index >= $self->{lastMin}; $index--) {
-                $self->{INTEGER_ARRAY}->[$index + $self->{NEGATIVE_MAX}] = $index;
+            for (my $index = (((($self->{POSITIVE_MAX} - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= $self->{lastMin}; $index--) {
+                do { my $ja = $self->{INTEGER_ARRAY}; my $ji = $index + $self->{NEGATIVE_MAX}; $ja->[$ji] = $index };
             }
-            for (my $index = $self->{NEGATIVE_MAX} - 1; $index >= $self->{lastNegativeMin}; $index--) {
-                $self->{INTEGER_ARRAY}->[$index] = -$index;
+            for (my $index = (((($self->{NEGATIVE_MAX} - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= $self->{lastNegativeMin}; $index--) {
+                do { my $ja = $self->{INTEGER_ARRAY}; my $ji = $index; $ja->[$ji] = ((((-($index)) & 4294967295) ^ 2147483648) - 2147483648) };
             }
             $self->{lastMin} = $self->{POSITIVE_MAX};
             $self->{MIN} = $self->{lastMin};
@@ -127,7 +127,7 @@ sub getAt {
 
 sub getAtNoThrow {
     my ($self, $index) = @_;
-        if ($index + $self->{NEGATIVE_MAX} > scalar(@{$self->{INTEGER_ARRAY}}) - 1) {
+        if ((((($index + $self->{NEGATIVE_MAX}) & 4294967295) ^ 2147483648) - 2147483648) > ((((scalar(@{$self->{INTEGER_ARRAY}}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
             return $self->{INTEGER_ARRAY}->[-1 + $self->{NEGATIVE_MAX}];
         }
         return $self->{INTEGER_ARRAY}->[$index + $self->{NEGATIVE_MAX}];
@@ -146,9 +146,9 @@ sub createInstance {
 
 sub getString {
     my ($self, $index) = @_;
-        my $i = $index + $self->{NEGATIVE_MAX};
+        my $i = (((($index + $self->{NEGATIVE_MAX}) & 4294967295) ^ 2147483648) - 2147483648);
         if (!defined($self->{STRING_ARRAY}->[$i])) {
-            $self->{STRING_ARRAY}->[$i] = java::lang::Object::jstring($self->{INTEGER_ARRAY}->[$i]);
+            do { my $ja = $self->{STRING_ARRAY}; my $ji = $i; $ja->[$ji] = java::lang::Object::jstring($self->{INTEGER_ARRAY}->[$i]) };
         }
         return $self->{STRING_ARRAY}->[$i];
 }

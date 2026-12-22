@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'views::generic::inventory::I
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{ITEM_NOT_FOUND} = "Item Not Found.";
 }
 
@@ -46,43 +46,45 @@ sub getInstance {
 sub getProduct {
     my ($self, $abeClientInformation, $searchRequest, $product) = @_;
         try {
-            my $inventoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
+            my $inventoryEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance();
             my $itemInterface = $inventoryEntityInterface->getItem($product);
             if (defined($itemInterface)) {
-                my $viewDocumentInterface = 'org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'->getInstance($searchRequest);
-                $viewDocumentInterface->getBaseNode()->appendChild('org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($itemInterface, 'org::allbinary::util::BasicArrayListD'->new())->toXmlNode($viewDocumentInterface->getDoc()));
-                my $success = 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($viewDocumentInterface->getDoc());
-                my $outputStr = 'org::allbinary::logic::visual::transform::StoreTransformer'->new($abeClientInformation, 'org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch'->new($searchRequest))->translate($success);
+                my $viewDocumentInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory'))->getInstance($searchRequest);
+                $viewDocumentInterface->getBaseNode()->appendChild(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemView'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemView'))->new($itemInterface, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new())->toXmlNode($viewDocumentInterface->getDoc()));
+                my $success = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($viewDocumentInterface->getDoc());
+                my $outputStr = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::StoreTransformer'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::StoreTransformer'))->new($abeClientInformation, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch'))->new($searchRequest))->translate($success);
                 return $outputStr;
             } else {
                 return $self->{ITEM_NOT_FOUND};
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGINGERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PRODUCTSEARCHLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "getProduct", $e);
             }
-            die ("Failed to getProduct");
-        }
+            die java::lang::Throwable::jnew('java::lang::Exception', "Failed to getProduct");
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::StoreTransformer ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
+# lazy: use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::search::SearchRequest ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::visual::transform::StoreTransformer ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformStoreDocumentFactory ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoHttpSearch ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

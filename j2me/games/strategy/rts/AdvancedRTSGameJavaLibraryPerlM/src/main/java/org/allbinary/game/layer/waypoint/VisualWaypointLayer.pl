@@ -31,7 +31,7 @@ sub new {
 sub createHudPaintable {
     my ($self) = @_;
     return $self->SUPER::createHudPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHudPaintable');
-        my $rtsLayerHudPaintable = 'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton'->getInstance();
+        my $rtsLayerHudPaintable = ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton'))->getInstance();
         $rtsLayerHudPaintable->setBasicColorP($self->{allBinaryGameLayerManagerP}->getForegroundBasicColor());
         $rtsLayerHudPaintable->setRtsLayer($self);
         return $rtsLayerHudPaintable;
@@ -41,20 +41,20 @@ sub createHudPaintable {
 sub getHudPaintable {
     my ($self) = @_;
     return $self->SUPER::getHudPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHudPaintable');
-        my $rtsLayerHudPaintable = 'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton'->getInstance();
+        my $rtsLayerHudPaintable = ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton'))->getInstance();
         return $rtsLayerHudPaintable;
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
+# lazy: use org::allbinary::game::layer::SelectionHudPaintable ();
+# lazy: use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::game::multiplayer::layer::RemoteInfo ();
 use org::allbinary::game::layer::waypoint::WaypointLayer ();
-use org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton ();
 
 1;
 

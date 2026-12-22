@@ -43,14 +43,14 @@ sub getTotalCost {
         my $geographicMapCellType2 = $geographicMapInterface->getCellTypeAt($geographicMapCellPosition);
         my $raceTrackGeographicMapCellType = $geographicMapCellType;
         my $raceTrackGeographicMapCellType2 = $geographicMapCellType2;
-        return int($raceTrackGeographicMapCellType->getTravelCost()) + $raceTrackGeographicMapCellType2->getTravelCost();
+        return do { use integer; $raceTrackGeographicMapCellType->getTravelCost() + $raceTrackGeographicMapCellType2->getTravelCost() };
 }
 
 use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
 use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase ();
 
 1;

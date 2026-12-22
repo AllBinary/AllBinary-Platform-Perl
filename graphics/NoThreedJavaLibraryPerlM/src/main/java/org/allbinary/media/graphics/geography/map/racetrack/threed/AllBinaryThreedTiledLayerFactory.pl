@@ -37,7 +37,7 @@ sub getInstance_j0 {
 # throws Exception
 sub getInstance_j2 {
     my ($self, $raceTrackInfo, $raceTrackData) = @_;
-        die ("No Threed");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No Threed");
 }
 
 sub getInstance {
@@ -49,9 +49,9 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackInfo ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackInfo ();
 
 1;
 

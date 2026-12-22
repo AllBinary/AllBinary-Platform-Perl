@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -45,22 +45,28 @@ sub new {
 sub getKey {
     my ($self, $abeClientInformation, $keyName) = @_;
         try {
-            $self->{logUtil}->putF("Getting Key: " . $keyName, $self, "getKey");
+            $self->{logUtil}->putF("Getting Key: " . ($keyName // 'null'), $self, "getKey");
             if (($keyName cmp "DirectX 8") == 0 || ($keyName cmp "DirectX") == 0 || ($keyName cmp "Low Level") == 0 || ($keyName cmp "System Drivers") == 0) {
                 return "Temp For Input Library";
             }
-            return 'org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory'->getInstance()->getLicenseInstance($abeClientInformation)->getKey($keyName);
-        } catch ($e) {
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory'))->getInstance()->getLicenseInstance($abeClientInformation)->getKey($keyName);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put("Licensing Failure", $self, "getKey()", $e);
+            die ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LicensingException'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LicensingException'))->new("Unknown License Failure");
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeLicenseInterfaceFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 
 1;
 

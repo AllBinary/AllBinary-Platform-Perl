@@ -36,19 +36,19 @@ sub getInstance {
 
 sub init {
     my ($self, $request) = @_;
-        my $urlGlobals = 'org::allbinary::globals::AppUrlGlobals'->new();
-        $urlGlobals->setWebappPath($request->getServletContext()->getRealPath('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR}));
-        'org::allbinary::globals::URLGLOBALS'->init($urlGlobals);
-        'org::allbinary::logic::system::loader::WebappClassLoaderInfo'->setLoader(ref($self)->getClassLoader());
+        my $urlGlobals = ($java::lang::Object::jloaded{'org::allbinary::globals::AppUrlGlobals'} // java::lang::Object::jload('org::allbinary::globals::AppUrlGlobals'))->new();
+        $urlGlobals->setWebappPath($request->getServletContext()->getRealPath(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR}));
+        ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->init($urlGlobals);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::WebappClassLoaderInfo'} // java::lang::Object::jload('org::allbinary::logic::system::loader::WebappClassLoaderInfo'))->setLoader(ref($self)->getClassLoader());
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::globals::AppUrlGlobals ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::system::loader::WebappClassLoaderInfo ();
+# lazy: use org::allbinary::globals::AppUrlGlobals ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::system::loader::WebappClassLoaderInfo ();
 
 1;
 

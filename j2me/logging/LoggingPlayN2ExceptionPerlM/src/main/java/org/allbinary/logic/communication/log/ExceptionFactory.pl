@@ -29,7 +29,7 @@ sub new {
 
 sub createThrowable {
     my ($class, $message) = @_;
-        return ($message);
+        return java::lang::Throwable::jnew('java::lang::Throwable', $message);
 }
 
 use java::lang::Object ();

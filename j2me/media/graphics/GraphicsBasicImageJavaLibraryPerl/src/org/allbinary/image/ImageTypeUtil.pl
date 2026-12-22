@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{PNG} = "png";
     $self->{JPG} = "jpg";
     $self->{GIF} = "gif";
-    $self->{list} = 'org::allbinary::image::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::image::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::image::BasicArrayListD'))->new();
 }
 
 
@@ -44,7 +44,7 @@ sub new {
 sub isSupported {
     my ($self, $mediaFileType) = @_;
         $mediaFileType = lc($mediaFileType);
-        for (my $index = $self->{list}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{list}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $name = $self->{list}->{objectArray}->[$index];
             if (($mediaFileType cmp $name) == 0) {
                 return 1;
@@ -61,7 +61,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

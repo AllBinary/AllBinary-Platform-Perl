@@ -25,7 +25,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{weaponLayerCircularStaticPool} = undef unless exists $self->{weaponLayerCircularStaticPool};
     $self->{total} = 0 unless exists $self->{total};
-    $self->{TOTAL_ANGLE} = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
+    $self->{TOTAL_ANGLE} = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
 }
 
 
@@ -44,14 +44,14 @@ sub new {
 sub processScore {
     my ($self, $allbinaryLayerManager, $angle, $otherAngle, $weaponProperties, $scoreableInterface) = @_;
     return $self->SUPER::processScore(@_[1..$#_]) if (@_ != 6 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::game::combat::weapon::WeaponProperties')) || (defined($_[5]) && !UNIVERSAL::isa($_[5], 'org::allbinary::game::score::ScoreableInterface'))) && __PACKAGE__->can('SUPER::processScore');
-        my $increment = ((int((int(($self->{total} - 1) / $self->{TOTAL_ANGLE}))) + 32768) % 65536 - 32768);
-        my $minAngle = ((int(($angle - (POSIX::floor((($increment * $self->{total})) / (2 ** (1)))))) + 32768) % 65536 - 32768);
+        my $increment = ((int((((((int(((((($self->{total} - 1) & 4294967295) ^ 2147483648) - 2147483648)) / $self->{TOTAL_ANGLE})) & 4294967295) ^ 2147483648) - 2147483648))) + 32768) % 65536 - 32768);
+        my $minAngle = ((int(((((($angle - (do { use integer; ((((($increment * $self->{total}) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 })) & 4294967295) ^ 2147483648) - 2147483648))) + 32768) % 65536 - 32768);
         my $next = 0;
         my $weaponLayer = undef;
         for (my $index = 0; $index < $self->{total}; $index++) {
-            $weaponLayer = $self->{weaponLayerCircularStaticPool}->getInstanceWeaponLayer($self->getOwnerLayerInterface(), $self->{relativeRelationship}->getX(), $self->{relativeRelationship}->getY(), 0, ($minAngle + $increment), $otherAngle, $weaponProperties, $scoreableInterface);
+            $weaponLayer = $self->{weaponLayerCircularStaticPool}->getInstanceWeaponLayer($self->getOwnerLayerInterface(), $self->{relativeRelationship}->getX(), $self->{relativeRelationship}->getY(), 0, ((((($minAngle + $increment) & 4294967295) ^ 2147483648) - 2147483648)), $otherAngle, $weaponProperties, $scoreableInterface);
             $allbinaryLayerManager->append($weaponLayer);
-            $next += $increment;
+            $next = (((($next + ($increment)) & 4294967295) ^ 2147483648) - 2147483648);
         }
 }
 

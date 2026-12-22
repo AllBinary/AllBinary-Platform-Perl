@@ -40,14 +40,14 @@ sub new {
 # throws Exception
 sub clear {
     my ($self) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 # throws Exception
 sub remove {
     my ($self, $key) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 

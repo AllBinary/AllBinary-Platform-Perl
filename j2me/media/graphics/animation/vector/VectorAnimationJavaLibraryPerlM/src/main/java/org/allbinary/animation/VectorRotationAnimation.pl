@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::VectorBaseRotationAnimation';
 
 sub new {
     my ($class, $currentPoints, $basicColor, $animationBehavior) = @_;
-    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int((($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE} / scalar(@{$currentPoints}))) + 32768) % 65536 - 32768)), $currentPoints, $basicColor, $animationBehavior);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int((((((int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE} / scalar(@{$currentPoints}))) & 4294967295) ^ 2147483648) - 2147483648))) + 32768) % 65536 - 32768)), $currentPoints, $basicColor, $animationBehavior);
         # super(...) made $self above
         $self->{angleInfo}->adjustAngle($self->getFrame());
     return $self;
@@ -56,7 +56,7 @@ sub setFrame {
 sub adjustFrame {
     my ($self, $newAngle) = @_;
     return $self->SUPER::adjustFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::adjustFrame');
-        $self->setFrame($self->{frameUtil}->getFrameForAngle($newAngle, int($self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement())));
+        $self->setFrame($self->{frameUtil}->getFrameForAngle($newAngle, $self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement()));
 }
 
 

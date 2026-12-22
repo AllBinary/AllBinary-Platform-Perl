@@ -31,11 +31,11 @@ sub new {
 # throws Exception
 sub getInstance_j1_1 {
     my ($class, $nodeList) = @_;
-        my $propertiesVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $propertiesVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo('org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'->getInstance()->{NAME}) == 0) {
-                my $cssPropertyValidationInterface = 'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory'->getInstance($node);
+            if ($node->getNodeName()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'))->getInstance()->{NAME}) == 0) {
+                my $cssPropertyValidationInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory'))->getInstance($node);
                 $propertiesVector->add($cssPropertyValidationInterface);
             }
         }
@@ -45,7 +45,7 @@ sub getInstance_j1_1 {
 
 sub getInstance_j1_2 {
     my ($class, $hashMap) = @_;
-        my $styles = 'org::allbinary::util::BasicArrayListD'->new();
+        my $styles = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         return $styles;
 }
 
@@ -63,14 +63,14 @@ sub getInstance_j1 {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::control::validate::ValidationInterface ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory ();
 
 1;
 

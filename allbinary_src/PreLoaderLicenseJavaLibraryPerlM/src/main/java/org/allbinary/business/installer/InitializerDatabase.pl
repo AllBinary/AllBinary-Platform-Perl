@@ -26,7 +26,7 @@ our $MINPASSWORD = 0;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{adminDbUserName} = undef unless exists $self->{adminDbUserName};
     $self->{adminDbPassword} = undef unless exists $self->{adminDbPassword};
     $self->{adminJdbcDriver} = undef unless exists $self->{adminJdbcDriver};
@@ -54,8 +54,8 @@ sub _new2_1 {
     my ($class, $abeClientInformation, $map) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $keys = $map->keySet();
         my $keyArray = $keys->toArray();
         my $size = scalar(@{$keyArray});
@@ -87,15 +87,15 @@ sub _new2_2 {
 sub getFormData {
     my ($self, $abeClientInformation, $hashMap) = @_;
         try {
-            my $initializerData = 'org::allbinary::business::installer::InitializerData'->getInstance();
+            my $initializerData = ($java::lang::Object::jloaded{'org::allbinary::business::installer::InitializerData'} // java::lang::Object::jload('org::allbinary::business::installer::InitializerData'))->getInstance();
             $self->setAdminDbUserName($hashMap->get($initializerData->{DBUSER}));
             $self->setAdminDbPassword($hashMap->get($initializerData->{DBPASSWORD}));
             $self->setAdminJdbcDriver($hashMap->get($initializerData->{ADMINJDBCDRIVER}));
             $self->setAdminSchema($hashMap->get($initializerData->{ADMINSCHEMA}));
             $self->setAdminServer($hashMap->get($initializerData->{ADMINSERVER}));
             $self->setAdminPort($hashMap->get($initializerData->{ADMINPORT}));
-            my $dbConnectionInfo = 'org::allbinary::business::init::db::DbConnectionInfo'->new();
-            my $adminDbName = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            my $dbConnectionInfo = ($java::lang::Object::jloaded{'org::allbinary::business::init::db::DbConnectionInfo'} // java::lang::Object::jload('org::allbinary::business::init::db::DbConnectionInfo'))->new();
+            my $adminDbName = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
             $dbConnectionInfo->setJdbcDriver($self->getAdminJdbcDriver());
             $dbConnectionInfo->setName($adminDbName);
             $dbConnectionInfo->setUserName($self->getAdminDbUserName());
@@ -103,10 +103,12 @@ sub getFormData {
             $dbConnectionInfo->setSchema($self->getAdminSchema());
             $dbConnectionInfo->setServer($self->getAdminServer());
             $dbConnectionInfo->setPort($self->getAdminPort());
-            $self->{initDb} = 'org::allbinary::business::installer::DynamicInitDb'->new($abeClientInformation, $dbConnectionInfo);
-        } catch ($e) {
+            $self->{initDb} = ($java::lang::Object::jloaded{'org::allbinary::business::installer::DynamicInitDb'} // java::lang::Object::jload('org::allbinary::business::installer::DynamicInitDb'))->new($abeClientInformation, $dbConnectionInfo);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Unable to get form data", $self, "getFormData()", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -115,13 +117,15 @@ sub isJdbcDriverValid {
         try {
             do { my $jclass = ($jdbcDriverClassPathString) =~ s/\./::/gr; eval "require $jclass; 1" or die "ClassNotFoundException: $jclass\n"; $jclass }->newInstance();
             return 1;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRELOADERERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PRELOADERERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{IS_VALID}, $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -131,7 +135,7 @@ sub isValid {
         if (!($self->isJdbcDriverValid($self->{adminJdbcDriver}))) {
             $isValid = 0;
         }
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if (!($stringValidationUtil->isValidRequired($self->{adminDbUserName}, $org::allbinary::business::installer::InitializerDatabase::MIN, $org::allbinary::business::installer::InitializerDatabase::MAX))) {
             $isValid = 0;
         }
@@ -144,7 +148,7 @@ sub isValid {
 
 sub getJdbcDriverValidationInfo {
     my ($self, $jdbcDriver) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("The JDBC driver (");
         $stringBuffer->append($jdbcDriver);
         $stringBuffer->append(") you have provided is not valid.<br/>");
@@ -156,20 +160,20 @@ sub getInvalidInfo {
     my ($self) = @_;
         my $isValid = 1;
         my $isJdbcDriversValid = 1;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if (!($self->isJdbcDriverValid($self->{adminJdbcDriver}))) {
             $isJdbcDriversValid = 0;
             $stringBuffer->append($self->getJdbcDriverValidationInfo($self->getAdminJdbcDriver()));
         }
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if (!($stringValidationUtil->isValidRequired($self->{adminDbUserName}, $org::allbinary::business::installer::InitializerDatabase::MIN, $org::allbinary::business::installer::InitializerDatabase::MAX))) {
-            $stringBuffer->append("Admin username should be < " . $org::allbinary::business::installer::InitializerDatabase::MAX . " and > " . $org::allbinary::business::installer::InitializerDatabase::MIN . " characters in length.<br />");
+            $stringBuffer->append("Admin username should be < " . ($org::allbinary::business::installer::InitializerDatabase::MAX // 'null') . " and > " . ($org::allbinary::business::installer::InitializerDatabase::MIN // 'null') . " characters in length.<br />");
         }
         if (!($stringValidationUtil->isValidNotRequired($self->{adminDbPassword}, $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD, $org::allbinary::business::installer::InitializerDatabase::MAX))) {
-            $stringBuffer->append("Admin password should be < " . $org::allbinary::business::installer::InitializerDatabase::MAX . " and > " . $org::allbinary::business::installer::InitializerDatabase::MINPASSWORD . " characters in length.<br />");
+            $stringBuffer->append("Admin password should be < " . ($org::allbinary::business::installer::InitializerDatabase::MAX // 'null') . " and > " . ($org::allbinary::business::installer::InitializerDatabase::MINPASSWORD // 'null') . " characters in length.<br />");
         }
         if (!($isJdbcDriversValid)) {
-            $stringBuffer->append('org::allbinary::business::installer::InitializerData'->getInstance()->getJdbcDriverSolutionInfo());
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::business::installer::InitializerData'} // java::lang::Object::jload('org::allbinary::business::installer::InitializerData'))->getInstance()->getJdbcDriverSolutionInfo());
         }
         return java::lang::Object::jstring($stringBuffer);
 }
@@ -180,10 +184,12 @@ sub createUsers {
         try {
             $self->{initDb}->addUsers();
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Unable to Create Users", $self, "createUsers()", $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -192,10 +198,12 @@ sub createDatabases {
         try {
             $self->{initDb}->addDatabases();
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Unable to Create Databases", $self, "createDatabases()", $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -204,10 +212,12 @@ sub createTables {
         try {
             $self->{initDb}->addTables();
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Unable to Create Tables", $self, "createTables()", $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -286,19 +296,19 @@ use java::lang::Object ();
 use java::util::HashMap ();
 # use java::util::Map ();
 use java::util::Set ();
-use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
+# lazy: use org::allbinary::business::init::db::DbConnectionInfo ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::business::installer::InitializerData ();
-use org::allbinary::business::installer::DynamicInitDb ();
+# lazy: use org::allbinary::business::installer::InitializerData ();
+# lazy: use org::allbinary::business::installer::DynamicInitDb ();
 
 1;
 

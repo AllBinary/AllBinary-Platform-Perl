@@ -24,7 +24,7 @@ our $document = undef;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{canvasJPanelList} = undef unless exists $self->{canvasJPanelList};
     $self->{canvasHolderJPanel} = undef unless exists $self->{canvasHolderJPanel};
     $self->{name} = undef unless exists $self->{name};
@@ -51,15 +51,17 @@ sub _new4 {
             $self->initComponents();
             $self->{name} = $name;
             $self->initMyComponents($dimension);
-            $self->{workAreaJTreeJPanel} = 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel'->new($self->{name});
-            my $canvasJPanel = 'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'->new($self->{workAreaJTreeJPanel}, $self->getSize(), $x, $y);
+            $self->{workAreaJTreeJPanel} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel'))->new($self->{name});
+            my $canvasJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'))->new($self->{workAreaJTreeJPanel}, $self->getSize(), $x, $y);
             $self->{canvasJPanelList}->add($canvasJPanel);
             $self->{selectedFrame} = 0;
             $self->{propertiesJPanel}->set($self->{workAreaJTreeJPanel});
             $self->{canvasHolderJPanel}->add($canvasJPanel);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -76,18 +78,20 @@ sub _new2 {
             my $numberOfFrames = $canvasNodeList->size();
             for (my $index = 0; $index < $numberOfFrames; $index++) {
                 my $node = $canvasNodeList->get($index);
-                my $canvasJPanel = 'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'->new($self->{workAreaJTreeJPanel}, $self->getSize(), 'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'->new($node));
+                my $canvasJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'))->new($self->{workAreaJTreeJPanel}, $self->getSize(), ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'))->new($node));
                 $self->{canvasJPanelList}->add($canvasJPanel);
             }
             $self->{selectedFrame} = 0;
             $self->{canvasHolderJPanel}->add($self->getCurrentFrame());
             $self->{propertiesJPanel}->set($self->{workAreaJTreeJPanel});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::LOADINGERROR // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'LOADINGERROR')))) {
                 $self->{logUtil}->put("Constructor Error", $self, "WorkAreaJPanel", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -95,7 +99,7 @@ sub _new2 {
 sub initMyComponents {
     my ($self, $dimension) = @_;
     return $self->SUPER::initMyComponents(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initMyComponents');
-        $self->{workAreaJTreeJPanel} = 'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel'->new($self->{name});
+        $self->{workAreaJTreeJPanel} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel'))->new($self->{name});
         $self->{canvasHolderJPanel} = 'javax::swing::JPanel'->new();
         $self->{canvasHolderJPanel}->setSize($dimension);
         $self->{canvasHolderJPanel}->setLayout('java::awt::GridLayout'->new(1, 1));
@@ -110,7 +114,7 @@ sub initMyComponents {
         $gridBagConstraints->{fill} = ($java::awt::GridBagConstraints::BOTH // java::lang::Object::jstatic('java::awt::GridBagConstraints', 'BOTH'));
         $gridBagConstraints->{weightx} = .05;
         $gridBagConstraints->{weighty} = .05;
-        my $toolJPanel = 'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel'->new();
+        my $toolJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolJPanel'))->new();
         $gridBagLayout->setConstraints($toolJPanel, $gridBagConstraints);
         $self->{innerJPanel}->add($toolJPanel);
         $gridBagConstraints = 'java::awt::GridBagConstraints'->new();
@@ -129,17 +133,17 @@ sub initMyComponents {
         $gridBagConstraints->{fill} = ($java::awt::GridBagConstraints::BOTH // java::lang::Object::jstatic('java::awt::GridBagConstraints', 'BOTH'));
         $gridBagConstraints->{weightx} = .1;
         $gridBagConstraints->{weighty} = .1;
-        $self->{propertiesJPanel} = 'org::allbinary::graphics::j2me::workarea::properties::PropertiesJPanel'->new();
+        $self->{propertiesJPanel} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::properties::PropertiesJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::properties::PropertiesJPanel'))->new();
         $gridBagLayout->setConstraints($self->{propertiesJPanel}, $gridBagConstraints);
         $self->{innerJPanel}->add($self->{propertiesJPanel});
-        'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->addListener($self);
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'))->addListener($self);
 }
 
 
 sub getCanvasHashMap {
     my ($self) = @_;
     return $self->SUPER::getCanvasHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCanvasHashMap');
-        my $canvasJPanelHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $canvasJPanelHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $size = $self->{canvasJPanelList}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $canvasJPanel = $self->{canvasJPanelList}->get($index);
@@ -223,7 +227,7 @@ sub changeZoom {
         my $size = $self->{canvasJPanelList}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $canvasJPanel = $self->{canvasJPanelList}->get($index);
-            $canvasJPanel->getGrid()->setZoom($canvasJPanel->getGrid()->getZoom() + $factor);
+            $canvasJPanel->getGrid()->setZoom((((($canvasJPanel->getGrid()->getZoom() + $factor) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
@@ -240,7 +244,7 @@ sub initDuplicate {
     return $self->SUPER::initDuplicate(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'))) && __PACKAGE__->can('SUPER::initDuplicate');
         if (defined($newCanvasJPanel)) {
             $self->{canvasJPanelList}->add($newCanvasJPanel);
-            $self->select($self->{canvasJPanelList}->size() - 1);
+            $self->select((((($self->{canvasJPanelList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
@@ -261,11 +265,11 @@ sub duplicate_j1_1 {
 sub autoRotate {
     my ($self, $increments, $totalAngle) = @_;
     return $self->SUPER::autoRotate(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::autoRotate');
-        my $incrementAngle = (int($totalAngle / $increments));
+        my $incrementAngle = (((((int($totalAngle / $increments)) & 4294967295) ^ 2147483648) - 2147483648));
         for (my $index = 1; $index < $increments; $index++) {
             my $canvasJPanel = $self->getCurrentFrame();
             my $newCanvasJPanel = $canvasJPanel->duplicate();
-            $newCanvasJPanel->setAngle($incrementAngle * $index);
+            $newCanvasJPanel->setAngle((((($incrementAngle * $index) & 4294967295) ^ 2147483648) - 2147483648));
             $self->initDuplicate($newCanvasJPanel);
         }
 }
@@ -285,7 +289,7 @@ sub autoExplode_j2 {
         for (my $index = 1; $index < $numberOfFrames; $index++) {
             my $canvasJPanel = $self->getCurrentFrame();
             my $newCanvasJPanel = $canvasJPanel->duplicate();
-            $newCanvasJPanel->explode($index + 1, $explodeType);
+            $newCanvasJPanel->explode((((($index + 1) & 4294967295) ^ 2147483648) - 2147483648), $explodeType);
             $self->initDuplicate($newCanvasJPanel);
         }
 }
@@ -338,7 +342,7 @@ sub getDocument {
 sub toDocument {
     my ($self) = @_;
     return $self->SUPER::toDocument(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toDocument');
-        $org::allbinary::graphics::j2me::workarea::WorkAreaJPanel::document = 'org::allbinary::dom::DomHelper'->getInstance()->createDocument();
+        $org::allbinary::graphics::j2me::workarea::WorkAreaJPanel::document = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->createDocument();
         my $workAreaNode = $org::allbinary::graphics::j2me::workarea::WorkAreaJPanel::document->createElement(($org::allbinary::graphics::j2me::workarea::WorkAreaDom::WORKAREA // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::WorkAreaDom', 'WORKAREA')));
         my $nameNode = $org::allbinary::graphics::j2me::workarea::WorkAreaJPanel::document->createElement(($org::allbinary::graphics::j2me::workarea::WorkAreaDom::NAME // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::WorkAreaDom', 'NAME')));
         my $nameTextNode = $org::allbinary::graphics::j2me::workarea::WorkAreaJPanel::document->createTextNode($self->{name});
@@ -391,21 +395,21 @@ sub initComponents {
 sub innerJPanelKeyReleased {
     my ($self, $evt) = @_;
     return $self->SUPER::innerJPanelKeyReleased(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::innerJPanelKeyReleased');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Key Pressed1");
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Key Pressed1");
 }
 
 
 sub innerJPanelKeyPressed {
     my ($self, $evt) = @_;
     return $self->SUPER::innerJPanelKeyPressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::innerJPanelKeyPressed');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Key Pressed2");
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Key Pressed2");
 }
 
 
 sub innerJPanelKeyTyped {
     my ($self, $evt) = @_;
     return $self->SUPER::innerJPanelKeyTyped(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::innerJPanelKeyTyped');
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Key Pressed3");
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Key Pressed3");
 }
 
 
@@ -464,7 +468,7 @@ sub duplicate_j1 {
 sub select_j1_3 {
     my ($self, $evt) = @_;
         $self->select($evt->getTreeNode());
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Frame Selected");
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Frame Selected");
 }
 
 sub select {
@@ -494,7 +498,7 @@ sub rotate {
             $canvasJPanel->addAngle($evt->getAngle());
             $self->select(int($frameInt));
         }
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Canvas Rotated");
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Canvas Rotated");
 }
 
 
@@ -562,8 +566,10 @@ sub run {
                 }
                 'java::lang::Thread'->sleep(250);
             }
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -575,28 +581,28 @@ use java::util::HashMap ();
 # use java::util::LinkedList ();
 # use javax::swing ();
 # use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::dom::DomHelper ();
-use org::allbinary::graphics::j2me::StatusFactory ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent ();
+# lazy: use org::allbinary::dom::DomHelper ();
+# lazy: use org::allbinary::graphics::j2me::StatusFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent ();
 use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventListener ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService ();
-use org::allbinary::graphics::j2me::workarea::properties::PropertiesJPanel ();
-use org::allbinary::graphics::j2me::workarea::tools::ToolJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService ();
+# lazy: use org::allbinary::graphics::j2me::workarea::properties::PropertiesJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::ToolJPanel ();
 use org::allbinary::log::LOGGING ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 # use java::awt::GridBagConstraints ();
 # use java::awt::GridLayout ();
 # use java::awt::event::KeyAdapter ();
 # use java::awt::event::KeyEvent ();
 # use javax::swing::JPanel ();
 use org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel ();
 use org::allbinary::graphics::j2me::workarea::WorkAreaDom ();
 use java::lang::Thread ();
 

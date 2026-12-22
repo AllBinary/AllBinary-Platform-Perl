@@ -22,8 +22,8 @@ sub write {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::w3c::dom::Document ();
 
 1;
 

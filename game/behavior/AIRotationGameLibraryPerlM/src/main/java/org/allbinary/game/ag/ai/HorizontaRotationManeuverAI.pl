@@ -67,20 +67,20 @@ sub processAI {
         my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
         my $frame = $self->{rotationAnimationInterface}->getFrame();
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
-        if ($ownerLayerInterface->getXP() - $ownerLayerInterface->getWidth() <= 0 && $frame == int($angleIncrementInfo->{LEFT_FRAME})) {
+        if ((((($ownerLayerInterface->getXP() - $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648) <= 0 && $frame == int($angleIncrementInfo->{LEFT_FRAME})) {
             $self->reverse();
             $self->drop();
         }
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
-        if ($ownerLayerInterface->getX2() + $ownerLayerInterface->getWidth() > $displayInfo->getLastWidth() && $frame == int($angleIncrementInfo->{RIGHT_FRAME})) {
+        if ((((($ownerLayerInterface->getX2() + $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648) > $displayInfo->getLastWidth() && $frame == int($angleIncrementInfo->{RIGHT_FRAME})) {
             $self->reverse();
             $self->accelerate();
             $self->drop();
         }
         my $index = $self->{circularIndexUtil}->getIndex();
-        if ($index % $self->{currentSpeedDivisor} == 0 && $index % 2 == 0) {
+        if (do { use integer; $index % $self->{currentSpeedDivisor} } == 0 && do { use integer; $index % 2 } == 0) {
             $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')));
-            $self->{velocityInterface}->limitMaxXYVelocity($self->{velocityInterface}->getMaxForwardVelocity() / $self->{currentSpeedDivisor});
+            $self->{velocityInterface}->limitMaxXYVelocity(((((int($self->{velocityInterface}->getMaxForwardVelocity() / $self->{currentSpeedDivisor})) & 4294967295) ^ 2147483648) - 2147483648));
         }
         $self->{circularIndexUtil}->next();
         if ($frame == int($angleIncrementInfo->{LEFT_FRAME})) {
@@ -113,7 +113,7 @@ sub accelerate {
     my ($self) = @_;
     return $self->SUPER::accelerate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::accelerate');
         if ($self->{currentSpeedDivisor} > 1) {
-            $self->{currentSpeedDivisor}--;
+            (--$self->{currentSpeedDivisor} < -2147483648 && ($self->{currentSpeedDivisor} = 2147483647));
         }
 }
 
@@ -124,10 +124,10 @@ sub drop {
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $y = $ownerLayerInterface->getYP();
-        if ($ownerLayerInterface->getY2() + $ownerLayerInterface->getHeight() > $displayInfo->getLastHeight()) {
+        if ((((($ownerLayerInterface->getY2() + $ownerLayerInterface->getHeight()) & 4294967295) ^ 2147483648) - 2147483648) > $displayInfo->getLastHeight()) {
             $y = 0;
         } else {
-            $y += $ownerLayerInterface->getHeight() + 1;
+            $y = (((($y + ((((($ownerLayerInterface->getHeight() + 1) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         }
         $ownerLayerInterface->setPosition($ownerLayerInterface->getXP(), $y, $ownerLayerInterface->getZP());
 }
@@ -136,7 +136,7 @@ sub drop {
 sub getId {
     my ($self) = @_;
     return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
-        return unpack('l', pack('L', (($org::allbinary::ai::ArtificialIntelligence::AI_ID // java::lang::Object::jstatic('org::allbinary::ai::ArtificialIntelligence', 'AI_ID'))) & 0xffffffff));
+        return ($org::allbinary::ai::ArtificialIntelligence::AI_ID // java::lang::Object::jstatic('org::allbinary::ai::ArtificialIntelligence', 'AI_ID'));
 }
 
 use java::lang::Object ();

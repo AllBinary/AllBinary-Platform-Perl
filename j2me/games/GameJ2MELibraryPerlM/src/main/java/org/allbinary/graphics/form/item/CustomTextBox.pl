@@ -88,9 +88,11 @@ sub keyPressedByDevice {
             } else {
                 $self->{textFieldItem}->keyPressed($keyCode);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{KEY_PRESSED}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -109,7 +111,7 @@ sub paint {
         if (!(($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME())) {
             $graphics->drawString($self->getTitle(), 8, 1, 0);
         }
-        $self->paintXY($graphics, 8, $graphics->getFont()->getHeight() + 2);
+        $self->paintXY($graphics, 8, (((($graphics->getFont()->getHeight() + 2) & 4294967295) ^ 2147483648) - 2147483648));
         $self->SUPER::paint($graphics);
 }
 

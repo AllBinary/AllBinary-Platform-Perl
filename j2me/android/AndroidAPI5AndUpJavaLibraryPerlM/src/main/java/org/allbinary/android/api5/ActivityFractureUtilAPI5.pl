@@ -45,14 +45,14 @@ sub getInstance {
 sub process {
     my ($self, $activity) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
-        my $touchScreenFactory = 'org::allbinary::input::motion::button::TouchScreenFactory'->getInstance();
-        my $touchScreenTypeFactory = 'org::allbinary::input::motion::button::TouchScreenTypeFactory'->getInstance();
+        my $touchScreenFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenFactory'))->getInstance();
+        my $touchScreenTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenTypeFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenTypeFactory'))->getInstance();
         $touchScreenFactory->setTouch($self->isTouch($activity));
         $touchScreenFactory->setMultiTouch($self->isMultiTouch($activity));
         $touchScreenFactory->setMultiTouchDistinct($self->isMultiTouchDistinct($activity));
         $touchScreenTypeFactory->update($activity);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($touchScreenFactory), $self, $commonStrings->{PROCESS});
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring($touchScreenFactory), $self, $commonStrings->{PROCESS});
 }
 
 
@@ -86,11 +86,11 @@ sub isFeature {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::app::Activity ();
-use org::allbinary::input::motion::button::TouchScreenTypeFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenTypeFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 use org::allbinary::android::api1::ActivityFractureUtilAPI1 ();
-use org::allbinary::input::motion::button::TouchScreenFactory ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenFactory ();
 
 1;
 

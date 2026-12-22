@@ -40,9 +40,11 @@ sub createAbPath {
         try {
             my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
             return 'org::allbinary::logic::io::path::AbPath'->new($EMPTY_STRING, $EMPTY_STRING);
-        } catch ($ex) {
-            die ("RuntimeException");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $ex = $jexception;
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
+            } else { die $jexception; }}
 }
 
 
@@ -78,7 +80,7 @@ sub getSchema {
         my $beginIndex = index($aPath, $self->{commonSeps}->{COLON});
         if ($beginIndex >= 0) {
             $self->{hasSchemaP} = 1;
-            return substr($aPath, 0, ($beginIndex) - (0));
+            return (($beginIndex) <= length($aPath) && ($beginIndex) >= 0 ? substr($aPath, 0, ($beginIndex)) : java::lang::Object::jsubstring($aPath, 0, ($beginIndex)));
         }
         $self->{hasSchemaP} = 0;
         return $self->{EMPTY_STRING};
@@ -101,15 +103,15 @@ sub getPathFromPath {
         } else {
             my $beginIndex = index($tempPath, $self->{commonSeps}->{COLON});
             if ($beginIndex >= 0) {
-                $beginIndex++;
-                while (substr($tempPath, $beginIndex, 1) eq $self->{abPathData}->{SEPARATORCHAR} || substr($tempPath, $beginIndex, 1) eq $filePathData->{SEPARATORCHAR}) {
-                    $beginIndex++;
-                    $self->{numberOfSeps}++;
+                (++$beginIndex > 2147483647 && ($beginIndex = -2147483648));
+                while ((($beginIndex) >= 0 && ($beginIndex) < length($tempPath) ? substr($tempPath, $beginIndex, 1) : java::lang::Object::jsioobe($beginIndex, $tempPath)) eq $self->{abPathData}->{SEPARATORCHAR} || (($beginIndex) >= 0 && ($beginIndex) < length($tempPath) ? substr($tempPath, $beginIndex, 1) : java::lang::Object::jsioobe($beginIndex, $tempPath)) eq $filePathData->{SEPARATORCHAR}) {
+                    (++$beginIndex > 2147483647 && ($beginIndex = -2147483648));
+                    (++$self->{numberOfSeps} > 2147483647 && ($self->{numberOfSeps} = -2147483648));
                     if ($self->{numberOfSeps} > 2) {
-                        die ("Should Not Have More Than Two Seps");
+                        die java::lang::Throwable::jnew('java::lang::Exception', "Should Not Have More Than Two Seps");
                     }
                 }
-                $tempPath = substr($tempPath, $beginIndex, (length($tempPath)) - ($beginIndex));
+                $tempPath = (($beginIndex) >= 0 && (length($tempPath)) <= length($tempPath) && ($beginIndex) <= (length($tempPath)) ? substr($tempPath, ($beginIndex), (length($tempPath)) - ($beginIndex)) : java::lang::Object::jsubstring($tempPath, ($beginIndex), (length($tempPath))));
             }
         }
         return $tempPath;
@@ -153,7 +155,7 @@ sub toFileSystemString {
             $stringBuffer->append($self->{nameP});
             return java::lang::Object::jstring($stringBuffer);
         } else {
-            return ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathUtil'))->adjust($self->getPath()) . $self->{nameP};
+            return (($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathUtil'))->adjust($self->getPath()) // 'null') . ($self->{nameP} // 'null');
         }
 }
 

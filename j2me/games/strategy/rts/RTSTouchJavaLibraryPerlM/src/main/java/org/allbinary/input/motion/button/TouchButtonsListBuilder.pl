@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::input::motion::button::BaseTouchInput';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{baseTouchInputList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{baseTouchInputList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 sub new {
@@ -52,8 +52,8 @@ sub add {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::input::motion::button::BaseTouchInput ();
 
 1;

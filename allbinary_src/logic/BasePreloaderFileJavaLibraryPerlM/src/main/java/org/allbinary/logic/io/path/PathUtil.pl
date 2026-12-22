@@ -75,7 +75,7 @@ sub getWithoutExtension {
         my $indexOfFileExtensionDelmiter = $self->{abPathData}->getExtensionIndex($filePath);
         my $pathWithoutExtension = $filePath;
         if ($indexOfFileExtensionDelmiter >= 0) {
-            $pathWithoutExtension = substr($filePath, 0, ($indexOfFileExtensionDelmiter) - (0));
+            $pathWithoutExtension = (($indexOfFileExtensionDelmiter) <= length($filePath) && ($indexOfFileExtensionDelmiter) >= 0 ? substr($filePath, 0, ($indexOfFileExtensionDelmiter)) : java::lang::Object::jsubstring($filePath, 0, ($indexOfFileExtensionDelmiter)));
         }
         return $pathWithoutExtension;
 }
@@ -94,7 +94,7 @@ sub isValid {
 
 sub isValidStart {
     my ($self, $path) = @_;
-        if (substr($path, 0, 1) eq $self->{abPathData}->{SEPARATORCHAR} || substr($path, 0, 1) eq ".") {
+        if ((0 < length($path) ? substr($path, 0, 1) : java::lang::Object::jsioobe(0, $path)) eq $self->{abPathData}->{SEPARATORCHAR} || (0 < length($path) ? substr($path, 0, 1) : java::lang::Object::jsioobe(0, $path)) eq ".") {
             return 1;
         } else {
             return 0;
@@ -108,7 +108,7 @@ sub isValidEnd {
         if ($stringValidationUtil->isEmpty($path)) {
             return 0;
         }
-        if (substr($path, length($path) - 1, 1) eq $self->{abPathData}->{SEPARATORCHAR}) {
+        if (((length($path) - 1) >= 0 && (length($path) - 1) < length($path) ? substr($path, length($path) - 1, 1) : java::lang::Object::jsioobe(length($path) - 1, $path)) eq $self->{abPathData}->{SEPARATORCHAR}) {
             return 1;
         } else {
             return 0;
@@ -119,7 +119,7 @@ sub isValidEnd {
 sub adjustStart {
     my ($self, $path) = @_;
         if (!($self->isValidStart($path))) {
-            $path = $self->{abPathData}->{SEPARATOR} . $path;
+            $path = ($self->{abPathData}->{SEPARATOR} // 'null') . ($path // 'null');
         }
         return $path;
 }
@@ -128,7 +128,7 @@ sub adjustStart {
 sub adjustEnd {
     my ($self, $path) = @_;
         if (!($self->isValidEnd($path))) {
-            $path = $path . $self->{abPathData}->{SEPARATOR};
+            $path = ($path // 'null') . ($self->{abPathData}->{SEPARATOR} // 'null');
         }
         return $path;
 }
@@ -157,10 +157,10 @@ sub removeNameFromPath {
         if ($endIndex < 0) {
             return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->createAbPath();
         }
-        if (length($path) == $endIndex + 1) {
-            return $self->removeNameFromPath(substr($path, 0, ($endIndex - 1) - (0)));
+        if (length($path) == (((($endIndex + 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+            return $self->removeNameFromPath((($endIndex - 1) <= length($path) && ($endIndex - 1) >= 0 ? substr($path, 0, ($endIndex - 1)) : java::lang::Object::jsubstring($path, 0, ($endIndex - 1))));
         } else {
-            my $pathWithoutName = substr($path, 0, ($endIndex) - (0));
+            my $pathWithoutName = (($endIndex) <= length($path) && ($endIndex) >= 0 ? substr($path, 0, ($endIndex)) : java::lang::Object::jsubstring($path, 0, ($endIndex)));
             return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($pathWithoutName, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         }
 }

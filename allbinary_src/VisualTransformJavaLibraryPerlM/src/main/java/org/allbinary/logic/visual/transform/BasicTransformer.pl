@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::logic::visual::transform::AbTransformer';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{streamUtil} = 'org::allbinary::logic::io::StreamUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{streamUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance();
     $self->{abeClientInformation} = undef unless exists $self->{abeClientInformation};
 }
 
@@ -47,18 +47,20 @@ sub setEncryptedTemplateFileAsInputStream {
         my $inputStream = undef;
         try {
             $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            $inputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
+            $inputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->createFromAbFile($file);
             $outputStream = $self->{streamUtil}->get($inputStream, $outputStream, [(0) x (16384)]);
-            my $abCrypt = 'org::allbinary::logic::control::crypt::jcehelper::AbCrypt'->new(($org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory::DESEDE // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory', 'DESEDE')), 'org::allbinary::logic::system::security::AbKeys'->getInstance()->getKey($self->{abeClientInformation}, $file->getAbsolutePath()));
+            my $abCrypt = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::jcehelper::AbCrypt'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::jcehelper::AbCrypt'))->new(($org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory::DESEDE // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory', 'DESEDE')), ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::AbKeys'} // java::lang::Object::jload('org::allbinary::logic::system::security::AbKeys'))->getInstance()->getKey($self->{abeClientInformation}, $file->getAbsolutePath()));
             my $decrypted = $abCrypt->decrypt($outputStream->toByteArray());
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
                 $self->{logUtil}->putF("Decrypted Template: \n" . pack("C*", @{$decrypted}), $self, "setEncryptedTemplateFileAsInputStream(file)");
             }
             $self->setInputStream('java::io::ByteArrayInputStream'->new($decrypted));
-            $self->setURIResolver('org::allbinary::data::tree::dom::BasicUriResolver'->new('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{ENCRYPTED_EXTENSION}));
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            $self->setURIResolver(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::BasicUriResolver'} // java::lang::Object::jload('org::allbinary::data::tree::dom::BasicUriResolver'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'))->getInstance()->{ENCRYPTED_EXTENSION}));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Failed to get Encrypted File: ");
                 $stringBuffer->append($file->getPath());
                 $stringBuffer->append(" \nName:");
@@ -66,7 +68,7 @@ sub setEncryptedTemplateFileAsInputStream {
                 $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "setEncryptedTemplateFileAsInputStream()", $e);
             }
             die $e;
-        } finally {
+            } else { die $jexception; }} finally {
             $self->{streamUtil}->close($outputStream);
             $self->{streamUtil}->close($inputStream);
         }
@@ -83,19 +85,21 @@ sub setEncryptedTemplateAsInputStream {
             $outputStream = 'java::io::ByteArrayOutputStream'->new();
             $inputStream = 'java::io::ByteArrayInputStream'->new($self->getTransformInfoInterface()->getTemplate()->getBytes());
             $outputStream = $self->{streamUtil}->get($inputStream, $outputStream, [(0) x (16384)]);
-            my $abCrypt = 'org::allbinary::logic::control::crypt::jcehelper::AbCrypt'->new(($org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory::DESEDE // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory', 'DESEDE')), 'org::allbinary::logic::system::security::AbKeys'->getInstance()->getKey($self->{abeClientInformation}, $self->getTransformInfoInterface()->getName()));
+            my $abCrypt = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::jcehelper::AbCrypt'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::jcehelper::AbCrypt'))->new(($org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory::DESEDE // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory', 'DESEDE')), ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::AbKeys'} // java::lang::Object::jload('org::allbinary::logic::system::security::AbKeys'))->getInstance()->getKey($self->{abeClientInformation}, $self->getTransformInfoInterface()->getName()));
             my $decrypted = $abCrypt->decrypt($outputStream->toByteArray());
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
-                $self->{logUtil}->putF("Decrypted Template: \n" . java::lang::Object::jstring($decrypted), $self, "setEncryptedTemplateAsInputStream()");
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
+                $self->{logUtil}->putF("Decrypted Template: \n" . (java::lang::Object::jstring($decrypted) // 'null'), $self, "setEncryptedTemplateAsInputStream()");
             }
             $self->setInputStream('java::io::ByteArrayInputStream'->new($decrypted));
-            $self->setURIResolver('org::allbinary::data::tree::dom::BasicUriResolver'->new('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{ENCRYPTED_EXTENSION}));
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $self->{logUtil}->put("Failed to set with template: " . $self->getTransformInfoInterface()->getTemplateFilePath(), $self, "setEncryptedTemplateFileAsInputStream()", $e);
+            $self->setURIResolver(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::BasicUriResolver'} // java::lang::Object::jload('org::allbinary::data::tree::dom::BasicUriResolver'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'))->getInstance()->{ENCRYPTED_EXTENSION}));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                $self->{logUtil}->put("Failed to set with template: " . ($self->getTransformInfoInterface()->getTemplateFilePath() // 'null'), $self, "setEncryptedTemplateFileAsInputStream()", $e);
             }
             die $e;
-        } finally {
+            } else { die $jexception; }} finally {
             $self->{streamUtil}->close($outputStream);
             $self->{streamUtil}->close($inputStream);
         }
@@ -109,28 +113,28 @@ sub setTemplateAsInputStream {
         my $inputStream = undef;
         my $outputStream = undef;
         try {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
                 $self->{logUtil}->putF($self->getTransformInfoInterface()->log(), $self, "setTemplateAsInputStream()");
             }
-            my $transformInfoTemplateData = 'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance();
-            my $pathUtil = 'org::allbinary::logic::io::path::PathUtil'->getInstance();
+            my $transformInfoTemplateData = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'))->getInstance();
+            my $pathUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::PathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::path::PathUtil'))->getInstance();
             if (defined($self->getTransformInfoInterface()->getTemplateFilePath())) {
                 my $extension = $pathUtil->getExtensionWithAbPath($self->getTransformInfoInterface()->getTemplateFilePath());
                 my $filePath = $pathUtil->getWithoutExtensionWithAbPath($self->getTransformInfoInterface()->getTemplateFilePath());
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
                     $self->{logUtil}->putF($self->getTransformInfoInterface()->log(), $self, "setTemplateAsInputStream()");
                 }
                 if (($extension cmp $transformInfoTemplateData->{UNCRYPTED_EXTENSION}) == 0) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                    my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                     $stringBuffer->append($filePath);
-                    $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
+                    $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP});
                     $stringBuffer->append($transformInfoTemplateData->{ENCRYPTED_EXTENSION});
-                    my $encFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($stringBuffer));
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
+                    my $encFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(java::lang::Object::jstring($stringBuffer));
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
                         $self->{logUtil}->putF($self->getTransformInfoInterface()->log(), $self, "setTemplateAsInputStream()");
                     }
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
-                        $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
+                        $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                         $stringBuffer->append("Encrypted Template File isFile=");
                         $stringBuffer->appendboolean($encFile->isFile());
                         $stringBuffer->append("\nEncTemplateFilePath: ");
@@ -141,50 +145,52 @@ sub setTemplateAsInputStream {
                         $self->setEncryptedTemplateFileAsInputStream($encFile);
                         return;
                     } else {
-                        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($self->getTransformInfoInterface()->getTemplateFilePath());
-                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
+                        my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($self->getTransformInfoInterface()->getTemplateFilePath());
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
                             $self->{logUtil}->putF($self->getTransformInfoInterface()->log(), $self, "setTemplateAsInputStream()");
                         }
-                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
-                            $self->{logUtil}->putF("Template File isFile=" . $file->isFile(), $self, "setTemplateAsInputStream()");
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
+                            $self->{logUtil}->putF("Template File isFile=" . ($file->isFile() ? "true" : "false"), $self, "setTemplateAsInputStream()");
                         }
                         if ($file->isFile()) {
-                            $inputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
+                            $inputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->createFromAbFile($file);
                             $outputStream = 'java::io::ByteArrayOutputStream'->new();
                             $outputStream = $self->{streamUtil}->get($inputStream, $outputStream, [(0) x (16384)]);
-                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORY})) {
-                                $self->{logUtil}->putF("Template: " . java::lang::Object::jstring($outputStream), $self, "getTemplateAsInputStream()");
+                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORY})) {
+                                $self->{logUtil}->putF("Template: " . (java::lang::Object::jstring($outputStream) // 'null'), $self, "getTemplateAsInputStream()");
                             }
                             $self->setInputStream('java::io::ByteArrayInputStream'->new($outputStream->toByteArray()));
-                            $self->setURIResolver('org::allbinary::data::tree::dom::BasicUriResolver'->new($transformInfoTemplateData->{UNCRYPTED_EXTENSION}));
+                            $self->setURIResolver(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::BasicUriResolver'} // java::lang::Object::jload('org::allbinary::data::tree::dom::BasicUriResolver'))->new($transformInfoTemplateData->{UNCRYPTED_EXTENSION}));
                             return;
                         }
                     }
                 } elsif (($extension cmp $transformInfoTemplateData->{ENCRYPTED_EXTENSION}) == 0) {
-                    my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                    my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                     $stringBuffer->append($filePath);
-                    $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
+                    $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP});
                     $stringBuffer->append($transformInfoTemplateData->{ENCRYPTED_EXTENSION});
-                    my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($stringBuffer));
+                    my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(java::lang::Object::jstring($stringBuffer));
                     if ($file->isFile()) {
                         $self->setEncryptedTemplateFileAsInputStream($file);
                     }
                 } else {
-                    die ("View Template File Type Is Not Recognized: " . $self->getTransformInfoInterface()->getTemplateFilePath());
+                    die java::lang::Throwable::jnew('java::lang::Exception', "View Template File Type Is Not Recognized: " . ($self->getTransformInfoInterface()->getTemplateFilePath() // 'null'));
                 }
             } else {
                 $self->setEncryptedTemplateAsInputStream();
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
                 $self->{logUtil}->put("Failed to get Template Data", $self, "setTemplateAsInputStream()", $e);
             }
             die $e;
-        } finally {
+            } else { die $jexception; }} finally {
             $self->{streamUtil}->close($outputStream);
             $self->{streamUtil}->close($inputStream);
         }
-        die ("Error setTemplateAsInputStream()");
+        die java::lang::Throwable::jnew('java::lang::Exception', "Error setTemplateAsInputStream()");
 }
 
 use java::lang::Object ();
@@ -192,21 +198,21 @@ use java::io::ByteArrayInputStream ();
 use java::io::ByteArrayOutputStream ();
 use java::io::InputStream ();
 # use javax::xml::transform::URIResolver ();
-use org::allbinary::data::tree::dom::BasicUriResolver ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::jcehelper::AbCrypt ();
+# lazy: use org::allbinary::data::tree::dom::BasicUriResolver ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::crypt::jcehelper::AbCrypt ();
 use org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::io::path::PathUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::AbKeys ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::io::AbFileInputStream ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::io::path::PathUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::AbKeys ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::visual::transform::AbTransformer ();
 

@@ -25,7 +25,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 sub _init_fields {
     my ($self) = @_;
     $self->{logger} = 'java::util::logging::Logger'->getLogger((('org::allbinary::logic::communication::log::LogUtil') =~ s/::/./gr));
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
+    $self->{logFormatUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance();
 }
 
 
@@ -45,7 +45,7 @@ sub new {
 
 sub init {
     my ($self) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Loggin Initialized", $self, "init()");
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Loggin Initialized", $self, "init()");
 }
 
 
@@ -57,7 +57,7 @@ sub putL {
                 my $specialMessage = $log->getSpecialMessage();
                 my $anyType = $log->getObject();
                 my $functionName = $log->getFunctionName();
-                my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+                my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
                 my $clazz = ref($anyType);
                 if (defined((($clazz) =~ s/::/./gr))) {
                     $className = (($clazz) =~ s/::/./gr);
@@ -65,15 +65,17 @@ sub putL {
                 my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
                 $self->{logger}->log(($java::util::logging::Level::INFO // java::lang::Object::jstatic('java::util::logging::Level', 'INFO')), $message);
             }
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
         try {
-            my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+            my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
             my $clazz = ref($anyType);
             if (defined((($clazz) =~ s/::/./gr))) {
                 $className = (($clazz) =~ s/::/./gr);
@@ -84,18 +86,20 @@ sub put {
             } else {
                 $self->{logger}->log(($java::util::logging::Level::INFO // java::lang::Object::jstatic('java::util::logging::Level', 'INFO')), $message);
             }
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::util::logging::Level ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 # use java::util::logging::Logger ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 
 1;
 

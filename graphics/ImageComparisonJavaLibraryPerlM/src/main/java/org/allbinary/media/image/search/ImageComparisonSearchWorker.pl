@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHa
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{imageComparisonInfoVector} = undef unless exists $self->{imageComparisonInfoVector};
     $self->{index} = 0 unless exists $self->{index};
     $self->{running} = 0 unless exists $self->{running};
@@ -35,7 +35,7 @@ sub new {
     my ($class, $imageSearchConstraintsInterface) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{imageComparisonInfoVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{imageComparisonInfoVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->{imageSearchConstraintsInterface} = $imageSearchConstraintsInterface;
     return $self;
 }
@@ -76,35 +76,37 @@ sub run {
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
+            my $timeHelper = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(1000);
             $timeHelper->setStartTimeTNT();
             my $imageComparisonInfo = $self->{imageComparisonInfoVector}->get(0);
             $self->{logUtil}->putF(java::lang::Object::jstring($imageComparisonInfo), $self, $self->{commonStrings}->{RUN});
             my $latestBufferedImage = $imageComparisonInfo->getBufferedImages()->[1];
             $self->{imageComparisonInfoVector}->remove($imageComparisonInfo);
-            $self->{index}++;
-            $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
+            $self->{index} = do { use integer; $self->{index} + 1 };
+            $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{ELAPSED} // 'null') . $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
             $self->setRunning(0);
             $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::media::image::comparison::ImageComparisonResult ();
-use org::allbinary::media::image::comparison::ImageComparisonResultsEvent ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResult ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResultsEvent ();
 use org::allbinary::media::image::comparison::ImageComparisonResultsListener ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 
 1;
 

@@ -45,30 +45,35 @@ sub preInit {
 sub exitProgress {
     my ($self, $isProgress) = @_;
     return $self->SUPER::exitProgress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::exitProgress');
-        my $processor = 'org::allbinary::midlet::MidletExitProcessorFactory'->getInstance()->getExitInstance($self);
+        my $processor = ($java::lang::Object::jloaded{'org::allbinary::midlet::MidletExitProcessorFactory'} // java::lang::Object::jload('org::allbinary::midlet::MidletExitProcessorFactory'))->getInstance()->getExitInstance($self);
         try {
-            my $primaryThreadPool = 'org::allbinary::thread::PrimaryThreadPool'->getInstance();
-            my $runnable = 'org::allbinary::midlet::ExitRunnable'->new($self, $processor, $isProgress);
+            my $primaryThreadPool = ($java::lang::Object::jloaded{'org::allbinary::thread::PrimaryThreadPool'} // java::lang::Object::jload('org::allbinary::thread::PrimaryThreadPool'))->getInstance();
+            my $runnable = ($java::lang::Object::jloaded{'org::allbinary::midlet::ExitRunnable'} // java::lang::Object::jload('org::allbinary::midlet::ExitRunnable'))->new($self, $processor, $isProgress);
             $primaryThreadPool->runTask($runnable);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "exit", $e);
             try {
                 $processor->process();
-            } catch ($e2) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e2 = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "exit", $e);
-            }
+                } else { die $jexception; }
         }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::ClientInformationFactory ();
-use org::allbinary::thread::PrimaryThreadPool ();
-use org::allbinary::thread::ThreadPool ();
+# lazy: use org::allbinary::canvas::Processor ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::ClientInformationFactory ();
+# lazy: use org::allbinary::thread::PrimaryThreadPool ();
+# lazy: use org::allbinary::thread::ThreadPool ();
 use org::allbinary::midlet::AllBinaryMidlet ();
-use org::allbinary::midlet::MidletExitProcessorFactory ();
-use org::allbinary::midlet::ExitRunnable ();
+# lazy: use org::allbinary::midlet::MidletExitProcessorFactory ();
+# lazy: use org::allbinary::midlet::ExitRunnable ();
 
 1;
 

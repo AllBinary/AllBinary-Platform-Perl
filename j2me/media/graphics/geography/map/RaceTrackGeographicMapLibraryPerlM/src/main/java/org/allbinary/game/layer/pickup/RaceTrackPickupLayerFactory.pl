@@ -30,13 +30,13 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::layer::pickup::RaceTrackPickupLayer'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::RaceTrackPickupLayer'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::RaceTrackPickupLayer'))->new();
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
-use org::allbinary::game::layer::pickup::RaceTrackPickupLayer ();
+# lazy: use org::allbinary::game::layer::pickup::RaceTrackPickupLayer ();
 
 1;
 

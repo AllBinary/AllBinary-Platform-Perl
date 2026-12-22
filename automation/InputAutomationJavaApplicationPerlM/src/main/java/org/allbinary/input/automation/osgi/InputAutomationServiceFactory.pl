@@ -23,8 +23,8 @@ tie our $inputAutomationServiceFactory, 'java::lang::LazyStatic', sub { 'org::al
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 
@@ -45,7 +45,7 @@ sub getInstance {
 sub getService {
     my ($self, $bundle, $registration) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getService");
-        return 'org::allbinary::input::automation::InputAutomationJFrame'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::input::automation::InputAutomationJFrame'} // java::lang::Object::jload('org::allbinary::input::automation::InputAutomationJFrame'))->getInstance();
 }
 
 
@@ -55,12 +55,12 @@ sub ungetService {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::osgi::framework::Bundle ();
+# lazy: use org::osgi::framework::Bundle ();
 use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceRegistration ();
-use org::allbinary::input::automation::InputAutomationJFrame ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::osgi::framework::ServiceRegistration ();
+# lazy: use org::allbinary::input::automation::InputAutomationJFrame ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

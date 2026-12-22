@@ -33,9 +33,9 @@ sub getName {
     my ($class, $anyType) = @_;
         my $classLoader = ref($anyType)->getClassLoader();
         if (defined($classLoader)) {
-            return "ClassLoader: " . ref($classLoader);
+            return "ClassLoader: " . (ref($classLoader) // 'null');
         }
-        die ("Unable to get ClassLoader");
+        die java::lang::Throwable::jnew('java::lang::Exception', "Unable to get ClassLoader");
 }
 
 use java::lang::Object ();

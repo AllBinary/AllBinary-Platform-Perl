@@ -98,7 +98,7 @@ sub createNameValueNodes_j3_2 {
 # throws Exception
 sub createNameValueNodes_j3_3 {
     my ($class, $document, $node, $hashMap) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $keySet = $hashMap->keySet();
         my $keyArray = $keySet->toArray();
         my $size = scalar(@{$keyArray});
@@ -115,7 +115,7 @@ sub createNameValueNodes_j3_3 {
             } elsif ((Scalar::Util::blessed($anyType) && $anyType->isa('java::util::HashMap'))) {
                 $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $hashMap));
             } else {
-                die ("HashMap value is the wrong instance and is: " . 'org::allbinary::logic::java::anyType::clazz::ClassUtil'->viewAll($anyType, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}));
+                die java::lang::Throwable::jnew('java::lang::Exception', "HashMap value is the wrong instance and is: " . (($java::lang::Object::jloaded{'org::allbinary::logic::java::anyType::clazz::ClassUtil'} // java::lang::Object::jload('org::allbinary::logic::java::anyType::clazz::ClassUtil'))->viewAll($anyType, ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE}) // 'null'));
             }
         }
         return $node;
@@ -125,7 +125,7 @@ sub createNameValueNodes_j3_3 {
 # throws Exception
 sub createNameValueNodes_j4_2 {
     my ($class, $document, $rootNodeName, $duplicateNodeName, $valueVector) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $node = $document->createElement($rootNodeName);
         my $size = $valueVector->size();
         for (my $i = 0; $i < $size; $i++) {
@@ -159,7 +159,7 @@ sub createNameValueNodes_j3 {
 # throws Exception
 sub createNameValueIndexNodes_j4_2 {
     my ($class, $document, $rootNodeName, $duplicateNodeName, $valueVector) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $node = $document->createElement($rootNodeName);
         my $size = $valueVector->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -193,7 +193,7 @@ sub createNodeWithValueNodes_j3_1 {
 # throws Exception
 sub createNodeWithValueNodes_j3_2 {
     my ($class, $document, $node, $hashMap) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $keySet = $hashMap->keySet();
         my $keyArray = $keySet->toArray();
         my $size = scalar(@{$keyArray});
@@ -221,13 +221,13 @@ sub createNodeWithValueNodes_j3 {
 use java::lang::Object ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::java::anyType::clazz::ClassUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::java::anyType::clazz::ClassUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::data::tree::dom::DomData ();
 
 1;

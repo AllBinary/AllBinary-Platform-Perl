@@ -31,15 +31,15 @@ sub new {
 # throws Exception
 sub getChangeEvent {
     my ($class, $inputRobotInterface) = @_;
-        my $inputAutomationRobotInterfaceWrapper = 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotInterfaceWrapper'->new($inputRobotInterface);
-        my $inputAutomationRobotChangeEvent = 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent'->new($inputAutomationRobotInterfaceWrapper);
+        my $inputAutomationRobotInterfaceWrapper = ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::osgi::InputAutomationRobotInterfaceWrapper'} // java::lang::Object::jload('org::allbinary::input::automation::robot::osgi::InputAutomationRobotInterfaceWrapper'))->new($inputRobotInterface);
+        my $inputAutomationRobotChangeEvent = ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent'} // java::lang::Object::jload('org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent'))->new($inputAutomationRobotInterfaceWrapper);
         return $inputAutomationRobotChangeEvent;
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotInterfaceWrapper ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::input::automation::robot::osgi::InputAutomationRobotInterfaceWrapper ();
+# lazy: use org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent ();
 
 1;
 

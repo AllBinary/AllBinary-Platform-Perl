@@ -61,7 +61,7 @@ sub getName {
 
 sub getTotal {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->getList()->size()) & 0xffffffff));
+        return $self->getList()->size();
 }
 
 

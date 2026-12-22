@@ -42,7 +42,7 @@ sub add {
     die "abstract method add";
 }
 
-use org::allbinary::business::user::commerce::money::payment::gateway::transaction::TransactionResultInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::gateway::transaction::TransactionResultInterface ();
 use org::allbinary::data::tables::BasicDataTableInterface ();
 
 1;

@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable'->new() };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -35,7 +35,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable ();
 
 1;
 

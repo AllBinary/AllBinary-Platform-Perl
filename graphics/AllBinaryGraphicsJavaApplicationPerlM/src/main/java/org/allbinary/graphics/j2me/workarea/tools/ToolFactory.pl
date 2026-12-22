@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::j2
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{selectedTool} = undef;
     $self->{tool} = undef;
     $self->{SELECTED_LABEL} = "Selected: ";
@@ -47,20 +47,22 @@ sub getInstance {
 sub setSelectedTool {
     my ($self, $tool) = @_;
         try {
-            'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus($self->{SELECTED_LABEL} . $tool);
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus(($self->{SELECTED_LABEL} // 'null') . ($tool // 'null'));
             $self->{tool} = $tool;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setSelectionTool", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getSelectedToolFactory {
     my ($self) = @_;
-        'org::allbinary::graphics::j2me::StatusFactory'->getInstance()->setStatus("Tool In Use: " . $self->{tool});
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Tool In Use: " . ($self->{tool} // 'null'));
         if (defined($self->{tool})) {
-            $self->{selectedTool} = 'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'->getInstance()->getInstance($self->{tool});
-            $self->{logUtil}->putF("New Tool: " . $self->{selectedTool}, $self, "getSelectedToolFactory");
+            $self->{selectedTool} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'))->getInstance()->getInstance($self->{tool});
+            $self->{logUtil}->putF("New Tool: " . ($self->{selectedTool} // 'null'), $self, "getSelectedToolFactory");
             return $self->{selectedTool};
         } else {
             return undef;
@@ -69,10 +71,10 @@ sub getSelectedToolFactory {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::j2me::StatusFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory ();
+# lazy: use org::allbinary::graphics::j2me::StatusFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory ();
 
 1;
 

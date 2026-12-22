@@ -57,10 +57,10 @@ sub setScale {
     my ($self, $scaleX, $scaleY) = @_;
     return $self->SUPER::setScale(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setScale');
         if ($scaleX != $scaleY) {
-            die ("RuntimeException");
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
         }
         $self->{hasChanged} = 1;
-        $self->{font} = 'javax::microedition::lcdui::Font'->getFont(($javax::microedition::lcdui::Font::FACE_SYSTEM // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'FACE_SYSTEM')), ($javax::microedition::lcdui::Font::STYLE_PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'STYLE_PLAIN')), int(($self->{fontSize} * $scaleX)));
+        $self->{font} = 'javax::microedition::lcdui::Font'->getFont(($javax::microedition::lcdui::Font::FACE_SYSTEM // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'FACE_SYSTEM')), ($javax::microedition::lcdui::Font::STYLE_PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'STYLE_PLAIN')), java::lang::Object::jd2i(($self->{fontSize} * $scaleX)));
 }
 
 
@@ -96,14 +96,14 @@ sub getWidth {
             $self->{textWidth} = $self->{font}->stringWidth($self->{textArrayP}->[0]);
             $self->{hasChanged} = 0;
         }
-        return unpack('l', pack('L', ($self->{textWidth}) & 0xffffffff));
+        return $self->{textWidth};
 }
 
 
 sub getFontHeight {
     my ($self) = @_;
     return $self->SUPER::getFontHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFontHeight');
-        return unpack('l', pack('L', ($self->{font}->getHeight()) & 0xffffffff));
+        return $self->{font}->getHeight();
 }
 
 use java::lang::Object ();

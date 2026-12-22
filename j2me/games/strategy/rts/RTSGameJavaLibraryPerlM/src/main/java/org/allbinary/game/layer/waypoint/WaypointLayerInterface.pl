@@ -161,13 +161,13 @@ sub getWaypointRunnableLogHelper {
     die "abstract method getWaypointRunnableLogHelper";
 }
 
-use org::allbinary::animation::caption::CaptionAnimationHelperBase ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::animation::caption::CaptionAnimationHelperBase ();
+# lazy: use org::allbinary::game::layer::WaypointBehaviorBase ();
+# lazy: use org::allbinary::game::tracking::TrackingEvent ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

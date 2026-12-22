@@ -72,7 +72,7 @@ sub addHighScore {
     return $self->SUPER::addHighScore(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addHighScore');
         my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Adding HighScore: ")->appendlong(int($newHighScore->getScore()))), $self, $self->{commonStrings}->{ADD});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Adding HighScore: ")->appendlong($newHighScore->getScore())), $self, $self->{commonStrings}->{ADD});
             if ($self->isTooManyHighScores()) {
                 $self->{logUtil}->putF("Removing Lowest Score", $self, $self->{commonStrings}->{ADD});
                 $self->removeLowestHighScore();
@@ -81,17 +81,28 @@ sub addHighScore {
             my $highScoreBytes = $newHighScore->getAsBytes();
             my $recordId = $recordStore->addRecord($highScoreBytes, 0, scalar(@{$highScoreBytes}));
             $self->load();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('javax::microedition::rms::RecordStoreException')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD}, $e);
-        } finally {
+            }
+            elsif ($jexception->isa('java::io::IOException')) { my $e = $jexception;
+            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD}, $e);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD}, $e);
+            } else { die $jexception; }} finally {
             try {
                 if (defined($recordStore)) {
                     ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, $self->{commonStrings}->{ADD});
                     $recordStore->closeRecordStore();
                 }
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('javax::microedition::rms::RecordStoreException')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
 }
 
@@ -117,27 +128,34 @@ sub removeLowestHighScore {
                     my $name = $inputStream->readUTF();
                     my $nextScore = $inputStream->readLong();
                     my $nextCurrentHighScore = ($java::lang::Object::jloaded{'org::allbinary::game::score::HighScore'} // java::lang::Object::jload('org::allbinary::game::score::HighScore'))->new($id, $name, ($org::allbinary::game::GameInfo::NONE // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'NONE')), $nextScore);
-                    if (java::lang::Object::jsame($self->{recordComparatorInterface}->compare($nextCurrentHighScore->getAsBytes(), $bestHighScore->getAsBytes()), ($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS')))
-            ) {
+                    if ($self->{recordComparatorInterface}->compare($nextCurrentHighScore->getAsBytes(), $bestHighScore->getAsBytes()) == ($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS'))) {
                         $bestHighScore = $nextCurrentHighScore;
                     }
                 }
             }
             if ($bestHighScore->getId() != -1) {
-                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Removing Lowest HighScore: ")->appendlong(int($bestHighScore->getScore()))), $self, $self->{commonStrings}->{LOAD});
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Removing Lowest HighScore: ")->appendlong($bestHighScore->getScore())), $self, $self->{commonStrings}->{LOAD});
                 $recordStore->deleteRecord($bestHighScore->getId());
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('javax::microedition::rms::RecordStoreException')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "removeLowestHighScore", $e);
-        } finally {
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "removeLowestHighScore", $e);
+            } else { die $jexception; }} finally {
             try {
                 if (defined($recordStore)) {
                     ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, "removeLowestHighScore");
                     $recordStore->closeRecordStore();
                 }
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('javax::microedition::rms::RecordStoreException')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "removeLowestHighScore", $e);
-            }
+                } else { die $jexception; }
+        }
         }
 }
 
@@ -168,30 +186,46 @@ sub load {
                         my $lastIndex = $size;
                         for (my $index = 0; $index < $size; $index++) {
                             my $highScore = $list->{objectArray}->[$index];
-                            if (java::lang::Object::jsame($self->{recordComparatorInterface}->compare($newHighScore->getAsBytes(), $highScore->getAsBytes()), ($javax::microedition::rms::RecordComparator::PRECEDES // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'PRECEDES')))
-            ) {
+                            if ($self->{recordComparatorInterface}->compare($newHighScore->getAsBytes(), $highScore->getAsBytes()) == ($javax::microedition::rms::RecordComparator::PRECEDES // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'PRECEDES'))) {
                                 $lastIndex = $index;
                                 last;
                             }
                         }
                         $list->addAt($lastIndex, $newHighScore);
-                    } catch ($e) {
+                    } catch ($jexception) {
+                        $jexception = java::lang::Throwable::jwrap($jexception);
+                        if ($jexception->isa('java::io::EOFException')) { my $e = $jexception;
                         $self->{logUtil}->put("EOF", $self, $self->{commonStrings}->{LOAD}, $e);
                         die $e;
-                    }
+                        } else { die $jexception; }
+                }
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('javax::microedition::rms::RecordStoreNotFoundException')) { my $e = $jexception;
             $self->{logUtil}->put("No High Scores", $self, $self->{commonStrings}->{LOAD}, $e);
-        } finally {
+            }
+            elsif ($jexception->isa('javax::microedition::rms::RecordStoreException')) { my $e = $jexception;
+            $self->{logUtil}->put($self->{commonStrings}->{UNKNOWN}, $self, $self->{commonStrings}->{LOAD}, $e);
+            }
+            elsif ($jexception->isa('java::io::IOException')) { my $e = $jexception;
+            $self->{logUtil}->put($self->{commonStrings}->{UNKNOWN}, $self, $self->{commonStrings}->{LOAD}, $e);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put($self->{commonStrings}->{UNKNOWN}, $self, $self->{commonStrings}->{LOAD}, $e);
+            } else { die $jexception; }} finally {
             try {
                 if (defined($recordStore)) {
                     ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, $self->{commonStrings}->{LOAD});
                     $recordStore->closeRecordStore();
                 }
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('javax::microedition::rms::RecordStoreException')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{LOAD}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
 }
 
@@ -221,8 +255,7 @@ sub isBestScore {
                 my $size = $list->size();
                 for (my $index = 0; $index < $size; $index++) {
                     my $highScore = $list->{objectArray}->[$index];
-                    if (java::lang::Object::jsame($self->{recordComparatorInterface}->compare($newHighScore->getAsBytes(), $highScore->getAsBytes()), ($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS')))
-            ) {
+                    if ($self->{recordComparatorInterface}->compare($newHighScore->getAsBytes(), $highScore->getAsBytes()) == ($javax::microedition::rms::RecordComparator::FOLLOWS // java::lang::Object::jstatic('javax::microedition::rms::RecordComparator', 'FOLLOWS'))) {
                         $self->{logUtil}->putF("Obtained a High Score", $self, "isBestScore");
                         return 1;
                     }
@@ -230,10 +263,12 @@ sub isBestScore {
             }
             $self->{logUtil}->putF("Not a High Score", $self, "isBestScore");
             return 0;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD}, $e);
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 

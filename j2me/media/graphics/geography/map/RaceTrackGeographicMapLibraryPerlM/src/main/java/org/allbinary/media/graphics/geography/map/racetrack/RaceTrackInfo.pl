@@ -27,9 +27,9 @@ sub _init_fields {
     $self->{raceTrackFrictionProperties} = undef unless exists $self->{raceTrackFrictionProperties};
     $self->{foregroundBasicColor} = undef unless exists $self->{foregroundBasicColor};
     $self->{backgroundBasicColor} = undef unless exists $self->{backgroundBasicColor};
-    $self->{qualifyTime} = undef unless exists $self->{qualifyTime};
-    $self->{worstContinuePosition} = undef unless exists $self->{worstContinuePosition};
-    $self->{totalLaps} = undef unless exists $self->{totalLaps};
+    $self->{qualifyTime} = 0 unless exists $self->{qualifyTime};
+    $self->{worstContinuePosition} = 0 unless exists $self->{worstContinuePosition};
+    $self->{totalLaps} = 0 unless exists $self->{totalLaps};
 }
 
 
@@ -75,7 +75,7 @@ sub setName {
 
 sub getQualifyTime {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{qualifyTime}) & 0xffffffff));
+        return $self->{qualifyTime};
 }
 
 
@@ -87,7 +87,7 @@ sub setQualifyTime {
 
 sub getWorstContinuePosition {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{worstContinuePosition}) & 0xffffffff));
+        return $self->{worstContinuePosition};
 }
 
 
@@ -99,7 +99,7 @@ sub setWorstContinuePosition {
 
 sub getTotalLaps {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{totalLaps}) & 0xffffffff));
+        return $self->{totalLaps};
 }
 
 
@@ -145,7 +145,7 @@ sub setRaceTrackFrictionProperties {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 
 1;
 

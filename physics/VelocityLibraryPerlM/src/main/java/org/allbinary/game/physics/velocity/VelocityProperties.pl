@@ -41,7 +41,7 @@ sub new {
 sub getMaxForwardVelocity {
     my ($self) = @_;
     return $self->SUPER::getMaxForwardVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxForwardVelocity');
-        return unpack('l', pack('L', ($self->{maxForwardVelocity}) & 0xffffffff));
+        return $self->{maxForwardVelocity};
 }
 
 
@@ -55,7 +55,7 @@ sub setMaxForwardVelocity {
 sub getMaxReverseVelocity {
     my ($self) = @_;
     return $self->SUPER::getMaxReverseVelocity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxReverseVelocity');
-        return unpack('l', pack('L', ($self->{maxReverseVelocity}) & 0xffffffff));
+        return $self->{maxReverseVelocity};
 }
 
 
@@ -150,8 +150,8 @@ sub limitMaxPositiveYVelocity {
 sub limitMaxNegativeYVelocity {
     my ($self, $maxVelocity) = @_;
     return $self->SUPER::limitMaxNegativeYVelocity(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::limitMaxNegativeYVelocity');
-        if ($self->{velocityYBasicDecimal}->getUnscaled() < -$maxVelocity) {
-            $self->{velocityYBasicDecimal}->setint(-$maxVelocity);
+        if ($self->{velocityYBasicDecimal}->getUnscaled() < ((((-($maxVelocity)) & 4294967295) ^ 2147483648) - 2147483648)) {
+            $self->{velocityYBasicDecimal}->setint(((((-($maxVelocity)) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
@@ -170,8 +170,8 @@ sub limitMaxXVelocity {
         if ($self->{velocityXBasicDecimal}->getUnscaled() > $maxVelocity) {
             $self->{velocityXBasicDecimal}->setint($maxVelocity);
         }
-        if ($self->{velocityXBasicDecimal}->getUnscaled() < -$maxVelocity) {
-            $self->{velocityXBasicDecimal}->setint(-$maxVelocity);
+        if ($self->{velocityXBasicDecimal}->getUnscaled() < ((((-($maxVelocity)) & 4294967295) ^ 2147483648) - 2147483648)) {
+            $self->{velocityXBasicDecimal}->setint(((((-($maxVelocity)) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
@@ -182,13 +182,13 @@ sub isOverXYMaxVelocity {
         if ($self->{velocityXBasicDecimal}->getUnscaled() > $maxVelocity) {
             return 1;
         }
-        if ($self->{velocityXBasicDecimal}->getUnscaled() < -$maxVelocity) {
+        if ($self->{velocityXBasicDecimal}->getUnscaled() < ((((-($maxVelocity)) & 4294967295) ^ 2147483648) - 2147483648)) {
             return 1;
         }
         if ($self->{velocityYBasicDecimal}->getUnscaled() > $maxVelocity) {
             return 1;
         }
-        if ($self->{velocityYBasicDecimal}->getUnscaled() < -$maxVelocity) {
+        if ($self->{velocityYBasicDecimal}->getUnscaled() < ((((-($maxVelocity)) & 4294967295) ^ 2147483648) - 2147483648)) {
             return 1;
         }
         return 0;

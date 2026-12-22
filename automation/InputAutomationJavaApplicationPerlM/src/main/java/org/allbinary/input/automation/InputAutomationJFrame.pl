@@ -23,9 +23,9 @@ our $INPUTAUTOMATION_JFRAME = undef;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{inputAutomationModuleConfigurations} = 'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{inputAutomationModuleConfigurations} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'} // java::lang::Object::jload('org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'))->new();
     $self->{inputAutomationModuleFactory} = undef unless exists $self->{inputAutomationModuleFactory};
     $self->{inputAutomationModuleInterface} = undef unless exists $self->{inputAutomationModuleInterface};
     $self->{runnableInterface} = undef unless exists $self->{runnableInterface};
@@ -60,8 +60,8 @@ sub new {
     _init_fields($self);
         $self->initComponents();
         my $url = ref($self)->getResource("/help/Help.hs");
-        $self->{logUtil}->putF("URL: " . $url, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        $self->{helpSet} = 'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance()->getHelpSet($url);
+        $self->{logUtil}->putF("URL: " . ($url // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{helpSet} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::help::JavaHelpUtil'} // java::lang::Object::jload('org::allbinary::logic::java::help::JavaHelpUtil'))->getInstance()->getHelpSet($url);
         $url = ref($self)->getResource("/resources/allbinaryicon8bit.jpg");
         my $imageIcon = 'javax::swing::ImageIcon'->new($url);
         $self->setIconImage($imageIcon->getImage());
@@ -88,15 +88,15 @@ sub helpSetRemoved {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        my $inputAutomationConfigurationFactory = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'->getInstance();
-        $inputAutomationConfigurationFactory->init('org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory'->getInstance());
+        my $inputAutomationConfigurationFactory = ($java::lang::Object::jloaded{'org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'} // java::lang::Object::jload('org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'))->getInstance();
+        $inputAutomationConfigurationFactory->init(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory'))->getInstance());
         my $inputAutomationModuleConfigurationList = $inputAutomationConfigurationFactory->{inputAutomationConfiguration}->getInputAutomationModuleConfigurationList();
         if (!defined($inputAutomationModuleConfigurationList)) {
         } else {
-            $self->{inputAutomationModuleConfigurations} = 'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'->new($inputAutomationModuleConfigurationList);
+            $self->{inputAutomationModuleConfigurations} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'} // java::lang::Object::jload('org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'))->new($inputAutomationModuleConfigurationList);
         }
-        $self->{inputAutomationModuleFactory} = 'org::allbinary::input::automation::module::InputAutomationModuleFactoryFactory'->new($self->{inputAutomationModuleConfigurations}, $self);
-        ('org::allbinary::gui::swing::workers::JListSwingWorker'->new($self->{inputAutomationModuleJList}, $self->{inputAutomationModuleFactory}->getListModel()))->execute();
+        $self->{inputAutomationModuleFactory} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::InputAutomationModuleFactoryFactory'} // java::lang::Object::jload('org::allbinary::input::automation::module::InputAutomationModuleFactoryFactory'))->new($self->{inputAutomationModuleConfigurations}, $self);
+        (($java::lang::Object::jloaded{'org::allbinary::gui::swing::workers::JListSwingWorker'} // java::lang::Object::jload('org::allbinary::gui::swing::workers::JListSwingWorker'))->new($self->{inputAutomationModuleJList}, $self->{inputAutomationModuleFactory}->getListModel()))->execute();
         $self->{gameRobotJTabbedPane}->setEnabledAt(1, 0);
         $self->{gameRobotJTabbedPane}->setSelectedIndex(0);
 }
@@ -329,9 +329,11 @@ sub subscriptionJMenuItemActionPerformed {
     return $self->SUPER::subscriptionJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::subscriptionJMenuItemActionPerformed');
         try {
             'java::awt::Desktop'->getDesktop()->browse($self->{uri});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "subscriptionJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -340,16 +342,18 @@ sub updatesJMenuItemActionPerformed {
     return $self->SUPER::updatesJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updatesJMenuItemActionPerformed');
         try {
             'java::awt::Desktop'->getDesktop()->browse($self->{uri});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "updatesJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub aboutJMenuItemActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::aboutJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::aboutJMenuItemActionPerformed');
-        my $textJDialog = 'org::allbinary::gui::dialog::BasicTextJDialog'->new("Copyright (c) 2002-2007 AllBinary");
+        my $textJDialog = ($java::lang::Object::jloaded{'org::allbinary::gui::dialog::BasicTextJDialog'} // java::lang::Object::jload('org::allbinary::gui::dialog::BasicTextJDialog'))->new("Copyright (c) 2002-2007 AllBinary");
         $textJDialog->setVisible(1);
         $textJDialog->setLocationRelativeTo($self);
 }
@@ -359,17 +363,19 @@ sub modulesJMenuItemActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::modulesJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::modulesJMenuItemActionPerformed');
         try {
-            'org::allbinary::input::automation::osgi::DesktopBundle'->new()->start();
-        } catch ($e) {
+            ($java::lang::Object::jloaded{'org::allbinary::input::automation::osgi::DesktopBundle'} // java::lang::Object::jload('org::allbinary::input::automation::osgi::DesktopBundle'))->new()->start();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "modulesJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub helpJMenuItemActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::helpJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::helpJMenuItemActionPerformed');
-        'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance()->show($self->{helpSet});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::java::help::JavaHelpUtil'} // java::lang::Object::jload('org::allbinary::logic::java::help::JavaHelpUtil'))->getInstance()->show($self->{helpSet});
 }
 
 
@@ -428,14 +434,16 @@ sub inputAutomationModuleJListValueChanged {
                 $layout->setHorizontalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 395, 32767)->addComponent($self->{inputAutomationModuleInterface}->getConfigurationJPanel(), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))));
                 $layout->setVerticalGroup($layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 256, 32767)->addComponent($self->{inputAutomationModuleInterface}->getConfigurationJPanel(), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE'))));
                 $self->{gameRobotJTabbedPane}->setEnabledAt(1, 1);
-                $self->{logUtil}->putF("Setting Module: " . $gameAutomationRobotModuleNameString . " and Configuration JPanel", $self, "gameAutomationRobotModuleJListValueChanged");
+                $self->{logUtil}->putF("Setting Module: " . ($gameAutomationRobotModuleNameString // 'null') . " and Configuration JPanel", $self, "gameAutomationRobotModuleJListValueChanged");
             } else {
                 $self->{logUtil}->putF("Module name was null", $self, "gameAutomationRobotModuleJListValueChanged");
                 $self->{gameRobotJTabbedPane}->setEnabledAt(1, 0);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "gameAutomationRobotModuleJListValueChanged", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -472,9 +480,11 @@ sub startJMenuItemActionPerformed {
                 $self->{noModuleSelectedJDialog}->setVisible(1);
                 $self->{noModuleSelectedJDialog}->setLocationRelativeTo($self);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "startJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -492,31 +502,34 @@ sub destroy {
 
 sub create {
     my ($class, $inputAutomationBundleActivatorListenerInterface) = @_;
-        'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance();
-        my $appUrlGlobals = 'org::allbinary::globals::AppUrlGlobals'->new();
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance();
+        my $appUrlGlobals = ($java::lang::Object::jloaded{'org::allbinary::globals::AppUrlGlobals'} // java::lang::Object::jload('org::allbinary::globals::AppUrlGlobals'))->new();
         $appUrlGlobals->setWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/");
-        'org::allbinary::globals::URLGLOBALS'->init($appUrlGlobals);
-        'org::allbinary::logic::system::loader::WebappClassLoaderInfo'->setLoader(ref($appUrlGlobals)->getClassLoader());
+        ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->init($appUrlGlobals);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::WebappClassLoaderInfo'} // java::lang::Object::jload('org::allbinary::logic::system::loader::WebappClassLoaderInfo'))->setLoader(ref($appUrlGlobals)->getClassLoader());
         'java::awt::EventQueue'->invokeLater(do {
             package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN76836 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
             
 
             sub run {
                 my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 try {
                     $logUtil->putF("Running", $self, $commonStrings->{RUN});
                     $INPUTAUTOMATION_JFRAME = 'org::allbinary::input::automation::InputAutomationJFrame'->new();
-                    'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->addListener('org::allbinary::input::automation::InputAutomationJFrame'->getInstance());
+                    ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->addListener('org::allbinary::input::automation::InputAutomationJFrame'->getInstance());
                     if (defined($self->{jcaptures}->{inputAutomationBundleActivatorListenerInterface})) {
                         $self->{jcaptures}->{inputAutomationBundleActivatorListenerInterface}->registerAsService();
                         $self->{jcaptures}->{inputAutomationBundleActivatorListenerInterface}->useServices();
                     }
                     $INPUTAUTOMATION_JFRAME->setVisible(1);
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-                }
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN76836'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN76836'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN76836'); $anonymous->{jcaptures}->{inputAutomationBundleActivatorListenerInterface} = $inputAutomationBundleActivatorListenerInterface; $anonymous
@@ -549,10 +562,12 @@ sub onAdd_j1_1 {
     my ($self, $inputAutomationRobotChangeEvent) = @_;
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onAdd");
-            'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->add($inputAutomationRobotChangeEvent->getInputAutomationRobotInterfaceWrapper()->getInputRobotInterface());
-        } catch ($e) {
+            ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->add($inputAutomationRobotChangeEvent->getInputAutomationRobotInterfaceWrapper()->getInputRobotInterface());
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onAdd", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -560,10 +575,12 @@ sub onRemove_j1_1 {
     my ($self, $inputAutomationRobotChangeEvent) = @_;
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onRemove");
-            'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->add($inputAutomationRobotChangeEvent->getInputAutomationRobotInterfaceWrapper()->getInputRobotInterface());
-        } catch ($e) {
+            ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->add($inputAutomationRobotChangeEvent->getInputAutomationRobotInterfaceWrapper()->getInputRobotInterface());
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onRemove", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -573,9 +590,11 @@ sub onAdd_j1_2 {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onAdd");
             $self->{inputAutomationModuleConfigurations}->add($inputAutomationConfigurationChangeEvent->getInputAutomationModuleConfiguration());
             $self->init();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onAdd", $e);
-        }
+            } else { die $jexception; }}
 }
 
 sub onAdd {
@@ -596,20 +615,22 @@ sub onRemove_j1_2 {
     my ($self, $inputAutomationConfigurationChangeEvent) = @_;
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onRemove");
-            my $inputAutomationConfiguration = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'->getInstance()->{inputAutomationConfiguration};
+            my $inputAutomationConfiguration = ($java::lang::Object::jloaded{'org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'} // java::lang::Object::jload('org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory'))->getInstance()->{inputAutomationConfiguration};
             my $inputAutomationModuleConfigurationList = $inputAutomationConfiguration->getInputAutomationModuleConfigurationList();
             if (!defined($inputAutomationModuleConfigurationList)) {
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->putF("inputAutomationModuleConfigurationList: " . $inputAutomationModuleConfigurationList, $self, $commonStrings->{INIT});
-                die ("Exception");
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+                $logUtil->putF("inputAutomationModuleConfigurationList: " . ($inputAutomationModuleConfigurationList // 'null'), $self, $commonStrings->{INIT});
+                die java::lang::Throwable::jnew('java::lang::Exception');
             }
-            my $inputAutomationModuleConfigurations = 'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'->new($inputAutomationConfiguration->getInputAutomationModuleConfigurationList());
+            my $inputAutomationModuleConfigurations = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'} // java::lang::Object::jload('org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations'))->new($inputAutomationConfiguration->getInputAutomationModuleConfigurationList());
             $inputAutomationModuleConfigurations->remove($inputAutomationConfigurationChangeEvent->getInputAutomationModuleConfiguration());
             $self->init();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onRemove", $e);
-        }
+            } else { die $jexception; }}
 }
 
 sub onRemove {
@@ -639,27 +660,27 @@ use org::allbinary::thread::ARunnable ();
 use bundle::input::automation::InputAutomationBundleActivatorListenerInterface ();
 use bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener ();
 use bundle::input::automation::robot::InputAutomationRobotChangeListener ();
-use org::allbinary::globals::AppUrlGlobals ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::gui::dialog::BasicTextJDialog ();
-use org::allbinary::gui::swing::workers::JListSwingWorker ();
-use org::allbinary::input::automation::configuration::InputAutomationConfiguration ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryFactory ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations ();
-use org::allbinary::input::automation::osgi::DesktopBundle ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
-use org::allbinary::logic::java::help::JavaHelpUtil ();
-use org::allbinary::logic::system::loader::WebappClassLoaderInfo ();
-use org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::RunnableInterface ();
+# lazy: use org::allbinary::globals::AppUrlGlobals ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::gui::dialog::BasicTextJDialog ();
+# lazy: use org::allbinary::gui::swing::workers::JListSwingWorker ();
+# lazy: use org::allbinary::input::automation::configuration::InputAutomationConfiguration ();
+# lazy: use org::allbinary::input::automation::configuration::InputAutomationConfigurationFactory ();
+# lazy: use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryFactory ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
+# lazy: use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
+# lazy: use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfigurations ();
+# lazy: use org::allbinary::input::automation::osgi::DesktopBundle ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotFactory ();
+# lazy: use org::allbinary::input::automation::robot::osgi::InputAutomationRobotChangeEvent ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::java::help::JavaHelpUtil ();
+# lazy: use org::allbinary::logic::system::loader::WebappClassLoaderInfo ();
+# lazy: use org::allbinary::logic::system::security::licensing::InputAutomationClientInformationFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::thread::RunnableInterface ();
 # use java::awt::Dimension ();
 # use java::awt::EventQueue ();
 # use java::awt::event::ActionEvent ();

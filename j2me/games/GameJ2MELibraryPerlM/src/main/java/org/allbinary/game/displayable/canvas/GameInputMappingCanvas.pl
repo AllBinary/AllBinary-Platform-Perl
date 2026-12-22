@@ -44,7 +44,7 @@ sub new {
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         if (!defined($helpPaintable)) {
-            die ("Help Paintable Exception");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Help Paintable Exception");
         }
         $self->{abeClientInformation} = $abeClientInformation;
         $self->{helpPaintable} = $helpPaintable;
@@ -111,13 +111,15 @@ sub addGameKey {
     my ($self, $keyCode, $repeated) = @_;
     return $self->SUPER::addGameKey(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addGameKey');
         try {
-            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Raw Device Key Code: ")->append(sprintf("%x", $keyCode))), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Raw Device Key Code: ")->append(sprintf("%x", ($keyCode) & 4294967295))), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
             my $gameKey = $self->{inputToGameKeyMapping}->getInstanceForCanvas($self, $keyCode);
             my $input = $self->{inputFactory}->getInstanceById($keyCode);
             $self->processInputMapping($gameKey, $input);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{ADD_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

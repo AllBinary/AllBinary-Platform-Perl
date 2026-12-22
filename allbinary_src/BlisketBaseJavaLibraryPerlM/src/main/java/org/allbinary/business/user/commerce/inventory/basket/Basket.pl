@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::business::user::comm
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{items} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+    $self->{items} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
 }
 
 
@@ -67,7 +67,7 @@ sub adjustItem {
 sub getTotalWeight {
     my ($self) = @_;
         my $itemsAndNumberInBasket = $self->getItems();
-        my $totalWeight = 'org::allbinary::business::user::commerce::money::Money'->new();
+        my $totalWeight = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
         if ($itemsAndNumberInBasket->size() > 0) {
             my $items = $itemsAndNumberInBasket->keySet();
             my $product = undef;
@@ -76,7 +76,7 @@ sub getTotalWeight {
             my $size = scalar(@{$itemArray});
             for (my $index = 0; $index < $size; $index++) {
                 $product = ("" . $itemArray->[$index]);
-                $weightFloat = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity'->new()->getWeight($product);
+                $weightFloat = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity'))->new()->getWeight($product);
                 $weightFloat = $self->getNumberOf($product) * $weightFloat;
                 $totalWeight->add(("" . ($weightFloat)));
             }
@@ -115,10 +115,10 @@ sub getNumberOf {
 sub getSubTotal {
     my ($self) = @_;
         my $itemsAndNumberInBasket = $self->getItems();
-        my $subTotal = 'org::allbinary::business::user::commerce::money::Money'->new();
+        my $subTotal = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
         if ($itemsAndNumberInBasket->size() > 0) {
             my $items = $itemsAndNumberInBasket->keySet();
-            my $inventoryEntityFactory = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance();
+            my $inventoryEntityFactory = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance();
             my $inventoryEntity = $inventoryEntityFactory->getInventoryEntityInstance();
             my $itemArray = $items->toArray();
             my $size = scalar(@{$itemArray});
@@ -137,12 +137,12 @@ use java::lang::Object ();
 # use java::io::Serializable ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::Money ();
+# lazy: use org::allbinary::business::user::commerce::money::MoneyException ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
 use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
 
 1;

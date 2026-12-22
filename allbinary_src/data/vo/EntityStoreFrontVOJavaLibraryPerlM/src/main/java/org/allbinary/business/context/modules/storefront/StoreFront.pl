@@ -19,15 +19,15 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::business::context::modules::storefront::StoreFrontInterface';
 
-tie our $RESOURCES, 'java::lang::LazyStatic', sub { " Resources" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR} };
+tie our $RESOURCES, 'java::lang::LazyStatic', sub { " Resources" . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR} // 'null') };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{abPathUtil} = 'org::allbinary::logic::io::path::AbPathUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{directory} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::Directory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::Directory'))->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+    $self->{abPathUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathUtil'))->getInstance();
     $self->{name} = $self->{stringUtil}->{EMPTY_STRING};
     $self->{basketName} = $self->{stringUtil}->{EMPTY_STRING};
     $self->{homeHostName} = $self->{stringUtil}->{EMPTY_STRING};
@@ -59,8 +59,8 @@ sub _init_fields {
     $self->{MINCHAR} = 0;
     $self->{MINSTORENAMELENGTH} = 1;
     $self->{MAXCHAR} = 255;
-    $self->{EMPTY_STRING} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{ONE_EMPTY_STRING_ARRAY} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{ONE_EMPTY_STRING_ARRAY};
+    $self->{EMPTY_STRING} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{ONE_EMPTY_STRING_ARRAY} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{ONE_EMPTY_STRING_ARRAY};
 }
 
 sub new {
@@ -82,7 +82,7 @@ sub _new0 {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfiguration'->new();
+        $self->{contextConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfiguration'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfiguration'))->new();
     return $self;
 }
 
@@ -91,11 +91,11 @@ sub _new1_1 {
     my ($class, $request) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->getFormData('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGING})) {
+        $self->getFormData(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($request)->toHashMap());
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGING})) {
             $self->{logUtil}->putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", $self, "StoreFront");
         }
-        $self->setContextConfigurationInterface('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance("Admin"));
+        $self->setContextConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'))->getInstance()->getInstance("Admin"));
     return $self;
 }
 
@@ -105,10 +105,10 @@ sub _new1_2 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->getFormData($hashMap);
-        my $domDocumentString = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{CONFIGURATION});
+        my $domDocumentString = $hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{CONFIGURATION});
         if (!defined($domDocumentString)) {
-            my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($domDocumentString);
-            $self->setContextConfigurationInterface('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'->getInstance()->getInstance($document));
+            my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($domDocumentString);
+            $self->setContextConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'))->getInstance()->getInstance($document));
         }
     return $self;
 }
@@ -116,7 +116,7 @@ sub _new1_2 {
 
 sub isColumn {
     my ($self, $columnName) = @_;
-        if (($columnName cmp 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}) == 0 || ($columnName cmp ($org::allbinary::business::user::UserData::MAINEMAIL // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAINEMAIL'))) == 0) {
+        if (($columnName cmp ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}) == 0 || ($columnName cmp ($org::allbinary::business::user::UserData::MAINEMAIL // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'MAINEMAIL'))) == 0) {
             return 1;
         } else {
             return 0;
@@ -127,14 +127,14 @@ sub isColumn {
 # throws Exception
 sub createPath_j2 {
     my ($self, $key, $hashMap) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->create($self->{EMPTY_STRING}, $key, $hashMap), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($self->create($self->{EMPTY_STRING}, $key, $hashMap), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 # throws Exception
 sub createPath_j3 {
     my ($self, $append, $key, $hashMap) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->create($append, $key, $hashMap), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($self->create($append, $key, $hashMap), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 sub createPath {
@@ -154,11 +154,11 @@ sub get {
 sub create {
     my ($self, $append, $key, $hashMap) = @_;
         my $path = $hashMap->get($key);
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($path)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($path)) {
             return $self->{EMPTY_STRING};
         } else {
             if ($self->isColumn($path)) {
-                return $hashMap->get($path) . $append;
+                return $hashMap->get($path) . ($append // 'null');
             } else {
                 return $path;
             }
@@ -169,7 +169,7 @@ sub create {
 # throws Exception
 sub getFormData {
     my ($self, $storeHashMap) = @_;
-        my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
+        my $storeFrontData = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance();
         $self->{name} = $storeHashMap->get($storeFrontData->{NAME});
         $self->{basketName} = $storeHashMap->get($storeFrontData->{NAME});
         $self->{homeHostName} = $storeHashMap->get($storeFrontData->{HOMEHOSTNAME});
@@ -181,7 +181,7 @@ sub getFormData {
         $self->{testHostName} = $storeHashMap->get($storeFrontData->{TESTHOSTNAME});
         $self->{testHostNamePath} = $self->createPath($storeFrontData->{TESTHOSTNAMEPATH}, $storeHashMap);
         $self->{imagePath} = $self->createPath($org::allbinary::business::context::modules::storefront::StoreFront::RESOURCES, $storeFrontData->{IMAGEPATH}, $storeHashMap);
-        $self->{staticPath} = $self->createPath(" Products" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR}, $storeFrontData->{STATICPATH}, $storeHashMap);
+        $self->{staticPath} = $self->createPath(" Products" . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR} // 'null'), $storeFrontData->{STATICPATH}, $storeHashMap);
         $self->{categoryPath} = $self->createPath($org::allbinary::business::context::modules::storefront::StoreFront::RESOURCES, $storeFrontData->{CATEGORYPATH}, $storeHashMap);
         $self->{inventoryControl} = $storeHashMap->get($storeFrontData->{INVENTORYCONTROL});
         $self->{subStores} = $storeHashMap->get($storeFrontData->{SUBSTORES});
@@ -195,30 +195,30 @@ sub getFormData {
         $self->{testFtpPath} = $self->createPath($storeFrontData->{TESTFTPPATH}, $storeHashMap);
         $self->{testFtpUserName} = $storeHashMap->get($storeFrontData->{TESTFTPUSERNAME});
         $self->{testFtpPassword} = $storeHashMap->get($storeFrontData->{TESTFTPPASSWORD});
-        $self->{timeCreated} = $storeHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $storeHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
+        $self->{timeCreated} = $storeHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED});
+        $self->{lastModified} = $storeHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED});
 }
 
 
 sub isNameValid {
     my ($self) = @_;
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{name}, $self->{MINSTORENAMELENGTH}, $self->{MAXCHAR}))) {
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isValidRequired($self->{name}, $self->{MINSTORENAMELENGTH}, $self->{MAXCHAR}))) {
             return 0;
         } else {
             my $isEscapedCharactersContained = 0;
-            my $storeNameEscaped = 'org::apache::commons::lang3::StringEscapeUtils'->escapeHtml3($self->{name});
+            my $storeNameEscaped = ($java::lang::Object::jloaded{'org::apache::commons::lang3::StringEscapeUtils'} // java::lang::Object::jload('org::apache::commons::lang3::StringEscapeUtils'))->escapeHtml3($self->{name});
             if (($self->{name} cmp $storeNameEscaped) != 0) {
                 $isEscapedCharactersContained = 1;
             }
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+            my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
             my $isSpacesContained = 0;
             if ($stringValidationUtil->containsSpaces($self->{name})) {
                 $isSpacesContained = 1;
             }
             if ($isSpacesContained || $isEscapedCharactersContained) {
-                my $hashMap = 'org::allbinary::logic::string::SpecialCharacterUtil'->getHashMap();
-                $hashMap->put(['org::allbinary::string::CommonSeps'->getInstance()->{SPACE}], $self->{ONE_EMPTY_STRING_ARRAY});
-                $self->{name} = 'org::allbinary::logic::string::regex::replace::Replace'->new($hashMap)->all($self->{name});
+                my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::string::SpecialCharacterUtil'} // java::lang::Object::jload('org::allbinary::logic::string::SpecialCharacterUtil'))->getHashMap();
+                $hashMap->put([($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE}], $self->{ONE_EMPTY_STRING_ARRAY});
+                $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new($hashMap)->all($self->{name});
             }
         }
         return 1;
@@ -229,7 +229,7 @@ sub isValid {
     my ($self) = @_;
         my $valid = 1;
         $valid = $self->isNameValid();
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if (!($stringValidationUtil->isValidRequired($self->{basketName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
@@ -312,9 +312,9 @@ sub isValid {
 
 sub nameValidationInfo {
     my ($self) = @_;
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if (!($stringValidationUtil->isValidRequired($self->{name}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Name is invalid. Must be < ");
             $stringBuffer->appendint($self->{MAXCHAR});
             $stringBuffer->append(" and > 0 characters.<br>");
@@ -327,8 +327,8 @@ sub nameValidationInfo {
 sub validationInfo {
     my ($self) = @_;
         try {
-            my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->nameValidationInfo());
             if (!($stringValidationUtil->isValidRequired($self->{basketName}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
                 $stringBuffer->append("Basket name is invalid. Must be < ");
@@ -413,25 +413,27 @@ sub validationInfo {
                 $stringBuffer->append("Test ftp password is invalid. Must be < " . $self->{MAXCHAR} . " and > 0 characters.<br>");
             }
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getTestHtmlPath {
     my ($self) = @_;
-        return 'org::allbinary::globals::URLGLOBALS'->getTestHtmlPath() + $self->getCurrentHostNamePath();
+        return (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getTestHtmlPath() // 'null') . ($self->getCurrentHostNamePath() // 'null');
 }
 
 
 sub getCurrentHostName {
     my ($self) = @_;
         my $location = $self->{EMPTY_STRING};
-        if ('org::allbinary::globals::URLGLOBALS'->isTestingMode()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->isTestingMode()) {
             $location = $self->getTestHostName();
         } else {
             $location = $self->getHostName();
@@ -443,7 +445,7 @@ sub getCurrentHostName {
 sub getCurrentHostNamePath {
     my ($self) = @_;
         my $location = $self->{EMPTY_STRING};
-        if ('org::allbinary::globals::URLGLOBALS'->isTestingMode()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->isTestingMode()) {
             $location = $self->getTestHostNamePath();
         } else {
             $location = $self->getHostNamePath();
@@ -455,7 +457,7 @@ sub getCurrentHostNamePath {
 sub getCurrentHomeHostName {
     my ($self) = @_;
         my $location = $self->{EMPTY_STRING};
-        if ('org::allbinary::globals::URLGLOBALS'->isTestingMode()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->isTestingMode()) {
             $location = $self->getTestHomeHostName();
         } else {
             $location = $self->getHomeHostName();
@@ -467,7 +469,7 @@ sub getCurrentHomeHostName {
 sub getCurrentHomeHostNamePath {
     my ($self) = @_;
         my $location = $self->{EMPTY_STRING};
-        if ('org::allbinary::globals::URLGLOBALS'->isTestingMode()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->isTestingMode()) {
             $location = $self->getTestHomeHostNamePath();
         } else {
             $location = $self->getHomeHostNamePath();
@@ -558,12 +560,14 @@ sub getInventoryControl {
 sub getSubStores {
     my ($self) = @_;
         try {
-            my $tokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new('org::allbinary::string::CommonSeps'->getInstance()->{SEMICOLON});
-            my $subStoreVector = $tokenizer->getTokensFromString($self->{subStores}, 'org::allbinary::util::BasicArrayListD'->new());
+            my $tokenizer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::tokens::Tokenizer'} // java::lang::Object::jload('org::allbinary::logic::string::tokens::Tokenizer'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SEMICOLON});
+            my $subStoreVector = $tokenizer->getTokensFromString($self->{subStores}, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
             return $subStoreVector;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -660,7 +664,7 @@ sub setHomeHostName {
 # throws Exception
 sub setHomeHostNamePath {
     my ($self, $value) = @_;
-        $self->{homeHostNamePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{homeHostNamePath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
@@ -673,7 +677,7 @@ sub setHostName {
 # throws Exception
 sub setHostNamePath {
     my ($self, $value) = @_;
-        $self->{hostNamePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{hostNamePath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
@@ -686,7 +690,7 @@ sub setTestHomeHostName {
 # throws Exception
 sub setTestHomeHostNamePath {
     my ($self, $value) = @_;
-        $self->{testHomeHostNamePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{testHomeHostNamePath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
@@ -699,28 +703,28 @@ sub setTestHostName {
 # throws Exception
 sub setTestHostNamePath {
     my ($self, $value) = @_;
-        $self->{testHostNamePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{testHostNamePath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 # throws Exception
 sub setImagePath {
     my ($self, $value) = @_;
-        $self->{imagePath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{imagePath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 # throws Exception
 sub setStaticPath {
     my ($self, $value) = @_;
-        $self->{staticPath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{staticPath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 # throws Exception
 sub setCategoryPath {
     my ($self, $value) = @_;
-        $self->{categoryPath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{categoryPath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
@@ -812,28 +816,28 @@ sub setLastModified {
 # throws Exception
 sub setFtpPath {
     my ($self, $value) = @_;
-        $self->{ftpPath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{ftpPath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 # throws Exception
 sub setTestFtpPath {
     my ($self, $value) = @_;
-        $self->{testFtpPath} = 'org::allbinary::logic::io::path::AbPath'->new($value, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{testFtpPath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($value, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 # throws Exception
 sub createDirectories {
     my ($self) = @_;
-        my $storeAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() + $self->getCurrentHomeHostNamePath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        my $storeAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new((($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath() // 'null') . ($self->getCurrentHomeHostNamePath() // 'null'), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         if (!($self->{directory}->create($storeAbPath))) {
             return 0;
         }
-        if (!($self->{directory}->create('org::allbinary::logic::io::path::AbPath'->new($storeAbPath + $self->getCategoryPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})))) {
+        if (!($self->{directory}->create(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($storeAbPath // 'null') . ($self->getCategoryPath() // 'null'), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING})))) {
             return 0;
         }
-        if (!($self->{directory}->create('org::allbinary::logic::io::path::AbPath'->new($storeAbPath + $self->getStaticPath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})))) {
+        if (!($self->{directory}->create(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($storeAbPath // 'null') . ($self->getStaticPath() // 'null'), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING})))) {
             return 0;
         }
         return 1;
@@ -845,105 +849,107 @@ sub install {
     my ($self, $current, $total) = @_;
         try {
             if (!($self->createDirectories())) {
-                die ("Unable to create store directories");
+                die java::lang::Throwable::jnew('java::lang::Exception', "Unable to create store directories");
             }
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-            $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-            $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath());
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'))->getInstance()->{XSLPATH});
             my $viewPath = java::lang::Object::jstring($stringBuffer);
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($viewPath);
-            $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{INSTALLPATH});
-            my $fromDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'))->getInstance()->{INSTALLPATH});
+            my $fromDirectoryAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($stringBuffer), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($viewPath);
             $stringBuffer->append("special");
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            my $fromSpecialDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
+            my $fromSpecialDirectoryAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($stringBuffer), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             $stringBuffer->append($viewPath);
             $stringBuffer->append($self->getName());
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-            my $toDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
+            my $toDirectoryAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($stringBuffer), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
             if ($current == 0) {
                 if (!($self->{directory}->create($toDirectoryAbPath))) {
-                    die ("Unable to create store view directory: " . java::lang::Object::jstring($toDirectoryAbPath));
+                    die java::lang::Throwable::jnew('java::lang::Exception', "Unable to create store view directory: " . (java::lang::Object::jstring($toDirectoryAbPath) // 'null'));
                 }
             }
-            my $viewTotal = int(($total * 85) / 100);
-            my $installTotal = int(($total * 93) / 100);
+            my $viewTotal = int(((((($total * 85) & 4294967295) ^ 2147483648) - 2147483648)) / 100);
+            my $installTotal = int(((((($total * 93) & 4294967295) ^ 2147483648) - 2147483648)) / 100);
             if ($current < $viewTotal) {
-                my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($fromSpecialDirectoryAbPath);
+                my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($fromSpecialDirectoryAbPath);
                 if ($file->isDirectory()) {
                     my $halfViewTotal = int($viewTotal / 2);
                     if ($current < $halfViewTotal) {
                         $self->installViews($fromSpecialDirectoryAbPath, $toDirectoryAbPath, $current, $halfViewTotal);
                     } elsif ($current < $viewTotal) {
-                        $self->installViews($fromDirectoryAbPath, $toDirectoryAbPath, $current - $halfViewTotal, $viewTotal - $halfViewTotal);
+                        $self->installViews($fromDirectoryAbPath, $toDirectoryAbPath, (((($current - $halfViewTotal) & 4294967295) ^ 2147483648) - 2147483648), (((($viewTotal - $halfViewTotal) & 4294967295) ^ 2147483648) - 2147483648));
                     }
                 } else {
                     $self->installViews($fromDirectoryAbPath, $toDirectoryAbPath, $current, $viewTotal);
                 }
             } elsif ($current < $installTotal) {
-                $self->installResources($fromDirectoryAbPath, $current - $viewTotal, $installTotal - $viewTotal);
+                $self->installResources($fromDirectoryAbPath, (((($current - $viewTotal) & 4294967295) ^ 2147483648) - 2147483648), (((($installTotal - $viewTotal) & 4294967295) ^ 2147483648) - 2147483648));
             } else {
-                $self->installMedia($fromDirectoryAbPath, $current - $installTotal, $total - $installTotal);
+                $self->installMedia($fromDirectoryAbPath, (((($current - $installTotal) & 4294967295) ^ 2147483648) - 2147483648), (((($total - $installTotal) & 4294967295) ^ 2147483648) - 2147483648));
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "install()", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub installViews {
     my ($self, $fromDirectoryAbPath, $toDirectoryAbPath, $current, $total) = @_;
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyDirectoryPortion($fromDirectoryAbPath, $toDirectoryAbPath, 1, 0, $current, $total);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileUtil'))->getInstance()->copyDirectoryPortion($fromDirectoryAbPath, $toDirectoryAbPath, 1, 0, $current, $total);
 }
 
 
 # throws Exception
 sub installResources {
     my ($self, $fromDirectoryAbPath, $current, $total) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(java::lang::Object::jstring($fromDirectoryAbPath));
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         $stringBuffer->append("Resources");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $installCategoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
+        my $installCategoryAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($stringBuffer), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath());
         $stringBuffer->append($self->getCurrentHomeHostNamePath());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         $stringBuffer->append($self->getCategoryPath());
-        my $categoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyDirectoryPortion($installCategoryAbPath, $categoryAbPath, 1, 0, $current, $total);
+        my $categoryAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($stringBuffer), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileUtil'))->getInstance()->copyDirectoryPortion($installCategoryAbPath, $categoryAbPath, 1, 0, $current, $total);
 }
 
 
 # throws Exception
 sub installMedia {
     my ($self, $fromDirectoryAbPath, $current, $total) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(java::lang::Object::jstring($fromDirectoryAbPath));
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{TEMPLATEPATH});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'))->getInstance()->{TEMPLATEPATH});
         $stringBuffer->append("images");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $viewStoreImagesDirectoryAbPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        my $storeAbPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getWebappPath() + $self->getCurrentHomeHostNamePath(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->copyDirectoryPortion($viewStoreImagesDirectoryAbPath, $storeAbPath, 1, 0, $current, $total);
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
+        my $viewStoreImagesDirectoryAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($stringBuffer), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+        my $storeAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new((($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath() // 'null') . ($self->getCurrentHomeHostNamePath() // 'null'), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileUtil'))->getInstance()->copyDirectoryPortion($viewStoreImagesDirectoryAbPath, $storeAbPath, 1, 0, $current, $total);
 }
 
 
 # throws Exception
 sub toVector {
     my ($self) = @_;
-        my $dataVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $dataVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $dataVector->add($self->{name});
         $dataVector->add($self->{homeHostName});
         $dataVector->add(java::lang::Object::jstring($self->{homeHostNamePath}));
@@ -957,7 +963,7 @@ sub toVector {
         $dataVector->add(java::lang::Object::jstring($self->{staticPath}));
         $dataVector->add(java::lang::Object::jstring($self->{categoryPath}));
         $dataVector->add($self->{inventoryControl});
-        my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
+        my $contextConfigurationDomDocumentMapping = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'))->new($self->getContextConfigurationInterface());
         $dataVector->add($contextConfigurationDomDocumentMapping->toDomDocumentString());
         $dataVector->add($self->{subStores});
         $dataVector->add($self->{tagLocation});
@@ -981,8 +987,8 @@ sub toVector {
 # throws Exception
 sub toHashMap {
     my ($self) = @_;
-        my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
-        my $dataHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $storeFrontData = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance();
+        my $dataHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $dataHashMap->put($storeFrontData->{NAME}, $self->{name});
         $dataHashMap->put($storeFrontData->{HOMEHOSTNAME}, $self->{homeHostName});
         $dataHashMap->put($storeFrontData->{HOMEHOSTNAMEPATH}, java::lang::Object::jstring($self->{homeHostNamePath}));
@@ -996,7 +1002,7 @@ sub toHashMap {
         $dataHashMap->put($storeFrontData->{STATICPATH}, java::lang::Object::jstring($self->{staticPath}));
         $dataHashMap->put($storeFrontData->{CATEGORYPATH}, java::lang::Object::jstring($self->{categoryPath}));
         $dataHashMap->put($storeFrontData->{INVENTORYCONTROL}, $self->{inventoryControl});
-        my $contextConfigurationDomDocumentMapping = 'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'->new($self->getContextConfigurationInterface());
+        my $contextConfigurationDomDocumentMapping = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping'))->new($self->getContextConfigurationInterface());
         $dataHashMap->put($storeFrontData->{CONFIGURATION}, $contextConfigurationDomDocumentMapping->toDomDocumentString());
         $dataHashMap->put($storeFrontData->{SUBSTORES}, $self->{subStores});
         $dataHashMap->put($storeFrontData->{TAGLOCATION}, $self->{tagLocation});
@@ -1011,7 +1017,7 @@ sub toHashMap {
         $dataHashMap->put($storeFrontData->{TESTFTPPASSWORD}, $self->{testFtpPassword});
         my $calendar = 'java::util::Calendar'->getInstance();
         my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
-        $dataHashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
+        $dataHashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $dataHashMap;
 }
 
@@ -1037,43 +1043,43 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::Calendar ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::context::configuration::ContextConfiguration ();
-use org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
-use org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory ();
-use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfiguration ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationDomDocumentMapping ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory ();
+# lazy: use org::allbinary::business::entry::EntryData ();
 use org::allbinary::business::user::UserData ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::io::path::AbPathUtil ();
-use org::allbinary::logic::string::SpecialCharacterUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::logic::string::tokens::Tokenizer ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::apache::commons::lang3::StringEscapeUtils ();
-use org::w3c::dom::Document ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::http::request::RequestParams ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FileUtil ();
+# lazy: use org::allbinary::logic::io::file::directory::Directory ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::io::path::AbPathUtil ();
+# lazy: use org::allbinary::logic::string::SpecialCharacterUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::string::regex::replace::Replace ();
+# lazy: use org::allbinary::logic::string::tokens::Tokenizer ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::apache::commons::lang3::StringEscapeUtils ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
 
 1;
 

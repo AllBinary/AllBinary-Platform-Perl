@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{NORMAL_GAME_OVER} = "Game Over";
     $self->{NORMAL_GAME_OVER_WIN} = "You Won";
-    $self->{gameOverStr} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{gameOverStr} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{winStr} = $self->{gameOverStr};
 }
 
@@ -68,9 +68,9 @@ sub setWinStr {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::graphics::displayable::MyCanvas ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

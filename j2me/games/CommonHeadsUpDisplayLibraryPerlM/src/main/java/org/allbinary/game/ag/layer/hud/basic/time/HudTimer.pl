@@ -60,17 +60,17 @@ sub get {
 sub update {
     my ($self) = @_;
         my $lastLowerTime = $self->{hundredthTime};
-        my $currentTime = (($self->{modifier} + $self->{gameTickTimeDelayHelper}->{startTime}) - $self->{startTime});
+        my $currentTime = (do { use integer; (do { use integer; $self->{modifier} + $self->{gameTickTimeDelayHelper}->{startTime} }) - $self->{startTime} });
         if ($currentTime < 0) {
             $currentTime = 0;
         }
-        $self->{hundredthTime} = int($currentTime / 100);
+        $self->{hundredthTime} = do { use integer; $currentTime / 100 };
         if ($self->{hundredthTime} >= $self->{maxTime}) {
             if ($self->{startTime} > 0) {
                 $self->{hundrethsString} = $self->{MAX};
             }
         } elsif ($lastLowerTime != $self->{hundredthTime}) {
-            $self->{hundrethsString} = $self->{primitiveLongUtil}->getCharArray($self->{hundredthTime});
+            $self->{hundrethsString} = $self->{primitiveLongUtil}->getCharArray((((($self->{hundredthTime}) & 4294967295) ^ 2147483648) - 2147483648));
             $self->{totalDigits} = $self->{primitiveLongUtil}->getCurrentTotalDigits();
         }
 }
@@ -78,13 +78,13 @@ sub update {
 
 sub reduce {
     my ($self, $value) = @_;
-        $self->{modifier} -= $value;
+        $self->{modifier} = do { use integer; $self->{modifier} - ($value) };
 }
 
 
 sub add {
     my ($self, $value) = @_;
-        $self->{modifier} += $value;
+        $self->{modifier} = do { use integer; $self->{modifier} + ($value) };
 }
 
 
@@ -96,7 +96,7 @@ sub getTimeChars {
 
 sub getCurrentTotalDigits {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{totalDigits}) & 0xffffffff));
+        return $self->{totalDigits};
 }
 
 use java::lang::Object ();

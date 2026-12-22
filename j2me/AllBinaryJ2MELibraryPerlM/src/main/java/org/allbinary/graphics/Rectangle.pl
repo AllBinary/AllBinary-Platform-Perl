@@ -53,19 +53,19 @@ sub setPoint {
 
 sub getMaxX {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{point}->getX() + $self->{width}) & 0xffffffff));
+        return (((($self->{point}->getX() + $self->{width}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getMaxY {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{point}->getY() + $self->{height}) & 0xffffffff));
+        return (((($self->{point}->getY() + $self->{height}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
+        return $self->{width};
 }
 
 
@@ -77,7 +77,7 @@ sub setWidth {
 
 sub getHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
+        return $self->{height};
 }
 
 

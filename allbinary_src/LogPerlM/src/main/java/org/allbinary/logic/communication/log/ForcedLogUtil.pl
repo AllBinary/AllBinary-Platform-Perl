@@ -30,10 +30,12 @@ sub new {
 sub log {
     my ($class, $message, $anyType) = @_;
         try {
-            die ($message);
-        } catch ($e) {
+            die java::lang::Throwable::jnew('java::lang::Exception', $message);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EXCEPTION}, $anyType, "log", $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

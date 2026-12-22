@@ -50,7 +50,7 @@ sub intBitsToFloat {
 
 sub hashCode {
     my ($self, $anyType) = @_;
-        return unpack('l', pack('L', (java::lang::Object::jhash($anyType)) & 0xffffffff));
+        return java::lang::Object::jhash($anyType);
 }
 
 
@@ -71,13 +71,13 @@ sub getRecord {
             $data = [(0) x ($recordStore->getRecordSize($recordId))];
             $recordStore->getRecord($recordId, $data, 0);
         }
-        return (scalar(@{$data}) < 1 ? 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY} : $data);
+        return (scalar(@{$data}) < 1 ? ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY} : $data);
 }
 
 
 sub compareTo {
     my ($self, $a, $b) = @_;
-        return unpack('l', pack('L', (($a cmp $b)) & 0xffffffff));
+        return ((((($a cmp $b)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -101,13 +101,13 @@ sub getClassClassLoader {
 
 sub toNumberFromChar {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', (ord($value)) & 0xffffffff));
+        return ord($value);
 }
 
 
 sub toNumber {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', ($value) & 0xffffffff));
+        return $value;
 }
 
 
@@ -134,13 +134,13 @@ sub gc {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Displayable ();
-use javax::microedition::lcdui::Form ();
-use javax::microedition::rms::InvalidRecordIDException ();
-use javax::microedition::rms::RecordStore ();
-use javax::microedition::rms::RecordStoreException ();
-use javax::microedition::rms::RecordStoreNotOpenException ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use javax::microedition::lcdui::Displayable ();
+# lazy: use javax::microedition::lcdui::Form ();
+# lazy: use javax::microedition::rms::InvalidRecordIDException ();
+# lazy: use javax::microedition::rms::RecordStore ();
+# lazy: use javax::microedition::rms::RecordStoreException ();
+# lazy: use javax::microedition::rms::RecordStoreNotOpenException ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use java::lang::System ();
 
 1;

@@ -33,16 +33,18 @@ sub createNull {
     my ($class) = @_;
         try {
             return 'org::allbinary::game::displayable::canvas::NullGameCanvas'->new(($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryGameLayerManager'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryGameLayerManager'))->getNullInstance());
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance()->put(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EXCEPTION}, "NullGameCanvas", ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{GET_INSTANCE}, $e);
-            die ("RuntimeException");
-        }
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
+            } else { die $jexception; }}
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::displayable::canvas::NullGameCanvas::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::displayable::canvas::NullGameCanvas::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::displayable::canvas::NullGameCanvas::instance = 'org::allbinary::game::displayable::canvas::NullGameCanvas'->createNull();
         }
@@ -132,16 +134,18 @@ sub run {
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
             $self->{logUtil}->putF($self->{commonStrings}->{END_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::NullGameCanvas::TYPE) & 0xffffffff));
+        return $org::allbinary::game::displayable::canvas::NullGameCanvas::TYPE;
 }
 
 use java::lang::Object ();

@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::input::motion::button::CancelTouchButtonInputFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::input::motion::button::CancelTouchButtonInputFactory::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::input::motion::button::CancelTouchButtonInputFactory::instance = 'org::allbinary::input::motion::button::CancelTouchButtonInputFactory'->new();
         }
@@ -42,7 +42,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         my $basicTouchInputFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance();
-        for (my $index = scalar(@{$self->{cancelInputArray}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{cancelInputArray}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $self->{cancelInputArray}->[$index] = $basicTouchInputFactory->{NONE};
         }
         $self->{cancelInputArray}->[$basicTouchInputFactory->{UP}->getSourceId()] = $basicTouchInputFactory->{DOWN};

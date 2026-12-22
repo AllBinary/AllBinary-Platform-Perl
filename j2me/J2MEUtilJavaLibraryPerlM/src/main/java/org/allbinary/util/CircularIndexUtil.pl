@@ -44,9 +44,9 @@ sub next {
         if ($self->{index} >= $self->{lastIndex}) {
             $self->{index} = 0;
         } else {
-            $self->{index}++;
+            (++$self->{index} > 2147483647 && ($self->{index} = -2147483648));
         }
-        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
+        return $self->{index};
 }
 
 
@@ -55,9 +55,9 @@ sub previous {
         if ($self->{index} < 1) {
             $self->{index} = $self->{lastIndex};
         } else {
-            $self->{index}--;
+            (--$self->{index} < -2147483648 && ($self->{index} = 2147483647));
         }
-        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
+        return $self->{index};
 }
 
 
@@ -72,7 +72,7 @@ sub setIndex {
 
 sub getIndex {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
+        return $self->{index};
 }
 
 
@@ -91,14 +91,14 @@ sub createInstanceAt {
 sub setSize {
     my ($self, $size) = @_;
         $self->{size} = $size;
-        $self->{lastIndex} = $size - 1;
+        $self->{lastIndex} = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{index} = 0;
 }
 
 
 sub getSize {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{size}) & 0xffffffff));
+        return $self->{size};
 }
 
 

@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{genericProfileAction} = undef unless exists $self->{genericProfileAction};
     $self->{genericProfileActionScriptJPanel} = undef unless exists $self->{genericProfileActionScriptJPanel};
     $self->{blankProfileActionScriptJPanel} = undef unless exists $self->{blankProfileActionScriptJPanel};
@@ -47,8 +47,8 @@ sub updateProfileActionUI {
     my ($self) = @_;
     return $self->SUPER::updateProfileActionUI(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateProfileActionUI');
         $self->{blankProfileActionScriptJPanel}->removeAll();
-        my $genericProfileActionScriptJPanel = 'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel'->new();
-        'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->set($genericProfileActionScriptJPanel);
+        my $genericProfileActionScriptJPanel = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel'))->new();
+        ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'))->getInstance()->set($genericProfileActionScriptJPanel);
         $self->setGenericProfileActionScriptJPanel($genericProfileActionScriptJPanel);
         $self->getGenericProfileActionScriptJPanel()->setGenericProfileActionScript($self->getGenericProfileAction()->getGenericProfileActionScript());
         $self->getGenericProfileActionScriptJPanel()->updateJTree();
@@ -153,7 +153,7 @@ sub newTimeIntervalJButtonActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::newTimeIntervalJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::newTimeIntervalJButtonActionPerformed');
         $self->{logUtil}->putF("New Time Interval Action Condition", $self, "newTimeIntervalJButtonActionPerformed");
-        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'->new());
+        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'))->new());
         $self->updateProfileActionUI();
 }
 
@@ -162,7 +162,7 @@ sub newAlwaysJButtonActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::newAlwaysJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::newAlwaysJButtonActionPerformed');
         $self->{logUtil}->putF("New EveryTime Action Condition", $self, "newEveryTimeJButtonActionPerformed");
-        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'->new());
+        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'))->new());
         $self->updateProfileActionUI();
 }
 
@@ -171,18 +171,18 @@ sub newColorAtJButtonActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::newColorAtJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::newColorAtJButtonActionPerformed');
         $self->{logUtil}->putF("New Color At Action Condition", $self, "newColorAtJButtonActionPerformed");
-        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'->new());
+        $self->getGenericProfileAction()->getGenericProfileActionScript()->addCondition(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'))->new());
         $self->updateProfileActionUI();
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
-use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 # use java::awt::Dimension ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();

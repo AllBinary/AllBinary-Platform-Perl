@@ -51,7 +51,7 @@ sub clear {
     my ($self) = @_;
         my $displayChangeEventHandler = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'))->getInstance();
         my $displayChangeEventListener = undef;
-        for (my $index = $self->{list}->size(); --$index >= 0; ) {
+        for (my $index = $self->{list}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $displayChangeEventListener = $self->{list}->{objectArray}->[$index];
             $displayChangeEventHandler->removeListener($displayChangeEventListener);
         }

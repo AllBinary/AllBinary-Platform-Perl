@@ -38,17 +38,17 @@ sub new {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         $stringBuffer->append($self->{MP_LABEL});
-        $stringBuffer->append(java::lang::Object::jstring($self));
+        $stringBuffer->append($self->SUPER::toString());
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::input::automation::module::game::MeteredGameObject ();
 use org::allbinary::input::automation::module::game::MagicGameObjectInterface ();
 

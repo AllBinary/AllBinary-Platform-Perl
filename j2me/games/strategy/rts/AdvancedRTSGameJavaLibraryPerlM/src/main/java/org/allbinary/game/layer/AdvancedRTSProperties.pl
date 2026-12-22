@@ -24,20 +24,20 @@ sub _init_fields {
     my ($self) = @_;
     $self->{shakeListener} = undef unless exists $self->{shakeListener};
     $self->{vibration} = undef unless exists $self->{vibration};
-    $self->{duration} = undef unless exists $self->{duration};
+    $self->{duration} = 0 unless exists $self->{duration};
     $self->{waypointBehaviorBase} = undef unless exists $self->{waypointBehaviorBase};
 }
 
 
 sub createPropertiesSimulated {
     my ($class) = @_;
-        return 'org::allbinary::game::layer::AdvancedRTSProperties'->new(($org::allbinary::animation::transition::shake::NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER // java::lang::Object::jstatic('org::allbinary::animation::transition::shake::NoShakeAnimationListener', 'NO_SHAKE_ANIMATION_LISTENER')), ($org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION // java::lang::Object::jstatic('org::allbinary::media::AllBinaryNoVibration', 'NO_VIBRATION')), 0, 'org::allbinary::game::layer::WaypointBehaviorBase'->new());
+        return 'org::allbinary::game::layer::AdvancedRTSProperties'->new(($org::allbinary::animation::transition::shake::NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER // java::lang::Object::jstatic('org::allbinary::animation::transition::shake::NoShakeAnimationListener', 'NO_SHAKE_ANIMATION_LISTENER')), ($org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION // java::lang::Object::jstatic('org::allbinary::media::AllBinaryNoVibration', 'NO_VIBRATION')), 0, ($java::lang::Object::jloaded{'org::allbinary::game::layer::WaypointBehaviorBase'} // java::lang::Object::jload('org::allbinary::game::layer::WaypointBehaviorBase'))->new());
 }
 
 
 sub createProperties {
     my ($class) = @_;
-        return 'org::allbinary::game::layer::AdvancedRTSProperties'->new('org::allbinary::animation::transition::shake::ShakeAnimationListenerFactory'->getInstance(), 'org::allbinary::media::AllBinaryVibration'->getInstance(), int('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{VIBRATION}->getValue()) * 100, 'org::allbinary::game::layer::WaypointBehaviorBase'->new());
+        return 'org::allbinary::game::layer::AdvancedRTSProperties'->new(($java::lang::Object::jloaded{'org::allbinary::animation::transition::shake::ShakeAnimationListenerFactory'} // java::lang::Object::jload('org::allbinary::animation::transition::shake::ShakeAnimationListenerFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::media::AllBinaryVibration'} // java::lang::Object::jload('org::allbinary::media::AllBinaryVibration'))->getInstance(), int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{VIBRATION}->getValue()) * 100, ($java::lang::Object::jloaded{'org::allbinary::game::layer::WaypointBehaviorBase'} // java::lang::Object::jload('org::allbinary::game::layer::WaypointBehaviorBase'))->new());
 }
 
 
@@ -54,14 +54,14 @@ sub new {
 
 use java::lang::Object ();
 use org::allbinary::animation::transition::shake::NoShakeAnimationListener ();
-use org::allbinary::animation::transition::shake::ShakeAnimationListener ();
-use org::allbinary::animation::transition::shake::ShakeAnimationListenerFactory ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::game::tick::TickableInterface ();
+# lazy: use org::allbinary::animation::transition::shake::ShakeAnimationListener ();
+# lazy: use org::allbinary::animation::transition::shake::ShakeAnimationListenerFactory ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::game::tick::TickableInterface ();
 use org::allbinary::media::AllBinaryNoVibration ();
-use org::allbinary::media::AllBinaryVibration ();
-use org::allbinary::media::AllBinaryVibrationME ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
+# lazy: use org::allbinary::media::AllBinaryVibration ();
+# lazy: use org::allbinary::media::AllBinaryVibrationME ();
+# lazy: use org::allbinary::game::layer::WaypointBehaviorBase ();
 
 1;
 

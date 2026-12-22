@@ -42,7 +42,7 @@ sub new {
         # super(...) made $self above
         $self->{sound} = $hashtable->get($org::allbinary::game::ag::ai::scroller::HorizontalScreenPatrolAI::SOUND);
         if (!defined($self->{sound})) {
-            die ("No Sound Provided!!");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Sound Provided!!");
         }
     return $self;
 }
@@ -56,17 +56,17 @@ sub processAI {
         if ($self->{timeDelayHelper}->isTimeTNT()) {
             my $layerInterface = $self->getOwnerLayerInterface();
             my $currentOwnerLayerX = $layerInterface->getXP();
-            if ($currentOwnerLayerX < -$layerInterface->getWidth()) {
+            if ($currentOwnerLayerX < ((((-($layerInterface->getWidth())) & 4294967295) ^ 2147483648) - 2147483648)) {
                 my $y = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getAbsoluteNextIntAllowZero(50);
-                $layerInterface->setPosition($self->{displayInfoSingleton}->getLastWidth() + $layerInterface->getWidth() + 50, $y, $layerInterface->getZP());
+                $layerInterface->setPosition((((($self->{displayInfoSingleton}->getLastWidth() + $layerInterface->getWidth() + 50) & 4294967295) ^ 2147483648) - 2147483648), $y, $layerInterface->getZP());
                 $self->{firedIndex} = 0;
-                $self->{firingX} = $self->{displayInfoSingleton}->getLastHalfWidth() + ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getNextInt($self->{displayInfoSingleton}->getLastHalfWidth());
+                $self->{firingX} = (((($self->{displayInfoSingleton}->getLastHalfWidth() + ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getNextInt($self->{displayInfoSingleton}->getLastHalfWidth())) & 4294967295) ^ 2147483648) - 2147483648);
                 $self->{secondaryPlayerQueue}->add($self->{sound});
             }
-            if ($currentOwnerLayerX < $self->{firingX} && $currentOwnerLayerX > -$layerInterface->getWidth()) {
+            if ($currentOwnerLayerX < $self->{firingX} && $currentOwnerLayerX > ((((-($layerInterface->getWidth())) & 4294967295) ^ 2147483648) - 2147483648)) {
                 $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
                 my $gameLayerManager = $allBinaryLayerManager;
-                my $FIRE = POSIX::floor((($gameLayerManager->getGameInfo()->getCurrentLevel() + 12)) / (2 ** (2)));
+                my $FIRE = do { use integer; ((((($gameLayerManager->getGameInfo()->getCurrentLevel() + 12) & 4294967295) ^ 2147483648) - 2147483648)) >> 2 };
                 if ($FIRE > $self->{MAX_FIRE}) {
                     $FIRE = $self->{MAX_FIRE};
                 }
@@ -74,7 +74,7 @@ sub processAI {
                     $self->{firedIndex} = 0;
                     $self->{firingX} = (-2147483648);
                 }
-                $self->{firedIndex}++;
+                (++$self->{firedIndex} > 2147483647 && ($self->{firedIndex} = -2147483648));
             }
         }
 }

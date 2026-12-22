@@ -31,15 +31,15 @@ sub new {
 # throws Exception
 sub getChangeEvent {
     my ($class, $inputAutomationModuleInterface) = @_;
-        my $inputAutomationModuleConfiguration = 'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'->new($inputAutomationModuleInterface);
-        my $inputAutomationConfigurationModuleChangeEvent = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent'->new($inputAutomationModuleConfiguration);
+        my $inputAutomationModuleConfiguration = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'} // java::lang::Object::jload('org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration'))->new($inputAutomationModuleInterface);
+        my $inputAutomationConfigurationModuleChangeEvent = ($java::lang::Object::jloaded{'org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent'} // java::lang::Object::jload('org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent'))->new($inputAutomationModuleConfiguration);
         return $inputAutomationConfigurationModuleChangeEvent;
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
+# lazy: use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
+# lazy: use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
 
 1;
 

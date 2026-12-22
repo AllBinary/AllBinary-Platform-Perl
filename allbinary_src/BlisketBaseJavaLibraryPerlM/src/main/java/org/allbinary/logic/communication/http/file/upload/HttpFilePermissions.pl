@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{file} = undef unless exists $self->{file};
-    $self->{userRoles} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{userRoles} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -33,15 +33,15 @@ sub new {
     my ($class, $fullPath) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{file} = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath('org::allbinary::logic::io::path::AbPath'->new($fullPath->toFileSystemString(), 'org::allbinary::logic::communication::http::file::upload::FileUploadData'->getInstance()->{FILE}));
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
-            $self->{logUtil}->putF("Loading Privileges: " . $fullPath->toFileSystemString(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{file} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($fullPath->toFileSystemString(), ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::FileUploadData'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::FileUploadData'))->getInstance()->{FILE}));
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
+            $self->{logUtil}->putF("Loading Privileges: " . ($fullPath->toFileSystemString() // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
         if ($self->isFile()) {
-            $self->{userRoles}->add('org::allbinary::business::user::role::BasicUserRoleFactory'->getInstance()->{ADMINISTRATOR});
+            $self->{userRoles}->add(($java::lang::Object::jloaded{'org::allbinary::business::user::role::BasicUserRoleFactory'} // java::lang::Object::jload('org::allbinary::business::user::role::BasicUserRoleFactory'))->getInstance()->{ADMINISTRATOR});
         }
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
-            $self->{logUtil}->putF("User Roles: " . $self->{userRoles}, $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
+            $self->{logUtil}->putF("User Roles: " . ($self->{userRoles} // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
 }
@@ -59,17 +59,17 @@ sub getUserRoles {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::role::BasicUserRoleFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::role::BasicUserRoleFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::communication::http::file::upload::FileUploadData ();
+# lazy: use org::allbinary::logic::communication::http::file::upload::FileUploadData ();
 
 1;
 

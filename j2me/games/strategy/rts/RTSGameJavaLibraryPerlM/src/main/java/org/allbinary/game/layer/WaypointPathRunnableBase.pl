@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::thread::RunnableInte
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{layerDistanceUtil} = 'org::allbinary::math::LayerDistanceUtil'->getInstance();
+    $self->{layerDistanceUtil} = ($java::lang::Object::jloaded{'org::allbinary::math::LayerDistanceUtil'} // java::lang::Object::jload('org::allbinary::math::LayerDistanceUtil'))->getInstance();
     $self->{pathFindingLayer} = ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'));
     $self->{targetPathFindingLayer} = ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'));
     $self->{priorityP} = 2147483647;
@@ -88,7 +88,7 @@ sub setUnitLayer {
 
 sub getPriority {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{priorityP}) & 0xffffffff));
+        return $self->{priorityP};
 }
 
 
@@ -108,8 +108,8 @@ sub reset {
 }
 
 use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::math::LayerDistanceUtil ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::math::LayerDistanceUtil ();
 use org::allbinary::thread::PriorityRunnable ();
 use org::allbinary::thread::RunnableInterface ();
 use org::allbinary::game::layer::NullPathFindingLayer ();

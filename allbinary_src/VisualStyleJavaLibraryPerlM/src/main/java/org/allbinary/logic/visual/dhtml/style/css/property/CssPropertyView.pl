@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::Dom
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{cssProperty} = undef unless exists $self->{cssProperty};
 }
 
@@ -46,7 +46,7 @@ sub _new1_1 {
     my ($class, $name) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{cssProperty} = 'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'->new($name);
+        $self->{cssProperty} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'))->new($name);
     return $self;
 }
 
@@ -55,7 +55,7 @@ sub _new1_2 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{cssProperty} = 'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'->new($node);
+        $self->{cssProperty} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'))->new($node);
     return $self;
 }
 
@@ -83,10 +83,10 @@ sub toXmlNode {
 
 use java::lang::Object ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::dhtml::style::css::property::CssProperty ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::css::property::CssProperty ();
 
 1;
 

@@ -57,7 +57,7 @@ sub putF {
     my ($self, $specialMessage, $anyType, $functionName) = @_;
         my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         if (defined(ref($anyType))) {
-            $className = ("" . java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(ref($anyType))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append(sprintf("%x", ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($anyType)))));
+            $className = ("" . java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(ref($anyType))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append(sprintf("%x", (($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($anyType)) & 4294967295))));
         }
         my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
         print($self->{LOG_SUCCESS});
@@ -78,7 +78,7 @@ sub put {
         my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         if (defined(ref($anyType))) {
             my $hashCodeValue = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($anyType);
-            my $hexString = sprintf("%x", $hashCodeValue);
+            my $hexString = sprintf("%x", ($hashCodeValue) & 4294967295);
             $className = ("" . java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(ref($anyType))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append($hexString)));
         }
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);

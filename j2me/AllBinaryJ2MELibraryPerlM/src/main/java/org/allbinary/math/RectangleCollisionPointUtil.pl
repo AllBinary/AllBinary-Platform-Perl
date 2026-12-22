@@ -32,7 +32,7 @@ sub allPointsInside {
     my ($class, $rectX1, $rectY1, $rectX2, $rectY2, $list) = @_;
         my $rectangleCollisionUtil = ($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionUtil'))->getInstance();
         my $point = undef;
-        for (my $index = $list->size(); --$index >= 0; ) {
+        for (my $index = $list->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $point = $list->{objectArray}->[$index];
             if (!($rectangleCollisionUtil->isInside($rectX1, $rectY1, $rectX2, $rectY2, $point->getX(), $point->getY()))) {
                 return 0;
@@ -46,9 +46,9 @@ sub allPointsInsideCell {
     my ($class, $rectX1, $rectY1, $rectX2, $rectY2, $list, $xCellSize, $yCellSize) = @_;
         my $rectangleCollisionUtil = ($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionUtil'))->getInstance();
         my $point = undef;
-        for (my $index = $list->size(); --$index >= 0; ) {
+        for (my $index = $list->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $point = $list->{objectArray}->[$index];
-            if (!($rectangleCollisionUtil->isInside($rectX1, $rectY1, $rectX2, $rectY2, $point->getX() * $xCellSize, $point->getY() * $yCellSize))) {
+            if (!($rectangleCollisionUtil->isInside($rectX1, $rectY1, $rectX2, $rectY2, (((($point->getX() * $xCellSize) & 4294967295) ^ 2147483648) - 2147483648), (((($point->getY() * $yCellSize) & 4294967295) ^ 2147483648) - 2147483648)))) {
                 return 0;
             }
         }

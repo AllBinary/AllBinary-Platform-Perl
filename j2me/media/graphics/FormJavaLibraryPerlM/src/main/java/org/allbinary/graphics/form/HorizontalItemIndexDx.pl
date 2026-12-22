@@ -39,7 +39,7 @@ sub new {
 sub getDx {
     my ($self, $index, $item, $dx, $dy) = @_;
     return $self->SUPER::getDx(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getDx');
-        return unpack('l', pack('L', ($self->{scrollCurrentSelectionForm}->getXHorizontalForm($index, $item, $dx, $dy)) & 0xffffffff));
+        return $self->{scrollCurrentSelectionForm}->getXHorizontalForm($index, $item, $dx, $dy);
 }
 
 use java::lang::Object ();

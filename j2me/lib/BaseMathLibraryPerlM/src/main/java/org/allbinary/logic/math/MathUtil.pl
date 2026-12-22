@@ -34,25 +34,25 @@ sub getTotalDigits {
         my $total = 0;
         while ($digits > 0) {
             $digits = int($digits / 10);
-            $total++;
+            (++$total > 2147483647 && ($total = -2147483648));
         }
-        return unpack('l', pack('L', ($total) & 0xffffffff));
+        return $total;
 }
 
 
 sub sqrt {
     my ($self, $value) = @_;
         if ($value <= 1) {
-            return unpack('l', pack('L', ($value) & 0xffffffff));
+            return $value;
         }
-        my $accumulated = POSIX::floor(($value) / (2 ** (1)));
-        my $result = POSIX::floor((($accumulated + (int($value / $accumulated)))) / (2 ** (1)));
+        my $accumulated = do { use integer; $value >> 1 };
+        my $result = do { use integer; ((((($accumulated + (((((int($value / $accumulated)) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 };
         while (1) {
             $accumulated = $result;
-            $result = POSIX::floor((($accumulated + (int($value / $accumulated)))) / (2 ** (1)));
+            $result = do { use integer; ((((($accumulated + (((((int($value / $accumulated)) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 };
             last unless ($accumulated > $result);
         }
-        return unpack('l', pack('L', ($accumulated) & 0xffffffff));
+        return $accumulated;
 }
 
 
@@ -66,7 +66,7 @@ sub sqrtd {
         }
         my $result = $x;
         for (my $index = 0; $index < $self->{ACCURACY}; $index++) {
-            $result = ($result + ($x / $result)) / 2.0;
+            $result = ($result + (do { my $jl = $x; my $jr = $result; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) })) / 2.0;
         }
         return $result;
 }
@@ -74,25 +74,25 @@ sub sqrtd {
 
 sub abs {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', ((($value < 0) ? -$value : $value)) & 0xffffffff));
+        return (($value < 0) ? ((((-($value)) & 4294967295) ^ 2147483648) - 2147483648) : $value);
 }
 
 
 sub abslong {
     my ($self, $value) = @_;
-        return (($value < 0) ? -$value : $value);
+        return (($value < 0) ? do { use integer; -($value) } : $value);
 }
 
 
 sub min {
     my ($self, $value, $value2) = @_;
-        return unpack('l', pack('L', ((($value <= $value2) ? $value : $value2)) & 0xffffffff));
+        return (($value <= $value2) ? $value : $value2);
 }
 
 
 sub max {
     my ($self, $value, $value2) = @_;
-        return unpack('l', pack('L', ((($value >= $value2) ? $value : $value2)) & 0xffffffff));
+        return (($value >= $value2) ? $value : $value2);
 }
 
 use java::lang::Object ();

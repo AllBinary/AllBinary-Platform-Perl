@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::platform::ThreedObjReso
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+    $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
 }
 
 sub new {
@@ -51,8 +51,8 @@ sub get {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

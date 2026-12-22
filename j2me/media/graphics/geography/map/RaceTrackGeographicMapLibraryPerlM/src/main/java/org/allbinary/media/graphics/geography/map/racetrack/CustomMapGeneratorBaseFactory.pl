@@ -38,12 +38,12 @@ sub new {
 # throws Exception
 sub create {
     my ($self, $raceTrackGeographicMap) = @_;
-        return 'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase'))->new();
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase ();
 
 1;
 

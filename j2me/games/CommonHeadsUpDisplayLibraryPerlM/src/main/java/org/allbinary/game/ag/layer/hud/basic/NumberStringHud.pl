@@ -41,11 +41,11 @@ sub new {
         $self->{prependString} = $prependString;
         $self->{PREPEND_STRING} = [split(//, $prependString)];
         $self->{valueString} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongSingleton'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongSingleton'))->getInstance()->{NUMBER_CHAR_ARRAYS}->[0];
-        $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen($max + 1);
+        $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen((((($max + 1) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{max} = $max;
         $self->{value} = 0;
         if ($direction == 0) {
-            die (($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance()->{DIRECTION_EXCEPTION});
+            die java::lang::Throwable::jnew('java::lang::RuntimeException', ($java::lang::Object::jloaded{'org::allbinary::game::graphics::hud::BasicHudFactory'} // java::lang::Object::jload('org::allbinary::game::graphics::hud::BasicHudFactory'))->getInstance()->{DIRECTION_EXCEPTION});
         }
     return $self;
 }
@@ -55,7 +55,7 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{offset} = $font->stringWidth($self->{prependString}) + ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font);
+        $self->{offset} = (((($font->stringWidth($self->{prependString}) + ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font)) & 4294967295) ^ 2147483648) - 2147483648);
         $self->SUPER::updateMeasurement($graphics);
 }
 
@@ -63,14 +63,14 @@ sub updateMeasurement {
 sub get {
     my ($self) = @_;
     return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
-        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
+        return $self->{value};
 }
 
 
 sub add {
     my ($self, $value) = @_;
     return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
-        $self->set($self->{value} + $value);
+        $self->set((((($self->{value} + $value) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -89,7 +89,7 @@ sub set {
 sub reduce {
     my ($self, $value) = @_;
     return $self->SUPER::reduce(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::reduce');
-        $self->set($self->{value} - $value);
+        $self->set((((($self->{value} - $value) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -110,7 +110,7 @@ sub paintXY {
         my $len2 = $self->{valueTotalDigits};
         $self->{basicSetColorUtil}->setBasicColorP($graphics, $self->getBasicColorP());
         $graphics->drawChars($charArray, 0, $len, $x, $y, 0);
-        $graphics->drawChars($charArray2, 0, $len2, $x - $self->{offset}, $y, 0);
+        $graphics->drawChars($charArray2, 0, $len2, (((($x - $self->{offset}) & 4294967295) ^ 2147483648) - 2147483648), $y, 0);
 }
 
 

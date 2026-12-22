@@ -39,18 +39,18 @@ sub new {
 sub getInstance {
     my ($self, $geographicMapInterface, $i_column, $i_row, $columns, $rows, $width, $height) = @_;
         my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        my $resources = $self->{resourcePerMapCellType}->[$tiledLayer->getCell($i_column, $i_row)] + 'org::allbinary::game::rand::MyRandomFactory'->getInstance()->getAbsoluteNextInt(1000);
-        return 'org::allbinary::game::layer::geological::resources::GeologicalGeographicMapCellPosition'->new($i_column, $i_row, $columns, $rows, $width, $height, 'org::allbinary::game::layer::geological::resources::GeologicalResource'->new($resources));
+        my $resources = (((((0 + $self->{resourcePerMapCellType}->[$tiledLayer->getCell($i_column, $i_row)]) + ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getAbsoluteNextInt(1000)) & 4294967295) ^ 2147483648) - 2147483648);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::layer::geological::resources::GeologicalGeographicMapCellPosition'} // java::lang::Object::jload('org::allbinary::game::layer::geological::resources::GeologicalGeographicMapCellPosition'))->new($i_column, $i_row, $columns, $rows, $width, $height, ($java::lang::Object::jloaded{'org::allbinary::game::layer::geological::resources::GeologicalResource'} // java::lang::Object::jload('org::allbinary::game::layer::geological::resources::GeologicalResource'))->new($resources));
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::game::layer::geological::resources::GeologicalGeographicMapCellPosition ();
-use org::allbinary::game::layer::geological::resources::GeologicalResource ();
+# lazy: use org::allbinary::game::layer::geological::resources::GeologicalGeographicMapCellPosition ();
+# lazy: use org::allbinary::game::layer::geological::resources::GeologicalResource ();
 
 1;
 

@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{hashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{hashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
     $self->{angleIncrementJTextField} = undef unless exists $self->{angleIncrementJTextField};
     $self->{jButton1} = undef unless exists $self->{jButton1};
     $self->{jLabel1} = undef unless exists $self->{jLabel1};
@@ -89,10 +89,12 @@ sub jButton1ActionPerformed {
             $self->{hashMap}->put(("" . (1)), ("" . ($self->{totalRotationJTextField}->getText())));
             ($self->getParent())->onHashMap($self->{hashMap});
             $self->setVisible(0);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->putF($commonStrings->{EXCEPTION}, $self, "jButton1ActionPerformed");
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -114,7 +116,7 @@ sub main {
                         'java::lang::System'->exit(0);
                     }
                     }
-                    my $anonymous = 'org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN68879'->can('new') ? 'org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN68879'->new() : bless({}, 'org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN68879'); $anonymous->{jouter} = $self; $anonymous
+                    my $anonymous = 'org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN68879'->can('new') ? 'org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN68879'->new() : bless({}, 'org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN68879'); $anonymous
                 });
                 $dialog->setVisible(1);
             }
@@ -126,10 +128,10 @@ sub main {
 use java::lang::Object ();
 use org::allbinary::thread::ARunnable ();
 use java::util::HashMap ();
-use org::allbinary::gui::dialog::HashMapJDialogListenerInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::gui::dialog::HashMapJDialogListenerInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::EventQueue ();
 # use java::awt::Frame ();
 # use java::awt::event::ActionEvent ();

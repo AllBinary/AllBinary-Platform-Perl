@@ -45,7 +45,7 @@ sub getKey {
 # throws Exception
 sub toVector {
     my ($self) = @_;
-        my $filePropertyVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $filePropertyVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $filePropertyVector->add($self->{file}->getAbsolutePath());
         $filePropertyVector->add($self->{file}->getCanonicalPath());
         $filePropertyVector->add($self->{file}->getName());
@@ -58,16 +58,16 @@ sub toVector {
 # throws Exception
 sub toHashMap {
     my ($self) = @_;
-        my $filePropertyHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $pathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-        my $pathUtil = 'org::allbinary::logic::io::path::PathUtil'->getInstance();
+        my $filePropertyHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        my $pathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
+        my $pathUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::PathUtil'} // java::lang::Object::jload('org::allbinary::logic::io::path::PathUtil'))->getInstance();
         my $rootFileName = $pathData->getNameFromPath($pathUtil->getWithoutExtension($self->{file}->getPath()));
-        my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
+        my $fileData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileData'))->getInstance();
         $filePropertyHashMap->put($fileData->{ROOT_NAME}, $rootFileName);
-        $filePropertyHashMap->put($fileData->{ISFILE}, java::lang::Object::jstring(("" . ($self->{file}->isFile()))));
-        $filePropertyHashMap->put($fileData->{ISDIRECTORY}, java::lang::Object::jstring(("" . ($self->{file}->isDirectory()))));
-        $filePropertyHashMap->put($fileData->{ISHIDDEN}, java::lang::Object::jstring(("" . ($self->{file}->isHidden()))));
-        $filePropertyHashMap->put($fileData->{ISABSOLUTE}, java::lang::Object::jstring(("" . ($self->{file}->isAbsolute()))));
+        $filePropertyHashMap->put($fileData->{ISFILE}, java::lang::Object::jstring(("" . (($self->{file}->isFile() ? "true" : "false")))));
+        $filePropertyHashMap->put($fileData->{ISDIRECTORY}, java::lang::Object::jstring(("" . (($self->{file}->isDirectory() ? "true" : "false")))));
+        $filePropertyHashMap->put($fileData->{ISHIDDEN}, java::lang::Object::jstring(("" . (($self->{file}->isHidden() ? "true" : "false")))));
+        $filePropertyHashMap->put($fileData->{ISABSOLUTE}, java::lang::Object::jstring(("" . (($self->{file}->isAbsolute() ? "true" : "false")))));
         $filePropertyHashMap->put($fileData->{ABSOLUTE_PATH}, $self->{file}->getAbsolutePath());
         $filePropertyHashMap->put($fileData->{CANONICAL_PATH}, $self->{file}->getCanonicalPath());
         $filePropertyHashMap->put($fileData->{NAME}, $self->{file}->getName());
@@ -78,14 +78,14 @@ sub toHashMap {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileData ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::io::path::PathUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FileData ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::io::path::PathUtil ();
 
 1;
 

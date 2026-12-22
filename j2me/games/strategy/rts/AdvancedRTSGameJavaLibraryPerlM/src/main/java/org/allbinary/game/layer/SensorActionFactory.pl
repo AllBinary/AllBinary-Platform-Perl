@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{ATTACK} = 'org::allbinary::game::layer::SensorAction'->new("Attack");
-    $self->{EVADE} = 'org::allbinary::game::layer::SensorAction'->new("Evade");
+    $self->{ATTACK} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::SensorAction'} // java::lang::Object::jload('org::allbinary::game::layer::SensorAction'))->new("Attack");
+    $self->{EVADE} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::SensorAction'} // java::lang::Object::jload('org::allbinary::game::layer::SensorAction'))->new("Evade");
 }
 
 
@@ -43,7 +43,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::SensorAction ();
+# lazy: use org::allbinary::game::layer::SensorAction ();
 
 1;
 

@@ -19,25 +19,25 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{FILE} = "OpenGLConfiguration.dat";
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
     $self->{opengl} = 0;
-    $self->{type} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AS_GAME_THREAD};
-    $self->{imageColor} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{IMAGE_COLOR_DEPTH_4444};
-    $self->{color} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{IMAGE_COLOR_DEPTH_4444};
-    $self->{versionSelector} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL_AUTO_SELECT};
+    $self->{type} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL_AS_GAME_THREAD};
+    $self->{imageColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{IMAGE_COLOR_DEPTH_4444};
+    $self->{color} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{IMAGE_COLOR_DEPTH_4444};
+    $self->{versionSelector} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL_AUTO_SELECT};
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::graphics::opengles::OpenGLConfiguration::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::graphics::opengles::OpenGLConfiguration::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::graphics::opengles::OpenGLConfiguration::instance = 'org::allbinary::graphics::opengles::OpenGLConfiguration'->new();
         }
@@ -50,14 +50,16 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         try {
-            if ('org::allbinary::logic::io::file::FileFactory'->getInstance()->isFile($self->{FILE})) {
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileFactory'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileFactory'))->getInstance()->isFile($self->{FILE})) {
                 $self->read();
             } else {
                 $self->write();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -65,9 +67,9 @@ sub new {
 # throws Exception
 sub read {
     my ($self) = @_;
-        my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
-        my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
-        my $fileInputStream = $fileInputStreamFactory->getFileInputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
+        my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
+        my $fileInputStreamFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance();
+        my $fileInputStream = $fileInputStreamFactory->getFileInputStreamInstance(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $self->{FILE});
         my $dataInputStream = 'java::io::DataInputStream'->new($fileInputStream);
         my $openGLValue = $dataInputStream->readInt();
         if ($openGLValue == 0) {
@@ -75,7 +77,7 @@ sub read {
         } elsif ($openGLValue == 1) {
             $self->setOpenGL(1);
         } else {
-            die ("Invalid OpenGL Setting");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Invalid OpenGL Setting");
         }
         my $version = $dataInputStream->readUTF();
         if ($self->{tsUtil}->compareTo($version, $openGLFeatureFactory->{OPENGL_AUTO_SELECT}->getName()) == 0) {
@@ -83,7 +85,7 @@ sub read {
         } elsif ($self->{tsUtil}->compareTo($version, $openGLFeatureFactory->{OPENGL_MINIMUM}->getName()) == 0) {
             $self->setVersionSelector($openGLFeatureFactory->{OPENGL_MINIMUM});
         } else {
-            die ("OpenGLConfiguration: Error reading version selector: " . $version);
+            die java::lang::Throwable::jnew('java::lang::Exception', "OpenGLConfiguration: Error reading version selector: " . ($version // 'null'));
         }
         my $type = $dataInputStream->readUTF();
         if ($self->{tsUtil}->compareTo($type, $openGLFeatureFactory->{OPENGL_AS_GAME_THREAD}->getName()) == 0) {
@@ -91,7 +93,7 @@ sub read {
         } elsif ($self->{tsUtil}->compareTo($type, $openGLFeatureFactory->{OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS}->getName()) == 0) {
             $self->setType($openGLFeatureFactory->{OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS});
         } else {
-            die ("OpenGLConfiguration: Error reading image color");
+            die java::lang::Throwable::jnew('java::lang::Exception', "OpenGLConfiguration: Error reading image color");
         }
         my $imageColor = $dataInputStream->readUTF();
         if ($self->{tsUtil}->compareTo($imageColor, $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444}->getName()) == 0) {
@@ -101,7 +103,7 @@ sub read {
         } elsif ($self->{tsUtil}->compareTo($imageColor, $openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444}->getName()) == 0) {
             $self->setImageColor($openGLFeatureFactory->{IMAGE_COLOR_DEPTH_4444});
         } else {
-            die ("OpenGLConfiguration: Error reading image color: " . $imageColor);
+            die java::lang::Throwable::jnew('java::lang::Exception', "OpenGLConfiguration: Error reading image color: " . ($imageColor // 'null'));
         }
         my $color = $dataInputStream->readUTF();
         if ($self->{tsUtil}->compareTo($color, $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_4444}->getName()) == 0) {
@@ -111,9 +113,9 @@ sub read {
         } elsif ($self->{tsUtil}->compareTo($color, $openGLFeatureFactory->{OPENGL_COLOR_DEPTH_8888}->getName()) == 0) {
             $self->setColor($openGLFeatureFactory->{OPENGL_COLOR_DEPTH_8888});
         } else {
-            die ("OpenGLConfiguration: Error reading color: " . $color);
+            die java::lang::Throwable::jnew('java::lang::Exception', "OpenGLConfiguration: Error reading color: " . ($color // 'null'));
         }
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Read Configuration: " . java::lang::Object::jstring($self), $self, "read");
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Read Configuration: " . (java::lang::Object::jstring($self) // 'null'), $self, "read");
 }
 
 
@@ -122,10 +124,10 @@ sub write {
     my ($self) = @_;
         my $closeable = ($org::allbinary::logic::io::NullCloseable::NULL_CLOSEABLE // java::lang::Object::jstatic('org::allbinary::logic::io::NullCloseable', 'NULL_CLOSEABLE'));
         try {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("Write Configuration: " . java::lang::Object::jstring($self), $self, "write");
-            my $fileInputStreamFactory = 'org::allbinary::logic::io::FileStreamFactory'->getInstance();
-            my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $self->{FILE});
-            my $dataOutputStream = 'org::allbinary::logic::io::AbDataOutputStream'->new($fileOutputStream);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Write Configuration: " . (java::lang::Object::jstring($self) // 'null'), $self, "write");
+            my $fileInputStreamFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance();
+            my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $self->{FILE});
+            my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbDataOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbDataOutputStream'))->new($fileOutputStream);
             $closeable = $dataOutputStream;
             if ($self->isOpenGL()) {
                 $dataOutputStream->writeInt(1);
@@ -137,10 +139,12 @@ sub write {
             $dataOutputStream->writeUTF($self->getImageColor()->getName());
             $dataOutputStream->writeUTF($self->getColor()->getName());
             $dataOutputStream->flush();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($closeable);
+            } else { die $jexception; }} finally {
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($closeable);
         }
 }
 
@@ -148,21 +152,21 @@ sub write {
 # throws Exception
 sub init {
     my ($self) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        if ('org::allbinary::game::configuration::event::ChangedGameFeatureListener'->getInstance()->isChangedFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{STATIC})) {
-            my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::ChangedGameFeatureListener'} // java::lang::Object::jload('org::allbinary::game::configuration::event::ChangedGameFeatureListener'))->getInstance()->isChangedFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{STATIC})) {
+            my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
             if ($self->isOpenGL()) {
                 if ($features->isFeature($openGLFeatureFactory->{OPENGL_2D}) || $features->isFeature($openGLFeatureFactory->{OPENGL_3D}) || $features->isFeature($openGLFeatureFactory->{OPENGL_2D_AND_3D})) {
-                    if (!($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))) {
+                    if (!($features->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL}))) {
                         $self->{logUtil}->putF("Turning on OpenGL as Default", $self, $self->{commonStrings}->{INIT});
-                        $features->addDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL});
-                        $self->{logUtil}->putF("Using OpenGL Type Feature: " . $self->getType(), $self, $self->{commonStrings}->{INIT});
+                        $features->addDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL});
+                        $self->{logUtil}->putF("Using OpenGL Type Feature: " . ($self->getType() // 'null'), $self, $self->{commonStrings}->{INIT});
                         $features->addDefault($self->getType());
-                        $self->{logUtil}->putF("Using OpenGL ImageColor Feature: " . $self->getImageColor(), $self, $self->{commonStrings}->{INIT});
+                        $self->{logUtil}->putF("Using OpenGL ImageColor Feature: " . ($self->getImageColor() // 'null'), $self, $self->{commonStrings}->{INIT});
                         $features->addDefault($self->getImageColor());
-                        $self->{logUtil}->putF("Using OpenGL Color Feature: " . $self->getColor(), $self, $self->{commonStrings}->{INIT});
+                        $self->{logUtil}->putF("Using OpenGL Color Feature: " . ($self->getColor() // 'null'), $self, $self->{commonStrings}->{INIT});
                         $features->addDefault($self->getColor());
-                        $self->{logUtil}->putF("Using OpenGL Version Selector Feature: " . $self->getVersionSelector(), $self, $self->{commonStrings}->{INIT});
+                        $self->{logUtil}->putF("Using OpenGL Version Selector Feature: " . ($self->getVersionSelector() // 'null'), $self, $self->{commonStrings}->{INIT});
                         $features->addDefault($self->getVersionSelector());
                     }
                 } else {
@@ -172,19 +176,19 @@ sub init {
                 $self->{logUtil}->putF("OpenGL is Off", $self, $self->{commonStrings}->{INIT});
             }
         } else {
-            if ($self->isOpenGL() && !($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL}))) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", $self, $self->{commonStrings}->{INIT});
+            if ($self->isOpenGL() && !($features->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL}))) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", $self, $self->{commonStrings}->{INIT});
             }
         }
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($self), $self, $self->{commonStrings}->{INIT});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring($self), $self, $self->{commonStrings}->{INIT});
 }
 
 
 # throws Exception
 sub update {
     my ($self, $gameFeature, $colorLocked) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $openGLFeatureFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
         my $modified = 0;
         if (java::lang::Object::jsame($gameFeature, $openGLFeatureFactory->{OPENGL})
             ) {
@@ -323,8 +327,8 @@ sub getType {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $stringBuffer->append(" isOpenGL: ");
         $stringBuffer->appendboolean($self->isOpenGL());
         $stringBuffer->append(" VersionSelector: ");
@@ -344,23 +348,23 @@ use java::lang::LazyStatic ();
 use java::io::DataInputStream ();
 use java::io::InputStream ();
 # use java::io::OutputStream ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::FileStreamFactory ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
-use org::allbinary::game::configuration::feature::Feature ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::io::AbDataOutputStream ();
+# lazy: use org::allbinary::logic::io::FileStreamFactory ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::FileFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::game::configuration::event::ChangedGameFeatureListener ();
+# lazy: use org::allbinary::game::configuration::feature::Feature ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::MainFeatureFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use org::allbinary::logic::io::NullCloseable ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
 
 1;
 

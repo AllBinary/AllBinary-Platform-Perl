@@ -37,14 +37,14 @@ sub new {
 
 sub getLayerInterface {
     my ($self, $geographicMapCellPosition) = @_;
-        return 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->getLayerInterface($geographicMapCellPosition);
+        return ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'))->getInstance()->getLayerInterface($geographicMapCellPosition);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
 use org::allbinary::game::input::LayerPositionFinderInterface ();
 
 1;

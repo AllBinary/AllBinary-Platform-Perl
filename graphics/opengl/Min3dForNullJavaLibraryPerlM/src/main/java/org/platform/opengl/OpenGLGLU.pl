@@ -24,30 +24,30 @@ sub getInstance {
 
 sub gluLookAt {
     my ($self, $gl, $eyeX, $eyeY, $eyeZ, $centerX, $centerY, $centerZ, $upX, $upY, $upZ) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub gluProject {
     my ($self, $gl, $objX, $objY, $objZ, $model, $modelOffset, $project, $projectOffset, $view, $viewOffset, $win, $winOffset) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub gluUnProject {
     my ($self, $gl, $winX, $winY, $winZ, $model, $modelOffset, $project, $projectOffset, $view, $viewOffset, $obj, $objOffset) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub glFrustumf {
     my ($self, $gl, $lt, $rt, $btm, $top, $zNear, $zFar) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
 
 1;
 

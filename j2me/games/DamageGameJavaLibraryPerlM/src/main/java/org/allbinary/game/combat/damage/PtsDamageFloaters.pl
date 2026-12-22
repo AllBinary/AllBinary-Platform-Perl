@@ -41,7 +41,7 @@ sub new {
         $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen(100000);
         $self->{layerInterface} = $layerInterface;
         my $CHAR_ARRAY = ($java::lang::Object::jloaded{'org::allbinary::logic::java::character::CharArrayFactory'} // java::lang::Object::jload('org::allbinary::logic::java::character::CharArrayFactory'))->getInstance()->getZeroCharArray();
-        for (my $index = scalar(@{$self->{lastDamageString}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{lastDamageString}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $self->{lastDamageString}->[$index] = $CHAR_ARRAY;
         }
     return $self;
@@ -53,8 +53,8 @@ sub add {
     return $self->SUPER::add(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::add');
         my $index = $self->{circularIndexUtil}->getIndex();
         $self->{lastDamage}->[$index] = $damage;
-        $self->{lastDamageString}->[$index] = $self->{primitiveLongUtil}->getCharArray($self->{lastDamage}->[$index]);
-        $self->{lastDamageStringSizeArray}->[$index] = $self->{primitiveLongUtil}->getCurrentTotalDigits();
+        do { my $ja = $self->{lastDamageString}; my $ji = $index; $ja->[$ji] = $self->{primitiveLongUtil}->getCharArray($self->{lastDamage}->[$index]) };
+        do { my $ja = $self->{lastDamageStringSizeArray}; my $ji = $index; $ja->[$ji] = $self->{primitiveLongUtil}->getCurrentTotalDigits() };
         $self->{circularIndexUtil}->next();
 }
 
@@ -65,11 +65,11 @@ sub paint {
         my $viewPosition = $self->{layerInterface}->getViewPosition();
         my $x = $viewPosition->getX();
         my $y = $viewPosition->getY();
-        for (my $index = scalar(@{$self->{lastDamage}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{lastDamage}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             if ($self->{lastDamage}->[$index] != 0) {
-                my $delta = 10 * ($index + 2);
+                my $delta = ((((10 * ((((($index + 2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
                 $self->{basicSetColorUtil}->setBasicColorP($graphics, $org::allbinary::game::combat::damage::PtsDamageFloaters::basicColorArrayIndexer->get());
-                $graphics->drawChars($self->{lastDamageString}->[$index], 0, $self->{lastDamageStringSizeArray}->[$index], $x - $self->{myRandomFactory}->getNextInt($delta), $y - $delta, 0);
+                $graphics->drawChars($self->{lastDamageString}->[$index], 0, $self->{lastDamageStringSizeArray}->[$index], (((($x - $self->{myRandomFactory}->getNextInt($delta)) & 4294967295) ^ 2147483648) - 2147483648), (((($y - $delta) & 4294967295) ^ 2147483648) - 2147483648), 0);
                 $org::allbinary::game::combat::damage::PtsDamageFloaters::basicColorArrayIndexer->next();
             }
             $self->{lastDamage}->[$index] = 0;

@@ -55,7 +55,7 @@ sub getVelocityProperties {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityProperties ();
 
 1;
 

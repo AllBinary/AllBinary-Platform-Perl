@@ -53,12 +53,12 @@ sub _new0 {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $EMPTY = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $EMPTY = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         $self->{group} = $EMPTY;
         $self->{tax} = $EMPTY;
         $self->{shippingType} = $EMPTY;
         $self->{shippingCost} = $EMPTY;
-        $self->{shippingAddress} = 'org::allbinary::business::user::address::StreetAddress'->new();
+        $self->{shippingAddress} = ($java::lang::Object::jloaded{'org::allbinary::business::user::address::StreetAddress'} // java::lang::Object::jload('org::allbinary::business::user::address::StreetAddress'))->new();
     return $self;
 }
 
@@ -77,7 +77,7 @@ sub setData {
         $itemHashMap->put(($org::allbinary::business::user::address::StreetAddressData::STATE // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'STATE')), $itemHashMap->get(($org::allbinary::business::user::address::ShippingAddressData::STATE // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'STATE'))));
         $itemHashMap->put(($org::allbinary::business::user::address::StreetAddressData::CODE // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'CODE')), $itemHashMap->get(($org::allbinary::business::user::address::ShippingAddressData::CODE // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'CODE'))));
         $itemHashMap->put(($org::allbinary::business::user::address::StreetAddressData::COUNTRY // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'COUNTRY')), $itemHashMap->get(($org::allbinary::business::user::address::ShippingAddressData::COUNTRY // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'COUNTRY'))));
-        $self->{shippingAddress} = 'org::allbinary::business::user::address::StreetAddress'->new($itemHashMap);
+        $self->{shippingAddress} = ($java::lang::Object::jloaded{'org::allbinary::business::user::address::StreetAddress'} // java::lang::Object::jload('org::allbinary::business::user::address::StreetAddress'))->new($itemHashMap);
 }
 
 
@@ -174,20 +174,20 @@ sub toHashMap {
         $hashMap->put(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'NAME')), $self->{shippingType});
         $hashMap->put(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::COST // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'COST')), $self->{shippingCost});
         $hashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SHIPPEDDATE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'SHIPPEDDATE')), $self->{shippedDate});
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{SPECIAL}, $self->{special});
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{SPECIAL}, $self->{special});
         return $hashMap;
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::entry::EntryData ();
 use org::allbinary::business::user::address::ShippingAddressData ();
-use org::allbinary::business::user::address::StreetAddress ();
+# lazy: use org::allbinary::business::user::address::StreetAddress ();
 use org::allbinary::business::user::address::StreetAddressData ();
 use org::allbinary::business::user::commerce::inventory::order::OrderHistoryData ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
+# lazy: use org::allbinary::business::user::commerce::money::MoneyException ();
 use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::business::user::commerce::inventory::item::BasicItem ();
 use org::allbinary::business::user::commerce::inventory::item::OrderItemInterface ();
 

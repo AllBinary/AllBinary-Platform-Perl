@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{LAP_STR} = "Lap ";
     $self->{OF_STR} = " of ";
-    $self->{string} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{string} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -42,12 +42,12 @@ sub new {
 sub update {
     my ($self, $lapInfo) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::hud::LapInfo'))) && __PACKAGE__->can('SUPER::update');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{LAP_STR});
-        $stringBuffer->appendint(int($lapInfo->getCurrentLap()));
+        $stringBuffer->appendint($lapInfo->getCurrentLap());
         $stringBuffer->append($self->{OF_STR});
-        $stringBuffer->appendint(int($lapInfo->getTotalLaps()));
+        $stringBuffer->appendint($lapInfo->getTotalLaps());
         $self->{string} = java::lang::Object::jstring($stringBuffer);
 }
 
@@ -59,12 +59,12 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::game::layer::hud::LapInfo ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::game::layer::hud::LapInfo ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 
 1;
 

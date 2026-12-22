@@ -23,13 +23,13 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{gameFeatureFactory} = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
-    $self->{features} = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-    $self->{openGLFeatureFactory} = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
-    $self->{openGLUtil} = 'org::allbinary::graphics::opengles::OpenGLUtil'->getInstance();
-    $self->{openGLESImageExclusionUtil} = 'org::allbinary::image::opengles::OpenGLESImageExclusionUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{gameFeatureFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance();
+    $self->{features} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+    $self->{openGLFeatureFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance();
+    $self->{openGLUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLUtil'))->getInstance();
+    $self->{openGLESImageExclusionUtil} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESImageExclusionUtil'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESImageExclusionUtil'))->getInstance();
     $self->{NO_COPY} = "SWT should not copy images after initial loading as the alpha is not honored";
     $self->{UNABLE} = "Unable to scale image without dimensions";
     $self->{INFORMATION} = "about_";
@@ -56,7 +56,7 @@ sub createImageForRotation {
     my ($self, $originalImage) = @_;
         if ($self->{features}->isFeature($self->{openGLFeatureFactory}->{OPENGL})) {
             my $image = $originalImage;
-            $image = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->addImage($self->{openGLUtil}, $image);
+            $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->addImage($self->{openGLUtil}, $image);
             return $image;
         } else {
             return $self->createImage($originalImage);
@@ -74,19 +74,19 @@ sub createImage {
         my $originalImage2 = $originalImage;
         if ($self->{features}->isFeature($self->{openGLFeatureFactory}->{OPENGL})) {
             if ($originalImage->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
-                my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($originalImage);
-                $originalImage2 = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getBitmapImage($openGLESImage);
+                my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage($originalImage);
+                $originalImage2 = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getBitmapImage($openGLESImage);
             }
         }
         my $image = undef;
         if ($originalImage2->isMutable()) {
             my $originalMutableImage = $originalImage2;
-            $image = 'org::microemu::device::swt::SwtMutableImage'->new('org::microemu::app::ui::swt::SwtDeviceComponent'->createImage($originalMutableImage->{image}->getImageData()));
+            $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtMutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtMutableImage'))->new(($java::lang::Object::jloaded{'org::microemu::app::ui::swt::SwtDeviceComponent'} // java::lang::Object::jload('org::microemu::app::ui::swt::SwtDeviceComponent'))->createImage($originalMutableImage->{image}->getImageData()));
         } else {
             my $originalImmutableImage = $originalImage2;
-            $image = 'org::microemu::device::swt::SwtMutableImage'->new('org::microemu::app::ui::swt::SwtDeviceComponent'->createImage($originalImmutableImage->{image}->getImageData()));
+            $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtMutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtMutableImage'))->new(($java::lang::Object::jloaded{'org::microemu::app::ui::swt::SwtDeviceComponent'} // java::lang::Object::jload('org::microemu::app::ui::swt::SwtDeviceComponent'))->createImage($originalImmutableImage->{image}->getImageData()));
         }
-        $image = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->addImage($self->{openGLUtil}, $image);
+        $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->addImage($self->{openGLUtil}, $image);
         return $image;
 }
 
@@ -100,12 +100,12 @@ sub createImageWH {
             return $originalImage;
         }
         if ($self->{features}->isFeature($self->{openGLFeatureFactory}->{OPENGL})) {
-            if ('org::allbinary::media::image::SwtOpenGLESImageBridge'->isCustomScaling($self->{openGLESImageExclusionUtil}, $originalImage)) {
+            if (($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->isCustomScaling($self->{openGLESImageExclusionUtil}, $originalImage)) {
                 return $self->createImage2($originalImage, $width, $height, $mutable);
             }
             if ($originalImage->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
-                my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($originalImage);
-                $originalImage2 = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getBitmapImage($openGLESImage);
+                my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage($originalImage);
+                $originalImage2 = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getBitmapImage($openGLESImage);
             }
         }
         my $image = undef;
@@ -114,9 +114,9 @@ sub createImageWH {
             if (defined($originalMutableImage->getImage())) {
                 my $imageData2 = $originalMutableImage->{image}->getImageData();
                 my $imageData = $imageData2->scaledTo($width, $height);
-                $image = 'org::microemu::device::swt::SwtMutableImage'->new('org::microemu::app::ui::swt::SwtDeviceComponent'->createImage($imageData));
+                $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtMutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtMutableImage'))->new(($java::lang::Object::jloaded{'org::microemu::app::ui::swt::SwtDeviceComponent'} // java::lang::Object::jload('org::microemu::app::ui::swt::SwtDeviceComponent'))->createImage($imageData));
             } else {
-                $image = 'org::microemu::device::swt::SwtMutableImage'->new($originalMutableImage->getName(), 'org::microemu::device::swt::PostLoadSwtMutableImageProcessor'->new($originalMutableImage));
+                $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtMutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtMutableImage'))->new($originalMutableImage->getName(), ($java::lang::Object::jloaded{'org::microemu::device::swt::PostLoadSwtMutableImageProcessor'} // java::lang::Object::jload('org::microemu::device::swt::PostLoadSwtMutableImageProcessor'))->new($originalMutableImage));
             }
         } else {
             my $originalImmutableImage = $originalImage2;
@@ -124,16 +124,16 @@ sub createImageWH {
                 my $imageData2 = $originalImmutableImage->{image}->getImageData();
                 if ($width > 0 && $height > 0) {
                     my $imageData = $imageData2->scaledTo($width, $height);
-                    $image = 'org::microemu::device::swt::SwtImmutableImage'->new($originalImage->getName(), 'org::microemu::app::ui::swt::SwtDeviceComponent'->createImage($imageData));
+                    $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtImmutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtImmutableImage'))->new($originalImage->getName(), ($java::lang::Object::jloaded{'org::microemu::app::ui::swt::SwtDeviceComponent'} // java::lang::Object::jload('org::microemu::app::ui::swt::SwtDeviceComponent'))->createImage($imageData));
                 } else {
                     $self->{logUtil}->putF($self->{UNABLE}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-                    $image = 'org::microemu::device::swt::SwtImmutableImage'->new($originalImmutableImage->getName(), 'org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'->new($originalImmutableImage));
+                    $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtImmutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtImmutableImage'))->new($originalImmutableImage->getName(), ($java::lang::Object::jloaded{'org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'} // java::lang::Object::jload('org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'))->new($originalImmutableImage));
                 }
             } else {
-                $image = 'org::microemu::device::swt::SwtImmutableImage'->new($originalImmutableImage->getName(), 'org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'->new($originalImmutableImage));
+                $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtImmutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtImmutableImage'))->new($originalImmutableImage->getName(), ($java::lang::Object::jloaded{'org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'} // java::lang::Object::jload('org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'))->new($originalImmutableImage));
             }
         }
-        $image = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->addImage($self->{openGLUtil}, $image);
+        $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->addImage($self->{openGLUtil}, $image);
         return $image;
 }
 
@@ -148,45 +148,45 @@ sub createImage2 {
         }
         my $image = undef;
         if ($self->{features}->isFeature($self->{openGLFeatureFactory}->{OPENGL})) {
-            my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+            my $displayInfoSingleton = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
             if ($originalImage->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
-                my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($originalImage);
+                my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage($originalImage);
                 my $openGLESImageProperties = $openGLESImage->{openGLESImageProperties};
                 my $openGLWidth = $openGLESImage->{openGLBitmap}->getWidth();
                 my $openGLHeight = $openGLESImage->{openGLBitmap}->getHeight();
-                $openGLESImageProperties->{scaleX2} = (($width) / $openGLWidth);
+                $openGLESImageProperties->{scaleX2} = (do { my $jl = ($width); my $jr = $openGLWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
                 $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX2};
-                $openGLESImageProperties->{scaleY2} = (($height) / $openGLHeight);
+                $openGLESImageProperties->{scaleY2} = (do { my $jl = ($height); my $jr = $openGLHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
                 $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY2};
                 $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX} * 0.75;
                 $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY} * 0.75;
-                if ($originalImage->getHeight() % 2 != 0) {
-                    $openGLESImageProperties->{scaleX2} += 1.0 / $openGLWidth;
-                    $openGLESImageProperties->{scaleY2} += 1.0 / $openGLHeight;
+                if (do { use integer; $originalImage->getHeight() % 2 } != 0) {
+                    $openGLESImageProperties->{scaleX2} += do { my $jl = 1.0; my $jr = $openGLWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                    $openGLESImageProperties->{scaleY2} += do { my $jl = 1.0; my $jr = $openGLHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
                 }
-                $image = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->asImage($openGLESImage);
+                $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->asImage($openGLESImage);
             } else {
                 $image = $originalImage;
-                my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage('org::allbinary::media::image::SwtOpenGLESImageBridge'->addImage($self->{openGLUtil}, $image));
+                my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage(($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->addImage($self->{openGLUtil}, $image));
                 my $openGLESImageProperties = $openGLESImage->{openGLESImageProperties};
-                $openGLESImageProperties->{scaleX2} = (($width) / $openGLESImage->getWidth());
+                $openGLESImageProperties->{scaleX2} = (do { my $jl = ($width); my $jr = $openGLESImage->getWidth(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
                 $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX2};
-                $openGLESImageProperties->{scaleY2} = (($height) / $openGLESImage->getHeight());
+                $openGLESImageProperties->{scaleY2} = (do { my $jl = ($height); my $jr = $openGLESImage->getHeight(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
                 $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY2};
                 if ($image->getName()->startsWith($self->{INFORMATION})) {
-                    $openGLESImage->{openGLESImageTranslate} = 'org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'->new();
+                    $openGLESImage->{openGLESImageTranslate} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'))->new();
                     my $openGLESDeviceImageTranslate = $openGLESImage->{openGLESImageTranslate};
-                    $openGLESDeviceImageTranslate->{translateX} = $displayInfoSingleton->getLastWidth() / 1.4 / $openGLESImageProperties->{scaleX};
-                    $openGLESDeviceImageTranslate->{translateY} = $displayInfoSingleton->getLastHeight() / 4 / $openGLESImageProperties->{scaleY};
+                    $openGLESDeviceImageTranslate->{translateX} = do { my $jl = $displayInfoSingleton->getLastWidth() / 1.4; my $jr = $openGLESImageProperties->{scaleX}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                    $openGLESDeviceImageTranslate->{translateY} = do { my $jl = int($displayInfoSingleton->getLastHeight() / 4); my $jr = $openGLESImageProperties->{scaleY}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
                     $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX} * 0.25;
                     $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY} * 0.25;
                 } else {
                     $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX} * 0.75;
                     $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY} * 0.75;
                     if ($image->getName()->startsWith($self->{LEADERBOARD})) {
-                        $openGLESImage->{openGLESImageTranslate} = 'org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'->new();
+                        $openGLESImage->{openGLESImageTranslate} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'))->new();
                         my $openGLESDeviceImageTranslate = $openGLESImage->{openGLESImageTranslate};
-                        $openGLESDeviceImageTranslate->{translateX} = -$displayInfoSingleton->getLastWidth() / 40 / $openGLESImageProperties->{scaleX};
+                        $openGLESDeviceImageTranslate->{translateX} = do { my $jl = int(((((-($displayInfoSingleton->getLastWidth())) & 4294967295) ^ 2147483648) - 2147483648) / 40); my $jr = $openGLESImageProperties->{scaleX}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
                     }
                     if ($image->getName()->startsWith($self->{LEADERBOARD})) {
                     } else {
@@ -194,7 +194,7 @@ sub createImage2 {
                         $openGLESImageProperties->{scaleY} = 1.0;
                     }
                 }
-                $image = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->asImage($openGLESImage);
+                $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->asImage($openGLESImage);
             }
         } else {
             if ($originalImage2->isMutable() && $mutable) {
@@ -202,21 +202,21 @@ sub createImage2 {
                 if (defined($originalMutableImage->getImage())) {
                     my $imageData2 = $originalMutableImage->{image}->getImageData();
                     my $imageData = $imageData2->scaledTo($width, $height);
-                    $image = 'org::microemu::device::swt::SwtMutableImage'->new('org::microemu::app::ui::swt::SwtDeviceComponent'->createImage($imageData));
+                    $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtMutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtMutableImage'))->new(($java::lang::Object::jloaded{'org::microemu::app::ui::swt::SwtDeviceComponent'} // java::lang::Object::jload('org::microemu::app::ui::swt::SwtDeviceComponent'))->createImage($imageData));
                 } else {
-                    $image = 'org::microemu::device::swt::SwtMutableImage'->new($originalMutableImage->getName(), 'org::microemu::device::swt::PostLoadSwtMutableImageProcessor'->new($originalMutableImage));
+                    $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtMutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtMutableImage'))->new($originalMutableImage->getName(), ($java::lang::Object::jloaded{'org::microemu::device::swt::PostLoadSwtMutableImageProcessor'} // java::lang::Object::jload('org::microemu::device::swt::PostLoadSwtMutableImageProcessor'))->new($originalMutableImage));
                 }
             } else {
                 my $originalImmutableImage = $originalImage2;
                 if (defined($originalImmutableImage->getImage())) {
                     my $imageData2 = $originalImmutableImage->{image}->getImageData();
                     my $imageData = $imageData2->scaledTo($width, $height);
-                    $image = 'org::microemu::device::swt::SwtImmutableImage'->new($originalImage->getName(), 'org::microemu::app::ui::swt::SwtDeviceComponent'->createImage($imageData));
+                    $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtImmutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtImmutableImage'))->new($originalImage->getName(), ($java::lang::Object::jloaded{'org::microemu::app::ui::swt::SwtDeviceComponent'} // java::lang::Object::jload('org::microemu::app::ui::swt::SwtDeviceComponent'))->createImage($imageData));
                 } else {
-                    $image = 'org::microemu::device::swt::SwtImmutableImage'->new($originalImmutableImage->getName(), 'org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'->new($originalImmutableImage));
+                    $image = ($java::lang::Object::jloaded{'org::microemu::device::swt::SwtImmutableImage'} // java::lang::Object::jload('org::microemu::device::swt::SwtImmutableImage'))->new($originalImmutableImage->getName(), ($java::lang::Object::jloaded{'org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'} // java::lang::Object::jload('org::microemu::device::swt::PostLoadSwtImmutableImageProcessor'))->new($originalImmutableImage));
                 }
             }
-            $image = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->addImage($self->{openGLUtil}, $image);
+            $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->addImage($self->{openGLUtil}, $image);
         }
         return $image;
 }
@@ -229,8 +229,8 @@ sub createImageScale {
             $self->{logUtil}->putF($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR});
             return $originalImage;
         }
-        my $newWidth = int(($originalImage->getWidth() * $canvasScale));
-        my $newHeight = int(($originalImage->getHeight() * $canvasScale));
+        my $newWidth = java::lang::Object::jd2i(($originalImage->getWidth() * $canvasScale));
+        my $newHeight = java::lang::Object::jd2i(($originalImage->getHeight() * $canvasScale));
         if ($resize) {
             if ($newWidth < $newHeight) {
                 $newWidth = $newHeight;
@@ -243,18 +243,18 @@ sub createImageScale {
         if ($image->isMutable()) {
             my $originalImageData = ($originalImage->getImage())->getImageData();
             my $mutableImage2 = $image;
-            my $halfWidthDelta = ($newWidth - $originalImage->getWidth()) / 2;
-            my $halfHeightDelta = ($newHeight - $originalImage->getHeight()) / 2;
-            my $originalPixelArray = [(0) x ($originalImage->getWidth() * $originalImage->getHeight())];
-            my $newPixelArray = [(0) x ($image->getWidth() * $image->getHeight())];
+            my $halfWidthDelta = int(((((($newWidth - $originalImage->getWidth()) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
+            my $halfHeightDelta = int(((((($newHeight - $originalImage->getHeight()) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
+            my $originalPixelArray = [(0) x ((((($originalImage->getWidth() * $originalImage->getHeight()) & 4294967295) ^ 2147483648) - 2147483648))];
+            my $newPixelArray = [(0) x ((((($image->getWidth() * $image->getHeight()) & 4294967295) ^ 2147483648) - 2147483648))];
             my $width = $originalImage->getWidth();
             my $height = $originalImage->getHeight();
             for (my $i = 0; $i < $height; $i++) {
-                $originalImageData->getPixels(0, $i, $width, $originalPixelArray, ($i * $width));
+                $originalImageData->getPixels(0, $i, $width, $originalPixelArray, ((((($i * $width) & 4294967295) ^ 2147483648) - 2147483648)));
             }
             for (my $index = $halfWidthDelta; $index < $width; $index++) {
                 for (my $index2 = $halfHeightDelta; $index2 < $height; $index2++) {
-                    $newPixelArray->[$index + ($index2 * $width)] = $originalPixelArray->[($index - $halfWidthDelta) + (($index2 - $halfHeightDelta) * $width)];
+                    $newPixelArray->[$index + ((((($index2 * $width) & 4294967295) ^ 2147483648) - 2147483648))] = $originalPixelArray->[($index - $halfWidthDelta) + (((((((((($index2 - $halfHeightDelta) & 4294967295) ^ 2147483648) - 2147483648)) * $width) & 4294967295) ^ 2147483648) - 2147483648))];
                 }
             }
             ($mutableImage2->getImage())->getImageData()->setPixels(0, 0, $image->getWidth(), $newPixelArray, 0);
@@ -262,18 +262,18 @@ sub createImageScale {
         } else {
             my $originalImmutableImage = $image;
             my $originalImageData = ($originalImage->getImage())->getImageData();
-            my $halfWidthDelta = ($newWidth - $originalImage->getWidth()) / 2;
-            my $halfHeightDelta = ($newHeight - $originalImage->getHeight()) / 2;
-            my $originalPixelArray = [(0) x ($originalImage->getWidth() * $originalImage->getHeight())];
-            my $newPixelArray = [(0) x ($image->getWidth() * $image->getHeight())];
+            my $halfWidthDelta = int(((((($newWidth - $originalImage->getWidth()) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
+            my $halfHeightDelta = int(((((($newHeight - $originalImage->getHeight()) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
+            my $originalPixelArray = [(0) x ((((($originalImage->getWidth() * $originalImage->getHeight()) & 4294967295) ^ 2147483648) - 2147483648))];
+            my $newPixelArray = [(0) x ((((($image->getWidth() * $image->getHeight()) & 4294967295) ^ 2147483648) - 2147483648))];
             my $width = $originalImage->getWidth();
             my $height = $originalImage->getHeight();
             for (my $i = 0; $i < $height; $i++) {
-                $originalImageData->getPixels(0, $i, $width, $originalPixelArray, ($i * $width));
+                $originalImageData->getPixels(0, $i, $width, $originalPixelArray, ((((($i * $width) & 4294967295) ^ 2147483648) - 2147483648)));
             }
             for (my $index = $halfWidthDelta; $index < $width; $index++) {
                 for (my $index2 = $halfHeightDelta; $index2 < $height; $index2++) {
-                    $newPixelArray->[$index + ($index2 * $width)] = $originalPixelArray->[($index - $halfWidthDelta) + (($index2 - $halfHeightDelta) * $width)];
+                    $newPixelArray->[$index + ((((($index2 * $width) & 4294967295) ^ 2147483648) - 2147483648))] = $originalPixelArray->[($index - $halfWidthDelta) + (((((((((($index2 - $halfHeightDelta) & 4294967295) ^ 2147483648) - 2147483648)) * $width) & 4294967295) ^ 2147483648) - 2147483648))];
                 }
             }
             ($originalImmutableImage->getImage())->getImageData()->setPixels(0, 0, $image->getWidth(), $newPixelArray, 0);
@@ -283,25 +283,25 @@ sub createImageScale {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::graphics::opengles::OpenGLUtil ();
-use org::allbinary::image::opengles::OpenGLESDeviceImageTranslate ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLUtil ();
+# lazy: use org::allbinary::image::opengles::OpenGLESDeviceImageTranslate ();
 use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::image::opengles::OpenGLESImageExclusionUtil ();
-use org::allbinary::image::opengles::OpenGLESImageProperties ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-BEGIN { require org::eclipse::swt::graphics::ImageData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageData.pm" } @INC; }
-use org::microemu::app::ui::swt::SwtDeviceComponent ();
-use org::microemu::device::swt::PostLoadSwtImmutableImageProcessor ();
-use org::microemu::device::swt::PostLoadSwtMutableImageProcessor ();
-use org::microemu::device::swt::SwtImmutableImage ();
-use org::microemu::device::swt::SwtMutableImage ();
-use org::allbinary::media::image::SwtOpenGLESImageBridge ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImageExclusionUtil ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImageProperties ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::eclipse::swt::graphics::ImageData ();
+# lazy: use org::microemu::app::ui::swt::SwtDeviceComponent ();
+# lazy: use org::microemu::device::swt::PostLoadSwtImmutableImageProcessor ();
+# lazy: use org::microemu::device::swt::PostLoadSwtMutableImageProcessor ();
+# lazy: use org::microemu::device::swt::SwtImmutableImage ();
+# lazy: use org::microemu::device::swt::SwtMutableImage ();
+# lazy: use org::allbinary::media::image::SwtOpenGLESImageBridge ();
 
 1;
 

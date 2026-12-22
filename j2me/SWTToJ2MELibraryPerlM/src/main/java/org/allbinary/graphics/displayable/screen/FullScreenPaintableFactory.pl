@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::di
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{paintable} = 'org::allbinary::game::paint::FullScreenPaintable'->getInstance();
+    $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::game::paint::FullScreenPaintable'} // java::lang::Object::jload('org::allbinary::game::paint::FullScreenPaintable'))->getInstance();
 }
 
 sub new {
@@ -41,8 +41,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::paint::FullScreenPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::game::paint::FullScreenPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
 
 1;
 

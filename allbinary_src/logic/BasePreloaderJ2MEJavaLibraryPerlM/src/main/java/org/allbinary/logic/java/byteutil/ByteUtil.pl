@@ -43,8 +43,8 @@ sub xor {
         my $currentByte = 0;
         while ($index < $size) {
             $currentByte = $array->[$index];
-            $bytes->[$index] = ((int(($currentByte ^ $mask)) + 128) % 256 - 128);
-            $index++;
+            $bytes->[$index] = ((int(((((($currentByte ^ $mask) & 4294967295) ^ 2147483648) - 2147483648))) + 128) % 256 - 128);
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         return $bytes;
 }
@@ -56,8 +56,8 @@ sub not {
         my $size = scalar(@{$array});
         my $index = 0;
         while ($index < $size) {
-            $bytes->[$index] = ((int(~$array->[$index]) + 128) % 256 - 128);
-            $index++;
+            $bytes->[$index] = ((int((-($array->[$index]) - 1)) + 128) % 256 - 128);
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         return $bytes;
 }
@@ -126,7 +126,7 @@ sub compareWithStats {
             if ($newByteArray->[$index] != $oldByteArray->[$index]) {
                 return 0;
             }
-            $stats->[1]++;
+            (++$stats->[1] > 2147483647 && ($stats->[1] = -2147483648));
         }
         return 1;
 }

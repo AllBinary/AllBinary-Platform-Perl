@@ -32,7 +32,7 @@ sub isBlank {
     my ($class, $string) = @_;
         my $len = length($string);
         for (my $i = 0; $i < $len; $i++) {
-            my $c = substr($string, $i, 1);
+            my $c = (($i) >= 0 && ($i) < length($string) ? substr($string, $i, 1) : java::lang::Object::jsioobe($i, $string));
             if (($c =~ /^\s$/) == 0) {
                 return 0;
             }

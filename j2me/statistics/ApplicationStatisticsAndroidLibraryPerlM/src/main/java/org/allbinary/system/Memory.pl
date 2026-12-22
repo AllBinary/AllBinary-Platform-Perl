@@ -30,7 +30,7 @@ sub new {
 
 sub getInfo {
     my ($class) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $maxUtilizedMemoryAvailable = 'java::lang::Runtime'->getRuntime()->maxMemory();
         my $memoryUsed = 'java::lang::Runtime'->getRuntime()->totalMemory();
         $stringBuffer->append("APK Memory: Available: ");
@@ -40,14 +40,14 @@ sub getInfo {
         $stringBuffer->append(" Used: ");
         $stringBuffer->appendlong($memoryUsed);
         $stringBuffer->append(" Free: ");
-        $stringBuffer->appendlong($maxUtilizedMemoryAvailable - $memoryUsed);
+        $stringBuffer->appendlong(do { use integer; $maxUtilizedMemoryAvailable - $memoryUsed });
         $stringBuffer->append("/");
         $stringBuffer->appendlong(int('java::lang::Runtime'->getRuntime()->maxMemory() - $memoryUsed));
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use java::lang::Runtime ();
 
 1;

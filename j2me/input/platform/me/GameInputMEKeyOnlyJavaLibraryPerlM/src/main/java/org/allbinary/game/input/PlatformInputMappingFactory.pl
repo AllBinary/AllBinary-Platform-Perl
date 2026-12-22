@@ -44,14 +44,16 @@ sub getInstance {
 sub getPersistentInputMappingInstance {
     my ($self) = @_;
         try {
-            if (java::lang::Object::jsame($self->{inputToGameKeyMapping}, ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::PersistentInputMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::PersistentInputMapping'))->getNullInstance())
+            if (java::lang::Object::jsame(do { my $jc = $self->{inputToGameKeyMapping}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::PersistentInputMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::PersistentInputMapping'))->getNullInstance())
             ) {
                 $self->{inputToGameKeyMapping} = ($java::lang::Object::jloaded{'org::allbinary::game::input::NormalJ2MEGameInputMapping'} // java::lang::Object::jload('org::allbinary::game::input::NormalJ2MEGameInputMapping'))->new();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-        }
+            } else { die $jexception; }}
         return $self->{inputToGameKeyMapping};
 }
 

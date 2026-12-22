@@ -38,19 +38,19 @@ sub new {
 
 sub get {
     my ($self, $className, $functionName, $specialMessage, $exception) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getS {
     my ($self, $className, $functionName, $specialMessage) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getO {
     my ($self, $exception) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

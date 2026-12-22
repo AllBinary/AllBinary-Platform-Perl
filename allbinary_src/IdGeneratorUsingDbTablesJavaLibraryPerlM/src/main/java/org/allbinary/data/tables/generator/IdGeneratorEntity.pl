@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{tableName} = "idgenerator";
     $self->{tableData} = undef unless exists $self->{tableData};
     $self->{NAME} = "NAME";
@@ -32,10 +32,10 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::UserDbInitInfo'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::business::init::db::UserDbInitInfo'} // java::lang::Object::jload('org::allbinary::business::init::db::UserDbInitInfo'))->new());
     _init_fields($self);
         # super(...) made $self above
-        $self->{tableData} = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($self->{VALUE})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{NAME})->append($self->{sqlStrings}->{END}));
+        $self->{tableData} = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{NAME})->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append($self->{VALUE})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{NAME})->append($self->{sqlStrings}->{END}));
         $self->SUPER::setTableName($self->{tableName});
     return $self;
 }
@@ -45,11 +45,11 @@ sub new {
 sub get {
     my ($self, $name) = @_;
     return $self->SUPER::get(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::get');
-        my $keysAndValues = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $keysAndValues = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $keysAndValues->put($self->{NAME}, $name);
         my $hashMap = $self->SUPER::getRow($keysAndValues);
         if (($hashMap->get($self->{NAME}))->compareTo($name) != 0) {
-            die ("results do not match");
+            die java::lang::Throwable::jnew('java::lang::Exception', "results do not match");
         }
         my $value = $hashMap->get($self->{VALUE});
         return java::lang::Object::jparse_int($value);
@@ -62,9 +62,11 @@ sub insert {
         try {
             $self->SUPER::insert($values);
             $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::generator::IdGeneratorEntity', 'INSERT'));
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::generator::IdGeneratorEntity', 'INSERT'), $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -74,15 +76,17 @@ sub delete {
         try {
             $self->SUPER::deleteWhere($self->{NAME}, $value);
             $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub update_j2 {
     my ($self, $name, $value) = @_;
-        my $map = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $map = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $map->put($self->{NAME}, $name);
         $map->put($self->{VALUE}, $value);
         $self->update($map);
@@ -126,13 +130,13 @@ sub deleteWhere {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::init::db::UserDbInitInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::init::db::UserDbInitInfo ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::data::tables::generator::IdGeneratorEntityInterface ();
 
 1;

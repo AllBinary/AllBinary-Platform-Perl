@@ -44,7 +44,7 @@ sub paintXY {
         if (defined($stringComponent)) {
             $graphics->setColor(int($stringComponent->getForegroundBasicColor()));
         }
-        $graphics->drawString($self->getLabel(), $x + 2, $y, 0);
+        $graphics->drawString($self->getLabel(), (((($x + 2) & 4294967295) ^ 2147483648) - 2147483648), $y, 0);
 }
 
 use java::lang::Object ();

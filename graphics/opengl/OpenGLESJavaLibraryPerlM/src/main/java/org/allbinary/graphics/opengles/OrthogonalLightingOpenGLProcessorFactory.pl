@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::op
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{sceneLightingOrthogonalModeOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{sceneLightsOrthogonalModeOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
+    $self->{sceneLightingOrthogonalModeOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{sceneLightsOrthogonalModeOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
 }
 
 sub new {
@@ -42,7 +42,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
+# lazy: use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
 
 1;
 

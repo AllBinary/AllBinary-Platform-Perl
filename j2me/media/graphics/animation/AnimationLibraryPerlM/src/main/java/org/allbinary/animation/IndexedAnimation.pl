@@ -69,7 +69,7 @@ sub getFrame {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -89,7 +89,7 @@ sub previousFrame {
 sub isLastFrame {
     my ($self) = @_;
     return $self->SUPER::isLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isLastFrame');
-        if ($self->getFrame() == $self->getSize() - 1) {
+        if ($self->getFrame() == (((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
             return 1;
         } else {
             return 0;

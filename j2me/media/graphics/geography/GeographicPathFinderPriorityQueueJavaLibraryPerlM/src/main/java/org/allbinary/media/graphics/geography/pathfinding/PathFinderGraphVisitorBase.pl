@@ -31,30 +31,30 @@ sub new {
 # throws Exception
 sub visit {
     my ($self, $graph, $startPathFindingNodeList, $endPathFindingNodeList) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub fixPath {
     my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $pathList) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub isValid {
     my ($self, $graphPath) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getInvalidReason {
     my ($self, $graphPath) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

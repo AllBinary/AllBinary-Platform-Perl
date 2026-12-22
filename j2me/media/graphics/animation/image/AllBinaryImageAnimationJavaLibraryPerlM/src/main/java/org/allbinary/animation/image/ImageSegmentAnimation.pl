@@ -70,14 +70,14 @@ sub setFrame {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{circularIndexUtil}->getIndex()) & 0xffffffff));
+        return $self->{circularIndexUtil}->getIndex();
 }
 
 
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{circularIndexUtil}->getSize()) & 0xffffffff));
+        return $self->{circularIndexUtil}->getSize();
 }
 
 
@@ -104,7 +104,7 @@ sub paintXY {
 sub getStartX {
     my ($self) = @_;
     return $self->SUPER::getStartX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartX');
-        return unpack('l', pack('L', ($self->{startX}) & 0xffffffff));
+        return $self->{startX};
 }
 
 
@@ -118,7 +118,7 @@ sub setStartX {
 sub getStartY {
     my ($self) = @_;
     return $self->SUPER::getStartY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartY');
-        return unpack('l', pack('L', ($self->{startY}) & 0xffffffff));
+        return $self->{startY};
 }
 
 
@@ -132,7 +132,7 @@ sub setStartY {
 sub getDrawWidth {
     my ($self) = @_;
     return $self->SUPER::getDrawWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDrawWidth');
-        return unpack('l', pack('L', ($self->{drawWidth}) & 0xffffffff));
+        return $self->{drawWidth};
 }
 
 
@@ -146,7 +146,7 @@ sub setDrawWidth {
 sub getDrawHeight {
     my ($self) = @_;
     return $self->SUPER::getDrawHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDrawHeight');
-        return unpack('l', pack('L', ($self->{drawHeight}) & 0xffffffff));
+        return $self->{drawHeight};
 }
 
 

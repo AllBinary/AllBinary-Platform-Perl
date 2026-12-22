@@ -19,11 +19,11 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory';
 
-tie our $hashtable, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable() };
+tie our $hashtable, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable() };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -38,16 +38,16 @@ sub new {
 sub getInstance {
     my ($self, $geographicMapInterface) = @_;
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
         my $geographicMapCellPositionFactoryCanBeNull = $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable->get($allBinaryTiledLayer->getDataId());
         if (!defined($geographicMapCellPositionFactoryCanBeNull)) {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Creating GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))), $self, $commonStrings->{GET_INSTANCE});
-            $geographicMapCellPositionFactoryCanBeNull = 'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'->new($geographicMapInterface);
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Creating GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))), $self, $commonStrings->{GET_INSTANCE});
+            $geographicMapCellPositionFactoryCanBeNull = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'))->new($geographicMapInterface);
             $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable->put($allBinaryTiledLayer->getDataId(), $geographicMapCellPositionFactoryCanBeNull);
             return $geographicMapCellPositionFactoryCanBeNull;
         } else {
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Reusing GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))), $self, $commonStrings->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Reusing GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))), $self, $commonStrings->{GET_INSTANCE});
             return $geographicMapCellPositionFactoryCanBeNull;
         }
 }
@@ -60,14 +60,14 @@ sub getHashtable {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
 
 1;
 

@@ -48,7 +48,7 @@ sub initDemo {
                 $gameInitializationInterface->init($abeClientInformation, $canvas->getCustomCommandListener(), $resourceLoadingLevelFactory->{LOAD_EARLY}->getLevel());
                 $self->{EVENT}->setResourceLoadingLevel($resourceLoadingLevelFactory->{LOAD_EARLY});
             } else {
-                die ("No Loading Feature Available");
+                die java::lang::Throwable::jnew('java::lang::Exception', "No Loading Feature Available");
             }
             ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameInitializedEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameInitializedEventHandler'))->getInstance()->fireEvent($self->{EVENT});
         }

@@ -24,7 +24,7 @@ our $NAME = "NULL";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -54,41 +54,41 @@ sub getHelpSet {
 sub getMousePoint {
     my ($self) = @_;
     return $self->SUPER::getMousePoint(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMousePoint');
-        return 'org::allbinary::input::automation::PointFactory'->getInstance(0, 0);
+        return ($java::lang::Object::jloaded{'org::allbinary::input::automation::PointFactory'} // java::lang::Object::jload('org::allbinary::input::automation::PointFactory'))->getInstance(0, 0);
 }
 
 
 sub keyPress {
     my ($self, $keycode) = @_;
     return $self->SUPER::keyPress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPress');
-        $self->{logUtil}->putF("KeyCode: " . $keycode, $self, "keyPress");
+        $self->{logUtil}->putF("KeyCode: " . ($keycode // 'null'), $self, "keyPress");
 }
 
 
 sub keyRelease {
     my ($self, $keycode) = @_;
     return $self->SUPER::keyRelease(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyRelease');
-        $self->{logUtil}->putF("KeyCode: " . $keycode, $self, "keyRelease");
+        $self->{logUtil}->putF("KeyCode: " . ($keycode // 'null'), $self, "keyRelease");
 }
 
 
 sub mouseMove_j2 {
     my ($self, $x, $y) = @_;
-        $self->{logUtil}->putF("X: " . $x . " Y: " . $y, $self, "mouseMove");
+        $self->{logUtil}->putF("X: " . ($x // 'null') . " Y: " . ($y // 'null'), $self, "mouseMove");
 }
 
 
 sub mousePress {
     my ($self, $buttons) = @_;
     return $self->SUPER::mousePress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mousePress');
-        $self->{logUtil}->putF("Buttons: " . $buttons, $self, "mousePress");
+        $self->{logUtil}->putF("Buttons: " . ($buttons // 'null'), $self, "mousePress");
 }
 
 
 sub mouseRelease {
     my ($self, $buttons) = @_;
     return $self->SUPER::mouseRelease(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseRelease');
-        $self->{logUtil}->putF("Buttons: " . $buttons, $self, "mouseRelease");
+        $self->{logUtil}->putF("Buttons: " . ($buttons // 'null'), $self, "mouseRelease");
 }
 
 
@@ -199,8 +199,8 @@ use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
 # use javax::help::HelpSet ();
 use org::allbinary::input::automation::AbstractInputRobot ();
-use org::allbinary::input::automation::PointFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::input::automation::PointFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::input::automation::robot::InputRobotInterface ();
 
 1;

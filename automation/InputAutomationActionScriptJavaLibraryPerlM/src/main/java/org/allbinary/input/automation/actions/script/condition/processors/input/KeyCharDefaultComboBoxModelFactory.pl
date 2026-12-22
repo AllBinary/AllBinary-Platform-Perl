@@ -31,7 +31,7 @@ sub new {
 sub getInstance {
     my ($class) = @_;
         my $defaultComboBoxModel = 'javax::swing::DefaultComboBoxModel'->new();
-        my $keyArray = 'org::allbinary::input::KeySingletonFactory'->getArray();
+        my $keyArray = ($java::lang::Object::jloaded{'org::allbinary::input::KeySingletonFactory'} // java::lang::Object::jload('org::allbinary::input::KeySingletonFactory'))->getArray();
         for (my $index = 0; $index < scalar(@{$keyArray}); $index++) {
             my $nextKey = $keyArray->[$index];
             my $keyStroke = 'javax::swing::KeyStroke'->getKeyStroke(int($nextKey), 0);
@@ -45,7 +45,7 @@ use java::lang::Object ();
 # use javax::swing::DefaultComboBoxModel ();
 # use javax::swing::KeyStroke ();
 use abbot::tester::KeyStrokeMap ();
-use org::allbinary::input::KeySingletonFactory ();
+# lazy: use org::allbinary::input::KeySingletonFactory ();
 
 1;
 

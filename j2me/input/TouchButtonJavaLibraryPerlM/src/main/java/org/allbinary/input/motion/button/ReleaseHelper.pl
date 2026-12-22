@@ -40,7 +40,7 @@ sub release {
     my ($self, $touchButtonInput, $deviceId) = @_;
         my $nextTouchButtonInput = undef;
         my $gameKeyEvent = undef;
-        for (my $index = $self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $nextTouchButtonInput = $self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->get($index);
             $gameKeyEvent = $nextTouchButtonInput->getGameKeyEvent();
             $self->{touchButtonRecognizer}->{upGameKeyEventHandler}->fireEvent($gameKeyEvent);

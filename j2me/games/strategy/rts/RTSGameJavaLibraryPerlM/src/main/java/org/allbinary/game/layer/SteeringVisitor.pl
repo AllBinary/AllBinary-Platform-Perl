@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::util::visitor::Visitor';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 sub new {
@@ -40,8 +40,8 @@ sub getList {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::logic::util::visitor::Visitor ();
 
 1;

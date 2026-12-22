@@ -33,17 +33,17 @@ sub new {
 sub getItemIterator {
     my ($self, $request) = @_;
     return $self->SUPER::getItemIterator(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getItemIterator');
-        return $self->SUPER::getItemIterator('org::apache::commons::fileupload::servlet::ServletRequestContext'->new($request));
+        return $self->SUPER::getItemIterator(($java::lang::Object::jloaded{'org::apache::commons::fileupload::servlet::ServletRequestContext'} // java::lang::Object::jload('org::apache::commons::fileupload::servlet::ServletRequestContext'))->new($request));
 }
 
 use java::lang::Object ();
 # use java::io::IOException ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::apache::commons::fileupload::FileItemFactory ();
-use org::apache::commons::fileupload::FileItemIterator ();
+# lazy: use org::apache::commons::fileupload::FileItemFactory ();
+# lazy: use org::apache::commons::fileupload::FileItemIterator ();
 use org::apache::commons::fileupload::FileUpload ();
-use org::apache::commons::fileupload::FileUploadException ();
-use org::apache::commons::fileupload::servlet::ServletRequestContext ();
+# lazy: use org::apache::commons::fileupload::FileUploadException ();
+# lazy: use org::apache::commons::fileupload::servlet::ServletRequestContext ();
 
 1;
 

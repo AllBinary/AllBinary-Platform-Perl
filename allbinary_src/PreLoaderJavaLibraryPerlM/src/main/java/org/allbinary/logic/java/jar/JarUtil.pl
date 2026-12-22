@@ -47,10 +47,10 @@ sub show {
                     if (!($entry->isDirectory())) {
                         my $offset = 0;
                         my $i = 0;
-                        while ((($i = $jis->read($cache, $offset, scalar(@{$cache}) - $offset))) != -1) {
-                            $offset += $i;
+                        while ((($i = $jis->read($cache, $offset, ((((scalar(@{$cache}) - $offset) & 4294967295) ^ 2147483648) - 2147483648)))) != -1) {
+                            $offset = (((($offset + ($i)) & 4294967295) ^ 2147483648) - 2147483648);
                             if ($offset >= scalar(@{$cache})) {
-                                my $newcache = [(0) x (scalar(@{$cache}) + 1024)];
+                                my $newcache = [(0) x (((((scalar(@{$cache}) + 1024) & 4294967295) ^ 2147483648) - 2147483648))];
                                 java::lang::System::arraycopy($cache, 0, $newcache, 0, scalar(@{$cache}));
                                 $cache = $newcache;
                             }
@@ -63,10 +63,12 @@ sub show {
                     last;
                 }
             }
-        } catch ($ex) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::io::IOException')) { my $ex = $jexception;
             print(STDERR $ex, "\n");
-            print(STDERR $ex, "\n");
-        }
+            java::lang::Throwable::jwrap($ex)->printStackTrace();
+            } else { die $jexception; }}
 }
 
 

@@ -30,13 +30,13 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self) = @_;
-        return 'org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition'} // java::lang::Object::jload('org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition'))->new();
 }
 
 use java::lang::Object ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::view::ViewPositionFactoryInterface ();
-use org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition ();
+# lazy: use org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition ();
 
 1;
 

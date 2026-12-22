@@ -48,8 +48,8 @@ sub getInstance {
 # throws Exception
 sub toDom {
     my ($self, $canvasDom, $pointVector) = @_;
-        my $tempPointVector = 'org::allbinary::graphics::j2me::workarea::tools::PointsUtil'->getInstance()->doTransforms($pointVector, $canvasDom->getAngle(), 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($canvasDom->getDimension()->getWidth(), $canvasDom->getDimension()->getHeight()));
-        my $document = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->getDocument();
+        my $tempPointVector = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsUtil'))->getInstance()->doTransforms($pointVector, $canvasDom->getAngle(), ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($canvasDom->getDimension()->getWidth(), $canvasDom->getDimension()->getHeight()));
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'))->getDocument();
         my $linesNode = $document->createElement($self->{LINES});
         my $size2 = $tempPointVector->size();
         my $size = $pointVector->size();
@@ -59,7 +59,7 @@ sub toDom {
         if ($index < $size && $index < $size2) {
             $rotatedFirstPoint = $tempPointVector->get($index);
             $firstPoint = $pointVector->get($index);
-            $index++;
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         while ($index < $size && $index < $size2) {
             my $lineNode = $document->createElement($self->{LINE});
@@ -76,7 +76,7 @@ sub toDom {
             $firstPoint = $secondPoint;
             $rotatedFirstPoint = $rotatedSecondPoint;
             $linesNode->appendChild($lineNode);
-            $index++;
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         return $linesNode;
 }
@@ -84,12 +84,12 @@ sub toDom {
 
 sub getPointNode {
     my ($self, $point, $pointName) = @_;
-        my $document = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->getDocument();
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'))->getDocument();
         my $pointNode = $document->createElement($pointName);
-        my $xNode = $document->createElement('org::allbinary::math::PositionStrings'->getInstance()->{X});
+        my $xNode = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{X});
         my $xTextNode = $document->createTextNode(("" . ($point->getX())));
         $xNode->appendChild($xTextNode);
-        my $yNode = $document->createElement('org::allbinary::math::PositionStrings'->getInstance()->{Y});
+        my $yNode = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{Y});
         my $yTextNode = $document->createTextNode(("" . ($point->getY())));
         $yNode->appendChild($yTextNode);
         $pointNode->appendChild($xNode);
@@ -99,15 +99,15 @@ sub getPointNode {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::Document ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsUtil ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::PointsUtil ();
 
 1;
 

@@ -44,12 +44,12 @@ sub _new1_1 {
     my $self = bless({}, $class);
     _init_fields($self);
         my $childNodeList = $node->getChildNodes();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $name = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'NAME')), $childNodeList);
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        my $name = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'NAME')), $childNodeList);
         $hashMap->put(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'NAME')), $name);
-        my $eventListenerClassPath = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::LISTENER_CLASSPATH // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), $childNodeList);
+        my $eventListenerClassPath = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::LISTENER_CLASSPATH // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), $childNodeList);
         $hashMap->put(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::LISTENER_CLASSPATH // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), $eventListenerClassPath);
-        $self->setUserEmailEventConfigurationInterface('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfiguration'->new($hashMap));
+        $self->setUserEmailEventConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfiguration'))->new($hashMap));
     return $self;
 }
 
@@ -66,9 +66,9 @@ sub _new1_2 {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $userEmailEventConfigurationMapping = 'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationMapping'->new($self->getUserEmailEventConfigurationInterface());
+        my $userEmailEventConfigurationMapping = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationMapping'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationMapping'))->new($self->getUserEmailEventConfigurationInterface());
         my $hashMap = $userEmailEventConfigurationMapping->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'NAME')), $hashMap);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'NAME')), $hashMap);
         return $node;
 }
 
@@ -86,16 +86,16 @@ sub setUserEmailEventConfigurationInterface {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfiguration ();
-use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationMapping ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfiguration ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationMapping ();
 
 1;
 

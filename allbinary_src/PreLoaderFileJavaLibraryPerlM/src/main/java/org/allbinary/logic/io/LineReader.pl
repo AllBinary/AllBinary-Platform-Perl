@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{fileName} = undef unless exists $self->{fileName};
     $self->{string} = undef unless exists $self->{string};
     $self->{index} = 0;
@@ -39,14 +39,16 @@ sub new {
         try {
             my $bytes = [(0) x (100000)];
             $self->{fileName} = $fileName;
-            $self->{idFile} = 'org::allbinary::logic::io::AbFileInputStream'->new($fileName);
+            $self->{idFile} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->new($fileName);
             $self->{idFile}->read($bytes);
             $self->{string} = pack("C*", @{$bytes});
-        } catch ($e) {
-            $self->{logUtil}->put("File: " . $fileName, $self, "LineReader", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put("File: " . ($fileName // 'null'), $self, "LineReader", $e);
             {;
             }
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -54,17 +56,19 @@ sub new {
 sub hasNext {
     my ($self) = @_;
         try {
-            my $nextIndex = index($self->{string}, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}, $self->{index});
+            my $nextIndex = index($self->{string}, ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE}, $self->{index});
             if ($nextIndex == -1) {
                 return 0;
             }
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "hasNext", $e);
             {;
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -72,27 +76,29 @@ sub hasNext {
 sub next {
     my ($self) = @_;
         try {
-            my $nextIndex = index($self->{string}, 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE}, $self->{index});
+            my $nextIndex = index($self->{string}, ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE}, $self->{index});
             if ($nextIndex == -1) {
-                die ("next() should have been called first");
+                die java::lang::Throwable::jnew('java::lang::Exception', "next() should have been called first");
             }
-            my $temp = substr($self->{string}, $self->{index}, ($nextIndex) - ($self->{index}));
-            $self->{index} = $nextIndex + 1;
+            my $temp = (($self->{index}) >= 0 && ($nextIndex) <= length($self->{string}) && ($self->{index}) <= ($nextIndex) ? substr($self->{string}, ($self->{index}), ($nextIndex) - ($self->{index})) : java::lang::Object::jsubstring($self->{string}, ($self->{index}), ($nextIndex)));
+            $self->{index} = (((($nextIndex + 1) & 4294967295) ^ 2147483648) - 2147483648);
             return $temp;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "next", $e);
             {;
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::io::DataInputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::io::AbFileInputStream ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::io::AbFileInputStream ();
 
 1;
 

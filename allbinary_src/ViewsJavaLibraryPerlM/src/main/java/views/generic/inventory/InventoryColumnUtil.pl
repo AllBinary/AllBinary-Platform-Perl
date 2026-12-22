@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'views::generic::inventory::I
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{basicItemData} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemData'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemData'))->getInstance();
 }
 
 sub new {
@@ -43,14 +43,14 @@ sub getInstance {
 
 sub getColumnWhereLike {
     my ($self, $inventoryEntity, $category, $column) = @_;
-        $self->{logUtil}->putF("Start Category: " . $category, $self, "getKeywords");
-        my $keywords = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{logUtil}->putF("Start Category: " . ($category // 'null'), $self, "getKeywords");
+        my $keywords = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $vectorOfHashMaps = $inventoryEntity->getAllRows();
         my $size = $vectorOfHashMaps->size();
         for (my $index = 0; $index < $size; $index++) {
             my $hashMap = $vectorOfHashMaps->get($index);
             my $categoryName = $hashMap->get($self->{basicItemData}->{CATEGORY});
-            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($categoryName)) && (index($categoryName, $category) == 0)) {
+            if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($categoryName)) && (index($categoryName, $category) == 0)) {
                 $keywords->add($hashMap->get($column));
             }
         }
@@ -60,12 +60,12 @@ sub getColumnWhereLike {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
 
 1;
 

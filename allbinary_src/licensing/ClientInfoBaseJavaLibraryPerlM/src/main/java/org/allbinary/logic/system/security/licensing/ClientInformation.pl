@@ -97,7 +97,7 @@ sub getLicenseServer {
 
 sub getNumberOfLicenseServers {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{licenseServers}->size()) & 0xffffffff));
+        return $self->{licenseServers}->size();
 }
 
 
@@ -133,8 +133,8 @@ sub isSameId {
 
 sub isLargerOrDifferentServerList {
     my ($self, $list) = @_;
-        my $size = $list->size() - 1;
-        my $currentSize = $self->{licenseServers}->size() - 1;
+        my $size = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648);
+        my $currentSize = (((($self->{licenseServers}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648);
         if ($size > $currentSize) {
             return 1;
         }

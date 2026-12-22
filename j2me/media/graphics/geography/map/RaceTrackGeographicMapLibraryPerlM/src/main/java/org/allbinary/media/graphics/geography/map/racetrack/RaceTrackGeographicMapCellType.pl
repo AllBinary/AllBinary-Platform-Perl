@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::media::graphics::geography::map::Geograph
 sub _init_fields {
     my ($self) = @_;
     $self->{name} = undef unless exists $self->{name};
-    $self->{travelCost} = undef unless exists $self->{travelCost};
+    $self->{travelCost} = 0 unless exists $self->{travelCost};
 }
 
 
@@ -41,11 +41,11 @@ sub new {
 sub getTravelCost {
     my ($self) = @_;
     return $self->SUPER::getTravelCost(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTravelCost');
-        return unpack('l', pack('L', ($self->{travelCost}) & 0xffffffff));
+        return $self->{travelCost};
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 
 1;

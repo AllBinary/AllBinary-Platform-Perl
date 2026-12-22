@@ -32,7 +32,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         if (($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->compareTo($sep, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) == 0) {
-            die ("Sep provided is not valid");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Sep provided is not valid");
         }
         $self->{sep} = $sep;
     return $self;
@@ -59,10 +59,10 @@ sub getInsideSep {
         while ($index < $size) {
             $index = index($string, $self->{sep}, $index);
             if ($index != -1) {
-                my $end = index($string, $self->{endSep}, $index + length($self->{sep}));
+                my $end = index($string, $self->{endSep}, (((($index + length($self->{sep})) & 4294967295) ^ 2147483648) - 2147483648));
                 if ($end != -1) {
-                    $tokenList->add(substr($string, $index + length($self->{sep}), ($end - (length($self->{endSep}) - 1)) - ($index + length($self->{sep}))));
-                    $index = $end + length($self->{endSep});
+                    $tokenList->add((($index + length($self->{sep})) >= 0 && ($end - (length($self->{endSep}) - 1)) <= length($string) && ($index + length($self->{sep})) <= ($end - (length($self->{endSep}) - 1)) ? substr($string, ($index + length($self->{sep})), ($end - (length($self->{endSep}) - 1)) - ($index + length($self->{sep}))) : java::lang::Object::jsubstring($string, ($index + length($self->{sep})), ($end - (length($self->{endSep}) - 1)))));
+                    $index = (((($end + length($self->{endSep})) & 4294967295) ^ 2147483648) - 2147483648);
                 } else {
                 }
             } else {
@@ -80,10 +80,10 @@ sub getTokensFromString {
         while ($index < length($string)) {
             $end = index($string, $self->{sep}, $index);
             if ($end != -1) {
-                $tokenVector->add(substr($string, $index, ($end) - ($index)));
-                $index = $end + length($self->{sep});
+                $tokenVector->add((($index) >= 0 && ($end) <= length($string) && ($index) <= ($end) ? substr($string, ($index), ($end) - ($index)) : java::lang::Object::jsubstring($string, ($index), ($end))));
+                $index = (((($end + length($self->{sep})) & 4294967295) ^ 2147483648) - 2147483648);
             } else {
-                $tokenVector->add(substr($string, $index, (length($string)) - ($index)));
+                $tokenVector->add((($index) >= 0 && (length($string)) <= length($string) && ($index) <= (length($string)) ? substr($string, ($index), (length($string)) - ($index)) : java::lang::Object::jsubstring($string, ($index), (length($string)))));
                 last;
             }
         }
@@ -101,7 +101,7 @@ sub getTokens {
             $string = $stringVector->{objectArray}->[$index];
             $end = index($string, $self->{sep});
             if ($end >= 0) {
-                $tokenHashtable->put(substr($string, 0, ($end) - (0)), substr($string, $end + 1, (length($string)) - ($end + 1)));
+                $tokenHashtable->put((($end) <= length($string) && ($end) >= 0 ? substr($string, 0, ($end)) : java::lang::Object::jsubstring($string, 0, ($end))), (($end + 1) >= 0 && (length($string)) <= length($string) && ($end + 1) <= (length($string)) ? substr($string, ($end + 1), (length($string)) - ($end + 1)) : java::lang::Object::jsubstring($string, ($end + 1), (length($string)))));
             }
         }
         return $tokenHashtable;

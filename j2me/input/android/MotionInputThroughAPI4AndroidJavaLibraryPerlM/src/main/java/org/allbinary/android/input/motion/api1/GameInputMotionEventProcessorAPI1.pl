@@ -19,18 +19,18 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::android::input::motion::BaseGameInputMotionEventProcessor';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{motionRecognizer} = 'org::allbinary::input::motion::AllMotionRecognizer'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{motionRecognizer} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::AllMotionRecognizer'} // java::lang::Object::jload('org::allbinary::input::motion::AllMotionRecognizer'))->new();
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1::instance = 'org::allbinary::android::input::motion::api1::GameInputMotionEventProcessorAPI1'->new();
         }
@@ -60,19 +60,21 @@ sub process {
             } elsif ($action == ($android::view::MotionEvent::ACTION_MOVE // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_MOVE'))) {
                 $self->{motionRecognizer}->processDraggedMotionEvent($x, $y, $motionEvent->getDeviceId(), 0);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::view::MotionEvent ();
 use org::allbinary::android::input::motion::BaseGameInputMotionEventProcessor ();
-use org::allbinary::input::motion::AllMotionRecognizer ();
-use org::allbinary::input::motion::MotionRecognizer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::input::motion::AllMotionRecognizer ();
+# lazy: use org::allbinary::input::motion::MotionRecognizer ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

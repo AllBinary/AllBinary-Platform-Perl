@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::apache::commons::fileup
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{DEFAULT_CHARSET} = "ISO-8859-1";
 }
 
@@ -58,16 +58,16 @@ sub getString_j1 {
 # throws Exception
 sub getBytes {
     my ($self, $fileItem) = @_;
-        my $streamUtil = 'org::allbinary::logic::io::StreamUtil'->getInstance();
+        my $streamUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance();
         my $inputStream = undef;
         my $outputStream = undef;
         try {
             $inputStream = $fileItem->openStream();
             $outputStream = 'java::io::ByteArrayOutputStream'->new();
             if ($fileItem->isFormField()) {
-                $self->{logUtil}->putF("FileItemStream FieldName: " . $fileItem->getFieldName(), $self, "write()");
+                $self->{logUtil}->putF("FileItemStream FieldName: " . ($fileItem->getFieldName() // 'null'), $self, "write()");
             } else {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Uploaded File FieldName: ");
                 $stringBuffer->append($fileItem->getFieldName());
                 $stringBuffer->append(" name = ");
@@ -86,18 +86,18 @@ sub getBytes {
 # throws Exception
 sub write {
     my ($self, $fileItem, $file) = @_;
-        $fileItem->write('org::allbinary::logic::io::file::AbFileNativeUtil'->get($file));
+        $fileItem->write(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($file));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::ByteArrayOutputStream ();
 use java::io::InputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFileNativeUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

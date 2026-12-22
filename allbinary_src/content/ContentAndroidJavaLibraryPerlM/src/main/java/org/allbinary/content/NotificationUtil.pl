@@ -23,8 +23,8 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::content::No
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{notificationManager} = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getSystemService(($android::content::Context::NOTIFICATION_SERVICE // java::lang::Object::jstatic('android::content::Context', 'NOTIFICATION_SERVICE')));
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{notificationManager} = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getContext()->getSystemService(($android::content::Context::NOTIFICATION_SERVICE // java::lang::Object::jstatic('android::content::Context', 'NOTIFICATION_SERVICE')));
     $self->{notificationBuilder} = undef unless exists $self->{notificationBuilder};
 }
 
@@ -39,9 +39,9 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
+        my $SDK_VERSION = ($java::lang::Object::jloaded{'org::allbinary::android::AndroidInfoFactory'} // java::lang::Object::jload('org::allbinary::android::AndroidInfoFactory'))->getInstance()->getVersion();
         if ($SDK_VERSION > 22) {
-            $self->{notificationBuilder} = 'org::allbinary::content::NotificationBuilderAPI23'->new();
+            $self->{notificationBuilder} = ($java::lang::Object::jloaded{'org::allbinary::content::NotificationBuilderAPI23'} // java::lang::Object::jload('org::allbinary::content::NotificationBuilderAPI23'))->new();
         } else {
             $self->{notificationBuilder} = ($org::allbinary::content::NotificationBuilder::NULL_NOTIFICATION_BUILDER // java::lang::Object::jstatic('org::allbinary::content::NotificationBuilder', 'NULL_NOTIFICATION_BUILDER'));
         }
@@ -51,14 +51,14 @@ sub new {
 
 sub notify {
     my ($self, $command, $resource, $message) = @_;
-        my $context = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext();
-        my $intent = 'org::allbinary::content::CommandUriAction'->getInstance()->getIntent($command);
-        my $integer = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceId($resource);
-        my $FLAG_IMMUTABLE = 1 << 26;
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
+        my $context = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getContext();
+        my $intent = ($java::lang::Object::jloaded{'org::allbinary::content::CommandUriAction'} // java::lang::Object::jload('org::allbinary::content::CommandUriAction'))->getInstance()->getIntent($command);
+        my $integer = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getResourceId($resource);
+        my $FLAG_IMMUTABLE = ((((1 << 26) & 4294967295) ^ 2147483648) - 2147483648);
+        my $SDK_VERSION = ($java::lang::Object::jloaded{'org::allbinary::android::AndroidInfoFactory'} // java::lang::Object::jload('org::allbinary::android::AndroidInfoFactory'))->getInstance()->getVersion();
         my $pendingIntent = 'android::app::PendingIntent'->getActivity($context, 0, $intent, ($SDK_VERSION > 22 ? $FLAG_IMMUTABLE : 0));
         if (!defined($self->{notificationBuilder})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->putF($commonStrings->{EXCEPTION}, $self, $commonStrings->{NOT_IMPLEMENTED});
             return;
         }
@@ -67,19 +67,19 @@ sub notify {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::Command ();
 # use android::app::Notification ();
 # use android::app::NotificationManager ();
 # use android::app::PendingIntent ();
 # use android::content::Context ();
 # use android::content::Intent ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::android::AndroidInfoFactory ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::content::NotificationBuilder ();
-use org::allbinary::content::NotificationBuilderAPI23 ();
-use org::allbinary::content::CommandUriAction ();
+# lazy: use org::allbinary::content::NotificationBuilderAPI23 ();
+# lazy: use org::allbinary::content::CommandUriAction ();
 
 1;
 

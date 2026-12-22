@@ -52,13 +52,13 @@ sub update {
 # throws Exception
 sub init {
     my ($class, $soundsFactoryInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonString = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonString = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $logUtil->putF($commonString->{START}, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, $commonString->{INIT});
         'org::allbinary::media::audio::AllBinaryMediaManager'->shutdown($soundsFactoryInterface);
-        'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance()->addNormalPortion(50, "Media Manager");
-        'org::allbinary::TsUtil'->getInstance()->gc();
-        'org::allbinary::media::audio::Sounds'->new($soundsFactoryInterface)->init();
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance()->addNormalPortion(50, "Media Manager");
+        ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->gc();
+        ($java::lang::Object::jloaded{'org::allbinary::media::audio::Sounds'} // java::lang::Object::jload('org::allbinary::media::audio::Sounds'))->new($soundsFactoryInterface)->init();
         $logUtil->putF($commonString->{END}, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, $commonString->{INIT});
 }
 
@@ -66,11 +66,11 @@ sub init {
 # throws Exception
 sub shutdown {
     my ($class, $soundsFactoryInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonString = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonString = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $logUtil->putF($commonString->{START}, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, "shutdown");
         if ($soundsFactoryInterface->isInitialized()) {
-            'org::allbinary::media::audio::Sounds'->new($soundsFactoryInterface)->stopAll();
+            ($java::lang::Object::jloaded{'org::allbinary::media::audio::Sounds'} // java::lang::Object::jload('org::allbinary::media::audio::Sounds'))->new($soundsFactoryInterface)->stopAll();
             my $soundInterfaceArray = $soundsFactoryInterface->getSoundInterfaceArray();
             my $player = undef;
             my $player2 = undef;
@@ -82,15 +82,15 @@ sub shutdown {
                         $player2 = ($player)->getPlayerP();
                         if ((Scalar::Util::blessed($player2) && $player2->isa('org::allbinary::media::audio::AndroidMediaPlayerWrapper'))) {
                             $androidMediaPlayerWrapper = $player2;
-                            'org::allbinary::media::audio::MediaPlayerUtil'->getInstance()->waitForMediaPlayer($androidMediaPlayerWrapper->getMediaPlayer());
+                            ($java::lang::Object::jloaded{'org::allbinary::media::audio::MediaPlayerUtil'} // java::lang::Object::jload('org::allbinary::media::audio::MediaPlayerUtil'))->getInstance()->waitForMediaPlayer($androidMediaPlayerWrapper->getMediaPlayer());
                         } else {
-                            die ("Unknown Property Player: " . ref($player));
+                            die java::lang::Throwable::jnew('java::lang::Exception', "Unknown Property Player: " . (ref($player) // 'null'));
                         }
                     }
                 }
             }
-            'org::allbinary::media::audio::Sounds'->new($soundsFactoryInterface)->closeAll();
-            'org::allbinary::TsUtil'->getInstance()->gc();
+            ($java::lang::Object::jloaded{'org::allbinary::media::audio::Sounds'} // java::lang::Object::jload('org::allbinary::media::audio::Sounds'))->new($soundsFactoryInterface)->closeAll();
+            ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->gc();
             $soundsFactoryInterface->setInitialized(0);
             $org::allbinary::media::audio::AllBinaryMediaManager::mostUsedTotal = 0;
         }
@@ -102,14 +102,17 @@ sub shutdown {
 sub createPlayer {
     my ($class, $resource) = @_;
         $org::allbinary::media::audio::AllBinaryMediaManager::mostUsedTotal++;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{SOUND})) {
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance()->{SOUND})) {
             try {
-                return 'org::allbinary::media::audio::AndroidMediaPlayerWrapper'->new($resource);
-            } catch ($e) {
-                $logUtil->put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " . 'org::allbinary::string::CommonLabels'->getInstance()->{TOTAL_LABEL} . $org::allbinary::media::audio::AllBinaryMediaManager::mostUsedTotal, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, "createPlayer", $e);
+                return ($java::lang::Object::jloaded{'org::allbinary::media::audio::AndroidMediaPlayerWrapper'} // java::lang::Object::jload('org::allbinary::media::audio::AndroidMediaPlayerWrapper'))->new($resource);
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                $logUtil->put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " . (($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL} // 'null') . ($org::allbinary::media::audio::AllBinaryMediaManager::mostUsedTotal // 'null'), $org::allbinary::media::audio::AllBinaryMediaManager::THIS, "createPlayer", $e);
                 return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
-            }
+                } else { die $jexception; }
+        }
         } else {
             return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
         }
@@ -119,14 +122,14 @@ sub createPlayer {
 # throws IOException, MediaException
 sub createPlayerFromInputStream {
     my ($class, $stream, $type) = @_;
-        die ("No Input Stream Player");
+        die ($java::lang::Object::jloaded{'javax::microedition::media::MediaException'} // java::lang::Object::jload('javax::microedition::media::MediaException'))->new("No Input Stream Player");
 }
 
 
 # throws MediaException
 sub playTone {
     my ($class, $frequency, $time, $volume) = @_;
-        die ("No Tone Player");
+        die ($java::lang::Object::jloaded{'javax::microedition::media::MediaException'} // java::lang::Object::jload('javax::microedition::media::MediaException'))->new("No Tone Player");
 }
 
 
@@ -138,20 +141,20 @@ sub isInitialized {
 use java::lang::Object ();
 # use java::io::IOException ();
 use java::io::InputStream ();
-use javax::microedition::media::MediaException ();
-use javax::microedition::media::Player ();
-use org::allbinary::TsUtil ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::logic::ABSystemWrapper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::audio::Sounds ();
-use org::allbinary::media::audio::MediaPlayerUtil ();
+# lazy: use javax::microedition::media::MediaException ();
+# lazy: use javax::microedition::media::Player ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::logic::ABSystemWrapper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::audio::Sounds ();
+# lazy: use org::allbinary::media::audio::MediaPlayerUtil ();
 use org::allbinary::media::audio::NoPlayer ();
-use org::allbinary::media::audio::AndroidMediaPlayerWrapper ();
+# lazy: use org::allbinary::media::audio::AndroidMediaPlayerWrapper ();
 
 1;
 

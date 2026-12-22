@@ -39,7 +39,7 @@ sub new {
 sub paint {
     my ($self, $graphics, $index, $item, $dx, $dy) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paint');
-        return unpack('l', pack('L', ($self->{multipleScrollSelectionForm}->paintHorizontal($graphics, $index, $item, $dx, $dy)) & 0xffffffff));
+        return $self->{multipleScrollSelectionForm}->paintHorizontal($graphics, $index, $item, $dx, $dy);
 }
 
 use java::lang::Object ();

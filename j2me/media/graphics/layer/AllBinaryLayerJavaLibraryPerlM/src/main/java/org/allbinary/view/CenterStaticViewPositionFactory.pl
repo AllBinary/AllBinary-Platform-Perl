@@ -32,7 +32,7 @@ sub new {
 sub getInstance {
     my ($self, $z) = @_;
         my $displayInfoSingleton = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
-        return ($java::lang::Object::jloaded{'org::allbinary::view::StaticViewPosition'} // java::lang::Object::jload('org::allbinary::view::StaticViewPosition'))->new((POSIX::floor(($displayInfoSingleton->getLastWidth()) / (2 ** (1)))), (POSIX::floor(($displayInfoSingleton->getLastHeight()) / (2 ** (1)))), $z);
+        return ($java::lang::Object::jloaded{'org::allbinary::view::StaticViewPosition'} // java::lang::Object::jload('org::allbinary::view::StaticViewPosition'))->new((do { use integer; $displayInfoSingleton->getLastWidth() >> 1 }), (do { use integer; $displayInfoSingleton->getLastHeight() >> 1 }), $z);
 }
 
 use java::lang::Object ();

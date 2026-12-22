@@ -30,7 +30,7 @@ sub new {
 
 sub toString_j1_1 {
     my ($class, $array) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         for (my $index = 0; $index < scalar(@{$array}); $index++) {
             $stringBuffer->appendint($array->[$index]);
             if ($index < scalar(@{$array})) {
@@ -43,17 +43,17 @@ sub toString_j1_1 {
 
 sub toString_j1_2 {
     my ($class, $array) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         for (my $index = 0; $index < scalar(@{$array}); $index++) {
             $stringBuffer->append("{");
             for (my $index2 = 0; $index2 < scalar(@{$array->[$index]}); $index2++) {
                 $stringBuffer->appendint(int($array->[$index]->[$index2]));
-                if ($index2 < scalar(@{$array->[$index]}) - 1) {
+                if ($index2 < ((((scalar(@{$array->[$index]}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append(", ");
                 }
             }
             $stringBuffer->append("}");
-            if ($index < scalar(@{$array}) - 1) {
+            if ($index < ((((scalar(@{$array}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                 $stringBuffer->append(", \n");
             }
         }
@@ -63,24 +63,24 @@ sub toString_j1_2 {
 
 sub toString_j1_3 {
     my ($class, $array) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         for (my $index = 0; $index < scalar(@{$array}); $index++) {
             $stringBuffer->append("{");
             for (my $index2 = 0; $index2 < scalar(@{$array->[$index]}); $index2++) {
                 $stringBuffer->append("{");
                 for (my $index3 = 0; $index3 < scalar(@{$array->[$index]->[$index2]}); $index3++) {
                     $stringBuffer->appendint(int($array->[$index]->[$index2]->[$index3]));
-                    if ($index3 < scalar(@{$array->[$index]->[$index2]}) - 1) {
+                    if ($index3 < ((((scalar(@{$array->[$index]->[$index2]}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                         $stringBuffer->append(", ");
                     }
                 }
                 $stringBuffer->append("}");
-                if ($index2 < scalar(@{$array->[$index]}) - 1) {
+                if ($index2 < ((((scalar(@{$array->[$index]}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append(", ");
                 }
             }
             $stringBuffer->append("}");
-            if ($index < scalar(@{$array}) - 1) {
+            if ($index < ((((scalar(@{$array}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                 $stringBuffer->append(", \n");
             }
         }
@@ -101,7 +101,7 @@ sub toString_j1 {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

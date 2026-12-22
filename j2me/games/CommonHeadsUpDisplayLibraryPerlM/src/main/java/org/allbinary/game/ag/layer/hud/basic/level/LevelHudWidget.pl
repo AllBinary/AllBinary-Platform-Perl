@@ -59,8 +59,8 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{updateMaxWidth} = $font->getSize() * 4;
-        $self->{offset} = $font->charsWidth($self->{levelString}, 0, scalar(@{$self->{levelString}})) + $font->getSize();
+        $self->{updateMaxWidth} = (((($font->getSize() * 4) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{offset} = (((($font->charsWidth($self->{levelString}, 0, scalar(@{$self->{levelString}})) + $font->getSize()) & 4294967295) ^ 2147483648) - 2147483648);
         $self->SUPER::updateMeasurement($graphics);
 }
 
@@ -84,7 +84,7 @@ sub setLevel {
 sub nextLevel {
     my ($self) = @_;
     return $self->SUPER::nextLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextLevel');
-        $self->{level}++;
+        (++$self->{level} > 2147483647 && ($self->{level} = -2147483648));
         $self->update();
 }
 
@@ -92,7 +92,7 @@ sub nextLevel {
 sub previousLevel {
     my ($self) = @_;
     return $self->SUPER::previousLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousLevel');
-        $self->{level}--;
+        (--$self->{level} < -2147483648 && ($self->{level} = 2147483647));
         if ($self->{level} < 0) {
             $self->{level} = 0;
         }

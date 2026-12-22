@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::layer::resources::GameGraphicsResourceUtil::instance = 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->new();
         }
@@ -46,10 +46,12 @@ sub new {
     _init_fields($self);
         try {
             $self->{name} = $self->getString();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -93,12 +95,12 @@ sub getStringForFeature {
                 $stringBuffer->append($self->{QUARTER});
                 $stringBuffer->append($self->{SPRITE});
             } else {
-                die ("None/Unknown Sub Image Resource Type Specified");
+                die java::lang::Throwable::jnew('java::lang::Exception', "None/Unknown Sub Image Resource Type Specified");
             }
         } elsif (($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance()->isAnyThreed()) {
             $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{OBJ_MODEL});
         } else {
-            die ("None/Unknown Main Image Resource Type Specified");
+            die java::lang::Throwable::jnew('java::lang::Exception', "None/Unknown Main Image Resource Type Specified");
         }
         return java::lang::Object::jstring($stringBuffer);
 }

@@ -19,20 +19,20 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::android::input::motion::BaseGameInputMotionEventProcessor';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{displayInfo} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{displayInfo} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
     $self->{motionRecognizerArray} = undef unless exists $self->{motionRecognizerArray};
-    $self->{TOTAL_MINUS_ONE} = undef unless exists $self->{TOTAL_MINUS_ONE};
+    $self->{TOTAL_MINUS_ONE} = 0 unless exists $self->{TOTAL_MINUS_ONE};
 }
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5::instance = 'org::allbinary::android::input::motion::api5::GameInputMotionEventProcessorAPI5'->new();
         }
@@ -44,11 +44,11 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $size = 'org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5'->getInstance()->{MAX_POINTERS};
+        my $size = ($java::lang::Object::jloaded{'org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5'} // java::lang::Object::jload('org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5'))->getInstance()->{MAX_POINTERS};
         $self->{motionRecognizerArray} = [(undef) x ($size)];
         $self->{TOTAL_MINUS_ONE} = $size;
         for (my $index = 0; $index < $size; $index++) {
-            $self->{motionRecognizerArray}->[$index] = 'org::allbinary::input::motion::AllMotionRecognizer'->new();
+            do { my $ja = $self->{motionRecognizerArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::input::motion::AllMotionRecognizer'} // java::lang::Object::jload('org::allbinary::input::motion::AllMotionRecognizer'))->new() };
         }
     return $self;
 }
@@ -59,7 +59,7 @@ sub isValid {
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isValid');
         if ($pointerId > $self->{TOTAL_MINUS_ONE}) {
             my $message = "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: ";
-            'org::allbinary::logic::communication::log::ForcedLogUtil'->log($message . $pointerId, $self);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($message // 'null') . $pointerId, $self);
             return 0;
         } else {
             return 1;
@@ -77,9 +77,9 @@ sub process {
                 $total = $motionEvent->getPointerCount();
             } else {
                 my $message = "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): ";
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log($message . $motionEvent->getPointerCount(), $self);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($message // 'null') . ($motionEvent->getPointerCount() // 'null'), $self);
             }
-            my $totalMinusOne = $total - 1;
+            my $totalMinusOne = (((($total - 1) & 4294967295) ^ 2147483648) - 2147483648);
             if ($action == ($android::view::MotionEvent::ACTION_DOWN // java::lang::Object::jstatic('android::view::MotionEvent', 'ACTION_DOWN'))) {
                 for (my $pointerIndex = $totalMinusOne; $pointerIndex >= 0; $pointerIndex--) {
                     my $pointerId = $motionEvent->getPointerId($pointerIndex);
@@ -111,23 +111,25 @@ sub process {
                     }
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::view::MotionEvent ();
 use org::allbinary::android::input::motion::BaseGameInputMotionEventProcessor ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::displayable::ScalableListener ();
-use org::allbinary::input::motion::AllMotionRecognizer ();
-use org::allbinary::input::motion::MotionRecognizer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5 ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::displayable::ScalableListener ();
+# lazy: use org::allbinary::input::motion::AllMotionRecognizer ();
+# lazy: use org::allbinary::input::motion::MotionRecognizer ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5 ();
 
 1;
 

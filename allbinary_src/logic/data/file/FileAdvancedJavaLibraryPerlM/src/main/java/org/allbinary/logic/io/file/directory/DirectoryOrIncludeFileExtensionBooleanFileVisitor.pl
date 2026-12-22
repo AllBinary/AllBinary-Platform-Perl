@@ -67,9 +67,9 @@ sub visit {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
 use org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

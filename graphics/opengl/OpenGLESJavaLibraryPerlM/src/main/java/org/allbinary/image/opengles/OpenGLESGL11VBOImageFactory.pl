@@ -30,15 +30,15 @@ sub new {
 sub getInstance {
     my ($self, $image, $bitmapFactory, $textureFactory) = @_;
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 4 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::platform::graphics::PlatformBitmapBaseFactory')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::platform::opengles::PlatformTextureBaseFactory'))) && __PACKAGE__->can('SUPER::getInstance');
-        return 'org::allbinary::image::opengles::OpenGLESGL10Image'->new($image, $bitmapFactory, $textureFactory);
+        return ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESGL10Image'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESGL10Image'))->new($image, $bitmapFactory, $textureFactory);
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
-use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
+# lazy: use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
 use org::allbinary::image::opengles::OpenGLImageFactory ();
-use org::allbinary::image::opengles::OpenGLESGL10Image ();
+# lazy: use org::allbinary::image::opengles::OpenGLESGL10Image ();
 
 1;
 

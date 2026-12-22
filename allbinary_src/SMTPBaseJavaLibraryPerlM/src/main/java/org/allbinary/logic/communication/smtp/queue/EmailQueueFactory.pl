@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $emailQueueInterface, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::communication::smtp::queue::BasicEmailQueue'->getInstance() };
+tie our $emailQueueInterface, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::queue::BasicEmailQueue'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::queue::BasicEmailQueue'))->getInstance() };
 
 
 sub new {
@@ -36,7 +36,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::smtp::queue::BasicEmailQueue ();
+# lazy: use org::allbinary::logic::communication::smtp::queue::BasicEmailQueue ();
 
 1;
 

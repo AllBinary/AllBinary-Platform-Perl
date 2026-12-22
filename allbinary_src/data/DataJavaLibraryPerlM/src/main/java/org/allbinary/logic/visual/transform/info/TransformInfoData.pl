@@ -37,8 +37,8 @@ sub _init_fields {
     $self->{DATAFILENAME} = "TRANSFORM_INFO_DATAFILENAME";
     $self->{DATA} = "TRANSFORM_INFO_DATA";
     $self->{LABEL} = "TRANSFORM_INFO_LABEL";
-    $self->{OWNER} = "OWNER_" . $self->{NAME};
-    $self->{PARTIAL} = "PARTIAL_" . $self->{NAME};
+    $self->{OWNER} = "OWNER_" . ($self->{NAME} // 'null');
+    $self->{PARTIAL} = "PARTIAL_" . ($self->{NAME} // 'null');
 }
 
 

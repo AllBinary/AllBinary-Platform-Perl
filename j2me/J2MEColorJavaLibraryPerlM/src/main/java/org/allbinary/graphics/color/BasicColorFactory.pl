@@ -88,8 +88,8 @@ sub createInstanceAN {
 
 sub createInstanceARGB {
     my ($self, $alphaValue, $r, $g, $b, $name) = @_;
-        my $ALPHA_MASK = 0xFF000000;
-        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColor'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColor'))->new($alphaValue, (($alphaValue << 24) & $ALPHA_MASK) + (($r << 16) & 0x00FF0000) + (($g << 8) & 0x0000FF00) + ($b & 0x000000FF), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+        my $ALPHA_MASK = ((((0xFF000000) & 4294967295) ^ 2147483648) - 2147483648);
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColor'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColor'))->new($alphaValue, (((((((((((((($alphaValue << 24) & 4294967295) ^ 2147483648) - 2147483648)) & $ALPHA_MASK) & 4294967295) ^ 2147483648) - 2147483648)) + (((((((((($r << 16) & 4294967295) ^ 2147483648) - 2147483648)) & 0x00FF0000) & 4294967295) ^ 2147483648) - 2147483648)) + (((((((((($g << 8) & 4294967295) ^ 2147483648) - 2147483648)) & 0x0000FF00) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($b & 0x000000FF) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 use java::lang::Object ();

@@ -32,17 +32,17 @@ sub new {
 # throws Exception
 sub getInstance_j1_1 {
     my ($class, $document) = @_;
-        my $configurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'NAME')), $document->getChildNodes());
-        return 'org::allbinary::business::user::modules::configuration::UserConfigurationView'->new($configurationNode)->getUserConfigurationInterface();
+        my $configurationNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'NAME')), $document->getChildNodes());
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfigurationView'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfigurationView'))->new($configurationNode)->getUserConfigurationInterface();
 }
 
 
 # throws Exception
 sub getInstance_j1_2 {
     my ($class, $userRole) = @_;
-        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{USERCONFIGURATIONPATH}, $org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory::configurationName . java::lang::Object::jstring($userRole) . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . ($org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'UNCRYPTED_EXTENSION')));
-        my $documentString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new(($org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'UNCRYPTED_EXTENSION')), ($org::allbinary::business::user::modules::configuration::UserConfigurationData::ENCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'ENCRYPTED_EXTENSION')))->get($abPath);
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($documentString);
+        my $abPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new((($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'))->getInstance()->{USERCONFIGURATIONPATH} // 'null'), (substr($org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory::configurationName // 'null', 0) // 'null') . (java::lang::Object::jstring($userRole) // 'null') . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP} // 'null') . (($org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'UNCRYPTED_EXTENSION')) // 'null'));
+        my $documentString = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileReader'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileReader'))->new(($org::allbinary::business::user::modules::configuration::UserConfigurationData::UNCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'UNCRYPTED_EXTENSION')), ($org::allbinary::business::user::modules::configuration::UserConfigurationData::ENCRYPTED_EXTENSION // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'ENCRYPTED_EXTENSION')))->get($abPath);
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($documentString);
         return 'org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'->getInstance($document);
 }
 
@@ -50,7 +50,7 @@ sub getInstance_j1_2 {
 # throws Exception
 sub getInstance_j0 {
     my ($class) = @_;
-        return 'org::allbinary::business::user::modules::configuration::UserConfiguration'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfiguration'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfiguration'))->new();
 }
 
 sub getInstance {
@@ -67,19 +67,19 @@ sub getInstance_j1 {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::business::user::role::UserRole ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::control::crypt::file::CryptFileReader ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::business::user::modules::configuration::UserConfigurationData ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationView ();
-use org::allbinary::business::user::modules::configuration::UserConfiguration ();
+# lazy: use org::allbinary::business::user::modules::configuration::UserConfigurationView ();
+# lazy: use org::allbinary::business::user::modules::configuration::UserConfiguration ();
 
 1;
 

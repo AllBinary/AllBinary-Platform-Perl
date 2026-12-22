@@ -45,9 +45,9 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
+# lazy: use org::allbinary::game::layer::RTSLayerEvent ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventListenerInterface ();
 use org::allbinary::logic::util::event::handler::BasicEventHandler ();
 
 1;

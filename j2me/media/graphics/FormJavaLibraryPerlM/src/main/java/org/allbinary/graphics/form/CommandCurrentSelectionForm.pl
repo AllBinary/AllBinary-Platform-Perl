@@ -19,11 +19,34 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::graphics::form::ScrollCurrentSelectionForm','org::allbinary::graphics::font::UpdateMyFontInterface';
 
+our $BUTTON_GAP = 3;
 
 sub _init_fields {
     my ($self) = @_;
     $self->{selectedAnimationArray} = [(undef) x (16)];
     $self->{unSelectedAnimationArray} = [(undef) x (16)];
+}
+
+
+sub centeredLeft {
+    my ($self, $width) = @_;
+    return $self->SUPER::centeredLeft(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::centeredLeft');
+        return int(((((($self->{rectangle}->getMaxX() - $width) & 4294967295) ^ 2147483648) - 2147483648)) / 2);
+}
+
+
+sub getXVerticalForm {
+    my ($self, $index, $item, $dx, $dy) = @_;
+    return $self->SUPER::getXVerticalForm(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getXVerticalForm');
+        my $buttonWidth = (((($item->getMinimumWidth() + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648) - $org::allbinary::graphics::form::CommandCurrentSelectionForm::BUTTON_GAP;
+        return (((((((($self->centeredLeft($buttonWidth) - $dx + $self->{halfBorder}) & 4294967295) ^ 2147483648) - 2147483648) + $org::allbinary::graphics::form::CommandCurrentSelectionForm::BUTTON_GAP) & 4294967295) ^ 2147483648) - 2147483648);
+}
+
+
+sub getSelectedIndexForPointVerticalDx {
+    my ($self, $index, $item, $dx, $dy) = @_;
+    return $self->SUPER::getSelectedIndexForPointVerticalDx(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getSelectedIndexForPointVerticalDx');
+        return $self->centeredLeft((((($item->getMinimumWidth() + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -50,10 +73,10 @@ sub initAnimations {
     my ($self) = @_;
     return $self->SUPER::initAnimations(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initAnimations');
         my $nullAnimation = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
-        for (my $index = scalar(@{$self->{selectedAnimationArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{selectedAnimationArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{selectedAnimationArray}->[$index] = $nullAnimation;
         }
-        for (my $index = scalar(@{$self->{unSelectedAnimationArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{unSelectedAnimationArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{unSelectedAnimationArray}->[$index] = $nullAnimation;
         }
 }
@@ -62,7 +85,7 @@ sub initAnimations {
 sub addAll {
     my ($self, $items) = @_;
     return $self->SUPER::addAll(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addAll');
-        for (my $index = scalar(@{$items}); --$index >= 0; ) {
+        for (my $index = scalar(@{$items}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->addAt($index, $items->[$index]);
         }
 }
@@ -76,20 +99,20 @@ sub addAt {
         my $selectedButtonColor = $basicColorFactory->{TRANSPARENT_RED};
         my $width = $item->getMinimumWidth();
         my $height = $item->getMinimumHeight();
-        my $adjustedBorder = 3;
-        my $offset = -($self->{halfBorder} + $adjustedBorder);
-        my $rectWidth = $width + $self->{border} - $adjustedBorder;
-        my $rectHeight = $height + $self->{border} - $adjustedBorder;
+        my $adjustedBorder = $org::allbinary::graphics::form::CommandCurrentSelectionForm::BUTTON_GAP;
+        my $offset = ((((-(((((($self->{halfBorder} + $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648)))) & 4294967295) ^ 2147483648) - 2147483648);
+        my $rectWidth = (((($width + $self->{border} - $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648);
+        my $rectHeight = (((($height + $self->{border} - $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648);
         if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME() || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
-            $self->{selectedAnimationArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $selectedButtonColor);
+            do { my $ja = $self->{selectedAnimationArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $selectedButtonColor) };
         } else {
-            $self->{selectedAnimationArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $selectedButtonColor);
+            do { my $ja = $self->{selectedAnimationArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $selectedButtonColor) };
         }
         $adjustedBorder = 4;
         if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME() || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
-            $self->{unSelectedAnimationArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $buttonColor);
+            do { my $ja = $self->{unSelectedAnimationArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $buttonColor) };
         } else {
-            $self->{unSelectedAnimationArray}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $buttonColor);
+            do { my $ja = $self->{unSelectedAnimationArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::RectangleFilledAdjustedAnimation'))->new($rectWidth, $rectHeight, $offset, $offset, $buttonColor) };
         }
 }
 
@@ -97,7 +120,7 @@ sub addAt {
 sub updateAll {
     my ($self, $graphics, $items) = @_;
     return $self->SUPER::updateAll(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::updateAll');
-        for (my $index = scalar(@{$items}); --$index >= 0; ) {
+        for (my $index = scalar(@{$items}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $items->[$index]->preMeasurement($graphics);
             $self->updateAt($index, $items->[$index]);
         }
@@ -112,10 +135,10 @@ sub updateAt {
         my $selectedButtonColor = $basicColorFactory->{TRANSPARENT_RED};
         my $width = $item->getMinimumWidth();
         my $height = $item->getMinimumHeight();
-        my $adjustedBorder = 3;
-        my $offset = -($self->{halfBorder} + $adjustedBorder);
-        my $rectWidth = $width + $self->{border} - $adjustedBorder;
-        my $rectHeight = $height + $self->{border} - $adjustedBorder;
+        my $adjustedBorder = $org::allbinary::graphics::form::CommandCurrentSelectionForm::BUTTON_GAP;
+        my $offset = ((((-(((((($self->{halfBorder} + $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648)))) & 4294967295) ^ 2147483648) - 2147483648);
+        my $rectWidth = (((($width + $self->{border} - $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648);
+        my $rectHeight = (((($height + $self->{border} - $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648);
         if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isJ2ME() || ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
             my $rectangleAdjustedAnimation = $self->{selectedAnimationArray}->[$index];
             $rectangleAdjustedAnimation->setWidth($rectWidth);
@@ -164,7 +187,7 @@ sub append {
     return $self->SUPER::append(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::append');
         my $result = $self->SUPER::append($item);
         $self->addAt($result, $item);
-        return unpack('l', pack('L', ($result) & 0xffffffff));
+        return $result;
 }
 
 
@@ -210,7 +233,7 @@ sub paintItem {
     my ($self, $graphics, $index, $item, $x, $y) = @_;
     return $self->SUPER::paintItem(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintItem');
         $self->{selectedAnimationArray}->[$index]->paintXY($graphics, $x, $y);
-        return unpack('l', pack('L', ($self->SUPER::paintItem($graphics, $index, $item, $x, $y)) & 0xffffffff));
+        return (((($self->SUPER::paintItem($graphics, $index, $item, $x, $y)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -219,7 +242,7 @@ sub paintUnselectedItem {
     my ($self, $graphics, $index, $item, $x, $y) = @_;
     return $self->SUPER::paintUnselectedItem(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintUnselectedItem');
         $self->{unSelectedAnimationArray}->[$index]->paintXY($graphics, $x, $y);
-        return unpack('l', pack('L', ($self->SUPER::paintUnselectedItem($graphics, $index, $item, $x, $y)) & 0xffffffff));
+        return (((($self->SUPER::paintUnselectedItem($graphics, $index, $item, $x, $y)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

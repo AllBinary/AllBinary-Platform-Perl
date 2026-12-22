@@ -23,16 +23,16 @@ use parent -norequire,'org::allbinary::osgi::service::InputAutomationServiceCons
 
 sub new {
     my ($class, $bundleContext) = @_;
-    my $self = $class->SUPER::new((('bundle::input::automation::robot::InputAutomationRobotServiceInterface') =~ s/::/./gr), $bundleContext, 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotOSGIServiceVisitor'->new());
+    my $self = $class->SUPER::new((('bundle::input::automation::robot::InputAutomationRobotServiceInterface') =~ s/::/./gr), $bundleContext, ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::osgi::InputAutomationRobotOSGIServiceVisitor'} // java::lang::Object::jload('org::allbinary::input::automation::robot::osgi::InputAutomationRobotOSGIServiceVisitor'))->new());
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
-use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::BundleContext ();
 use bundle::input::automation::robot::InputAutomationRobotServiceInterface ();
 use org::allbinary::osgi::service::InputAutomationServiceConsumer ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotOSGIServiceVisitor ();
+# lazy: use org::allbinary::input::automation::robot::osgi::InputAutomationRobotOSGIServiceVisitor ();
 
 1;
 

@@ -61,7 +61,7 @@ sub reset {
 sub available {
     my ($self) = @_;
     return $self->SUPER::available(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::available');
-        return unpack('l', pack('L', ($self->{fileInputStream}->available()) & 0xffffffff));
+        return (((($self->{fileInputStream}->available()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -83,21 +83,21 @@ sub getChannel {
 # throws IOException
 sub read_j0 {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{fileInputStream}->read()) & 0xffffffff));
+        return (((($self->{fileInputStream}->read()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 # throws IOException
 sub read_j1 {
     my ($self, $b) = @_;
-        return unpack('l', pack('L', ($self->{fileInputStream}->read($b)) & 0xffffffff));
+        return (((($self->{fileInputStream}->read($b)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 # throws IOException
 sub read_j3 {
     my ($self, $buffer, $offset, $count) = @_;
-        return unpack('l', pack('L', ($self->{fileInputStream}->read($buffer, $offset, $count)) & 0xffffffff));
+        return (((($self->{fileInputStream}->read($buffer, $offset, $count)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 sub read {

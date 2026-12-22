@@ -33,7 +33,7 @@ sub new {
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
-        $self->setPosition($self->{x}, $self->{y} + 1, $self->{z});
+        $self->setPosition($self->{x}, (((($self->{y} + 1) & 4294967295) ^ 2147483648) - 2147483648), $self->{z});
 }
 
 

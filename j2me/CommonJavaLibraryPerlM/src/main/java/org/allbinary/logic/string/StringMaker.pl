@@ -27,26 +27,26 @@ sub new {
 sub append {
     my ($self, $string) = @_;
         my $stringLength = length($string);
-        $self->ensureCapacity($self->{currentLength} + $stringLength);
+        $self->ensureCapacity((((($self->{currentLength} + $stringLength) & 4294967295) ^ 2147483648) - 2147483648));
         @{$self->{charArray}}[$self->{currentLength} .. $self->{currentLength} + ($stringLength) - (0) - 1] = split(//, substr($string, 0, ($stringLength) - (0)));
-        $self->{currentLength} += $stringLength;
+        $self->{currentLength} = (((($self->{currentLength} + ($stringLength)) & 4294967295) ^ 2147483648) - 2147483648);
         return $self;
 }
 
 
 sub appendchar {
     my ($self, $c) = @_;
-        $self->ensureCapacity($self->{currentLength} + 1);
-        $self->{charArray}->[$self->{currentLength}++] = $c;
+        $self->ensureCapacity((((($self->{currentLength} + 1) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = $c;
         return $self;
 }
 
 
 sub appendCharArray {
     my ($self, $charArray, $start, $end) = @_;
-        $self->ensureCapacity($self->{currentLength} + ($end - $start));
+        $self->ensureCapacity((((($self->{currentLength} + ($end - $start)) & 4294967295) ^ 2147483648) - 2147483648));
         for (my $index = $start; $index < $end; $index++) {
-            $self->{charArray}->[$self->{currentLength}++] = $charArray->[$index];
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = $charArray->[$index];
         }
         return $self;
 }
@@ -82,7 +82,7 @@ sub appendlong {
 
 sub appendfloat {
     my ($self, $f) = @_;
-        $self->append(("" . ($f)));
+        $self->append(("" . (java::lang::Object::jfloat_text($f))));
         return $self;
 }
 
@@ -90,18 +90,18 @@ sub appendfloat {
 sub appendboolean {
     my ($self, $bool) = @_;
         if ($bool) {
-            $self->ensureCapacity($self->{currentLength} + 4);
-            $self->{charArray}->[$self->{currentLength}++] = "t";
-            $self->{charArray}->[$self->{currentLength}++] = "r";
-            $self->{charArray}->[$self->{currentLength}++] = "u";
-            $self->{charArray}->[$self->{currentLength}++] = "e";
+            $self->ensureCapacity((((($self->{currentLength} + 4) & 4294967295) ^ 2147483648) - 2147483648));
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "t";
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "r";
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "u";
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "e";
         } else {
-            $self->ensureCapacity($self->{currentLength} + 5);
-            $self->{charArray}->[$self->{currentLength}++] = "f";
-            $self->{charArray}->[$self->{currentLength}++] = "a";
-            $self->{charArray}->[$self->{currentLength}++] = "l";
-            $self->{charArray}->[$self->{currentLength}++] = "s";
-            $self->{charArray}->[$self->{currentLength}++] = "e";
+            $self->ensureCapacity((((($self->{currentLength} + 5) & 4294967295) ^ 2147483648) - 2147483648));
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "f";
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "a";
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "l";
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "s";
+            $self->{charArray}->[($self->{currentLength}++ + 0 * ($self->{currentLength} > 2147483647 && ($self->{currentLength} = -2147483648)))] = "e";
         }
         return $self;
 }
@@ -111,7 +111,7 @@ sub ensureCapacity {
     my ($self, $minSize) = @_;
         my $oldCapacity = scalar(@{$self->{charArray}});
         if ($minSize > $oldCapacity) {
-            my $newCapacity = $oldCapacity * 3;
+            my $newCapacity = (((($oldCapacity * 3) & 4294967295) ^ 2147483648) - 2147483648);
             if ($newCapacity < $minSize) {
                 $newCapacity = $minSize;
             }
@@ -125,20 +125,20 @@ sub ensureCapacity {
 
 sub min {
     my ($self, $value, $value2) = @_;
-        return unpack('l', pack('L', ((($value <= $value2) ? $value : $value2)) & 0xffffffff));
+        return (($value <= $value2) ? $value : $value2);
 }
 
 
 sub delete {
     my ($self, $start, $end) = @_;
-        $self->{currentLength} -= ($end - $start);
+        $self->{currentLength} = (((($self->{currentLength} - (((((($end - $start) & 4294967295) ^ 2147483648) - 2147483648)))) & 4294967295) ^ 2147483648) - 2147483648);
         return $self;
 }
 
 
 sub length {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{currentLength}) & 0xffffffff));
+        return $self->{currentLength};
 }
 
 

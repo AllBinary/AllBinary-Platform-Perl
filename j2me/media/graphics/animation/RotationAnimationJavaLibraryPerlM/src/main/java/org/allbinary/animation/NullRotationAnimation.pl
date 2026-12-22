@@ -11,7 +11,7 @@ use parent -norequire,'org::allbinary::animation::RotationAnimation';
 
 sub createTotalAngle {
     my ($class, $angleInfo, $totalAngle, $animationBehavior) = @_;
-        return 'org::allbinary::animation::NullRotationAnimation'->new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($totalAngle / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
+        return 'org::allbinary::animation::NullRotationAnimation'->new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(((((int($totalAngle / $angleInfo->getAngleIncrementInfo()->getAngleIncrement())) & 4294967295) ^ 2147483648) - 2147483648)), $animationBehavior);
 }
 
 

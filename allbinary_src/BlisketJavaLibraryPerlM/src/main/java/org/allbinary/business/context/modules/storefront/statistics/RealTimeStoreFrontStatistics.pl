@@ -33,10 +33,10 @@ sub new {
     my ($class, $storeFrontInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{storeFrontAdvertisementsStatisticsInterface} = 'org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics'->new($storeFrontInterface);
-        $self->{storeFrontUsersStatisticsInterface} = 'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics'->new($storeFrontInterface);
-        $self->{storeFrontInventoryStatisticsInterface} = 'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatistics'->new($storeFrontInterface);
-        $self->{storeFrontOrderHistoryStatisticsInterface} = 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatistics'->new($storeFrontInterface);
+        $self->{storeFrontAdvertisementsStatisticsInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics'))->new($storeFrontInterface);
+        $self->{storeFrontUsersStatisticsInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics'))->new($storeFrontInterface);
+        $self->{storeFrontInventoryStatisticsInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatistics'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatistics'))->new($storeFrontInterface);
+        $self->{storeFrontOrderHistoryStatisticsInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatistics'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatistics'))->new($storeFrontInterface);
     return $self;
 }
 
@@ -65,15 +65,15 @@ sub getOrders {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics ();
-use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatistics ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatistics ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatisticsInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatistics ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatistics ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface ();
 use org::allbinary::business::context::modules::storefront::statistics::StoreFrontStatisticsInterface ();
 
 1;

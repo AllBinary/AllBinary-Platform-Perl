@@ -52,7 +52,7 @@ sub _new1_2 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->setTimeCreated('org::allbinary::business::time::created::TimeCreated'->new('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node)));
+        $self->setTimeCreated(($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($node)));
     return $self;
 }
 
@@ -60,7 +60,7 @@ sub _new1_2 {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, 'org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED}, java::lang::Object::jstring($self->getTimeCreated()));
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createTextNode($document, ($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED}, java::lang::Object::jstring($self->getTimeCreated()));
 }
 
 
@@ -76,13 +76,13 @@ sub setTimeCreated {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::time::created::TimeCreated ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::business::time::created::TimeCreated ();
 
 1;
 

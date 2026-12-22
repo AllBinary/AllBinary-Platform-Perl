@@ -37,7 +37,7 @@ sub new {
 
 sub size {
     my ($self) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
@@ -108,7 +108,7 @@ sub entrySet {
 
 sub toString {
     my ($class, $map) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         return java::lang::Object::jstring($stringBuffer);
 }
 
@@ -116,8 +116,8 @@ use java::lang::Object ();
 # use java::util::Collection ();
 # use java::util::Map ();
 use java::util::Set ();
-use org::osgi::framework::ServiceReference ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::osgi::framework::ServiceReference ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

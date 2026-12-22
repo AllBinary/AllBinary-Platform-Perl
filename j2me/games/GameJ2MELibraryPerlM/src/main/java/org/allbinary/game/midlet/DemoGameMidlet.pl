@@ -62,7 +62,7 @@ sub createDemoGameCanvasRunnableInterface {
 sub createGameCanvasRunnable {
     my ($self, $allBinaryGameLayerManager) = @_;
     return $self->SUPER::createGameCanvasRunnable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::createGameCanvasRunnable');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 

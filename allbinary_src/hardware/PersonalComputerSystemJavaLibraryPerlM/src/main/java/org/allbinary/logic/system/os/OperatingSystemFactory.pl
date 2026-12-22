@@ -53,7 +53,7 @@ sub getOperatingSystemInstance {
             my $osArch = $systemProperties->getArch();
             my $osVersion = $systemProperties->getVersion();
             if (!($self->{hasDetected})) {
-                $self->{logUtil}->putF("osName: " . $osName, $self, $self->{commonStrings}->{GET_INSTANCE});
+                $self->{logUtil}->putF("osName: " . ($osName // 'null'), $self, $self->{commonStrings}->{GET_INSTANCE});
                 $self->{hasDetected} = 1;
                 if (index($osName, $operatingSystems->{LINUX}) >= 0) {
                     if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{FACTORYERROR})) {
@@ -71,19 +71,21 @@ sub getOperatingSystemInstance {
                     }
                     $self->{genericOperatingSystem} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::solaris::SolarisOperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::solaris::SolarisOperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
                 } else {
-                    die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("OS Not Supported: ")->append($osName)));
+                    die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("OS Not Supported: ")->append($osName)));
                 }
                 my $log = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFactory'))->getInstanceF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("OperatingSystem Info: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($self->{genericOperatingSystem}))), $self, $self->{commonStrings}->{GET_INSTANCE});
                 print(java::lang::Object::jstring($log), "\n");
                 $self->{logUtil}->putL($log);
             }
             return $self->{genericOperatingSystem};
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{FACTORYERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET_INSTANCE}, $e);
             }
             return ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

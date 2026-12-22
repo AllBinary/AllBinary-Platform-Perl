@@ -39,7 +39,7 @@ sub new {
 
 sub getId {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
+        return $self->{id};
 }
 
 

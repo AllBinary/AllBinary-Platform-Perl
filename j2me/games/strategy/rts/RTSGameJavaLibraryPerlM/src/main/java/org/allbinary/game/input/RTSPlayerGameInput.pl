@@ -22,24 +22,24 @@ use parent -norequire,'org::allbinary::game::input::PlayerGameInput';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{inputProcessorArray} = [(undef) x ('org::allbinary::game::input::InputFactory'->getInstance()->{MAX})];
-    $self->{removeInputProcessorArray} = [(undef) x ('org::allbinary::game::input::InputFactory'->getInstance()->{MAX})];
+    $self->{inputProcessorArray} = [(undef) x (($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX})];
+    $self->{removeInputProcessorArray} = [(undef) x (($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX})];
     $self->{inputList} = undef unless exists $self->{inputList};
-    $self->{isSingleKeyProcessing} = 'org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{SINGLE_KEY_REPEAT_PRESS}) || 'org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{SINGLE_KEY_PRESS});
+    $self->{isSingleKeyProcessing} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeatureFactory'))->getInstance()->{SINGLE_KEY_REPEAT_PRESS}) || ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::InputFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::InputFeatureFactory'))->getInstance()->{SINGLE_KEY_PRESS});
     $self->{gameCanvas} = undef unless exists $self->{gameCanvas};
-    $self->{motionGestureInputList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{motionGestureInputList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{scrollPlayerGameInput} = undef unless exists $self->{scrollPlayerGameInput};
     $self->{selectedRTSLayerPlayerGameInput} = undef unless exists $self->{selectedRTSLayerPlayerGameInput};
     $self->{towerInfoPaintable} = undef unless exists $self->{towerInfoPaintable};
     $self->{rtsPlayerLayerInterface} = undef unless exists $self->{rtsPlayerLayerInterface};
     $self->{layerPositionFinderInterface} = undef unless exists $self->{layerPositionFinderInterface};
-    $self->{selectedRtsFormInput} = 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance();
+    $self->{selectedRtsFormInput} = ($java::lang::Object::jloaded{'org::allbinary::game::input::form::NullRTSFormInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::form::NullRTSFormInputFactory'))->getInstance();
 }
 
 
 sub new {
     my ($class, $gameCanvas, $inputList, $playerInputId, $towerInfoPaintable, $rtsPlayerLayerInterface, $layerPositionFinderInterface, $selectRTSLayerVisitorFactoryInterface) = @_;
-    my $self = $class->SUPER::new($inputList, 'org::allbinary::util::BasicArrayListD'->new(), $playerInputId);
+    my $self = $class->SUPER::new($inputList, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), $playerInputId);
     _init_fields($self);
         # super(...) made $self above
         $self->initInputProcessors();
@@ -47,14 +47,14 @@ sub new {
         $self->{inputList} = $inputList;
         $self->{towerInfoPaintable} = $towerInfoPaintable;
         $self->{rtsPlayerLayerInterface} = $rtsPlayerLayerInterface;
-        $self->{selectedRTSLayerPlayerGameInput} = 'org::allbinary::game::input::SelectedRTSLayersPlayerGameInput'->new($self->getRTSLayerInfoPaintable(), $self->getRtsPlayerLayerInterface(), $self->{inputList}, $playerInputId, $selectRTSLayerVisitorFactoryInterface);
+        $self->{selectedRTSLayerPlayerGameInput} = ($java::lang::Object::jloaded{'org::allbinary::game::input::SelectedRTSLayersPlayerGameInput'} // java::lang::Object::jload('org::allbinary::game::input::SelectedRTSLayersPlayerGameInput'))->new($self->getRTSLayerInfoPaintable(), $self->getRtsPlayerLayerInterface(), $self->{inputList}, $playerInputId, $selectRTSLayerVisitorFactoryInterface);
         if (!java::lang::Object::jsame($self->{rtsPlayerLayerInterface}, ($org::allbinary::game::layer::NullRTSLayer::NULL_RTS_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullRTSLayer', 'NULL_RTS_LAYER')))
             ) {
             $self->setSelectedRtsFormInput($self->{rtsPlayerLayerInterface}->getRTSFormInput());
         }
         my $geographicMapCompositeInterface = $self->{gameCanvas}->getLayerManager();
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        $self->{scrollPlayerGameInput} = 'org::allbinary::game::input::ScrollMapPlayerGameInput'->new($geographicMapInterface, $self->{inputList}, $playerInputId);
+        $self->{scrollPlayerGameInput} = ($java::lang::Object::jloaded{'org::allbinary::game::input::ScrollMapPlayerGameInput'} // java::lang::Object::jload('org::allbinary::game::input::ScrollMapPlayerGameInput'))->new($geographicMapInterface, $self->{inputList}, $playerInputId);
         $self->{layerPositionFinderInterface} = $layerPositionFinderInterface;
     return $self;
 }
@@ -65,7 +65,7 @@ sub setAllBinaryGameLayerManager {
     my ($self, $allBinaryGameLayerManager) = @_;
     return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->{selectedRTSLayerPlayerGameInput}->setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-        if (!java::lang::Object::jsame($self->{selectedRtsFormInput}, 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance())
+        if (!java::lang::Object::jsame(do { my $jc = $self->{selectedRtsFormInput}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::game::input::form::NullRTSFormInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::form::NullRTSFormInputFactory'))->getInstance())
             ) {
             $self->{selectedRtsFormInput}->setAllBinaryGameLayerManager($allBinaryGameLayerManager);
         }
@@ -78,9 +78,11 @@ sub onDisplayChangeEvent {
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "onDisplayChangeEvent");
             $self->getRTSLayerInfoPaintable()->update();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onDisplayChangeEvent", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -103,19 +105,19 @@ sub right {
 sub initInputProcessors {
     my ($self) = @_;
     return $self->SUPER::initInputProcessors(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initInputProcessors');
-        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = 'org::allbinary::game::input::RTSPlayerLeftGameInputProcessor'->new($self);
+        do { my $ja = $self->{inputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')); $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::input::RTSPlayerLeftGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::input::RTSPlayerLeftGameInputProcessor'))->new($self) };
         $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))] = $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))];
-        $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = 'org::allbinary::game::input::RTSPlayerRightGameInputProcessor'->new($self);
+        do { my $ja = $self->{inputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')); $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::input::RTSPlayerRightGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::input::RTSPlayerRightGameInputProcessor'))->new($self) };
         $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_POUND // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_POUND'))] = $self->{inputProcessorArray}->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))];
-        $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))] = 'org::allbinary::game::input::RTSPlayerFireGameInputProcessor'->new($self);
+        do { my $ja = $self->{removeInputProcessorArray}; my $ji = ($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')); $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::input::RTSPlayerFireGameInputProcessor'} // java::lang::Object::jload('org::allbinary::game::input::RTSPlayerFireGameInputProcessor'))->new($self) };
         $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM3 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM3'))] = $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))];
         $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM3 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM3'))] = $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))];
         $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))] = $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))];
         $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))] = $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))];
         $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0'))] = $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))];
         $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_POUND // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_POUND'))] = $self->{removeInputProcessorArray}->[($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1'))];
-        'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
-        'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{removeInputProcessorArray});
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputProcessorUtil'} // java::lang::Object::jload('org::allbinary::game::input::GameInputProcessorUtil'))->init($self->{inputProcessorArray});
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputProcessorUtil'} // java::lang::Object::jload('org::allbinary::game::input::GameInputProcessorUtil'))->init($self->{removeInputProcessorArray});
 }
 
 
@@ -140,9 +142,11 @@ sub processInput {
             } else {
                 $self->update();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{PROCESS_INPUT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -161,24 +165,24 @@ sub select {
         my $geographicMapCompositeInterface = $self->{gameCanvas}->getLayerManager();
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
         my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        my $x = $point->getX() + $allBinaryTiledLayer->getXP();
-        my $y = $point->getY() + $allBinaryTiledLayer->getYP();
+        my $x = (((($point->getX() + $allBinaryTiledLayer->getXP()) & 4294967295) ^ 2147483648) - 2147483648);
+        my $y = (((($point->getY() + $allBinaryTiledLayer->getYP()) & 4294967295) ^ 2147483648) - 2147483648);
         my $geographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($x, $y);
         if (!java::lang::Object::jsame($geographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
             ) {
-            'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());
+            ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::media::audio::SelectSound'} // java::lang::Object::jload('org::allbinary::media::audio::SelectSound'))->getInstance());
             my $layer = $self->{layerPositionFinderInterface}->getLayerInterface($geographicMapCellPosition);
             if (java::lang::Object::jsame($layer, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))
             ) {
-                $layer = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
+                $layer = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance();
             } else {
                 $geographicMapCellPosition = $geographicMapInterface->getCellPositionAtXY($layer->getXP(), $layer->getYP());
             }
             my $foundRTSLayer = $layer;
             $self->setSelectedRTSLayer($foundRTSLayer, $geographicMapCellPosition);
         } else {
-            my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Off Of Map -")->append($commonLabels->{WIDTH_LABEL})->appendint(int($allBinaryTiledLayer->getWidth()))->append($commonLabels->{HEIGHT_LABEL})->appendint(int($allBinaryTiledLayer->getHeight()))), $self, "select");
+            my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Off Of Map -")->append($commonLabels->{WIDTH_LABEL})->appendint($allBinaryTiledLayer->getWidth())->append($commonLabels->{HEIGHT_LABEL})->appendint($allBinaryTiledLayer->getHeight())), $self, "select");
         }
 }
 
@@ -198,23 +202,23 @@ sub paint {
         my $geographicMapCompositeInterface = $self->{gameCanvas}->getLayerManager();
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
         my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        $graphics->setColor(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREEN}));
+        $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREEN}));
         my $list = $self->getSelectedBuildingPlayerGameInput()->getPaintSelectedRTSLayersList();
         my $width = 0;
         my $height = 0;
         if ($list->size() > 0) {
-            for (my $index = $list->size() - 1; $index >= 0; $index--) {
+            for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
                 my $rtsLayer = $list->get($index);
                 $width = $rtsLayer->getWidth();
                 $height = $rtsLayer->getHeight();
-                $graphics->drawRect($rtsLayer->getXP() - $allBinaryTiledLayer->getXP(), $rtsLayer->getYP() - $allBinaryTiledLayer->getYP(), $width, $height);
+                $graphics->drawRect((((($rtsLayer->getXP() - $allBinaryTiledLayer->getXP()) & 4294967295) ^ 2147483648) - 2147483648), (((($rtsLayer->getYP() - $allBinaryTiledLayer->getYP()) & 4294967295) ^ 2147483648) - 2147483648), $width, $height);
             }
         } elsif (!java::lang::Object::jsame($geographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
             ) {
             my $point = $geographicMapCellPosition->getPoint();
             $width = $allBinaryTiledLayer->getCellWidth();
             $height = $allBinaryTiledLayer->getCellHeight();
-            $graphics->drawRect($point->getX() - $allBinaryTiledLayer->getXP(), $point->getY() - $allBinaryTiledLayer->getYP(), $width, $height);
+            $graphics->drawRect((((($point->getX() - $allBinaryTiledLayer->getXP()) & 4294967295) ^ 2147483648) - 2147483648), (((($point->getY() - $allBinaryTiledLayer->getYP()) & 4294967295) ^ 2147483648) - 2147483648), $width, $height);
         }
 }
 
@@ -242,7 +246,7 @@ sub getSelectedRtsFormInput {
 sub setSelectedRtsFormInput {
     my ($self, $selectedRtsFormInput) = @_;
     return $self->SUPER::setSelectedRtsFormInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::form::RTSFormInput'))) && __PACKAGE__->can('SUPER::setSelectedRtsFormInput');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("RTSFormInput: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($selectedRtsFormInput))), $self, "setSelectedRtsFormInput");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("RTSFormInput: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($selectedRtsFormInput))), $self, "setSelectedRtsFormInput");
         $self->{selectedRtsFormInput} = $selectedRtsFormInput;
 }
 
@@ -290,45 +294,45 @@ sub getScrollPlayerGameInput {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSLayerInfoPaintable ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::InputFeatureFactory ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::input::form::NullRTSFormInputFactory ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::input::form::RTSFormInput ();
+# lazy: use org::allbinary::game::layer::RTSLayer ();
+# lazy: use org::allbinary::game::layer::RTSLayerInfoPaintable ();
+# lazy: use org::allbinary::game::layer::RTSPlayerLayerInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::InputFeatureFactory ();
+# lazy: use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
+# lazy: use org::allbinary::game::input::event::GameKeyEvent ();
+# lazy: use org::allbinary::game::input::form::NullRTSFormInputFactory ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
 use org::allbinary::game::layer::NullRTSLayer ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
-use org::allbinary::media::audio::SelectSound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
+# lazy: use org::allbinary::media::audio::SelectSound ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonLabels ();
 use org::allbinary::game::input::PlayerGameInput ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::game::input::SelectedRTSLayersPlayerGameInput ();
-use org::allbinary::game::input::ScrollMapPlayerGameInput ();
-use org::allbinary::game::input::RTSPlayerLeftGameInputProcessor ();
-use org::allbinary::game::input::RTSPlayerRightGameInputProcessor ();
-use org::allbinary::game::input::RTSPlayerFireGameInputProcessor ();
-use org::allbinary::game::input::GameInputProcessorUtil ();
+# lazy: use org::allbinary::game::input::InputFactory ();
+# lazy: use org::allbinary::game::input::SelectedRTSLayersPlayerGameInput ();
+# lazy: use org::allbinary::game::input::ScrollMapPlayerGameInput ();
+# lazy: use org::allbinary::game::input::RTSPlayerLeftGameInputProcessor ();
+# lazy: use org::allbinary::game::input::RTSPlayerRightGameInputProcessor ();
+# lazy: use org::allbinary::game::input::RTSPlayerFireGameInputProcessor ();
+# lazy: use org::allbinary::game::input::GameInputProcessorUtil ();
 
 1;
 

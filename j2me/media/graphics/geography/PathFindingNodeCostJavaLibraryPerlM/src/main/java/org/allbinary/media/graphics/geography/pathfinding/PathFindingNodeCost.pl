@@ -23,7 +23,7 @@ our $NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = [map { [(undef) x (0)] } 1 .. (0)
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
     $self->{pathFindingNodeCostInfoP} = undef unless exists $self->{pathFindingNodeCostInfoP};
 }
 
@@ -35,10 +35,10 @@ sub new {
         # super(...) made $self above
         $self->{pathFindingNodeCostInfoP} = $pathFindingNodeCostInfo;
         if (!defined($self->{geographicMapCellPosition})) {
-            die ("No GeographicMapCellPosition");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No GeographicMapCellPosition");
         }
         if (!defined($self->getPathFindingNodeCostInfo())) {
-            die ("No PathFindingNodeCostInfo");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No PathFindingNodeCostInfo");
         }
     return $self;
 }
@@ -61,16 +61,16 @@ sub setPathFindingNodeCostInfo {
 sub compareTo {
     my ($self, $pathFindingNodeCost) = @_;
     return $self->SUPER::compareTo(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::compareTo');
-        return unpack('l', pack('L', ($self->{pathFindingNodeCostInfoP}->compareTo($pathFindingNodeCost->{pathFindingNodeCostInfoP})) & 0xffffffff));
+        return $self->{pathFindingNodeCostInfoP}->compareTo($pathFindingNodeCost->{pathFindingNodeCostInfoP});
 }
 
 
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(ref($self));
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COLON_SEP});
         $stringBuffer->append(java::lang::Object::jstring($self->getPathFindingNodeCostInfo()));
         $stringBuffer->append(" Path: ");
         $stringBuffer->append(java::lang::Object::jstring($self->{geographicMapCellPosition}));
@@ -84,10 +84,10 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::string::CommonLabels ();
 use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
 
 1;

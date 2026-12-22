@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{alwaysActionScriptConditionInterface} = undef unless exists $self->{alwaysActionScriptConditionInterface};
     $self->{alwaysActionJButton} = undef unless exists $self->{alwaysActionJButton};
     $self->{alwaysActionJDialog} = undef unless exists $self->{alwaysActionJDialog};
@@ -151,8 +151,8 @@ sub alwaysActionJButtonActionPerformed {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();

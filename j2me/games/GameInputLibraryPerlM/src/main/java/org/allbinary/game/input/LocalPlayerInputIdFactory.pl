@@ -37,7 +37,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        for (my $index = scalar(@{$self->{deviceIdToplayerId}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{deviceIdToplayerId}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $self->{deviceIdToplayerId}->[$index] = -1;
         }
     return $self;
@@ -52,7 +52,7 @@ sub getInstance {
 
 sub getDeviceId {
     my ($self, $playerInputId) = @_;
-        return unpack('l', pack('L', ($self->{playerIdToDeviceId}->[$playerInputId]) & 0xffffffff));
+        return $self->{playerIdToDeviceId}->[$playerInputId];
 }
 
 
@@ -62,12 +62,12 @@ sub getPlayerForDevice {
         if ($deviceId < $self->{MAX_FAST_DEVICEID}) {
             my $playerInputId = $self->{deviceIdToplayerId}->[$deviceId];
             if ($playerInputId != -1) {
-                return unpack('l', pack('L', ($playerInputId) & 0xffffffff));
+                return $playerInputId;
             }
         } else {
-            for ($index = $self->{totalDevicesMapped} - 1; $index >= 0; $index--) {
+            for ($index = (((($self->{totalDevicesMapped} - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
                 if ($self->{playerIdToDeviceId}->[$index] == $deviceId) {
-                    return unpack('l', pack('L', ($index) & 0xffffffff));
+                    return $index;
                 }
             }
         }
@@ -79,21 +79,21 @@ sub getPlayerForDevice {
         }
         $self->{playerIdToDeviceId}->[$index] = $deviceId;
         ($java::lang::Object::jloaded{'org::allbinary::game::input::analog::AnalogLocationInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::analog::AnalogLocationInputFactory'))->getInstance()->addPlayer($self->{totalDevicesMapped});
-        $self->{totalDevicesMapped}++;
+        (++$self->{totalDevicesMapped} > 2147483647 && ($self->{totalDevicesMapped} = -2147483648));
         $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Added DeviceId: ")->appendint($deviceId)->append(" at: ")->appendint($index)->append(" Total: ")->appendint($self->{totalDevicesMapped})), $self, "getPlayerForDevice");
-        return unpack('l', pack('L', ($index) & 0xffffffff));
+        return $index;
 }
 
 
 sub getTotalDevicesInPlay {
     my ($self) = @_;
         my $total = 0;
-        for (my $index = $self->{totalDevicesMapped} - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{totalDevicesMapped} - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             if ($self->{playersInPlay}->[$index] == 1) {
-                $total++;
+                (++$total > 2147483647 && ($total = -2147483648));
             }
         }
-        return unpack('l', pack('L', ($total) & 0xffffffff));
+        return $total;
 }
 
 

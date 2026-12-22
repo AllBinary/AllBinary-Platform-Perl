@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::graphics::canvas::transition::progress::P
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -39,16 +39,18 @@ sub run {
     my ($self) = @_;
     return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
-            $self->{midletActivity}->onSetProgress(int($self->{progressCanvas}->getValue()), $self->{progressCanvas}->getText());
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            $self->{midletActivity}->onSetProgress(java::lang::Object::jd2i($self->{progressCanvas}->getValue()), $self->{progressCanvas}->getText());
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 # use android::app::Activity ();
 use org::allbinary::graphics::canvas::transition::progress::ProgressRunnable ();
 

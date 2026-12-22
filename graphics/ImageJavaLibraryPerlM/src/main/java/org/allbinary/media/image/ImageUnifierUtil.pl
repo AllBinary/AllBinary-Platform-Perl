@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{imageUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
 }
 
 
@@ -53,19 +53,19 @@ sub getDefaultConfiguration {
 sub getImage {
     my ($self, $bufferedImageArray, $imageUnifierProperties) = @_;
         my $newBufferedImage = $self->{imageUtil}->create($imageUnifierProperties->getWidth(), $imageUnifierProperties->getHeight());
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        $self->{logUtil}->putF("Setting Image - " . $commonLabels->{WIDTH_LABEL} . $newBufferedImage->getWidth() . $commonLabels->{HEIGHT_LABEL} . $newBufferedImage->getHeight(), $self, "getImage");
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+        $self->{logUtil}->putF("Setting Image - " . ($commonLabels->{WIDTH_LABEL} // 'null') . ($newBufferedImage->getWidth() // 'null') . ($commonLabels->{HEIGHT_LABEL} // 'null') . ($newBufferedImage->getHeight() // 'null'), $self, "getImage");
         my $g = $newBufferedImage->createGraphics();
         my $columnIndex = 0;
         my $rowIndex = 0;
         for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            my $x = int($imageUnifierProperties->getImageUnifierCell()->getWidth()) * $columnIndex++;
+            my $x = int($imageUnifierProperties->getImageUnifierCell()->getWidth()) * ($columnIndex++ + 0 * ($columnIndex > 2147483647 && ($columnIndex = -2147483648)));
             my $y = int($imageUnifierProperties->getImageUnifierCell()->getHeight()) * $rowIndex;
             $self->{logUtil}->putF("Adding Image: " . $index . " x: " . $x . " y: " . $y, $self, "getImage");
             $g->drawImage($bufferedImageArray->[$index], $x, $y, int($imageUnifierProperties->getImageUnifierCell()->getWidth()), int($imageUnifierProperties->getImageUnifierCell()->getHeight()), undef);
             my $totalColumnsMinusOne = (int($imageUnifierProperties->getColumns()) - 1);
             if ($columnIndex > $totalColumnsMinusOne) {
-                $rowIndex++;
+                (++$rowIndex > 2147483647 && ($rowIndex = -2147483648));
                 $columnIndex = 0;
             }
         }
@@ -80,9 +80,9 @@ use java::lang::LazyStatic ();
 # use java::awt::GraphicsConfiguration ();
 # use java::awt::Graphics2D ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
 
 1;
 

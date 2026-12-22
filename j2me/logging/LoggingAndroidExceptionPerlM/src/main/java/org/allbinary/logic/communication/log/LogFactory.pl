@@ -30,7 +30,7 @@ sub new {
 
 sub getInstance {
     my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, $exception);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($specialMessage, $anyType, $functionName, $exception);
 }
 
 
@@ -46,7 +46,7 @@ sub getInstanceSE {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::Log ();
+# lazy: use org::allbinary::logic::communication::log::Log ();
 
 1;
 

@@ -31,9 +31,9 @@ sub new {
     my ($class, $document) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::advertisement::area::AdvertisementAreaData'->getInstance()->{NAME}, $document->getChildNodes());
-        $self->{displayInBrowserContraintsInterface} = 'org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints'->new($node);
-        $self->{twoDimensionConstraintsInterface} = 'org::allbinary::logic::control::contraints::size::TwoDimensionalConstraint'->new($node);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::business::advertisement::area::AdvertisementAreaData'} // java::lang::Object::jload('org::allbinary::business::advertisement::area::AdvertisementAreaData'))->getInstance()->{NAME}, $document->getChildNodes());
+        $self->{displayInBrowserContraintsInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints'} // java::lang::Object::jload('org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints'))->new($node);
+        $self->{twoDimensionConstraintsInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::control::contraints::size::TwoDimensionalConstraint'} // java::lang::Object::jload('org::allbinary::logic::control::contraints::size::TwoDimensionalConstraint'))->new($node);
     return $self;
 }
 
@@ -69,15 +69,15 @@ sub getTwoDimensionContraints {
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraint ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints ();
+# lazy: use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
+# lazy: use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraint ();
+# lazy: use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::business::advertisement::area::AdvertisementAreaConstraintsInterface ();
-use org::allbinary::business::advertisement::area::AdvertisementAreaData ();
+# lazy: use org::allbinary::business::advertisement::area::AdvertisementAreaData ();
 
 1;
 

@@ -135,13 +135,13 @@ sub updateCompetitionValue {
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "updateCompetitionValue");
         my $gameConfigurationCentral = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance();
         $self->{COMPETITION_VALUE} = int($gameConfigurationCentral->{COLLIDE_DAMAGE}->getValue()) + int($gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}->getValue()) + int($gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL}->getValue()) + int($gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL}->getValue());
-        $self->{COMPETITION_VALUE} = (POSIX::floor(($self->{COMPETITION_VALUE}) / (2 ** (2))));
+        $self->{COMPETITION_VALUE} = (do { use integer; $self->{COMPETITION_VALUE} >> 2 });
 }
 
 
 sub getCompetitionValue {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{COMPETITION_VALUE}) & 0xffffffff));
+        return $self->{COMPETITION_VALUE};
 }
 
 use java::lang::Object ();

@@ -22,7 +22,7 @@ sub getMiniInstance {
     die "abstract method getMiniInstance";
 }
 
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
 
 1;
 

@@ -38,12 +38,12 @@ sub new {
 sub process {
     my ($self, $gl, $aObject3d) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::process');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
 use org::allbinary::graphics::threed::min3d::renderer::processor::ObjectThreedOpenGLProcessor ();
 
 1;

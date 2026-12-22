@@ -33,20 +33,20 @@ sub getInstance_j4 {
     my ($class, $request, $response, $servletConfig, $servletContext) = @_;
         my $httpRequest = $request;
         my $requestCommand = $httpRequest->getPathInfo();
-        my $index = index($requestCommand, 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        my $storeName = substr($requestCommand, 0, ($index) - (0));
-        my $requestName = substr($requestCommand, $index, (length($requestCommand)) - ($index));
-        return 'org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($requestName, $storeName);
+        my $index = index($requestCommand, ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
+        my $storeName = (($index) <= length($requestCommand) && ($index) >= 0 ? substr($requestCommand, 0, ($index)) : java::lang::Object::jsubstring($requestCommand, 0, ($index)));
+        my $requestName = (($index) >= 0 && (length($requestCommand)) <= length($requestCommand) && ($index) <= (length($requestCommand)) ? substr($requestCommand, ($index), (length($requestCommand)) - ($index)) : java::lang::Object::jsubstring($requestCommand, ($index), (length($requestCommand))));
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tables::workflow::WorkFlowEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::workflow::WorkFlowEntityFactory'))->getInstance()->create2()->get($requestName, $storeName);
 }
 
 
 # throws Exception, LicensingException
 sub getInstance_j2 {
     my ($class, $hashMap, $pageContext) = @_;
-        my $workFlowName = $pageContext->getRequest()->getParameter('org::allbinary::logic::control::workflow::WorkFlowData'->getInstance()->{NAME});
-        my $weblisketSession = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($hashMap, $pageContext);
+        my $workFlowName = $pageContext->getRequest()->getParameter(($java::lang::Object::jloaded{'org::allbinary::logic::control::workflow::WorkFlowData'} // java::lang::Object::jload('org::allbinary::logic::control::workflow::WorkFlowData'))->getInstance()->{NAME});
+        my $weblisketSession = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::session::WeblisketSession'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::session::WeblisketSession'))->new($hashMap, $pageContext);
         my $storeName = $weblisketSession->getStoreName();
-        return 'org::allbinary::data::tables::workflow::WorkFlowEntityFactory'->getInstance()->create2()->get($workFlowName, $storeName);
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tables::workflow::WorkFlowEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::workflow::WorkFlowEntityFactory'))->getInstance()->create2()->get($workFlowName, $storeName);
 }
 
 sub getInstance {
@@ -64,11 +64,11 @@ use java::util::HashMap ();
 # use javax::servlet::ServletResponse ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::data::tables::workflow::WorkFlowEntityFactory ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::control::workflow::WorkFlowData ();
+# lazy: use org::allbinary::data::tables::workflow::WorkFlowEntityFactory ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::control::workflow::WorkFlowData ();
 
 1;
 

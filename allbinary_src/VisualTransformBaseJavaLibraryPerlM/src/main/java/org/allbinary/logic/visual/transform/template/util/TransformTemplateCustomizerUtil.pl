@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{CUSTOMIZER_NAME} = undef unless exists $self->{CUSTOMIZER_NAME};
     $self->{BODY_VIEWNAMEKEY} = undef unless exists $self->{BODY_VIEWNAMEKEY};
     $self->{TITLE_VIEWNAMEKEY} = undef unless exists $self->{TITLE_VIEWNAMEKEY};
@@ -45,27 +45,27 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $SPACE = 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE};
-        $self->{CUSTOMIZER_NAME} = $SPACE . ($org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData', 'NAME'));
-        $self->{BODY_VIEWNAMEKEY} = $SPACE . 'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{VIEWNAMEKEY};
-        $self->{TITLE_VIEWNAMEKEY} = $SPACE . 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{VIEWNAMEKEY};
-        $self->{GLOBALS_NEW} = ($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW')) . $SPACE;
-        $self->{GLOBALS_INSERT} = $commonStrings->{INSERT} . $SPACE;
-        $self->{GLOBALS_DELETE} = $commonStrings->{DELETE} . $SPACE;
-        $self->{GLOBALS_EDIT} = ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT')) . $SPACE;
-        $self->{GLOBALS_UPDATE} = $commonStrings->{UPDATE} . $SPACE;
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        my $SPACE = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE};
+        $self->{CUSTOMIZER_NAME} = ($SPACE // 'null') . (($org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData', 'NAME')) // 'null');
+        $self->{BODY_VIEWNAMEKEY} = ($SPACE // 'null') . (($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'))->getInstance()->{VIEWNAMEKEY} // 'null');
+        $self->{TITLE_VIEWNAMEKEY} = ($SPACE // 'null') . (($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{VIEWNAMEKEY} // 'null');
+        $self->{GLOBALS_NEW} = (($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW')) // 'null') . ($SPACE // 'null');
+        $self->{GLOBALS_INSERT} = ($commonStrings->{INSERT} // 'null') . ($SPACE // 'null');
+        $self->{GLOBALS_DELETE} = ($commonStrings->{DELETE} // 'null') . ($SPACE // 'null');
+        $self->{GLOBALS_EDIT} = (($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT')) // 'null') . ($SPACE // 'null');
+        $self->{GLOBALS_UPDATE} = ($commonStrings->{UPDATE} // 'null') . ($SPACE // 'null');
     return $self;
 }
 
 
 sub getPageNameHack {
     my ($self, $viewName, $storeName) = @_;
-        my $SPACE = 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE};
-        my $ONE_EMPTY_STRING_ARRAY = 'org::allbinary::logic::string::StringUtil'->getInstance()->{ONE_EMPTY_STRING_ARRAY};
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put([$viewName . $SPACE], $ONE_EMPTY_STRING_ARRAY);
-        $hashMap->put([$storeName . $SPACE], $ONE_EMPTY_STRING_ARRAY);
+        my $SPACE = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE};
+        my $ONE_EMPTY_STRING_ARRAY = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{ONE_EMPTY_STRING_ARRAY};
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $hashMap->put([($viewName // 'null') . ($SPACE // 'null')], $ONE_EMPTY_STRING_ARRAY);
+        $hashMap->put([($storeName // 'null') . ($SPACE // 'null')], $ONE_EMPTY_STRING_ARRAY);
         $hashMap->put([$self->{CUSTOMIZER_NAME}], $ONE_EMPTY_STRING_ARRAY);
         $hashMap->put([$self->{BODY_VIEWNAMEKEY}], $ONE_EMPTY_STRING_ARRAY);
         $hashMap->put([$self->{TITLE_VIEWNAMEKEY}], $ONE_EMPTY_STRING_ARRAY);
@@ -76,8 +76,8 @@ sub getPageNameHack {
         $hashMap->put([$self->{GLOBALS_UPDATE}], $ONE_EMPTY_STRING_ARRAY);
         my $replace = undef;
         my $rootViewName = $replace->all($viewName);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            $self->{logUtil}->putF("RootViewName for ObjectConfig: " . $rootViewName, $self, "getPageNameHack");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            $self->{logUtil}->putF("RootViewName for ObjectConfig: " . ($rootViewName // 'null'), $self, "getPageNameHack");
         }
         return $rootViewName;
 }
@@ -86,16 +86,16 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::HashMap ();
 use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::regex::replace::Replace ();
 use org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData ();
-use org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

@@ -23,26 +23,26 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{AVI} = 'org::allbinary::logic::visual::media::MediaData'->new("avi");
-    $self->{BMP} = 'org::allbinary::logic::visual::media::MediaData'->new("bmp");
-    $self->{CEL} = 'org::allbinary::logic::visual::media::MediaData'->new("cel");
-    $self->{FITS} = 'org::allbinary::logic::visual::media::MediaData'->new("fits");
-    $self->{FLI} = 'org::allbinary::logic::visual::media::MediaData'->new("fli");
-    $self->{GBR} = 'org::allbinary::logic::visual::media::MediaData'->new("gbr");
-    $self->{GIF} = 'org::allbinary::logic::visual::media::MediaData'->new("gif");
-    $self->{GIH} = 'org::allbinary::logic::visual::media::MediaData'->new("gih");
-    $self->{JPG} = 'org::allbinary::logic::visual::media::MediaData'->new("jpg");
-    $self->{PIX} = 'org::allbinary::logic::visual::media::MediaData'->new("pix");
-    $self->{PNG} = 'org::allbinary::logic::visual::media::MediaData'->new("png");
-    $self->{PNM} = 'org::allbinary::logic::visual::media::MediaData'->new("pnm");
-    $self->{PSD} = 'org::allbinary::logic::visual::media::MediaData'->new("psd");
-    $self->{PSP} = 'org::allbinary::logic::visual::media::MediaData'->new("psp");
-    $self->{PS} = 'org::allbinary::logic::visual::media::MediaData'->new("ps");
-    $self->{SGI} = 'org::allbinary::logic::visual::media::MediaData'->new("SGI");
-    $self->{SWF} = 'org::allbinary::logic::visual::media::MediaData'->new("swf");
-    $self->{TGA} = 'org::allbinary::logic::visual::media::MediaData'->new("tga");
-    $self->{TIFF} = 'org::allbinary::logic::visual::media::MediaData'->new("tiff");
-    $self->{WMF} = 'org::allbinary::logic::visual::media::MediaData'->new("wmf");
+    $self->{AVI} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("avi");
+    $self->{BMP} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("bmp");
+    $self->{CEL} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("cel");
+    $self->{FITS} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("fits");
+    $self->{FLI} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("fli");
+    $self->{GBR} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("gbr");
+    $self->{GIF} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("gif");
+    $self->{GIH} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("gih");
+    $self->{JPG} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("jpg");
+    $self->{PIX} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("pix");
+    $self->{PNG} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("png");
+    $self->{PNM} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("pnm");
+    $self->{PSD} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("psd");
+    $self->{PSP} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("psp");
+    $self->{PS} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("ps");
+    $self->{SGI} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("SGI");
+    $self->{SWF} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("swf");
+    $self->{TGA} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("tga");
+    $self->{TIFF} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("tiff");
+    $self->{WMF} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->new("wmf");
 }
 
 sub new {
@@ -60,7 +60,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::visual::media::MediaData ();
+# lazy: use org::allbinary::logic::visual::media::MediaData ();
 
 1;
 

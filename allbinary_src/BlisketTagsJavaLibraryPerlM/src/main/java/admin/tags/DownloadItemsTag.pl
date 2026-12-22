@@ -42,14 +42,16 @@ sub doStartTag {
                         'admin::tags::ParentInventoryTagHelper'->getInstance()->isValid($self, $parentTag);
                         $self->getPropertiesHashMap()->put(($admin::tags::AbTagData::PARENT // java::lang::Object::jstatic('admin::tags::AbTagData', 'PARENT')), $parentTag);
                     }
-                    return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
+                    return (((($self->SUPER::doStartTag()) & 4294967295) ^ 2147483648) - 2147483648);
                 }
             }
-            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::DownloadItemsTag', 'SKIP_BODY')) & 0xffffffff));
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::DownloadItemsTag', 'SKIP_BODY')) & 0xffffffff));
-        }
+            return ((((java::lang::Object::jstatic('admin::tags::DownloadItemsTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('admin::tags::DownloadItemsTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -57,7 +59,7 @@ use java::lang::Object ();
 # use javax::servlet::jsp::tagext::Tag ();
 use admin::taghelpers::DownloadItemsHelperFactory ();
 use admin::taghelpers::DownloadItemsRequestHelperFactory ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
+# lazy: use org::allbinary::logic::communication::http::request::AbResponseHandler ();
 use org::allbinary::globals::GLOBALS2 ();
 use admin::tags::TableTag ();
 use admin::tags::ParentInventoryTagHelper ();

@@ -35,8 +35,8 @@ sub new {
     my ($class, $hashtable) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        my $abeClientInformationData = 'org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance();
+        $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
+        my $abeClientInformationData = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::AbeClientInformationData'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::AbeClientInformationData'))->getInstance();
         my $keyValue = $hashtable->get($abeClientInformationData->{KEY});
         if (defined($keyValue)) {
             if ((Scalar::Util::blessed($keyValue) && $keyValue->isa('String'))) {
@@ -45,22 +45,22 @@ sub new {
         }
         $self->{id} = $hashtable->get($abeClientInformationData->{LICENSEID});
         my $vector = $hashtable->get($abeClientInformationData->{LICENSESERVERS});
-        $self->{servers} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{servers} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             $self->{servers}->add($vector->get($index));
         }
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $self->setSpecial($stringUtil->getNonNull($hashtable->get($abeClientInformationData->{SPECIAL})));
         my $licenseTypeString = $stringUtil->getNonNull($hashtable->get($abeClientInformationData->{LICENSE_TYPE}));
-        $self->{licenseType} = 'org::allbinary::logic::system::security::licensing::LicenseTypeFactory'->getInstance()->getInstance($licenseTypeString);
+        $self->{licenseType} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LicenseTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LicenseTypeFactory'))->getInstance()->getInstance($licenseTypeString);
     return $self;
 }
 
 
 sub hasRequiredKeys {
     my ($class, $resultHashtable) = @_;
-        my $abeClientInformationData = 'org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance();
+        my $abeClientInformationData = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::AbeClientInformationData'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::AbeClientInformationData'))->getInstance();
         if ($resultHashtable->containsKey($abeClientInformationData->{LICENSEID}) && $resultHashtable->containsKey($abeClientInformationData->{LICENSESERVERS}) && $resultHashtable->containsKey($abeClientInformationData->{KEY}) && $resultHashtable->containsKey($abeClientInformationData->{LICENSE_TYPE})) {
             return 1;
         } else {
@@ -95,8 +95,8 @@ sub getServers {
 
 sub isValid {
     my ($self) = @_;
-        my $stringValidationUtil = 'org::allbinary::logic::string::StringValidationUtil'->getInstance();
-        if (!($stringValidationUtil->isEmpty($self->getKey('org::allbinary::logic::system::security::licensing::AbeClientInformationData'->getInstance()->{KEY})))) {
+        my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
+        if (!($stringValidationUtil->isEmpty($self->getKey(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::AbeClientInformationData'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::AbeClientInformationData'))->getInstance()->{KEY})))) {
             return 1;
         }
         return 0;
@@ -105,7 +105,7 @@ sub isValid {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $BREAK = "<br/>";
         $stringBuffer->append("License Id: ");
         $stringBuffer->append($self->getLicenseId());
@@ -146,16 +146,16 @@ sub getLicenseType {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::logic::system::security::licensing::AbeLicenseInterface ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationData ();
-use org::allbinary::logic::system::security::licensing::LicenseTypeFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationData ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicenseTypeFactory ();
 
 1;
 

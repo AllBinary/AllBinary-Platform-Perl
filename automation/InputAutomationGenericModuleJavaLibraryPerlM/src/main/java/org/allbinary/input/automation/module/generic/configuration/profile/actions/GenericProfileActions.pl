@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::DomNodeInterface','org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface';
 
-tie our $DEFAULT_PROFILE_ACTIONS_PATH, 'java::lang::LazyStatic', sub { ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles::DEFAULT_PROFILES_PATH // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles', 'DEFAULT_PROFILES_PATH')) . "actions/" };
+tie our $DEFAULT_PROFILE_ACTIONS_PATH, 'java::lang::LazyStatic', sub { (($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles::DEFAULT_PROFILES_PATH // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles', 'DEFAULT_PROFILES_PATH')) // 'null') . "actions/" };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonFileStrings} = 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonFileStrings} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::CommonDataFileStrings'} // java::lang::Object::jload('org::allbinary::logic::io::file::CommonDataFileStrings'))->getInstance();
     $self->{name} = undef unless exists $self->{name};
     $self->{genericProfileActionsJPanel} = undef unless exists $self->{genericProfileActionsJPanel};
     $self->{actionsDefaultListModelHelper} = undef unless exists $self->{actionsDefaultListModelHelper};
@@ -83,7 +83,7 @@ sub _new3_2 {
 sub init {
     my ($self, $genericProfileActionsJPanel) = @_;
         $self->setGenericProfileActionsJPanel($genericProfileActionsJPanel);
-        $self->{actionsDefaultListModelHelper} = 'org::allbinary::input::automation::module::DefaultListModelHelper'->new();
+        $self->{actionsDefaultListModelHelper} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::DefaultListModelHelper'} // java::lang::Object::jload('org::allbinary::input::automation::module::DefaultListModelHelper'))->new();
         $self->setHashMap('java::util::HashMap'->new());
 }
 
@@ -91,15 +91,15 @@ sub init {
 # throws Exception
 sub save {
     my ($self) = @_;
-        my $idFile = 'java::io::FileOutputStream'->new($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions::DEFAULT_PROFILE_ACTIONS_PATH . $self->getName() . $self->{commonFileStrings}->{_XML});
+        my $idFile = 'java::io::FileOutputStream'->new(($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions::DEFAULT_PROFILE_ACTIONS_PATH // 'null') . ($self->getName() // 'null') . ($self->{commonFileStrings}->{_XML} // 'null'));
         my $idOutData = 'java::io::DataOutputStream'->new($idFile);
-        $idOutData->writeBytes('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->toXmlDoc()));
+        $idOutData->writeBytes(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($self->toXmlDoc()));
 }
 
 
 sub getFile {
     my ($self, $name) = @_;
-        my $fileName = $DEFAULT_PROFILE_ACTIONS_PATH . $name . $self->{commonFileStrings}->{_XML};
+        my $fileName = ($DEFAULT_PROFILE_ACTIONS_PATH // 'null') . ($name // 'null') . ($self->{commonFileStrings}->{_XML} // 'null');
         return 'java::io::File'->new($fileName);
 }
 
@@ -112,7 +112,7 @@ sub load {
             my $idFile = 'java::io::FileInputStream'->new($file);
             $self->fileInit($idFile);
         } else {
-            $self->{logUtil}->putF("No Profile: " . $file->getAbsolutePath(), $self, "Contructor");
+            $self->{logUtil}->putF("No Profile: " . ($file->getAbsolutePath() // 'null'), $self, "Contructor");
         }
 }
 
@@ -124,7 +124,7 @@ sub fileInit {
         my $length = $fileInputStream->read($bytes);
         my $data = pack("C*", @{$bytes});
         my $endIndex = rindex($data, ">");
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create(substr($data, 0, ($endIndex + 1) - (0)));
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create((($endIndex + 1) <= length($data) && ($endIndex + 1) >= 0 ? substr($data, 0, ($endIndex + 1)) : java::lang::Object::jsubstring($data, 0, ($endIndex + 1))));
         my $nameNodeList = $document->getElementsByTagName(($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsData', 'NAME')));
         $self->{logUtil}->putF("Number Of Profiles Specified: " . $nameNodeList->getLength(), $self, "Contructor");
         for (my $index = 0; $index < $nameNodeList->getLength(); $index++) {
@@ -133,7 +133,7 @@ sub fileInit {
             if (defined($nodeList)) {
                 $self->initActions($nodeList);
             } else {
-                die (($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')) . " Name Node Node Children");
+                die java::lang::Throwable::jnew('java::lang::Exception', (($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')) // 'null') . " Name Node Node Children");
             }
         }
         $self->{logUtil}->putF("Loaded: " . $self->getHashMap()->size() . " Configuration Profile Action(s)", $self, "Contructor");
@@ -147,11 +147,11 @@ sub initActions {
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $actionNode = $nodeList->item($index);
             if (defined($actionNode)) {
-                my $genericConfigurationProfileAction = 'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction'->new($self->getGenericProfileActionsJPanel()->getGenericProfileActionJPanel(), $actionNode);
+                my $genericConfigurationProfileAction = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction'))->new($self->getGenericProfileActionsJPanel()->getGenericProfileActionJPanel(), $actionNode);
                 $self->getHashMap()->put($genericConfigurationProfileAction->getName(), $genericConfigurationProfileAction);
                 $self->getDefaultListModelHelper()->add($genericConfigurationProfileAction->getName());
             } else {
-                die (($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')) . " Node Null");
+                die java::lang::Throwable::jnew('java::lang::Exception', (($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')) // 'null') . " Node Null");
             }
         }
 }
@@ -172,7 +172,7 @@ sub getAction {
 # throws Exception
 sub add {
     my ($self, $name) = @_;
-        my $genericProfileAction = 'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction'->new($name);
+        my $genericProfileAction = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction'))->new($name);
         $self->getHashMap()->put($genericProfileAction->getName(), $genericProfileAction);
         $self->getDefaultListModelHelper()->add($genericProfileAction->getName());
         $self->getDefaultListModelHelper()->initDefaultModelList();
@@ -192,8 +192,8 @@ sub remove {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $self->{logUtil}->putF("HashMap: " . (java::lang::Object::jstring($hashMap) // 'null'), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -217,7 +217,7 @@ sub toXmlNode {
 # throws Exception
 sub toXmlDoc {
     my ($self) = @_;
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create();
         my $node = $self->toXmlNode($document);
         $document->appendChild($node);
         return $document;
@@ -268,21 +268,21 @@ use java::io::FileOutputStream ();
 use java::util::HashMap ();
 use java::util::Set ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
 use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-use org::allbinary::input::automation::module::DefaultListModelHelper ();
+# lazy: use org::allbinary::input::automation::module::DefaultListModelHelper ();
 use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::CommonDataFileStrings ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::CommonDataFileStrings ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsData ();
 use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction ();
 
 1;
 

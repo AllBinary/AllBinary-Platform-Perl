@@ -37,14 +37,14 @@ sub new {
 
 sub create {
     my ($self, $selectedRTSLayersPlayerGameInput) = @_;
-        return 'org::allbinary::game::input::SelectAdvancedRTSLayerVisitor'->new($selectedRTSLayersPlayerGameInput);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::SelectAdvancedRTSLayerVisitor'} // java::lang::Object::jload('org::allbinary::game::input::SelectAdvancedRTSLayerVisitor'))->new($selectedRTSLayersPlayerGameInput);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::util::visitor::Visitor ();
+# lazy: use org::allbinary::logic::util::visitor::Visitor ();
 use org::allbinary::game::input::SelectRTSLayerVisitorFactoryInterface ();
-use org::allbinary::game::input::SelectAdvancedRTSLayerVisitor ();
+# lazy: use org::allbinary::game::input::SelectAdvancedRTSLayerVisitor ();
 
 1;
 

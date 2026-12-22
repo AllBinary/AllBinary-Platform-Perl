@@ -52,8 +52,8 @@ sub createList {
         my $points = [map { [(0) x (2)] } 1 .. ($size)];
         for (my $index = 0; $index < $size; $index++) {
             $point = $list->{objectArray}->[$index];
-            $points->[$index]->[0] = $point->getX();
-            $points->[$index]->[1] = $point->getY();
+            do { my $ja = $points->[$index]; my $ji = 0; $ja->[$ji] = $point->getX() };
+            do { my $ja = $points->[$index]; my $ji = 1; $ja->[$ji] = $point->getY() };
         }
         return $self->createListFromPoints($list, $points, $howMuch, $type);
 }
@@ -89,15 +89,17 @@ sub getInstanceStartFrame {
                 $tempBasicArrayList = $pointsBasicArrayList->{objectArray}->[$frameIndex];
                 $pointBasicArrayList = $self->createListFromPoints($tempBasicArrayList, $points, $howMuch, $type);
                 $pointsBasicArrayList->add($pointBasicArrayList);
-                $frameIndex++;
+                (++$frameIndex > 2147483647 && ($frameIndex = -2147483648));
             }
             if (!($startFrame)) {
                 $pointsBasicArrayList->removeAt(0);
             }
             return $pointsBasicArrayList;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -111,7 +113,7 @@ sub createListFromPoints {
             $sectionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             while ($points->[$index]->[0] != 1000) {
                 $sectionBasicArrayList->add($tempBasicArrayList->{objectArray}->[$index]);
-                $index++;
+                (++$index > 2147483647 && ($index = -2147483648));
                 if ($index >= scalar(@{$points})) {
                     last;
                 }
@@ -129,7 +131,7 @@ sub createListFromPoints {
                 last;
             } elsif ($points->[$index]->[0] == 1000) {
                 $pointBasicArrayList->add($tempBasicArrayList->{objectArray}->[$index]);
-                $index++;
+                (++$index > 2147483647 && ($index = -2147483648));
             }
         }
         return $pointBasicArrayList;
@@ -140,7 +142,7 @@ sub createListFromPoints {
 sub createPointsBasicArrayList {
     my ($self, $points) = @_;
         if (scalar(@{$points}) == 0) {
-            die ("Not Points Provided");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Points Provided");
         }
         my $firstPointBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(scalar(@{$points}));
         my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();

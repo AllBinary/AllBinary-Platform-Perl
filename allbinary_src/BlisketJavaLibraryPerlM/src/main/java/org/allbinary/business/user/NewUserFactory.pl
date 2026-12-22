@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub getInstance_j0 {
     my ($class) = @_;
-        return 'org::allbinary::business::user::modules::User'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::User'} // java::lang::Object::jload('org::allbinary::business::user::modules::User'))->new();
 }
 
 
@@ -40,10 +40,10 @@ sub getInstance_j1 {
     my ($class, $transformInfoInterface) = @_;
         my $httpTransformInfoInterface = $transformInfoInterface;
         my $httpServletRequest = $httpTransformInfoInterface->getPageContext()->getRequest();
-        my $hashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($httpServletRequest)->toHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($httpServletRequest)->toHashMap();
         my $role = $httpTransformInfoInterface->getPropertiesHashMap()->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
         $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), $role);
-        return 'org::allbinary::business::user::CreateUserFactory'->getInstance($hashMap);
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::CreateUserFactory'} // java::lang::Object::jload('org::allbinary::business::user::CreateUserFactory'))->getInstance($hashMap);
 }
 
 
@@ -51,12 +51,12 @@ sub getInstance_j1 {
 sub getInstance_j2 {
     my ($class, $httpServletRequest, $propertiesHashMap) = @_;
         if (defined($propertiesHashMap)) {
-            my $requestHashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($httpServletRequest)->toHashMap();
+            my $requestHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($httpServletRequest)->toHashMap();
             my $roleString = $propertiesHashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
             $requestHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), $roleString);
-            return 'org::allbinary::business::user::CreateUserFactory'->getInstance($requestHashMap);
+            return ($java::lang::Object::jloaded{'org::allbinary::business::user::CreateUserFactory'} // java::lang::Object::jload('org::allbinary::business::user::CreateUserFactory'))->getInstance($requestHashMap);
         } else {
-            die ("Null HashMap");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Null HashMap");
         }
 }
 
@@ -71,12 +71,12 @@ sub getInstance {
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::modules::User ();
+# lazy: use org::allbinary::business::user::modules::User ();
 use org::allbinary::business::user::role::UserRoleData ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::business::user::CreateUserFactory ();
+# lazy: use org::allbinary::logic::communication::http::request::RequestParams ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::business::user::CreateUserFactory ();
 
 1;
 

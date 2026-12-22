@@ -54,8 +54,7 @@ sub setBasicColorP {
     my ($self, $basicColor) = @_;
     return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
-            ) {
+        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
             $changed = 1;
         }
         $self->SUPER::setBasicColorP($basicColor);
@@ -69,8 +68,7 @@ sub changeBasicColor {
     my ($self, $basicColor) = @_;
     return $self->SUPER::changeBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::changeBasicColor');
         my $changed = 0;
-        if (!defined($self->getChangeBasicColor()) || !java::lang::Object::jsame(int($self->getChangeBasicColor()), int($basicColor))
-            ) {
+        if (!defined($self->getChangeBasicColor()) || int($self->getChangeBasicColor()) != int($basicColor)) {
             $changed = 1;
         }
         $self->SUPER::changeBasicColor($basicColor);
@@ -116,14 +114,14 @@ sub updateModifiers {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', (scalar(@{$self->{currentPoints}})) & 0xffffffff));
+        return scalar(@{$self->{currentPoints}});
 }
 
 
@@ -164,21 +162,23 @@ sub paintVectors {
             my $point = undef;
             my $currentPointsFrame = $self->{currentPoints}->[$self->{circularIndexUtil}->getIndex()];
             my $size = scalar(@{$currentPointsFrame});
-            my $index = $size - 2;
-            while (--$index >= 0) {
+            my $index = (((($size - 2) & 4294967295) ^ 2147483648) - 2147483648);
+            while ((--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0) {
                 $nextPoint = $currentPointsFrame->[$index];
                 $point = $currentPointsFrame->[$index + 1];
                 $nextPointX = $nextPoint->[0];
                 $nextPointY = $nextPoint->[1];
                 if ($nextPointX != 1000) {
-                    $graphics->drawLine($point->[0] + $x, $point->[1] + $y, $nextPointX + $x, $nextPointY + $y);
+                    $graphics->drawLine((((($point->[0] + $x) & 4294967295) ^ 2147483648) - 2147483648), (((($point->[1] + $y) & 4294967295) ^ 2147483648) - 2147483648), (((($nextPointX + $x) & 4294967295) ^ 2147483648) - 2147483648), (((($nextPointY + $y) & 4294967295) ^ 2147483648) - 2147483648));
                 } else {
-                    $index--;
+                    (--$index < -2147483648 && ($index = 2147483647));
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "paintVectors", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -193,7 +193,7 @@ sub paintXY {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{circularIndexUtil}->getIndex()) & 0xffffffff));
+        return $self->{circularIndexUtil}->getIndex();
 }
 
 

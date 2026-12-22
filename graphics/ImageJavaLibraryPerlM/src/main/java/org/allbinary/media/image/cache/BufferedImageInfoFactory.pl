@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $hashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
+tie our $hashMap, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap() };
 
 
 sub new {
@@ -31,14 +31,14 @@ sub new {
 
 sub getInstance {
     my ($class, $width, $height, $type) = @_;
-        my $stringbuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringbuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringbuffer->appendint($width);
         $stringbuffer->appendint($height);
         $stringbuffer->appendint($type);
         my $key = java::lang::Object::jstring($stringbuffer);
         my $bufferedImageInfo = $org::allbinary::media::image::cache::BufferedImageInfoFactory::hashMap->get($key);
         if (!defined($bufferedImageInfo)) {
-            $bufferedImageInfo = 'org::allbinary::media::image::cache::BufferedImageInfo'->new($width, $height, $type);
+            $bufferedImageInfo = ($java::lang::Object::jloaded{'org::allbinary::media::image::cache::BufferedImageInfo'} // java::lang::Object::jload('org::allbinary::media::image::cache::BufferedImageInfo'))->new($width, $height, $type);
             $org::allbinary::media::image::cache::BufferedImageInfoFactory::hashMap->put($key, $bufferedImageInfo);
         }
         return $bufferedImageInfo;
@@ -47,9 +47,9 @@ sub getInstance {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::image::cache::BufferedImageInfo ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::image::cache::BufferedImageInfo ();
 
 1;
 

@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $image, $angleInfo, $totalAngle, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($totalAngle / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
+    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(((((int($totalAngle / $angleInfo->getAngleIncrementInfo()->getAngleIncrement())) & 4294967295) ^ 2147483648) - 2147483648)), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{image} = $image;
@@ -41,7 +41,7 @@ sub new {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 
@@ -75,14 +75,14 @@ sub getImage {
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', ($self->{image}->getWidth()) & 0xffffffff));
+        return $self->{image}->getWidth();
 }
 
 
 sub getHeight {
     my ($self) = @_;
     return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
-        return unpack('l', pack('L', ($self->{image}->getHeight()) & 0xffffffff));
+        return $self->{image}->getHeight();
 }
 
 

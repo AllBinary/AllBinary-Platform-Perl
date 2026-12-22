@@ -32,14 +32,14 @@ sub new {
     my ($class, $hashMap, $pageContext) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $storeName = $hashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
+        my $storeName = $hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME});
         if (defined($storeName)) {
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
-            $self->{currentLocation} = 'org::allbinary::logic::string::regex::replace::Replace'->new('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}, "%20")->all($self->{storeFrontInterface}->getCurrentHostName() + $self->{storeFrontInterface}->getCurrentHostNamePath());
-            $self->{currentHomeLocation} = 'org::allbinary::logic::string::regex::replace::Replace'->new('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}, "%20")->all($self->{storeFrontInterface}->getCurrentHomeHostName() + $self->{storeFrontInterface}->getCurrentHomeHostNamePath());
+            $self->{storeFrontInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($storeName);
+            $self->{currentLocation} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE}, "%20")->all(($self->{storeFrontInterface}->getCurrentHostName() // 'null') . ($self->{storeFrontInterface}->getCurrentHostNamePath() // 'null'));
+            $self->{currentHomeLocation} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE}, "%20")->all(($self->{storeFrontInterface}->getCurrentHomeHostName() // 'null') . ($self->{storeFrontInterface}->getCurrentHomeHostNamePath() // 'null'));
         } else {
-            my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-            $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFront'->new();
+            my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+            $self->{storeFrontInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFront'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFront'))->new();
             $self->{currentLocation} = $stringUtil->{EMPTY_STRING};
             $self->{currentHomeLocation} = $stringUtil->{EMPTY_STRING};
         }
@@ -63,13 +63,13 @@ sub getCurrentHomeLocation {
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFront ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::regex::replace::Replace ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use admin::taghelpers::TagHelper ();
 
 1;

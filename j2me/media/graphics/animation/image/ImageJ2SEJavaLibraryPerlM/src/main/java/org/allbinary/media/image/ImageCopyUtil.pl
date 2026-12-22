@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
-    $self->{imageCreationUtil} = 'org::allbinary::media::image::ImageCreationUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{imageUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
+    $self->{imageCreationUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCreationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCreationUtil'))->getInstance();
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
@@ -59,7 +59,7 @@ sub createImage {
             $image->getGraphics()->drawImage($originalImage, 0, 0, $self->{anchor});
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
@@ -67,8 +67,8 @@ sub createImage {
 # throws Exception
 sub createImageScale {
     my ($self, $originalImage, $canvasScale, $resize) = @_;
-        my $newWidth = int(($originalImage->getWidth() * $canvasScale));
-        my $newHeight = int(($originalImage->getHeight() * $canvasScale));
+        my $newWidth = java::lang::Object::jd2i(($originalImage->getWidth() * $canvasScale));
+        my $newHeight = java::lang::Object::jd2i(($originalImage->getHeight() * $canvasScale));
         if ($resize) {
             if ($newWidth < $newHeight) {
                 $newWidth = $newHeight;
@@ -79,19 +79,19 @@ sub createImageScale {
         }
         my $originalBufferedImage = $self->{imageUtil}->getBufferedImage($originalImage);
         my $bufferedImage = $self->{imageUtil}->createBufferedImageWithLargerCanvas($originalBufferedImage, $newWidth, $newHeight);
-        my $image = 'org::microemu::device::j2se::J2SEImmutableImage'->new($bufferedImage);
+        my $image = ($java::lang::Object::jloaded{'org::microemu::device::j2se::J2SEImmutableImage'} // java::lang::Object::jload('org::microemu::device::j2se::J2SEImmutableImage'))->new($bufferedImage);
         return $image;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::awt::image::BufferedImage ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::microemu::device::j2se::J2SEImmutableImage ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::ImageCreationUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::microemu::device::j2se::J2SEImmutableImage ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::media::image::ImageCreationUtil ();
 
 1;
 

@@ -23,7 +23,7 @@ our $NAME = "Always On/Off";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{alwaysActionScriptConditionJPanel} = undef unless exists $self->{alwaysActionScriptConditionJPanel};
     $self->{isOn} = 0 unless exists $self->{isOn};
 }
@@ -41,20 +41,20 @@ sub _new1 {
     my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition::NAME, $node);
     _init_fields($self);
         # super(...) made $self above
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'NAME')), $node->getChildNodes());
+        my $actionNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'NAME')), $node->getChildNodes());
         if (defined($actionNode)) {
             my $nodeList = $actionNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $childNode = $nodeList->item($index);
                 if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::IS_ON // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'IS_ON'))) == 0) {
-                    my $booleanString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $booleanString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setIsOn($booleanString);
                 } else {
-                    die ("Action Script Condition Unknown Node");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "Action Script Condition Unknown Node");
                 }
             }
         } else {
-            die ("Action Script Condition Node Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Action Script Condition Node Null");
         }
         $self->init();
     return $self;
@@ -74,7 +74,7 @@ sub _new0 {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        $self->{alwaysActionScriptConditionJPanel} = 'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel'->new($self);
+        $self->{alwaysActionScriptConditionJPanel} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel'))->new($self);
 }
 
 
@@ -102,9 +102,9 @@ sub showDialog {
 sub toHashMap {
     my ($self) = @_;
     return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::IS_ON // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'IS_ON')), ("" . ($self->isIsOn())));
-        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $hashMap->put(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::IS_ON // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'IS_ON')), ("" . (($self->isIsOn() ? "true" : "false"))));
+        $self->{logUtil}->putF("HashMap: " . (java::lang::Object::jstring($hashMap) // 'null'), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -114,7 +114,7 @@ sub toXmlNode {
     my ($self, $document) = @_;
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         my $node = $self->SUPER::toXmlNode($document);
-        $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'NAME')), $self->toHashMap()));
+        $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNodeWithValueNodes($document, ($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'NAME')), $self->toHashMap()));
         return $node;
 }
 
@@ -133,23 +133,23 @@ sub shouldProcess {
 sub log {
     my ($self) = @_;
     return $self->SUPER::log(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::log');
-        $self->{logUtil}->putF("Is On: " . $self->isIsOn(), $self, "log");
+        $self->{logUtil}->putF("Is On: " . ($self->isIsOn() ? "true" : "false"), $self, "log");
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition ();
 use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionInterface ();
 use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel ();
 
 1;
 

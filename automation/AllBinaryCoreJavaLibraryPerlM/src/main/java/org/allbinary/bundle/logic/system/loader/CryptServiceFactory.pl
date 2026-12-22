@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object','org::osgi::framework::ServiceFactory
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{cryptService} = 'org::allbinary::bundle::logic::system::loader::CryptService'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{cryptService} = ($java::lang::Object::jloaded{'org::allbinary::bundle::logic::system::loader::CryptService'} // java::lang::Object::jload('org::allbinary::bundle::logic::system::loader::CryptService'))->new();
 }
 
 
@@ -48,12 +48,12 @@ sub ungetService {
 }
 
 use java::lang::Object ();
-use org::osgi::framework::Bundle ();
+# lazy: use org::osgi::framework::Bundle ();
 use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceRegistration ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::bundle::logic::system::loader::CryptService ();
+# lazy: use org::osgi::framework::ServiceRegistration ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::bundle::logic::system::loader::CryptService ();
 
 1;
 

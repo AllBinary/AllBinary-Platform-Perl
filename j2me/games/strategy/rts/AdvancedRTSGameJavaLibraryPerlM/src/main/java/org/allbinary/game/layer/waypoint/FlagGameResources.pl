@@ -22,14 +22,14 @@ use parent -norequire,'org::allbinary::game::layer::resources::BasicGameResource
 our $ICON = "_icon";
 our $BUILD = "_build";
 our $DESTROY = "_destroy";
-tie our $ICON_BUILD, 'java::lang::LazyStatic', sub { "_icon" . $org::allbinary::game::layer::waypoint::FlagGameResources::BUILD };
+tie our $ICON_BUILD, 'java::lang::LazyStatic', sub { "_icon" . ($org::allbinary::game::layer::waypoint::FlagGameResources::BUILD // 'null') };
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NAME} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{RESOURCE_ICON_ANIMATION} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{RESOURCE_ICON_BUILD} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{RESOURCE_ICON} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{NAME} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{RESOURCE_ICON_ANIMATION} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{RESOURCE_ICON_BUILD} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{RESOURCE_ICON} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{ICON_SIZE} = "_64_by_64.png";
 }
 
@@ -47,7 +47,7 @@ sub append {
     my ($self, $ROOT, $sizeString) = @_;
     return $self->SUPER::append(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::append');
         $self->SUPER::append($ROOT, $sizeString);
-        my $string = 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->getInstance()->getName();
+        my $string = ($java::lang::Object::jloaded{'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'} // java::lang::Object::jload('org::allbinary::game::layer::resources::GameGraphicsResourceUtil'))->getInstance()->getName();
         ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->delete(0, java::lang::Object::jstring_call(($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer')), 'length'));
         ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($ROOT);
         ($org::allbinary::game::layer::resources::BasicGameResources::stringBuffer // java::lang::Object::jstatic('org::allbinary::game::layer::resources::BasicGameResources', 'stringBuffer'))->append($org::allbinary::game::layer::waypoint::FlagGameResources::DESTROY);
@@ -75,8 +75,8 @@ sub append {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::game::layer::resources::BasicGameResources ();
-use org::allbinary::game::layer::resources::GameGraphicsResourceUtil ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::game::layer::resources::GameGraphicsResourceUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

@@ -78,9 +78,11 @@ sub delete {
             $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Deleting: ")->appendint($deleteId)), $self, $self->{commonStrings}->{delete});
             $recordStore = ($java::lang::Object::jloaded{'javax::microedition::rms::RecordStore'} // java::lang::Object::jload('javax::microedition::rms::RecordStore'))->openRecordStore($self->getRecordId($abeClientInformation), 1);
             $recordStore->deleteRecord($deleteId);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        } finally {
+            } else { die $jexception; }} finally {
             if (defined($recordStore)) {
                 ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, $self->{commonStrings}->{delete});
                 $recordStore->closeRecordStore();
@@ -99,7 +101,7 @@ sub load {
     my ($self, $abeClientInformation, $gameInfo) = @_;
         my $recordStore = ($org::allbinary::game::configuration::persistance::NullRecordStore::NULL_RECORD_STORE // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordStore', 'NULL_RECORD_STORE'));
         try {
-            if ($self->{name} eq ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) {
+            if (do { my $jc = $self->{name}; $jc } eq ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) {
                 my $LOADING_ID = "Loading id: ";
                 $recordStore = ($java::lang::Object::jloaded{'javax::microedition::rms::RecordStore'} // java::lang::Object::jload('javax::microedition::rms::RecordStore'))->openRecordStore($self->getRecordId($abeClientInformation), 1);
                 my $recordEnum = $recordStore->enumerateRecords(($org::allbinary::game::configuration::persistance::NullRecordFilter::NULL_RECORD_FILTER // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordFilter', 'NULL_RECORD_FILTER')), ($org::allbinary::game::configuration::persistance::NullRecordComparator::NULL_RECORD_COMPARATOR // java::lang::Object::jstatic('org::allbinary::game::configuration::persistance::NullRecordComparator', 'NULL_RECORD_COMPARATOR')), 1);
@@ -119,18 +121,23 @@ sub load {
                     $self->{nameBasicArrayList}->add($smallIntegerSingletonFactory->getAt($id));
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->save($abeClientInformation, $gameInfo, $self->{name});
             $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append(($java::lang::Object::jloaded{'org::allbinary::logic::java::exception::ExceptionUtil'} // java::lang::Object::jload('org::allbinary::logic::java::exception::ExceptionUtil'))->getInstance()->getStackTrace($e))), $self, $self->{commonStrings}->{LOAD});
-        } finally {
+            } else { die $jexception; }} finally {
             try {
                 if (defined($recordStore)) {
                     ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, $self->{commonStrings}->{LOAD});
                     $recordStore->closeRecordStore();
                 }
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('javax::microedition::rms::RecordStoreException')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{LOAD}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
         return $self->{name};
 }
@@ -148,17 +155,22 @@ sub save {
             my $savedGameBytes = $byteArrayOutputStream->toByteArray();
             $recordStore->addRecord($savedGameBytes, 0, scalar(@{$savedGameBytes}));
             $self->{name} = $name;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e);
-        } finally {
+            } else { die $jexception; }} finally {
             try {
                 if (defined($recordStore)) {
                     ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Closing RecordStore", $self, $self->{commonStrings}->{SAVE});
                     $recordStore->closeRecordStore();
                 }
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('javax::microedition::rms::RecordStoreException')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
 }
 

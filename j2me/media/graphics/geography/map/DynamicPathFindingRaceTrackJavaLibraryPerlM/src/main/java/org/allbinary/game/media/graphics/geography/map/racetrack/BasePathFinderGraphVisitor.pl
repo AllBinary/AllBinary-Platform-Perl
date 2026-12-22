@@ -23,9 +23,9 @@ use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::
 sub _init_fields {
     my ($self) = @_;
     $self->{geographicMapInterface} = undef unless exists $self->{geographicMapInterface};
-    $self->{edgeMinimum} = undef unless exists $self->{edgeMinimum};
-    $self->{minPathWeight} = undef unless exists $self->{minPathWeight};
-    $self->{maxPathWeight} = undef unless exists $self->{maxPathWeight};
+    $self->{edgeMinimum} = 0 unless exists $self->{edgeMinimum};
+    $self->{minPathWeight} = 0 unless exists $self->{minPathWeight};
+    $self->{maxPathWeight} = 0 unless exists $self->{maxPathWeight};
 }
 
 
@@ -52,7 +52,7 @@ sub visit {
 sub fixPath {
     my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $pathList) = @_;
     return $self->SUPER::fixPath(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::fixPath');
-        for (my $index = $startPathFindingNodeList->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($startPathFindingNodeList->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $startPathFindingNode = $startPathFindingNodeList->get($index);
             $pathList->remove($startPathFindingNode->{geographicMapCellPosition});
             $pathList->addAt(0, $startPathFindingNode->{geographicMapCellPosition});
@@ -74,7 +74,7 @@ sub isValid {
 sub getInvalidReason {
     my ($self, $graphPath) = @_;
     return $self->SUPER::getInvalidReason(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::jgrapht::GraphPath'))) && __PACKAGE__->can('SUPER::getInvalidReason');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if ($graphPath->getEdgeList()->size() < $self->{edgeMinimum}) {
             $stringBuffer->append("Ignoring Small: " . $graphPath->getEdgeList()->size());
         }
@@ -88,13 +88,13 @@ sub getInvalidReason {
 }
 
 use java::lang::Object ();
-use org::jgrapht::GraphPath ();
-use org::jgrapht::graph::SimpleWeightedGraph ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::jgrapht::GraphPath ();
+# lazy: use org::jgrapht::graph::SimpleWeightedGraph ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
 use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorBase ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::f
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -44,14 +44,14 @@ sub getInstance {
 sub create {
     my ($self, $outFilename, $fileBasicArrayList) = @_;
         try {
-            my $zipFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($outFilename);
+            my $zipFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($outFilename);
             if ($zipFile->exists()) {
                 $zipFile->delete();
             }
             $zipFile->createNewFile();
-            my $outputStream = 'java::util::zip::ZipOutputStream'->new('org::allbinary::logic::io::AbFileOutputStream'->createFromAbFile($zipFile));
-            my $streamUtil = 'org::allbinary::logic::io::StreamUtil'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $outputStream = 'java::util::zip::ZipOutputStream'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileOutputStream'))->createFromAbFile($zipFile));
+            my $streamUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             my $byteArray = [(0) x (16384)];
             my $fileInputStream = undef;
             my $size = $fileBasicArrayList->size();
@@ -66,21 +66,26 @@ sub create {
                     $stringBuffer->append($file->getPath());
                     $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "create()");
                     try {
-                        $fileInputStream = 'org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($file);
+                        $fileInputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->createFromAbFile($file);
                         $outputStream->putNextEntry('java::util::zip::ZipEntry'->new($file->getPath()));
                         $streamUtil->get($fileInputStream, $outputStream, $byteArray);
                         $outputStream->closeEntry();
                         $streamUtil->close($fileInputStream);
-                    } catch ($e) {
-                        $self->{logUtil}->putF("Skipping File (Probably Local): " . $file->getPath(), $self, "create()");
-                    }
+                    } catch ($jexception) {
+                        $jexception = java::lang::Throwable::jwrap($jexception);
+                        if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                        $self->{logUtil}->putF("Skipping File (Probably Local): " . ($file->getPath() // 'null'), $self, "create()");
+                        } else { die $jexception; }
                 }
-                $current++;
+                }
+                (++$current > 2147483647 && ($current = -2147483648));
             }
             $streamUtil->close($outputStream);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "create", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -90,15 +95,15 @@ sub unzip {
         my $buffer = [(0) x (16384)];
         my $inputStream = undef;
         try {
-            $inputStream = 'java::util::zip::ZipInputStream'->new('org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($zipFile));
+            $inputStream = 'java::util::zip::ZipInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->createFromAbFile($zipFile));
             my $zipEntry = undef;
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            my $fileUtil = 'org::allbinary::logic::io::file::FileUtil'->getInstance();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            my $fileUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileUtil'))->getInstance();
             while (defined((($zipEntry = $inputStream->getNextEntry())))) {
                 my $entryName = $zipEntry->getName();
                 if ($zipEntry->isDirectory()) {
                 } else {
-                    my $entryFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($path . $entryName);
+                    my $entryFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(($path // 'null') . ($entryName // 'null'));
                     $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                     $stringBuffer->append("ZipEntry Name: ");
                     $stringBuffer->append($entryName);
@@ -109,13 +114,13 @@ sub unzip {
                     $stringBuffer->append(" getParent: ");
                     $stringBuffer->append($entryFile->getParent());
                     $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "unzip");
-                    my $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($entryFile);
+                    my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::DataOutputStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::DataOutputStreamFactory'))->getInstance()->getInstanceForAbFile($entryFile);
                     $fileUtil->write($inputStream, $dataOutputStream, $buffer);
                 }
                 $inputStream->closeEntry();
             }
         } catch ($exception) { die $exception; } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($inputStream);
         }
 }
 
@@ -124,17 +129,17 @@ use java::lang::LazyStatic ();
 # use java::util::zip::ZipEntry ();
 # use java::util::zip::ZipInputStream ();
 # use java::util::zip::ZipOutputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-use org::allbinary::logic::io::DataOutputStreamFactory ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::AbDataOutputStream ();
+# lazy: use org::allbinary::logic::io::AbFileInputStream ();
+# lazy: use org::allbinary::logic::io::AbFileOutputStream ();
+# lazy: use org::allbinary::logic::io::DataOutputStreamFactory ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FileUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

@@ -23,14 +23,14 @@ use parent -norequire,'org::allbinary::logic::visual::dhtml::html::input::HtmlVa
 
 sub new {
     my ($class, $before, $name, $value, $after) = @_;
-    my $self = $class->SUPER::new($before, 'org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'->getInstance()->{SUBMIT}, $name, $value, $after);
+    my $self = $class->SUPER::new($before, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'))->getInstance()->{SUBMIT}, $name, $value, $after);
         # super(...) made $self above
     return $self;
 }
 
 use java::lang::Object ();
 use org::allbinary::logic::visual::dhtml::html::input::HtmlValueInput ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlInputData ();
+# lazy: use org::allbinary::logic::visual::dhtml::html::input::HtmlInputData ();
 
 1;
 

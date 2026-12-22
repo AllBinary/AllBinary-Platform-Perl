@@ -99,11 +99,14 @@ sub fireEvent {
             try {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $self->process($keyCode, $deviceId, $repeated, $eventListenerInterface);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
-            }
-            $index++;
+                } else { die $jexception; }
+        }
+            (++$index > 2147483647 && ($index = -2147483648));
         }
 }
 
@@ -133,11 +136,14 @@ sub toString {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $stringBuffer->append($org::allbinary::game::input::event::RawKeyEventHandler::LISTENER_LABEL);
                 $stringBuffer->append(java::lang::Object::jstring($eventListenerInterface));
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{TOSTRING}, $e);
-            }
-            $index++;
+                } else { die $jexception; }
+        }
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         return java::lang::Object::jstring($stringBuffer);
 }

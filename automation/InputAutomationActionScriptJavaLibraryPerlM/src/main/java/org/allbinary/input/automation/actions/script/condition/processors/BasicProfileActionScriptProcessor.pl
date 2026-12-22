@@ -53,7 +53,7 @@ sub actionPerformed {
             if ((Scalar::Util::blessed($self->getParent()) && $self->getParent()->isa('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface'))) {
                 my $profileActionScriptConditionInterface = $self->getParent();
                 $profileActionScriptConditionInterface->removeProcessor($self);
-                'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->updateJTree();
+                ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'))->getInstance()->getJTreeInterface()->updateJTree();
             }
         }
 }
@@ -69,11 +69,11 @@ sub toXmlNode {
 
 use java::lang::Object ();
 # use java::awt::event::ActionEvent ();
-use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
+# lazy: use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
 use org::allbinary::input::automation::actions::script::ProfileActionScriptItem ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
 use org::allbinary::input::automation::actions::script::condition::processors::GenericProfileActionScriptProcessorData ();
 

@@ -54,7 +54,7 @@ sub setWebappPath {
     return $self->SUPER::setWebappPath(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWebappPath');
         $self->{path} = $path;
         if (!(((substr($self->{path}, -length("\\")) eq "\\") || (substr($self->{path}, -length("/")) eq "/")))) {
-            $self->{path} = $self->{path} . "\\";
+            $self->{path} = ($self->{path} // 'null') . "\\";
         }
 }
 

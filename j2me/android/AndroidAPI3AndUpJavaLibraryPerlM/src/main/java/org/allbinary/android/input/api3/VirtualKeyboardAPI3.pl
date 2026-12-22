@@ -37,9 +37,9 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{activity} = $activity;
-        $self->{showVirtualKeyboardRunnable} = 'org::allbinary::android::input::api3::ShowVirtualKeyboardRunnable'->new($self->{activity});
-        $self->{hideVirtualKeyboardRunnable} = 'org::allbinary::android::input::api3::HideVirtualKeyboardRunnable'->new($self->{activity});
-        my $virtualKeyboardEventHandler = 'org::allbinary::input::event::VirtualKeyboardEventHandler'->getInstance();
+        $self->{showVirtualKeyboardRunnable} = ($java::lang::Object::jloaded{'org::allbinary::android::input::api3::ShowVirtualKeyboardRunnable'} // java::lang::Object::jload('org::allbinary::android::input::api3::ShowVirtualKeyboardRunnable'))->new($self->{activity});
+        $self->{hideVirtualKeyboardRunnable} = ($java::lang::Object::jloaded{'org::allbinary::android::input::api3::HideVirtualKeyboardRunnable'} // java::lang::Object::jload('org::allbinary::android::input::api3::HideVirtualKeyboardRunnable'))->new($self->{activity});
+        my $virtualKeyboardEventHandler = ($java::lang::Object::jloaded{'org::allbinary::input::event::VirtualKeyboardEventHandler'} // java::lang::Object::jload('org::allbinary::input::event::VirtualKeyboardEventHandler'))->getInstance();
         $virtualKeyboardEventHandler->removeAllListeners();
         $virtualKeyboardEventHandler->addListenerInterface($self);
     return $self;
@@ -49,7 +49,7 @@ sub new {
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -100,14 +100,14 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::app::Activity ();
 use org::allbinary::android::input::VirtualKeyboard ();
-use org::allbinary::input::event::VirtualKeyboardEvent ();
-use org::allbinary::input::event::VirtualKeyboardEventHandler ();
+# lazy: use org::allbinary::input::event::VirtualKeyboardEvent ();
+# lazy: use org::allbinary::input::event::VirtualKeyboardEventHandler ();
 use org::allbinary::input::event::VirtualKeyboardEventListenerInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::android::input::api3::ShowVirtualKeyboardRunnable ();
-use org::allbinary::android::input::api3::HideVirtualKeyboardRunnable ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::android::input::api3::ShowVirtualKeyboardRunnable ();
+# lazy: use org::allbinary::android::input::api3::HideVirtualKeyboardRunnable ();
 
 1;
 

@@ -44,7 +44,7 @@ sub new {
 
 sub heal {
     my ($self, $ahealth) = @_;
-        my $newHealth = $self->getHealth() + $ahealth;
+        my $newHealth = (((($self->getHealth() + $ahealth) & 4294967295) ^ 2147483648) - 2147483648);
         if ($newHealth > $self->getMaxHealth()) {
             $self->setHealth($self->getMaxHealth());
         } else {
@@ -80,7 +80,7 @@ sub damage {
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(java::lang::Object::jstring($stringBuffer), $self);
             return;
         }
-        my $health = $self->getHealth() - $ahealth;
+        my $health = (((($self->getHealth() - $ahealth) & 4294967295) ^ 2147483648) - 2147483648);
         $self->setHealth($health);
 }
 
@@ -97,7 +97,7 @@ sub isAlive {
 
 sub getMaxHealth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{maxHealth}) & 0xffffffff));
+        return $self->{maxHealth};
 }
 
 
@@ -124,7 +124,7 @@ sub setHealth {
 
 sub getHealth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{health}) & 0xffffffff));
+        return $self->{health};
 }
 
 

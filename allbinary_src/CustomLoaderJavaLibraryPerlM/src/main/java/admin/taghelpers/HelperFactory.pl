@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -37,59 +37,77 @@ sub new {
 # throws LicensingException
 sub getInstance_j5_1 {
     my ($class, $abeClientInformation, $factoryName, $className, $hashMap, $httpServletRequest) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
             my $params = [(undef) x (2)];
             my $classes = [(undef) x (2)];
-            my $abeFactory = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance();
+            my $abeFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance();
             $classes->[0] = ref($hashMap);
             $classes->[1] = $abeFactory->getClass($abeClientInformation, "javax.servlet.http.HttpServletRequest");
             $params->[0] = $hashMap;
             $params->[1] = $httpServletRequest;
             my $anyType = $abeFactory->getInstance($abeClientInformation, $className, $classes, $params);
             return $anyType;
-        } catch ($e) {
-            my $error = "Failed To Get Instance Args: HashMap=" . java::lang::Object::jstring($hashMap) . " HttpServletRequest=" . $httpServletRequest;
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                $logUtil->put($error, $factoryName . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            my $error = "Failed To Get Instance Args: HashMap=" . (java::lang::Object::jstring($hashMap) // 'null') . " HttpServletRequest=" . ($httpServletRequest // 'null');
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                $logUtil->put($error, ($factoryName // 'null') . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
             }
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $error = "Failed To Get Instance";
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                $logUtil->put($error, ($factoryName // 'null') . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+            }
+            return undef;
+            } else { die $jexception; }}
 }
 
 
 # throws LicensingException
 sub getInstance_j5_2 {
     my ($class, $abeClientInformation, $factoryName, $className, $hashMap, $pageContext) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
             my $params = [(undef) x (2)];
             my $classes = [(undef) x (2)];
-            my $abeFactory = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance();
+            my $abeFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance();
             $classes->[0] = ref($hashMap);
             $classes->[1] = $abeFactory->getClass($abeClientInformation, "javax.servlet.jsp.PageContext");
             $params->[0] = $hashMap;
             $params->[1] = $pageContext;
             my $anyType = $abeFactory->getInstance($abeClientInformation, $className, $classes, $params);
             return $anyType;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $error = "Failed To Get Instance Args: HashMap=" . java::lang::Object::jstring($hashMap) . " PageContext=" . $pageContext;
-                $logUtil->put($error, $factoryName . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $error = "Failed To Get Instance Args: HashMap=" . (java::lang::Object::jstring($hashMap) // 'null') . " PageContext=" . ($pageContext // 'null');
+                $logUtil->put($error, ($factoryName // 'null') . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
             }
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+                $logUtil->put($commonStrings->{EXCEPTION}, ($factoryName // 'null') . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+            }
+            return undef;
+            } else { die $jexception; }}
 }
 
 
 # throws LicensingException
 sub getInstance_j6 {
     my ($class, $abeClientInformation, $factoryName, $className, $hashMap, $specialhashMap, $pageContext) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
             my $params = [(undef) x (3)];
             my $classes = [(undef) x (3)];
-            my $abeFactory = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance();
+            my $abeFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance();
             $classes->[0] = ref($hashMap);
             $classes->[1] = ref($specialhashMap);
             $classes->[2] = $abeFactory->getClass($abeClientInformation, "javax.servlet.jsp.PageContext");
@@ -98,30 +116,48 @@ sub getInstance_j6 {
             $params->[2] = $pageContext;
             my $anyType = $abeFactory->getInstance($abeClientInformation, $className, $classes, $params);
             return $anyType;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $error = "Failed To Get Instance Args: HashMap=" . java::lang::Object::jstring($hashMap) . " PageContext=" . $pageContext;
-                $logUtil->put($error, $factoryName . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $error = "Failed To Get Instance Args: HashMap=" . (java::lang::Object::jstring($hashMap) // 'null') . " PageContext=" . ($pageContext // 'null');
+                $logUtil->put($error, ($factoryName // 'null') . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
             }
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+                $logUtil->put($commonStrings->{EXCEPTION}, ($factoryName // 'null') . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+            }
+            return undef;
+            } else { die $jexception; }}
 }
 
 
 # throws LicensingException
 sub getInstance_j3 {
     my ($class, $abeClientInformation, $factoryName, $className) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
-            my $anyType = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $className);
+            my $anyType = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance()->getInstance($abeClientInformation, $className);
             return $anyType;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, $factoryName . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+                $logUtil->put($commonStrings->{EXCEPTION}, ($factoryName // 'null') . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
             }
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+                $logUtil->put($commonStrings->{EXCEPTION}, ($factoryName // 'null') . "->HelperFactory", "getInstance(String, String, HashMap, PageContext)", $e);
+            }
+            return undef;
+            } else { die $jexception; }}
 }
 
 sub getInstance {
@@ -142,12 +178,12 @@ use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::loader::AbeFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

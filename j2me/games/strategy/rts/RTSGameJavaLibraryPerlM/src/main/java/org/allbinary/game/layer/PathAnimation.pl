@@ -22,13 +22,13 @@ use parent -norequire,'org::allbinary::animation::Animation';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{linePathAnimation} = undef unless exists $self->{linePathAnimation};
     $self->{pathFindingLayer} = undef unless exists $self->{pathFindingLayer};
-    $self->{allBinaryGameLayerManagerP} = 'org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance();
-    $self->{startColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED};
-    $self->{middleColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLUE};
-    $self->{endColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREEN};
+    $self->{allBinaryGameLayerManagerP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryGameLayerManager'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryGameLayerManager'))->getNullInstance();
+    $self->{startColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED};
+    $self->{middleColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLUE};
+    $self->{endColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREEN};
 }
 
 
@@ -73,8 +73,8 @@ sub paintXY {
                     my $geographicMapCellPosition = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
                     my $nextPoint = undef;
                     my $point = undef;
-                    my $start = $size - 2;
-                    for (my $index = 0; $index < $size - 1; $index++) {
+                    my $start = (((($size - 2) & 4294967295) ^ 2147483648) - 2147483648);
+                    for (my $index = 0; $index < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index++) {
                         if ($index == $start) {
                             $self->setBasicColorP($self->{startColor});
                             $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
@@ -87,32 +87,34 @@ sub paintXY {
                         }
                         $geographicMapCellPosition = $list->get($index);
                         $point = $geographicMapCellPosition->getMidPoint();
-                        $geographicMapCellPosition = $list->get($index + 1);
+                        $geographicMapCellPosition = $list->get((((($index + 1) & 4294967295) ^ 2147483648) - 2147483648));
                         $nextPoint = $geographicMapCellPosition->getMidPoint();
                         $self->{linePathAnimation}->paint($graphics, $point, $nextPoint, $tiledLayer);
                     }
                 }
             }
-        } catch ($e) {
-            $self->{logUtil}->putF("Cleared Target", $self, 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{PAINT});
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->putF("Cleared Target", $self, ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{PAINT});
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
 
 1;
 

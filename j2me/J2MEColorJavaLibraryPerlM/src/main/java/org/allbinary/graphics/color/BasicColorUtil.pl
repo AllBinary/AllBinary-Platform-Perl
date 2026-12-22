@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::co
 sub _init_fields {
     my ($self) = @_;
     $self->{ZERO_ARRAY} = [(undef) x (0)];
-    $self->{ALPHA} = 0xFF000000;
+    $self->{ALPHA} = ((((0xFF000000) & 4294967295) ^ 2147483648) - 2147483648);
     $self->{isAlpha} = 1;
     $self->{ffOpaque} = 1;
 }
@@ -51,28 +51,28 @@ sub getRGB {
                 $value = $self->{ALPHA};
             }
         }
-        $value = ($red << 16) | $value;
-        $value = ($green << 8) | $value;
-        $value = $blue | $value;
-        return unpack('l', pack('L', ($value) & 0xffffffff));
+        $value = ((((((((($red << 16) & 4294967295) ^ 2147483648) - 2147483648)) | $value) & 4294967295) ^ 2147483648) - 2147483648);
+        $value = ((((((((($green << 8) & 4294967295) ^ 2147483648) - 2147483648)) | $value) & 4294967295) ^ 2147483648) - 2147483648);
+        $value = (((($blue | $value) & 4294967295) ^ 2147483648) - 2147483648);
+        return $value;
 }
 
 
 sub getARGB {
     my ($self, $alphaValue, $r, $g, $b) = @_;
-        return unpack('l', pack('L', ((($alphaValue << 24) & $self->{ALPHA}) + (($r << 16) & 0x00FF0000) + (($g << 8) & 0x0000FF00) + ($b & 0x000000FF)) & 0xffffffff));
+        return (((((((((((((($alphaValue << 24) & 4294967295) ^ 2147483648) - 2147483648)) & $self->{ALPHA}) & 4294967295) ^ 2147483648) - 2147483648)) + (((((((((($r << 16) & 4294967295) ^ 2147483648) - 2147483648)) & 0x00FF0000) & 4294967295) ^ 2147483648) - 2147483648)) + (((((((((($g << 8) & 4294967295) ^ 2147483648) - 2147483648)) & 0x0000FF00) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($b & 0x000000FF) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub get {
     my ($self, $alphaValue, $color) = @_;
-        return unpack('l', pack('L', ((($alphaValue << 24) & $self->{ALPHA}) + $color) & 0xffffffff));
+        return (((((((((((((($alphaValue << 24) & 4294967295) ^ 2147483648) - 2147483648)) & $self->{ALPHA}) & 4294967295) ^ 2147483648) - 2147483648)) + $color) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub invert {
     my ($self, $color) = @_;
-        return unpack('l', pack('L', ((0xFFFFFF - $color) | $self->{ALPHA}) & 0xffffffff));
+        return (((((((((0xFFFFFF - $color) & 4294967295) ^ 2147483648) - 2147483648)) | $self->{ALPHA}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

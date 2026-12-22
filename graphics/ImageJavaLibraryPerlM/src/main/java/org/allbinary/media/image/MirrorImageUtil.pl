@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{imageUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
 }
 
 
@@ -71,19 +71,19 @@ sub getImages {
         my $height = $bufferedImage->getHeight();
         my $cellHeight = $height;
         my $cellWidth = $height;
-        my $numberOfFramesPerOrientation = int($width / $cellWidth);
+        my $numberOfFramesPerOrientation = ((((int($width / $cellWidth)) & 4294967295) ^ 2147483648) - 2147483648);
         my $numberOfFrames = $numberOfFramesPerOrientation;
         if ($verticle) {
-            $numberOfFrames *= 2;
+            $numberOfFrames = (((($numberOfFrames * (2)) & 4294967295) ^ 2147483648) - 2147483648);
         }
         if ($horizontal) {
-            $numberOfFrames *= 2;
+            $numberOfFrames = (((($numberOfFrames * (2)) & 4294967295) ^ 2147483648) - 2147483648);
         }
         $self->{logUtil}->putF("numberOfFramesPerOrientation: " . $numberOfFramesPerOrientation . " numberOfFrames: " . $numberOfFrames, $self, "getImages");
         my $bufferedImageArray = [(undef) x ($numberOfFrames)];
         my $y = 0;
         for (my $index = 0; $index < $numberOfFramesPerOrientation; $index++) {
-            my $x = $index * $cellWidth;
+            my $x = (((($index * $cellWidth) & 4294967295) ^ 2147483648) - 2147483648);
             $bufferedImageArray->[$index] = $bufferedImage->getSubimage($x, $y, $cellWidth, $cellHeight);
         }
         for (my $index = 0; $index < $numberOfFramesPerOrientation; $index++) {
@@ -98,8 +98,8 @@ use java::lang::LazyStatic ();
 # use java::awt::geom::AffineTransform ();
 # use java::awt::image::AffineTransformOp ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
 
 1;
 

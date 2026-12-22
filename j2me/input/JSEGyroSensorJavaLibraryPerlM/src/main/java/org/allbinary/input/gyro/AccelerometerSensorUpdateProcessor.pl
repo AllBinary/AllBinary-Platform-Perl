@@ -39,7 +39,7 @@ sub process {
         } elsif (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature($sensorFeatureFactory->{NO_ORIENTATION})) {
             ($java::lang::Object::jloaded{'org::allbinary::input::accelerometer::AccelerometerSensorFactory'} // java::lang::Object::jload('org::allbinary::input::accelerometer::AccelerometerSensorFactory'))->getInstance()->setCompleteMotionGestureInputEventListener(($java::lang::Object::jloaded{'org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'} // java::lang::Object::jload('org::allbinary::game::input::motion::action::NoCompleteMotionGestureInputEventListener'))->getInstance());
         } else {
-            die ("Sensor Feature Not Set");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Sensor Feature Not Set");
         }
 }
 

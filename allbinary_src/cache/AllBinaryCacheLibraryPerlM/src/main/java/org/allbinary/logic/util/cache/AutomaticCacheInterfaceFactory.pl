@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $cacheableInterfaceFactoryInterface, $cacheType, $cachePolicy) = @_;
-        die ("No such " . java::lang::Object::jstring($cacheType));
+        die java::lang::Throwable::jnew('java::lang::Exception', "No such " . (java::lang::Object::jstring($cacheType) // 'null'));
 }
 
 use java::lang::Object ();

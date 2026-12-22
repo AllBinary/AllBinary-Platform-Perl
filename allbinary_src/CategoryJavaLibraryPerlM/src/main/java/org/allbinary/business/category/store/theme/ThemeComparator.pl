@@ -32,7 +32,7 @@ sub compare {
     my ($self, $anyType, $object2) = @_;
         my $string = $anyType;
         my $string2 = $object2;
-        return unpack('l', pack('L', (($string cmp $string2)) & 0xffffffff));
+        return ((((($string cmp $string2)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

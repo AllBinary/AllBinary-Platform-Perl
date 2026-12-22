@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::score::remote:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{noCrypt} = 'org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{noCrypt} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt'))->new();
 }
 
 
@@ -40,42 +40,44 @@ sub process {
     my ($self, $remoteHighScores, $abeClientInformation, $highScore) = @_;
         try {
             $self->{logUtil}->putF("Begin Remote HighScores Submission", $self, $self->{commonStrings}->{PROCESS});
-            my $gameInfoData = 'org::allbinary::game::GameInfoData'->getInstance();
+            my $gameInfoData = ($java::lang::Object::jloaded{'org::allbinary::game::GameInfoData'} // java::lang::Object::jload('org::allbinary::game::GameInfoData'))->getInstance();
             my $hashtable = $abeClientInformation->toHashtable();
-            'org::allbinary::util::HashtableUtil'->getInstance()->putAll($highScore->getGameInfo()->toHashtable(), $hashtable);
-            $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{CUSTOMER_USER_NAME}, "None");
-            $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{DISPLAY_NAME}, $highScore->getName());
+            ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->putAll($highScore->getGameInfo()->toHashtable(), $hashtable);
+            $hashtable->put(($java::lang::Object::jloaded{'org::allbinary::game::score::remote::RemoteHighScoresData'} // java::lang::Object::jload('org::allbinary::game::score::remote::RemoteHighScoresData'))->getInstance()->{CUSTOMER_USER_NAME}, "None");
+            $hashtable->put(($java::lang::Object::jloaded{'org::allbinary::game::score::remote::RemoteHighScoresData'} // java::lang::Object::jload('org::allbinary::game::score::remote::RemoteHighScoresData'))->getInstance()->{DISPLAY_NAME}, $highScore->getName());
             $hashtable->put($gameInfoData->{SOFTWARE_INFORMATION}, java::lang::Object::jstring($remoteHighScores->getSoftwareInformation()));
             $hashtable->put($remoteHighScores->{ASCENDING}, java::lang::Object::jstring($remoteHighScores->getAscending()));
-            my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-            $hashtable->put($displayInfoSingleton->{ORIENTATION}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->toStringb($displayInfoSingleton->isPortrait()));
-            $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{GAME_CONFIGURATION}, java::lang::Object::jstring('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()));
-            $hashtable->put('org::allbinary::game::score::remote::RemoteHighScoresData'->getInstance()->{SCORE}, ("" . ($highScore->getScore())));
+            my $displayInfoSingleton = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+            $hashtable->put($displayInfoSingleton->{ORIENTATION}, ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->toStringb($displayInfoSingleton->isPortrait()));
+            $hashtable->put(($java::lang::Object::jloaded{'org::allbinary::game::score::remote::RemoteHighScoresData'} // java::lang::Object::jload('org::allbinary::game::score::remote::RemoteHighScoresData'))->getInstance()->{GAME_CONFIGURATION}, java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()));
+            $hashtable->put(($java::lang::Object::jloaded{'org::allbinary::game::score::remote::RemoteHighScoresData'} // java::lang::Object::jload('org::allbinary::game::score::remote::RemoteHighScoresData'))->getInstance()->{SCORE}, ("" . ($highScore->getScore())));
             if (($org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient::isOnline // java::lang::Object::jstatic('org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient', 'isOnline'))) {
-                my $resultHashtable = 'org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient'->new($abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process")->get($hashtable, $self->{noCrypt});
+                my $resultHashtable = ($java::lang::Object::jloaded{'org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient'} // java::lang::Object::jload('org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient'))->new($abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process")->get($hashtable, $self->{noCrypt});
                 $remoteHighScores->update($resultHashtable);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::game::GameInfoData ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::game::score::HighScore ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::game::GameInfoData ();
+# lazy: use org::allbinary::game::configuration::GameConfigurationCentral ();
+# lazy: use org::allbinary::game::score::HighScore ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::communication::xmlrpc::XmlRpcAbeClient ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::HashtableUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::system::security::crypt::jcehelper::NoCrypt ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::HashtableUtil ();
 use org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessorInterface ();
-use org::allbinary::game::score::remote::RemoteHighScoresData ();
-use org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient ();
+# lazy: use org::allbinary::game::score::remote::RemoteHighScoresData ();
+# lazy: use org::allbinary::game::score::remote::XmlRpcRemoteHighScoresClient ();
 
 1;
 

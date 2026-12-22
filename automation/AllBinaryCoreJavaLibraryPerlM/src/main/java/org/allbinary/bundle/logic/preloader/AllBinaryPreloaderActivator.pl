@@ -24,8 +24,8 @@ our $CRYPT_REGISTRY_NAME = "bundle.abcs.logic.system.loader.CryptService";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 
@@ -50,22 +50,24 @@ sub start {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "start");
             $org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator::context = $context;
             $self->registerAsService();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "start", $e);
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub registerAsService {
     my ($self) = @_;
-        my $properties = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        my $serviceRegistration = $org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator::context->registerService($CRYPT_REGISTRY_NAME, 'org::allbinary::bundle::logic::system::loader::CryptServiceFactory'->new(), $properties);
+        my $properties = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
+        my $serviceRegistration = $org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator::context->registerService($CRYPT_REGISTRY_NAME, ($java::lang::Object::jloaded{'org::allbinary::bundle::logic::system::loader::CryptServiceFactory'} // java::lang::Object::jload('org::allbinary::bundle::logic::system::loader::CryptServiceFactory'))->new(), $properties);
         my $serviceReference = $serviceRegistration->getReference();
         $serviceReference = $org::allbinary::bundle::logic::preloader::AllBinaryPreloaderActivator::context->getServiceReference($CRYPT_REGISTRY_NAME);
         if (!defined($serviceReference)) {
-            die ("No Such Service Reference");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Such Service Reference");
         }
 }
 
@@ -78,14 +80,14 @@ sub stop {
 
 use java::lang::Object ();
 use org::osgi::framework::BundleActivator ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceReference ();
-use org::osgi::framework::ServiceRegistration ();
-use org::allbinary::bundle::logic::system::loader::CryptServiceFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::ServiceReference ();
+# lazy: use org::osgi::framework::ServiceRegistration ();
+# lazy: use org::allbinary::bundle::logic::system::loader::CryptServiceFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

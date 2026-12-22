@@ -30,25 +30,25 @@ sub new {
 
 sub getInstanceNoF {
     my ($class, $specialMessage, $anyType, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $exception);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($specialMessage, $anyType, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $exception);
 }
 
 
 sub getInstance {
     my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, $exception);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($specialMessage, $anyType, $functionName, $exception);
 }
 
 
 sub getInstanceF {
     my ($class, $specialMessage, $anyType, $functionName) = @_;
-        return 'org::allbinary::logic::communication::log::Log'->new($specialMessage, $anyType, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::Log'} // java::lang::Object::jload('org::allbinary::logic::communication::log::Log'))->new($specialMessage, $anyType, $functionName, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT});
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::communication::log::Log ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::communication::log::Log ();
 
 1;
 

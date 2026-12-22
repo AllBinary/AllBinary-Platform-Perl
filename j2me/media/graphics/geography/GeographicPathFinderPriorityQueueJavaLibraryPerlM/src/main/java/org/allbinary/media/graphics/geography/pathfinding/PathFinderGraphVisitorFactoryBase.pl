@@ -29,11 +29,11 @@ sub new {
 
 sub getInstance {
     my ($self, $geographicMapInterface) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
 
 1;
 

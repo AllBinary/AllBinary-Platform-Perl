@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageSwtRotationUtil} = 'org::allbinary::media::image::ImageSwtRotationUtil'->getInstance();
-    $self->{features} = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+    $self->{imageSwtRotationUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageSwtRotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageSwtRotationUtil'))->getInstance();
+    $self->{features} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
 }
 
 
@@ -45,13 +45,13 @@ sub new {
 sub rotateImage {
     my ($self, $originalImage, $image, $totalAngle) = @_;
         my $originalImage2 = $originalImage;
-        if ($self->{features}->isFeature('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
+        if ($self->{features}->isFeature(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL})) {
             if ($image->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
-                my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($image);
+                my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage($image);
                 $openGLESImage->{openGLESImageProperties}->{angle} = $totalAngle;
                 return;
             } else {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("OpenGL but image is: " . $image . " type: " . $image->getType(), $self, "rotateImage");
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("OpenGL but image is: " . ($image // 'null') . " type: " . $image->getType(), $self, "rotateImage");
             }
         }
         my $originalSwtImage = ($originalImage2->getImage());
@@ -63,7 +63,7 @@ sub rotateImage {
             $gc = $swtImage->getGc();
             $self->{imageSwtRotationUtil}->rotateImage($originalSwtImage, $copySwtImage, $gc, $totalAngle);
         } else {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("No rotation for: " . java::lang::Object::jstring($image), $self, "rotateImage");
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("No rotation for: " . (java::lang::Object::jstring($image) // 'null'), $self, "rotateImage");
         }
 }
 
@@ -76,16 +76,16 @@ sub createRotatedImage {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
 use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-BEGIN { require org::eclipse::swt::graphics::GC if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/GC.pm" } @INC; }
-use org::microemu::device::swt::SwtImmutableImage ();
-use org::microemu::device::swt::SwtMutableImage ();
-use org::allbinary::media::image::ImageSwtRotationUtil ();
-use org::allbinary::media::image::SwtOpenGLESImageBridge ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::eclipse::swt::graphics::GC ();
+# lazy: use org::microemu::device::swt::SwtImmutableImage ();
+# lazy: use org::microemu::device::swt::SwtMutableImage ();
+# lazy: use org::allbinary::media::image::ImageSwtRotationUtil ();
+# lazy: use org::allbinary::media::image::SwtOpenGLESImageBridge ();
 
 1;
 

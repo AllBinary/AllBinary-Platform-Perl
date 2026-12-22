@@ -71,11 +71,11 @@ sub get {
         for (my $index = 0; $index < $size; $index++) {
             $key = $keyList->{objectArray}->[$index];
             $stringBuffer->append($key->getName());
-            if ($index + 1 < $keyList->size()) {
+            if ((((($index + 1) & 4294967295) ^ 2147483648) - 2147483648) < $keyList->size()) {
                 if ($keyList->size() == 2) {
                     $stringBuffer->append($commonSeps->{SPACE})->append($AND);
                 } else {
-                    if ($index + 2 == $keyList->size()) {
+                    if ((((($index + 2) & 4294967295) ^ 2147483648) - 2147483648) == $keyList->size()) {
                         $stringBuffer->append($commonSeps->{COMMA_SEP});
                         $stringBuffer->append($AND);
                     } else {

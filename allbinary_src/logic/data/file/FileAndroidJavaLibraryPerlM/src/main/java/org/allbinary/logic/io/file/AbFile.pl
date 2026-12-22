@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::logic::io::file::AbFileInterface';
 
-tie our $NULL_FILE, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::AbFile'->createAbFileFromRawPath('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) };
+tie our $NULL_FILE, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::AbFile'->createAbFileFromRawPath(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -37,14 +37,14 @@ sub createAbFileWithChild {
 # throws Exception
 sub createAbFile {
     my ($class, $filePath) = @_;
-        return 'org::allbinary::logic::io::file::AbFile'->new('java::io::File'->new('org::allbinary::logic::io::path::AbPath'->new($filePath, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})->toFileSystemString()));
+        return 'org::allbinary::logic::io::file::AbFile'->new('java::io::File'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($filePath, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING})->toFileSystemString()));
 }
 
 
 # throws Exception
 sub createAbFilePathAndName {
     my ($class, $filePath, $fileName) = @_;
-        return 'org::allbinary::logic::io::file::AbFile'->new('java::io::File'->new('org::allbinary::logic::io::path::AbPath'->new($filePath, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING})->toFileSystemString(), $fileName));
+        return 'org::allbinary::logic::io::file::AbFile'->new('java::io::File'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($filePath, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING})->toFileSystemString(), $fileName));
 }
 
 
@@ -267,19 +267,19 @@ sub setReadOnly {
 
 sub compareTo {
     my ($self, $pathname) = @_;
-        return unpack('l', pack('L', ($self->{file}->compareTo($pathname)) & 0xffffffff));
+        return $self->{file}->compareTo($pathname);
 }
 
 
 sub equals {
     my ($self, $obj) = @_;
-        return 'org::allbinary::TsUtil'->getInstance()->equalsNotstring($self->{file}, $obj);
+        return ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->equalsNotstring($self->{file}, $obj);
 }
 
 
 sub hashCode {
     my ($self) = @_;
-        return unpack('l', pack('L', (java::lang::Object::jhash($self->{file})) & 0xffffffff));
+        return java::lang::Object::jhash($self->{file});
 }
 
 
@@ -295,9 +295,9 @@ use java::io::File ();
 # use java::io::FilenameFilter ();
 # use java::io::IOException ();
 # use java::net::URI ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::io::file::AbFileInterface ();
 
 1;

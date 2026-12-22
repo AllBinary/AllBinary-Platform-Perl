@@ -31,7 +31,7 @@ sub getInstance {
 sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
-        $self->{EMPTY_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory'->getInstance()->{EMPTY_CELL_TYPE};
+        $self->{EMPTY_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory'))->getInstance()->{EMPTY_CELL_TYPE};
         $self->{EASY_CELL_TYPE} = $self->{EMPTY_CELL_TYPE};
         $self->{FINISH_LINE_ROAD_CELL_TYPE} = $self->{START_LINE_ROAD_CELL_TYPE};
     return $self;
@@ -40,7 +40,7 @@ sub new {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory ();
 
 1;
 

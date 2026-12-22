@@ -69,7 +69,7 @@ sub initImageCache {
 sub add {
     my ($self, $resource, $animationInterfaceFactoryInterface) = @_;
         if ($self->{hashtable}->containsKey($resource)) {
-            die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Resource Already Created: ")->append($resource)));
+            die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Resource Already Created: ")->append($resource)));
         }
         $self->{hashtable}->put($resource, $animationInterfaceFactoryInterface);
 }

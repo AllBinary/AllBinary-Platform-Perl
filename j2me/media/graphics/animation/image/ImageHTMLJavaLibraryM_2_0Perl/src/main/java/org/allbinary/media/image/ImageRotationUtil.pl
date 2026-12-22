@@ -51,7 +51,7 @@ sub rotateImage {
             my $canvas = $self->{playnUtil}->getCanvas($canvasImage);
             $canvas->save();
             $canvas->clear();
-            $canvas->translate($originalImage->getWidth() / 2, $originalImage->getHeight() / 2);
+            $canvas->translate(int($originalImage->getWidth() / 2), int($originalImage->getHeight() / 2));
             my $image2 = $self->rotateImageCanvasSurface($originalImage, $image, $canvas, $totalAngle);
             $self->drawImage($originalImage, $image, $canvas);
             $canvas->restore();
@@ -65,9 +65,9 @@ sub rotateImage {
 sub rotateImageCanvasSurfaceClear {
     my ($self, $originalImage, $image, $canvasSurface, $totalAngle) = @_;
         if ($image->isMutable()) {
-            $canvasSurface->translate(-$originalImage->getWidth() / 2, -$originalImage->getHeight() / 2);
+            $canvasSurface->translate(int(((((-($originalImage->getWidth())) & 4294967295) ^ 2147483648) - 2147483648) / 2), int(((((-($originalImage->getHeight())) & 4294967295) ^ 2147483648) - 2147483648) / 2));
             $canvasSurface->clear();
-            $canvasSurface->translate($originalImage->getWidth() / 2, $originalImage->getHeight() / 2);
+            $canvasSurface->translate(int($originalImage->getWidth() / 2), int($originalImage->getHeight() / 2));
             return $self->rotateImageCanvasSurface($originalImage, $image, $canvasSurface, $totalAngle);
         } else {
             return undef;
@@ -96,31 +96,31 @@ sub drawImage {
             my $originalHTMLImage = $originalImage;
             $originalPlayNImage = $originalHTMLImage->getImage();
         }
-        $canvasSurface->draw($originalPlayNImage, -$originalImage->getWidth() / 2, -$originalImage->getHeight() / 2);
+        $canvasSurface->draw($originalPlayNImage, int(((((-($originalImage->getWidth())) & 4294967295) ^ 2147483648) - 2147483648) / 2), int(((((-($originalImage->getHeight())) & 4294967295) ^ 2147483648) - 2147483648) / 2));
 }
 
 
 # throws Exception
 sub createRotatedImage {
     my ($self, $originalImage, $rotationInDegrees) = @_;
-        my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCreationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCreationUtil'))->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
         my $rotatedImage = $self->rotateImage($originalImage, $image, $rotationInDegrees);
         if (!defined($rotatedImage)) {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
         return $rotatedImage;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::microemu::device::playn::PlaynImmutableImage ();
-use org::microemu::device::playn::PlaynMutableImage ();
-use playn::core::Canvas ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::microemu::device::playn::PlaynImmutableImage ();
+# lazy: use org::microemu::device::playn::PlaynMutableImage ();
+use playn::core::CoreCanvas ();
 use playn::core::CoreImage ();
 use playn::core::ImageImpl ();
 use playn::html::HTMLPlaynUtil ();
-use org::allbinary::media::image::ImageCreationUtil ();
+# lazy: use org::allbinary::media::image::ImageCreationUtil ();
 
 1;
 

@@ -36,21 +36,21 @@ sub getInstance {
 
 sub update {
     my ($self, $activity) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $touchScreenFactory = 'org::allbinary::input::motion::button::TouchScreenFactory'->getInstance();
-        my $touchScreenTypesFactory = 'org::allbinary::input::motion::button::TouchScreenTypesFactory'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        my $touchScreenFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenFactory'))->getInstance();
+        my $touchScreenTypesFactory = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenTypesFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenTypesFactory'))->getInstance();
         my $configuration = $activity->getResources()->getConfiguration();
         my $touchScreen = $configuration->{touchscreen};
         if ($touchScreen == ($android::content::res::Configuration::TOUCHSCREEN_FINGER // java::lang::Object::jstatic('android::content::res::Configuration', 'TOUCHSCREEN_FINGER'))) {
             $touchScreenFactory->setTouchScreenType($touchScreenTypesFactory->{FINGER});
             if (!($touchScreenFactory->isTouch())) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", $self, $commonStrings->{PROCESS});
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", $self, $commonStrings->{PROCESS});
                 $touchScreenFactory->setTouch(1);
             }
         } elsif ($touchScreen == ($android::content::res::Configuration::TOUCHSCREEN_STYLUS // java::lang::Object::jstatic('android::content::res::Configuration', 'TOUCHSCREEN_STYLUS'))) {
             $touchScreenFactory->setTouchScreenType($touchScreenTypesFactory->{STYLUS});
             if (!($touchScreenFactory->isTouch())) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", $self, $commonStrings->{PROCESS});
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", $self, $commonStrings->{PROCESS});
                 $touchScreenFactory->setTouch(1);
             }
         } elsif ($touchScreen == ($android::content::res::Configuration::TOUCHSCREEN_NOTOUCH // java::lang::Object::jstatic('android::content::res::Configuration', 'TOUCHSCREEN_NOTOUCH'))) {
@@ -64,10 +64,10 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::app::Activity ();
 # use android::content::res::Configuration ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::input::motion::button::TouchScreenFactory ();
-use org::allbinary::input::motion::button::TouchScreenTypesFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenFactory ();
+# lazy: use org::allbinary::input::motion::button::TouchScreenTypesFactory ();
 
 1;
 

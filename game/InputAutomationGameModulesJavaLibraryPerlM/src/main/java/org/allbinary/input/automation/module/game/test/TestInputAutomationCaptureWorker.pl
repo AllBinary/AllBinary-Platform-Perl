@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::input::automation::module::AbstractInputA
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{genericProfileActions} = undef unless exists $self->{genericProfileActions};
     $self->{MESSAGE} = "GenericInputAutomationCaptureWorker";
     $self->{PROCESS_DATA_WORKER_RESULTS} = "processDataWorkerResults";
@@ -46,7 +46,7 @@ sub new {
 sub processDataWorkerResults {
     my ($self) = @_;
     return $self->SUPER::processDataWorkerResults(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processDataWorkerResults');
-        my $cacheInterface = 'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'->getInstance();
+        my $cacheInterface = ($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'))->getInstance();
         if ($cacheInterface->keySet()->size() > 0) {
             $self->{logUtil}->putF($self->{IMAGE_AVAILABLE_SO_PROCESSING}, $self, $self->{PROCESS_DATA_WORKER_RESULTS});
             my $anyType = $cacheInterface->keySet()->toArray()->[0];
@@ -93,18 +93,18 @@ sub setGenericProfileActions {
 use java::lang::Object ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::input::automation::module::AbstractInputAutomationWorker ();
-use org::allbinary::input::automation::module::InputAutomationActionInterface ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript ();
-use org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::J2SECacheInterface ();
-use org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface ();
-use org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationActionInterface ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript ();
+# lazy: use org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::cache::J2SECacheInterface ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface ();
+# lazy: use org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface ();
 
 1;
 

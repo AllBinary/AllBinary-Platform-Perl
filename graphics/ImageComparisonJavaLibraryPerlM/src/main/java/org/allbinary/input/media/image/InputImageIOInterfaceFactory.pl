@@ -33,23 +33,23 @@ sub getInstance {
     my ($class, $imageType) = @_;
         if (java::lang::Object::jsame($imageType, ($org::allbinary::input::media::image::InputImageType::CAPTURE // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'CAPTURE')))
             ) {
-            return 'org::allbinary::input::media::image::capture::CapturedImageInputOutput'->new();
+            return ($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::CapturedImageInputOutput'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::CapturedImageInputOutput'))->new();
         } elsif (java::lang::Object::jsame($imageType, ($org::allbinary::input::media::image::InputImageType::COMPARISON // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'COMPARISON')))
             ) {
-            return 'org::allbinary::media::image::comparison::ComparisonImageInputOutput'->new();
+            return ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::ComparisonImageInputOutput'} // java::lang::Object::jload('org::allbinary::media::image::comparison::ComparisonImageInputOutput'))->new();
         } elsif (java::lang::Object::jsame($imageType, ($org::allbinary::input::media::image::InputImageType::MOTION // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'MOTION')))
             ) {
-            return 'org::allbinary::media::image::comparison::motion::MotionRectanglesImageInputOutput'->new();
+            return ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::MotionRectanglesImageInputOutput'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::MotionRectanglesImageInputOutput'))->new();
         } else {
-            die ("No ImageIOInterface for: " . java::lang::Object::jstring($imageType));
+            die java::lang::Throwable::jnew('java::lang::Exception', "No ImageIOInterface for: " . (java::lang::Object::jstring($imageType) // 'null'));
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::input::media::image::capture::CapturedImageInputOutput ();
-use org::allbinary::media::image::comparison::ComparisonImageInputOutput ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesImageInputOutput ();
-use org::allbinary::media::image::io::ImageIOInterface ();
+# lazy: use org::allbinary::input::media::image::capture::CapturedImageInputOutput ();
+# lazy: use org::allbinary::media::image::comparison::ComparisonImageInputOutput ();
+# lazy: use org::allbinary::media::image::comparison::motion::MotionRectanglesImageInputOutput ();
+# lazy: use org::allbinary::media::image::io::ImageIOInterface ();
 use org::allbinary::input::media::image::InputImageType ();
 
 1;

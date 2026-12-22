@@ -12,7 +12,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::F
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{ONE} = 1 << 16;
+    $self->{ONE} = ((((1 << 16) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 sub new {
@@ -31,13 +31,13 @@ sub getInstance {
 
 sub toFixed_j1_1 {
     my ($self, $val) = @_;
-        return unpack('l', pack('L', (int(($val * 65536.0))) & 0xffffffff));
+        return java::lang::Object::jd2i(($val * 65536.0));
 }
 
 
 sub toFixed_j1_2 {
     my ($self, $val) = @_;
-        return unpack('l', pack('L', (int(($val * 65536.0))) & 0xffffffff));
+        return java::lang::Object::jd2i(($val * 65536.0));
 }
 
 sub toFixed {
@@ -55,19 +55,19 @@ sub toFixed_j1 {
 
 sub mul {
     my ($self, $a, $b) = @_;
-        return unpack('l', pack('L', ((POSIX::floor((($a * $b)) / (2 ** (16))))) & 0xffffffff));
+        return (((((do { use integer; (do { use integer; $a * $b }) >> ((16) & 63) })) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub div {
     my ($self, $a, $b) = @_;
-        return unpack('l', pack('L', ((int((($a) << 16) / $b))) & 0xffffffff));
+        return (((((do { use integer; (do { use integer; ($a) << ((16) & 63) }) / $b })) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub toInt {
     my ($self, $fixed) = @_;
-        return unpack('l', pack('L', (POSIX::floor(($fixed) / (2 ** (16)))) & 0xffffffff));
+        return do { use integer; $fixed >> 16 };
 }
 
 use java::lang::Object ();

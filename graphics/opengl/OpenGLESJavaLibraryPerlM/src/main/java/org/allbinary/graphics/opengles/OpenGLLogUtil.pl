@@ -34,8 +34,8 @@ sub logError_j1 {
     my ($self, $gl) = @_;
         my $error = $gl->glGetError();
         if ($error != ($javax::microedition::khronos::opengles::GL10::GL_NO_ERROR // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_NO_ERROR'))) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::image::opengles::OpenGLStrings'->getInstance()->{GL_ERROR_LABEL});
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLStrings'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLStrings'))->getInstance()->{GL_ERROR_LABEL});
             $stringBuffer->appendint($error);
             if ($error == 1281) {
                 $stringBuffer->append($self->{MAX_TEXTURE});
@@ -44,9 +44,9 @@ sub logError_j1 {
                 $stringBuffer->appendint($maxTextureSize->[0]);
             }
             if ($error == 1280) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, 'org::allbinary::image::opengles::OpenGLStrings'->getInstance()->{SET});
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring($stringBuffer), $self, ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLStrings'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLStrings'))->getInstance()->{SET});
             } else {
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log(java::lang::Object::jstring($stringBuffer), $self);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(java::lang::Object::jstring($stringBuffer), $self);
             }
         }
 }
@@ -56,8 +56,8 @@ sub logError_j2 {
     my ($self, $gl, $image) = @_;
         my $error = $gl->glGetError();
         if ($error != ($javax::microedition::khronos::opengles::GL10::GL_NO_ERROR // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_NO_ERROR'))) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append('org::allbinary::image::opengles::OpenGLStrings'->getInstance()->{GL_ERROR_LABEL});
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLStrings'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLStrings'))->getInstance()->{GL_ERROR_LABEL});
             $stringBuffer->appendint($error);
             if ($error == 1281) {
                 $stringBuffer->append($self->{MAX_TEXTURE});
@@ -67,7 +67,7 @@ sub logError_j2 {
             }
             $stringBuffer->append($self->{IMAGE});
             $stringBuffer->append(java::lang::Object::jstring($image));
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self, $self->{LOG_ERROR});
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring($stringBuffer), $self, $self->{LOG_ERROR});
         }
 }
 
@@ -81,11 +81,11 @@ sub logError {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::opengles::OpenGLStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::image::opengles::OpenGLStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 
 1;
 

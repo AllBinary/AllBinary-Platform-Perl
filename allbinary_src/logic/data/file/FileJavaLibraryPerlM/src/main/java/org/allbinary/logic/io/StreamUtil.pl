@@ -64,9 +64,11 @@ sub getByteArray {
         try {
             $self->get($inputStream, $outputStream, $byteArray);
             return $outputStream->toByteArray();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        } finally {
+            } else { die $jexception; }} finally {
             $self->close($outputStream);
         }
 }
@@ -79,11 +81,13 @@ sub close {
                 $closeable->close();
             }
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CLOSE}, $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

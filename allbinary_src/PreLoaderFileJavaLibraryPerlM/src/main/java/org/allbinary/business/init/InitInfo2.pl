@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::in
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
+    $self->{directory} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::Directory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::Directory'))->getInstance();
 }
 
 sub new {
@@ -53,8 +53,8 @@ sub isMainPathValid {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::file::directory::Directory ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
 
 1;
 

@@ -36,11 +36,11 @@ sub getInstance {
 
 sub init {
     my ($self) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $choiceGroupFactory = 'javax::microedition::lcdui::ChoiceGroupImageFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $choiceGroupFactory = ($java::lang::Object::jloaded{'javax::microedition::lcdui::ChoiceGroupImageFactory'} // java::lang::Object::jload('javax::microedition::lcdui::ChoiceGroupImageFactory'))->getInstance();
         my $imageArray = $choiceGroupFactory->getImageArray();
-        if ($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            my $preResourceImageUtil = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
+        if ($features->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL})) {
+            my $preResourceImageUtil = ($java::lang::Object::jloaded{'org::allbinary::image::PreResourceImageUtil'} // java::lang::Object::jload('org::allbinary::image::PreResourceImageUtil'))->getInstance();
             my $size = scalar(@{$imageArray});
             for (my $index = 0; $index < $size; $index++) {
                 $imageArray->[$index] = $preResourceImageUtil->encapsulate($imageArray->[$index]);
@@ -52,11 +52,11 @@ sub init {
 
 sub update_j1_1 {
     my ($self, $gl) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $choiceGroupFactory = 'javax::microedition::lcdui::ChoiceGroupImageFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $choiceGroupFactory = ($java::lang::Object::jloaded{'javax::microedition::lcdui::ChoiceGroupImageFactory'} // java::lang::Object::jload('javax::microedition::lcdui::ChoiceGroupImageFactory'))->getInstance();
         my $imageArray = $choiceGroupFactory->getImageArray();
-        if ($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            my $preResourceImageUtil = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
+        if ($features->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL})) {
+            my $preResourceImageUtil = ($java::lang::Object::jloaded{'org::allbinary::image::PreResourceImageUtil'} // java::lang::Object::jload('org::allbinary::image::PreResourceImageUtil'))->getInstance();
             my $size = scalar(@{$imageArray});
             for (my $index = 0; $index < $size; $index++) {
                 $preResourceImageUtil->updateGL($gl, $imageArray->[$index]);
@@ -68,11 +68,11 @@ sub update_j1_1 {
 
 sub update_j1_2 {
     my ($self, $graphics) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $choiceGroupFactory = 'javax::microedition::lcdui::ChoiceGroupImageFactory'->getInstance();
+        my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
+        my $choiceGroupFactory = ($java::lang::Object::jloaded{'javax::microedition::lcdui::ChoiceGroupImageFactory'} // java::lang::Object::jload('javax::microedition::lcdui::ChoiceGroupImageFactory'))->getInstance();
         my $imageArray = $choiceGroupFactory->getImageArray();
-        if ($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            my $preResourceImageUtil = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
+        if ($features->isDefault(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL})) {
+            my $preResourceImageUtil = ($java::lang::Object::jloaded{'org::allbinary::image::PreResourceImageUtil'} // java::lang::Object::jload('org::allbinary::image::PreResourceImageUtil'))->getInstance();
             my $size = scalar(@{$imageArray});
             for (my $index = 0; $index < $size; $index++) {
                 $preResourceImageUtil->update($graphics, $imageArray->[$index]);
@@ -95,13 +95,13 @@ sub update_j1 {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::lcdui::ChoiceGroupImageFactory ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::image::PreResourceImageUtil ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::lcdui::ChoiceGroupImageFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::image::PreResourceImageUtil ();
 
 1;
 

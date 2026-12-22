@@ -22,12 +22,12 @@ use parent -norequire,'org::allbinary::game::layer::WaypointPathRunnableBase';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{multipassState} = 'org::allbinary::media::graphics::geography::pathfinding::MultipassState'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{basicArrayListUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance();
+    $self->{multipassState} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::MultipassState'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::MultipassState'))->new();
     $self->{done} = 0;
     $self->{list} = $self->{basicArrayListUtil}->getImmutableInstance();
-    $self->{pathFindingInfo} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+    $self->{pathFindingInfo} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
     $self->{FIRST_RUNNABLE} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::game::layer::FirstRunnable'->new($self) };
     $self->{SECOND_RUNNABLE} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::game::layer::SecondRunnable'->new($self) };
     $self->{END_RUNNABLE} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::game::layer::EndRunnable'->new($self) };
@@ -37,10 +37,10 @@ sub _init_fields {
 
         sub run {
             my ($self) = @_;
-            die ("RuntimeException");
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
         }
         }
-        my $anonymous = 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'->can('new') ? 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'->new() : bless({}, 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'); $anonymous->{jouter} = $self; $anonymous
+        my $anonymous = 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'->can('new') ? 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'->new() : bless({}, 'org::allbinary::game::layer::MultipassWaypointPathRunnable::AnonymousN66915'); $anonymous
     };
     $self->{currentPassRunnable} = $self->{FIRST_RUNNABLE};
 }
@@ -68,14 +68,16 @@ sub setRunning {
 sub run {
     my ($self) = @_;
     return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
             $self->{currentPassRunnable}->run();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
             $self->setRunning(0);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -85,7 +87,7 @@ sub reset2 {
         $self->{multipassState}->{step} = 0;
         $self->{multipassState}->{iteration} = 0;
         $self->{multipassState}->{iteration2} = 0;
-        $self->{pathFindingInfo} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        $self->{pathFindingInfo} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
 }
 
 
@@ -122,23 +124,25 @@ sub processFirstRunnable {
             $self->reset2();
             my $geographicMapCellPosition = $self->{pathFindingLayer}->getCurrentGeographicMapCellPosition();
             if (!defined($geographicMapCellPosition)) {
-                die ("Should never be running here");
+                die java::lang::Throwable::jnew('java::lang::Exception', "Should never be running here");
             }
             $self->{pathFindingInfo} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathFindingInfo($geographicMapCellPosition);
             my $localPathFindingInfo = $self->{pathFindingInfo};
             $self->{list} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsList($geographicMapCellPosition, $localPathFindingInfo, $self->{multipassState});
-            if (!java::lang::Object::jsame($self->{list}, $self->{basicArrayListUtil}->getImmutableInstance())
+            if (!java::lang::Object::jsame(do { my $jc = $self->{list}; $jc }, $self->{basicArrayListUtil}->getImmutableInstance())
             ) {
                 $self->{END_RUNNABLE}->run();
             } else {
                 $self->{currentPassRunnable} = $self->{SECOND_RUNNABLE};
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
             $self->setRunning(0);
             $self->finish();
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -149,16 +153,18 @@ sub processSecondRunnable {
             my $geographicMapCellPosition = $self->{pathFindingLayer}->getCurrentGeographicMapCellPosition();
             my $localPathFindingInfo = $self->{pathFindingInfo};
             $self->{list} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsList($geographicMapCellPosition, $localPathFindingInfo, $self->{multipassState});
-            if (!java::lang::Object::jsame($self->{list}, $self->{basicArrayListUtil}->getImmutableInstance())
+            if (!java::lang::Object::jsame(do { my $jc = $self->{list}; $jc }, $self->{basicArrayListUtil}->getImmutableInstance())
             ) {
                 $self->{END_RUNNABLE}->run();
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
             $self->setRunning(0);
             $self->finish();
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -169,11 +175,13 @@ sub processEndRunnable {
             my $waypointBehavior = $self->{pathFindingLayer}->getWaypointBehavior();
             $waypointBehavior->setWaypointPathsList($self->{list});
             $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->end($self->{pathFindingLayer});
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
             $self->setRunning(0);
-        }
+            } else { die $jexception; }}
         $self->finish();
 }
 {
@@ -275,15 +283,15 @@ sub processEndRunnable {
 
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use org::allbinary::thread::ARunnable ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::MultipassState ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::MultipassState ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::game::layer::WaypointPathRunnableBase ();
 
 1;

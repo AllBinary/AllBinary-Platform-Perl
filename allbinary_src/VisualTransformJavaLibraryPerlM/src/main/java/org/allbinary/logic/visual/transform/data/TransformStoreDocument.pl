@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::visual::transform::data::Transform
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -40,17 +40,19 @@ sub _new2 {
         # super(...) made $self above
         try {
             my $storeName = $weblisketSession->getStoreName();
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Using Session StoreName: " . $storeName, $self, $self->{commonStrings}->{CONSTRUCTOR});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                $self->{logUtil}->putF("Using Session StoreName: " . ($storeName // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
             }
-            $self->getBaseNode()->appendChild('org::allbinary::business::context::modules::storefront::StoreFrontViewFactory'->getInstance($storeName)->toXmlNode($self->getDoc()));
-            $self->getBaseNode()->appendChild('org::allbinary::logic::communication::http::request::RequestParams'->new($pageContext->getRequest())->toXmlNode($self->getDoc()));
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+            $self->getBaseNode()->appendChild(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontViewFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontViewFactory'))->getInstance($storeName)->toXmlNode($self->getDoc()));
+            $self->getBaseNode()->appendChild(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($pageContext->getRequest())->toXmlNode($self->getDoc()));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -61,26 +63,28 @@ sub _new1 {
     _init_fields($self);
         # super(...) made $self above
         try {
-            $self->getBaseNode()->appendChild('org::allbinary::business::context::modules::storefront::StoreFrontViewFactory'->getInstance($searchRequest->getStoreFront()->getName())->toXmlNode($self->getDoc()));
+            $self->getBaseNode()->appendChild(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontViewFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontViewFactory'))->getInstance($searchRequest->getStoreFront()->getName())->toXmlNode($self->getDoc()));
             $self->getBaseNode()->appendChild($searchRequest->getParams()->getParamsNode($self->getDoc()));
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
 use java::lang::Object ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontViewFactory ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontViewFactory ();
+# lazy: use org::allbinary::logic::communication::http::request::RequestParams ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::search::SearchRequest ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::visual::transform::data::TransformHttpRequestDocument ();
 

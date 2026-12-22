@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{total} = 0 unless exists $self->{total};
-    $self->{initTotal} = undef unless exists $self->{initTotal};
+    $self->{initTotal} = 0 unless exists $self->{initTotal};
 }
 
 
@@ -46,27 +46,27 @@ sub init {
 sub add {
     my ($self, $value) = @_;
         my $max = 2147483647;
-        if ($self->getTotal() + $value > $max) {
+        if ((((($self->getTotal() + $value) & 4294967295) ^ 2147483648) - 2147483648) > $max) {
             $self->setTotal($max);
         } else {
-            $self->setTotal($self->getTotal() + $value);
+            $self->setTotal((((($self->getTotal() + $value) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
 
 sub remove {
     my ($self, $value) = @_;
-        if ($self->getTotal() - $value < 0) {
+        if ((((($self->getTotal() - $value) & 4294967295) ^ 2147483648) - 2147483648) < 0) {
             $self->setTotal(0);
         } else {
-            $self->setTotal($self->getTotal() - $value);
+            $self->setTotal((((($self->getTotal() - $value) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
 
 sub getTotal {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{total}) & 0xffffffff));
+        return $self->{total};
 }
 
 

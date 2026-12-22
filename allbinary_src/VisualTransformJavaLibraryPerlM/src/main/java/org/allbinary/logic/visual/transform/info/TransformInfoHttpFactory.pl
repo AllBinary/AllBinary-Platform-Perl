@@ -31,41 +31,43 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $propertiesHashMap, $pageContext) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
-            my $weblisketSession = 'org::allbinary::logic::communication::http::request::session::WeblisketSession'->new($propertiesHashMap, $pageContext);
-            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($weblisketSession->getStoreName()))) {
-                my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($weblisketSession->getStoreName());
+            my $weblisketSession = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::session::WeblisketSession'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::session::WeblisketSession'))->new($propertiesHashMap, $pageContext);
+            if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($weblisketSession->getStoreName()))) {
+                my $storeFrontInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($weblisketSession->getStoreName());
                 if (defined($storeFrontInterface)) {
-                    return 'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'->new($storeFrontInterface, $propertiesHashMap, $pageContext);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'))->new($storeFrontInterface, $propertiesHashMap, $pageContext);
                 } else {
-                    die ("No StoreFront with: " . $weblisketSession->getStoreName());
+                    die java::lang::Throwable::jnew('java::lang::Exception', "No StoreFront with: " . ($weblisketSession->getStoreName() // 'null'));
                 }
             } else {
-                return 'org::allbinary::logic::visual::transform::info::TransformInfoHttpContext'->new($propertiesHashMap, $pageContext);
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpContext'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpContext'))->new($propertiesHashMap, $pageContext);
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERFACTORYERROR})) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERFACTORYERROR})) {
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $logUtil->put($commonStrings->{EXCEPTION}, "TransformInfoFactory", $commonStrings->{GET_INSTANCE}, $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpContext ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStore ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoHttpContext ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoHttpStore ();
 
 1;
 

@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $geographicMapCellHistory, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::GeographicMapCellHistory'->new() };
+tie our $geographicMapCellHistory, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellHistory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellHistory'))->new() };
 
 
 sub new {
@@ -36,7 +36,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
 
 1;
 

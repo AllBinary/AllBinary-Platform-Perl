@@ -32,7 +32,7 @@ sub visit {
 }
 
 use java::lang::Object ();
-use org::mapeditor::core::TiledMap ();
+# lazy: use org::mapeditor::core::TiledMap ();
 
 1;
 

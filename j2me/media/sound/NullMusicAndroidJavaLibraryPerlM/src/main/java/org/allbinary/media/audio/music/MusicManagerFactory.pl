@@ -29,12 +29,12 @@ sub new {
 
 sub createMusicManager {
     my ($class, $soundList) = @_;
-        return 'org::allbinary::media::audio::music::MusicManager'->new('org::allbinary::media::audio::music::MusicService', $soundList);
+        return ($java::lang::Object::jloaded{'org::allbinary::media::audio::music::MusicManager'} // java::lang::Object::jload('org::allbinary::media::audio::music::MusicManager'))->new(($java::lang::Object::jloaded{'org::allbinary::media::audio::music::MusicService'} // java::lang::Object::jload('org::allbinary::media::audio::music::MusicService')), $soundList);
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::media::audio::music::MusicManager ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::media::audio::music::MusicManager ();
 
 1;
 

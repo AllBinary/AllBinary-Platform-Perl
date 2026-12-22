@@ -36,31 +36,31 @@ sub getImage {
 
 sub getSurfaceWidth {
     my ($self, $graphicsSurface2, $width) = @_;
-        return unpack('l', pack('L', ($width) & 0xffffffff));
+        return $width;
 }
 
 
 sub getSurfaceHeight {
     my ($self, $graphicsSurface2, $height) = @_;
-        return unpack('l', pack('L', ($height) & 0xffffffff));
+        return $height;
 }
 
 
 sub getWidth {
     my ($self, $image, $width) = @_;
-        return unpack('l', pack('L', ($width) & 0xffffffff));
+        return $width;
 }
 
 
 sub getHeight {
     my ($self, $image, $height) = @_;
-        return unpack('l', pack('L', ($height) & 0xffffffff));
+        return $height;
 }
 
 
 sub getGraphics {
     my ($self, $graphicsSurface, $width, $height, $image) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 

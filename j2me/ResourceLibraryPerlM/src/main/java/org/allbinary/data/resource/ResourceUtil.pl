@@ -63,7 +63,7 @@ sub getResourceAsStream {
         if (!defined($inputStream)) {
             $inputStream = $self->getResourceAsStreamAtStart($resource, 1);
             if (!defined($inputStream)) {
-                die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Unable to obtain: ")->append($resource)));
+                die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Unable to obtain: ")->append($resource)));
             }
         }
         return $inputStream;
@@ -75,7 +75,7 @@ sub getResourceAsStreamAtStart {
     my ($self, $resource, $startIndex) = @_;
         my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         my $index = index($resource, $commonSeps->{COLON});
-        my $resourcePath = substr($resource, $index + $startIndex);
+        my $resourcePath = (($index + $startIndex) >= 0 && ($index + $startIndex) <= length($resource) ? substr($resource, ($index + $startIndex)) : java::lang::Object::jsubstring($resource, ($index + $startIndex)));
         my $inputStream = java::lang::Object::jclass_resource(ref($resource), $resourcePath);
         if (defined($inputStream)) {
             return $inputStream;

@@ -53,14 +53,14 @@ sub setSeed {
 
 sub getNextInt {
     my ($self, $range) = @_;
-        my $div = (2147483647 / $range) + 1;
-        return unpack('l', pack('L', (int(($self->{rand}->nextInt() / $div))) & 0xffffffff));
+        my $div = (((((((((int(2147483647 / $range)) & 4294967295) ^ 2147483648) - 2147483648)) + 1) & 4294967295) ^ 2147483648) - 2147483648);
+        return (((((int($self->{rand}->nextInt() / $div)) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub getAbsoluteNextInt {
     my ($self, $range) = @_;
-        return unpack('l', pack('L', ($self->{mathUtil}->abs($self->getNextInt($range))) & 0xffffffff));
+        return $self->{mathUtil}->abs($self->getNextInt($range));
 }
 
 
@@ -69,14 +69,14 @@ sub getAbsoluteNextIntAllowZero {
         if ($range == 0) {
             return 0;
         } else {
-            return unpack('l', pack('L', ($self->{mathUtil}->abs($self->getNextInt($range))) & 0xffffffff));
+            return $self->{mathUtil}->abs($self->getNextInt($range));
         }
 }
 
 
 sub shuffle {
     my ($self, $intArray) = @_;
-        $self->shuffleTotal($intArray, scalar(@{$intArray}) * 7);
+        $self->shuffleTotal($intArray, ((((scalar(@{$intArray}) * 7) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -98,7 +98,7 @@ sub shuffleTotal {
 
 sub shuffle2 {
     my ($self, $intArray, $intArray2) = @_;
-        $self->shuffle2Total($intArray, $intArray2, scalar(@{$intArray}) * 7);
+        $self->shuffle2Total($intArray, $intArray2, ((((scalar(@{$intArray}) * 7) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -129,7 +129,7 @@ sub main {
         my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         my $size2 = 100;
         for (my $index = 0; $index < $size2; $index++) {
-            $stringBuilder->appendint(int($randomFactory->getAbsoluteNextInt(3)))->append($commonSeps->{COMMA});
+            $stringBuilder->appendint($randomFactory->getAbsoluteNextInt(3))->append($commonSeps->{COMMA});
         }
         print(java::lang::Object::jstring($stringBuilder), "\n");
         $stringBuilder->delete(0, java::lang::Object::jstring_call($stringBuilder, 'length'));
@@ -159,7 +159,7 @@ sub main {
                 }
             }
             if (!($found)) {
-                die ("RuntimeException");
+                die java::lang::Throwable::jnew('java::lang::RuntimeException');
             }
         }
 }

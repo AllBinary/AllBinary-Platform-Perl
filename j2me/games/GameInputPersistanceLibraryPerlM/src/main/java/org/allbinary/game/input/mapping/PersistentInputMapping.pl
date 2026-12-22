@@ -36,7 +36,7 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::mapping::PersistentInputMapping::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::input::mapping::PersistentInputMapping::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::mapping::PersistentInputMapping::instance = 'org::allbinary::game::input::mapping::PersistentInputMapping'->new(($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GamePersistanceStrings'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GamePersistanceStrings'))->getInstance()->{SAVED_INPUT_CONFIGURATION_RECORD_ID});
         }
@@ -55,7 +55,7 @@ sub new {
 
 sub getTotalMapped {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->getInputMapping()->getHashtable()->size()) & 0xffffffff));
+        return $self->getInputMapping()->getHashtable()->size();
 }
 
 
@@ -105,12 +105,14 @@ sub init {
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{INIT});
         try {
             $self->{inputPersistance}->loadAll($abeClientInformation);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
             $self->{inputPersistance}->deleteRecoreStore($abeClientInformation);
             $self->setDefault($abeClientInformation);
             $self->{inputPersistance}->loadAll($abeClientInformation);
-        }
+            } else { die $jexception; }}
         my $list = $self->{inputPersistance}->getList();
         my $totalMappedTo = 0;
         my $size = $list->size();
@@ -124,7 +126,7 @@ sub init {
             while ($self->{enumerationUtil}->hasMoreElements($enumeration)) {
                 $mappedToInput = $self->{enumerationUtil}->nextElement($enumeration);
                 $gameActionInput = $hashtable->get($mappedToInput);
-                $totalMappedTo++;
+                (++$totalMappedTo > 2147483647 && ($totalMappedTo = -2147483648));
                 $self->getInputMapping()->add($gameActionInput, $mappedToInput);
             }
         }
@@ -158,14 +160,14 @@ sub getInputMapping {
 # throws Exception
 sub isDelete {
     my ($self, $input) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
 # throws Exception
 sub isSystemInput {
     my ($self, $input) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 use java::lang::Object ();

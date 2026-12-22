@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{UNCRYPTED_EXTENSION} = 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance()->{UNCRYPTED_EXTENSION};
-    $self->{ENCRYPTED_EXTENSION} = 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance()->{ENCRYPTED_EXTENSION};
+    $self->{UNCRYPTED_EXTENSION} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::CommonDataFileStrings'} // java::lang::Object::jload('org::allbinary::logic::io::file::CommonDataFileStrings'))->getInstance()->{UNCRYPTED_EXTENSION};
+    $self->{ENCRYPTED_EXTENSION} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::CommonDataFileStrings'} // java::lang::Object::jload('org::allbinary::logic::io::file::CommonDataFileStrings'))->getInstance()->{ENCRYPTED_EXTENSION};
 }
 
 
@@ -43,7 +43,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::CommonDataFileStrings ();
+# lazy: use org::allbinary::logic::io::file::CommonDataFileStrings ();
 
 1;
 

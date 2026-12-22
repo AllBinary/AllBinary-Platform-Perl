@@ -33,9 +33,9 @@ sub getAll {
     my ($self, $geographicMapInterface, $layerInterface, $reusableList) = @_;
         $reusableList->clear();
         my $topLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP(), $layerInterface->getYP());
-        my $topRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth(), $layerInterface->getYP());
-        my $bottomLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP(), $layerInterface->getYP() + $layerInterface->getHeight());
-        my $bottomRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth(), $layerInterface->getYP() + $layerInterface->getHeight());
+        my $topRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow((((($layerInterface->getXP() + $layerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648), $layerInterface->getYP());
+        my $bottomLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP(), (((($layerInterface->getYP() + $layerInterface->getHeight()) & 4294967295) ^ 2147483648) - 2147483648));
+        my $bottomRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow((((($layerInterface->getXP() + $layerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648), (((($layerInterface->getYP() + $layerInterface->getHeight()) & 4294967295) ^ 2147483648) - 2147483648));
         if (!java::lang::Object::jsame($topLeftGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
             ) {
             $reusableList->add($topLeftGeographicMapCellPosition);
@@ -61,10 +61,10 @@ sub getAll {
 sub getAllDXY {
     my ($self, $geographicMapInterface, $layerInterface, $dx, $dy, $reusableList) = @_;
         $reusableList->clear();
-        my $topLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $dx, $layerInterface->getYP() + $dy);
-        my $topRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth() + $dx, $layerInterface->getYP() + $dy);
-        my $bottomLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $dx, $layerInterface->getYP() + $layerInterface->getHeight() + $dy);
-        my $bottomRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth() + $dx, $layerInterface->getYP() + $layerInterface->getHeight() + $dy);
+        my $topLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow((((($layerInterface->getXP() + $dx) & 4294967295) ^ 2147483648) - 2147483648), (((($layerInterface->getYP() + $dy) & 4294967295) ^ 2147483648) - 2147483648));
+        my $topRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow((((($layerInterface->getXP() + $layerInterface->getWidth() + $dx) & 4294967295) ^ 2147483648) - 2147483648), (((($layerInterface->getYP() + $dy) & 4294967295) ^ 2147483648) - 2147483648));
+        my $bottomLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow((((($layerInterface->getXP() + $dx) & 4294967295) ^ 2147483648) - 2147483648), (((($layerInterface->getYP() + $layerInterface->getHeight() + $dy) & 4294967295) ^ 2147483648) - 2147483648));
+        my $bottomRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow((((($layerInterface->getXP() + $layerInterface->getWidth() + $dx) & 4294967295) ^ 2147483648) - 2147483648), (((($layerInterface->getYP() + $layerInterface->getHeight() + $dy) & 4294967295) ^ 2147483648) - 2147483648));
         if (!java::lang::Object::jsame($topLeftGeographicMapCellPosition, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
             ) {
             $reusableList->add($topLeftGeographicMapCellPosition);
@@ -93,10 +93,10 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
 
 1;

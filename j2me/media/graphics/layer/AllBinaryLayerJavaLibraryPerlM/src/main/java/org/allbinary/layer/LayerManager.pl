@@ -106,7 +106,7 @@ sub getLayerAt {
 
 sub getSize {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{list}->size()) & 0xffffffff));
+        return $self->{list}->size();
 }
 
 
@@ -126,7 +126,7 @@ sub paint {
     my ($self, $g, $x, $y) = @_;
         {; # synchronized ($self->{anyType})
             my $comp = undef;
-            for (my $index = $self->{list}->size(); --$index >= 0; ) {
+            for (my $index = $self->{list}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
                 $comp = $self->{list}->{objectArray}->[$index];
                 if (defined($comp) && $comp->isVisible()) {
                     $comp->paint($g);

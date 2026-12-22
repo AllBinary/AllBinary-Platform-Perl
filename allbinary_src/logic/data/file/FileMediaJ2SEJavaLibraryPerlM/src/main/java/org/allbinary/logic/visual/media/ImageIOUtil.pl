@@ -18,22 +18,22 @@ sub new {
 # throws Exception
 sub read {
     my ($class, $file) = @_;
-        return 'javax::imageio::ImageIO'->read('org::allbinary::logic::io::file::AbFileNativeUtil'->get($file));
+        return 'javax::imageio::ImageIO'->read(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($file));
 }
 
 
 # throws Exception
 sub write {
     my ($class, $renderedImage, $name, $file) = @_;
-        return 'javax::imageio::ImageIO'->write($renderedImage, $name, 'org::allbinary::logic::io::file::AbFileNativeUtil'->get($file));
+        return 'javax::imageio::ImageIO'->write($renderedImage, $name, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($file));
 }
 
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
 # use java::awt::image::RenderedImage ();
 # use javax::imageio::ImageIO ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::AbFileNativeUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFileNativeUtil ();
 
 1;
 

@@ -97,7 +97,7 @@ sub initComponents {
         $self->{percentMatchingJTextField}->setEditable(0);
         $self->{totalPixelsJTextField}->setEditable(0);
         $self->{matchingPixelsJTextField}->setEditable(0);
-        $self->{jComboBox1}->setModel('javax::swing::DefaultComboBoxModel'->new(['org::allbinary::string::CommonPhoneStrings'->getInstance()->{ONE}]));
+        $self->{jComboBox1}->setModel('javax::swing::DefaultComboBoxModel'->new([($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ONE}]));
         $self->{jComboBox1}->setEnabled(0);
         $self->{jLabel4}->setText("Image:");
         $self->{jLabel5}->setText("Average Red:");
@@ -145,10 +145,10 @@ sub updateImageColorRangeResults {
 }
 
 use java::lang::Object ();
-use org::allbinary::media::image::analysis::ImageAnalysisResults ();
-use org::allbinary::media::image::analysis::ImageColorRangeResults ();
-use org::allbinary::media::image::analysis::ImageColorResults ();
-use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::media::image::analysis::ImageAnalysisResults ();
+# lazy: use org::allbinary::media::image::analysis::ImageColorRangeResults ();
+# lazy: use org::allbinary::media::image::analysis::ImageColorResults ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
 # use javax::swing::DefaultComboBoxModel ();
 # use javax::swing::GroupLayout ();
 # use javax::swing::JComboBox ();

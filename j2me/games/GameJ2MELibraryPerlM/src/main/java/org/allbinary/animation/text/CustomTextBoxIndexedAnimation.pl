@@ -98,7 +98,7 @@ sub onEventRaw {
 sub getFontHeight {
     my ($self) = @_;
     return $self->SUPER::getFontHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFontHeight');
-        return unpack('l', pack('L', ($self->{customTextBox}->getTextFieldItem()->getFontHeight()) & 0xffffffff));
+        return $self->{customTextBox}->getTextFieldItem()->getFontHeight();
 }
 
 
@@ -118,7 +118,7 @@ sub paintThreedXYZ {
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', ($self->SUPER::getWidth()) & 0xffffffff));
+        return (((($self->SUPER::getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

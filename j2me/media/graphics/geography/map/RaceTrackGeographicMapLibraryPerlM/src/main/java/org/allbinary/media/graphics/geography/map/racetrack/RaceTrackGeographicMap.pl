@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface, $geographicMapCellPositionFactoryInterface, $geographicMapCellPositionBaseFactory, $geographicMapCellTypeFactory, $customMapGeneratorBaseFactory) = @_;
-    my $self = $class->SUPER::new($raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface->getInstance($raceTrackInfo, $raceTrackData), 'org::allbinary::media::graphics::geography::map::racetrack::BasicGeographicMapFactory'->new()->getInstance($raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface, $geographicMapCellPositionFactoryInterface, $geographicMapCellTypeFactory), $geographicMapCellPositionFactoryInterface, $geographicMapCellPositionBaseFactory, $geographicMapCellTypeFactory);
+    my $self = $class->SUPER::new($raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface->getInstance($raceTrackInfo, $raceTrackData), ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::BasicGeographicMapFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::BasicGeographicMapFactory'))->new()->getInstance($raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface, $geographicMapCellPositionFactoryInterface, $geographicMapCellTypeFactory), $geographicMapCellPositionFactoryInterface, $geographicMapCellPositionBaseFactory, $geographicMapCellTypeFactory);
     _init_fields($self);
         # super(...) made $self above
         $self->{customMapGenerator} = $customMapGeneratorBaseFactory->create($self);
@@ -49,9 +49,9 @@ sub isValid {
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::isValid');
         my $customMapArray = $self->{customMapGenerator}->getCustomMapArray();
         if ($geographicMapCellPosition->getColumn() >= scalar(@{$customMapArray->[0]})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Column: ");
-            $stringBuffer->appendint(int($geographicMapCellPosition->getColumn()));
+            $stringBuffer->appendint($geographicMapCellPosition->getColumn());
             $stringBuffer->append(" not in: ");
             $stringBuffer->appendint(scalar(@{$customMapArray->[0]}));
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{IS_VALID});
@@ -61,9 +61,9 @@ sub isValid {
                 return 0;
             }
         } elsif ($geographicMapCellPosition->getRow() > scalar(@{$customMapArray})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Row: ");
-            $stringBuffer->appendint(int($geographicMapCellPosition->getRow()));
+            $stringBuffer->appendint($geographicMapCellPosition->getRow());
             $stringBuffer->append(" not in: ");
             $stringBuffer->appendint(scalar(@{$customMapArray}));
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{IS_VALID});
@@ -77,13 +77,13 @@ sub isValid {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
 use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::BasicGeographicMapFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::BasicGeographicMapFactory ();
 
 1;
 

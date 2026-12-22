@@ -29,15 +29,15 @@ sub new {
 
 sub removeAllListeners {
     my ($class) = @_;
-        'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->removeAllListeners();
-        'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->removeAllListeners();
-        'org::allbinary::android::input::motion::GameInputMotionEventProcessorFactory'->getInstance()->addListener();
+        ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'))->getInstance()->removeAllListeners();
+        ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventHandler'))->getInstance()->removeAllListeners();
+        ($java::lang::Object::jloaded{'org::allbinary::android::input::motion::GameInputMotionEventProcessorFactory'} // java::lang::Object::jload('org::allbinary::android::input::motion::GameInputMotionEventProcessorFactory'))->getInstance()->addListener();
 }
 
 use java::lang::Object ();
-use org::allbinary::android::input::motion::GameInputMotionEventProcessorFactory ();
-use org::allbinary::game::input::event::GameKeyEventHandler ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
+# lazy: use org::allbinary::android::input::motion::GameInputMotionEventProcessorFactory ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventHandler ();
+# lazy: use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
 
 1;
 

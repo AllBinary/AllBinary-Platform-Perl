@@ -22,7 +22,7 @@ use parent -norequire,'tags::CustomTagSupport';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{command} = undef unless exists $self->{command};
     $self->{userName} = undef unless exists $self->{userName};
     $self->{password} = undef unless exists $self->{password};
@@ -36,7 +36,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $self->{userName} = $stringUtil->{EMPTY_STRING};
         $self->{password} = $stringUtil->{EMPTY_STRING};
     return $self;
@@ -88,9 +88,17 @@ sub changePassword {
             my $method = $addressHelperClass->getMethod("changePassword", undef);
             my $result = $method->invoke($anyType, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "changePassword()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -104,9 +112,17 @@ sub newPassword {
             my $method = $addressHelperClass->getMethod("newPassword", undef);
             my $result = $method->invoke($anyType, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "newPassword()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -119,10 +135,18 @@ sub invalidateSession {
             my $addressHelperClass = ref($anyType);
             my $method = $addressHelperClass->getMethod("invalidateSession", undef);
             my $resultInteger = $method->invoke($anyType, undef);
-            return unpack('l', pack('L', (int($resultInteger)) & 0xffffffff));
-        } catch ($e) {
+            return ((((int($resultInteger)) & 4294967295) ^ 2147483648) - 2147483648);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "invalidateSession()", $e);
+            }
+            return ((((($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 4294967295) ^ 2147483648) - 2147483648);
+            } else { die $jexception; }}
 }
 
 
@@ -136,9 +160,17 @@ sub isSessionOld {
             my $method = $helperClass->getMethod("isSessionOld", undef);
             my $resultBoolean = $method->invoke($anyType, undef);
             return $resultBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isSessionOld()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -154,9 +186,17 @@ sub isRoleValid {
             my $methodArgs = [$self->{userName}, $self->{password}, $self->{roles}];
             my $resultBoolean = $method->invoke($anyType, $methodArgs);
             return $resultBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isRoleValid()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -170,9 +210,18 @@ sub validRole {
             my $method = $addressHelperClass->getMethod("validRole", undef);
             my $result = $method->invoke($anyType, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $error = "Failed to set valid role";
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "validRole()", $e);
+            }
+            return $error;
+            } else { die $jexception; }}
 }
 
 
@@ -186,9 +235,18 @@ sub invalidRole {
             my $method = $addressHelperClass->getMethod("invalidRole", undef);
             my $result = $method->invoke($anyType, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $error = "Failed to set role invalid";
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "invalidRole()", $e);
+            }
+            return $error;
+            } else { die $jexception; }}
 }
 
 
@@ -204,9 +262,17 @@ sub isAuthenticationSessionValid {
             my $methodArgs = [$self->{roles}];
             my $resultBoolean = $method->invoke($anyType, $methodArgs);
             return $resultBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isAuthenticationSessionValid()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -222,9 +288,17 @@ sub processIfNewLogin {
             my $methodArgs = [$self->{userName}, $self->{password}];
             my $resultBoolean = $method->invoke($anyType, $methodArgs);
             return $resultBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processIfNewLogin()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -238,9 +312,17 @@ sub processInvalidation {
             my $method = $addressHelperClass->getMethod("processInvalidation", undef);
             my $resultBoolean = $method->invoke($anyType, undef);
             return $resultBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isSetToInvalidate()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -249,146 +331,152 @@ sub doStartTag {
     my ($self) = @_;
     return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
-            my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+            my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                 my $request = $self->{pageContext}->getRequest();
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append(" Request URI: ");
                 $stringBuffer->append($request->getRequestURI());
                 $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{tagStrings}->{DO_START_TAG});
             }
             if (defined($self->{command})) {
-                $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+                $self->{propertiesHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
                 if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::NEWPASSWORD // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEWPASSWORD'))) == 0) {
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                         $self->{logUtil}->putF("New Password", $self, $self->{tagStrings}->{DO_START_TAG});
                     }
                     if (!($self->newPassword())) {
                         $self->{pageContext}->getOut()->print("New Password Request Failed.<p/>");
-                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'EVAL_BODY_INCLUDE')) & 0xffffffff));
+                        return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'EVAL_BODY_INCLUDE')) & 4294967295) ^ 2147483648) - 2147483648);
                     } else {
                         $self->{pageContext}->getOut()->print("New Password Was Sent.<p/>");
-                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 0xffffffff));
+                        return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
                     }
                 } elsif (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::CHANGEPASSWORD // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'CHANGEPASSWORD'))) == 0) {
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                         $self->{logUtil}->putF("Change Password", $self, $self->{tagStrings}->{DO_START_TAG});
                     }
                     if (!($self->changePassword())) {
                         $self->{pageContext}->getOut()->print("Password Change Attempt Failed.<p/>");
-                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'EVAL_BODY_INCLUDE')) & 0xffffffff));
+                        return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'EVAL_BODY_INCLUDE')) & 4294967295) ^ 2147483648) - 2147483648);
                     } else {
                         $self->{pageContext}->getOut()->print("Password Changed Successfully.<p/>");
-                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 0xffffffff));
+                        return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
                     }
                 } elsif (($self->{command} cmp ($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::INVALIDATESESSION // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'INVALIDATESESSION'))) == 0) {
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                         $self->{logUtil}->putF("INVALIDATESESSION", $self, $self->{tagStrings}->{DO_START_TAG});
                     }
-                    return unpack('l', pack('L', ($self->invalidateSession()) & 0xffffffff));
+                    return $self->invalidateSession();
                 } else {
                     if ($self->isSessionOld()) {
                         if ($self->processInvalidation()) {
-                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                                 $self->{logUtil}->putF("Processing Invalidation", $self, $self->{tagStrings}->{DO_START_TAG});
                             }
                             $self->{pageContext}->getOut()->print("Please login again.<p>");
                             if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::PROCESSBODYIFAUTHENTICATED // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'PROCESSBODYIFAUTHENTICATED'))) == 0) {
-                                return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 0xffffffff));
+                                return ((((($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 4294967295) ^ 2147483648) - 2147483648);
                             } else {
-                                return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 0xffffffff));
+                                return ((((($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 4294967295) ^ 2147483648) - 2147483648);
                             }
                         } else {
-                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                                 $self->{logUtil}->putF("Preparing session for invalidation", $self, $self->{tagStrings}->{DO_START_TAG});
                             }
                             if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::PROCESSBODYIFAUTHENTICATED // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'PROCESSBODYIFAUTHENTICATED'))) == 0) {
-                                return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 0xffffffff));
+                                return ((((($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 4294967295) ^ 2147483648) - 2147483648);
                             } else {
-                                return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 0xffffffff));
+                                return ((((($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 4294967295) ^ 2147483648) - 2147483648);
                             }
                         }
                     }
                     if ((!defined($self->{userName}) || ($self->{userName} cmp $stringUtil->{EMPTY_STRING}) == 0) && (!defined($self->{password}) || ($self->{password} cmp $stringUtil->{EMPTY_STRING}) == 0) && defined($self->{roles}) && $self->isAuthenticationSessionValid()) {
-                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                             $self->{logUtil}->putF("Authenticated session is valid", $self, $self->{tagStrings}->{DO_START_TAG});
                         }
                         if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::PROCESSBODYIFAUTHENTICATED // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'PROCESSBODYIFAUTHENTICATED'))) == 0) {
-                            return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 0xffffffff));
+                            return ((((($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 4294967295) ^ 2147483648) - 2147483648);
                         } else {
-                            return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 0xffffffff));
+                            return ((((($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 4294967295) ^ 2147483648) - 2147483648);
                         }
                     }
                     if (defined($self->{userName}) && defined($self->{password}) && $self->processIfNewLogin()) {
-                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                             $self->{logUtil}->putF("Processing new login.", $self, $self->{tagStrings}->{DO_START_TAG});
                         }
                         if ($self->isRoleValid()) {
-                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                                 $self->{logUtil}->putF("Role is valid - Processing new login", $self, $self->{tagStrings}->{DO_START_TAG});
                             }
                             $self->{pageContext}->getOut()->print($self->validRole());
                             if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::PROCESSBODYIFAUTHENTICATED // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'PROCESSBODYIFAUTHENTICATED'))) == 0) {
-                                return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'EVAL_BODY_INCLUDE')) & 0xffffffff));
+                                return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'EVAL_BODY_INCLUDE')) & 4294967295) ^ 2147483648) - 2147483648);
                             } else {
-                                return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 0xffffffff));
+                                return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
                             }
                         } else {
-                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                                 $self->{logUtil}->putF("Role is not valid - Processing new login", $self, $self->{tagStrings}->{DO_START_TAG});
                             }
                             $self->{pageContext}->getOut()->print($self->invalidRole());
                             if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::PROCESSBODYIFAUTHENTICATED // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'PROCESSBODYIFAUTHENTICATED'))) == 0) {
-                                return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 0xffffffff));
+                                return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
                             } else {
-                                return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'EVAL_BODY_INCLUDE')) & 0xffffffff));
+                                return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'EVAL_BODY_INCLUDE')) & 4294967295) ^ 2147483648) - 2147483648);
                             }
                         }
                     } else {
-                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
+                        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
                             $self->{logUtil}->putF("Invalid Login", $self, $self->{tagStrings}->{DO_START_TAG});
                         }
                         if (defined($self->{userName}) && ($self->{userName} cmp $stringUtil->{EMPTY_STRING}) != 0 && defined($self->{password}) && ($self->{password} cmp $stringUtil->{EMPTY_STRING}) != 0) {
                             $self->{pageContext}->getOut()->print("Sorry your username and/or password is invalid.<p/>");
                         }
                     }
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{JSPTAG})) {
-                        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Major authentication error - userName: ")->append($self->{userName})->append(" Password: ")->append($self->{password})->append(" Command: ")->append($self->{command})), $self, $self->{tagStrings}->{DO_START_TAG});
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAG})) {
+                        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Major authentication error - userName: ")->append($self->{userName})->append(" Password: ")->append($self->{password})->append(" Command: ")->append($self->{command})), $self, $self->{tagStrings}->{DO_START_TAG});
                     }
                     if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::PROCESSBODYIFAUTHENTICATED // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'PROCESSBODYIFAUTHENTICATED'))) == 0) {
-                        return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 0xffffffff));
+                        return ((((($javax::servlet::jsp::tagext::TagSupport::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'SKIP_BODY'))) & 4294967295) ^ 2147483648) - 2147483648);
                     } else {
-                        return unpack('l', pack('L', (($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 0xffffffff));
+                        return ((((($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 4294967295) ^ 2147483648) - 2147483648);
                     }
                 }
             }
-            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 0xffffffff));
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 0xffffffff));
-        }
+            return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagLicensingRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('admin::tags::AuthenticationTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 # use java::lang::reflect::Method ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::jsp::JspTagException ();
 # use javax::servlet::jsp::tagext::TagSupport ();
 use admin::taghelpers::AuthenticationHelperFactory ();
 use admin::taghelpers::AuthenticationRequestHelperFactory ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::http::request::AbResponseHandler ();
 use org::allbinary::logic::communication::http::request::session::WeblisketSessionData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 use tags::CustomTagSupport ();
 use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

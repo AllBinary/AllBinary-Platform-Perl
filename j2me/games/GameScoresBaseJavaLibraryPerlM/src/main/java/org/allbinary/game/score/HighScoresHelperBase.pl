@@ -55,7 +55,7 @@ sub getNextHighScores {
 
 sub isAnyHighScores {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 

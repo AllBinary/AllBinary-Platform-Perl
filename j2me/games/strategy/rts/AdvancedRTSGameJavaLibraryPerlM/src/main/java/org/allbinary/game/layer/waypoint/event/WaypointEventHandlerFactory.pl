@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $eventHandlerArray, 'java::lang::LazyStatic', sub { ['org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new()] };
+tie our $eventHandlerArray, 'java::lang::LazyStatic', sub { [($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::event::WaypointEventHandler'))->new()] };
 
 sub new {
     my ($class) = @_;
@@ -30,22 +30,22 @@ sub new {
 
 sub getInstance {
     my ($class, $groupInterface) = @_;
-        my $groupId = int($groupInterface->getGroupId());
+        my $groupId = $groupInterface->getGroupId();
         return $org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory::eventHandlerArray->[$groupId];
 }
 
 
 sub removeAll {
     my ($class) = @_;
-        for (my $index = scalar(@{$org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory::eventHandlerArray}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory::eventHandlerArray}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory::eventHandlerArray->[$index]->removeAllListeners();
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::waypoint::event::WaypointEventHandler ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::layer::waypoint::event::WaypointEventHandler ();
 
 1;
 

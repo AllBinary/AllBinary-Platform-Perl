@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -42,14 +42,14 @@ sub getInstance {
 
 sub createSprite {
     my ($self, $image, $frameWidth, $frameHeight) = @_;
-        return 'javax::microedition::lcdui::game::Sprite'->new($image, $frameWidth, $frameHeight);
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::game::Sprite'} // java::lang::Object::jload('javax::microedition::lcdui::game::Sprite'))->new($image, $frameWidth, $frameHeight);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::game::Sprite ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::game::Sprite ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::game::layer::SpriteFactoryInterface ();
 
 1;

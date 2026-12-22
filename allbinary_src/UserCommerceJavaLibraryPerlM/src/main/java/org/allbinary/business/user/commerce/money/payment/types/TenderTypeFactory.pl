@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::us
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{CREDITCARD} = 'org::allbinary::business::user::commerce::money::payment::types::TenderType'->new("Credit Card");
-    $self->{CHECK} = 'org::allbinary::business::user::commerce::money::payment::types::TenderType'->new("Check");
-    $self->{ACH} = 'org::allbinary::business::user::commerce::money::payment::types::TenderType'->new("Ach");
+    $self->{CREDITCARD} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TenderType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TenderType'))->new("Credit Card");
+    $self->{CHECK} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TenderType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TenderType'))->new("Check");
+    $self->{ACH} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::TenderType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::TenderType'))->new("Ach");
 }
 
 sub new {
@@ -43,7 +43,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::types::TenderType ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::TenderType ();
 
 1;
 

@@ -48,7 +48,7 @@ sub paint {
 sub getLockedIndex {
     my ($self) = @_;
     return $self->SUPER::getLockedIndex(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLockedIndex');
-        return unpack('l', pack('L', ($self->{lockedIndex}) & 0xffffffff));
+        return $self->{lockedIndex};
 }
 
 

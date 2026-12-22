@@ -35,9 +35,11 @@ sub write {
     my ($class) = @_;
         try {
             $org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead = 0;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -45,9 +47,11 @@ sub write {
 sub read {
     my ($class) = @_;
         try {
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -64,7 +68,7 @@ sub updateIfNeeded {
             'org::allbinary::logic::communication::log::config::LoggingInitInfo'->read();
             $org::allbinary::logic::communication::log::config::LoggingInitInfo::hasRead = 1;
             if (!defined($org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList)) {
-                die ("Read Failed");
+                die java::lang::Throwable::jnew('java::lang::Exception', "Read Failed");
             }
         }
 }
@@ -74,9 +78,11 @@ sub isValid {
     my ($self) = @_;
         try {
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -98,7 +104,7 @@ sub get {
 sub getTypeList {
     my ($class) = @_;
         'org::allbinary::logic::communication::log::config::LoggingInitInfo'->updateIfNeeded();
-        my $allLogTypeVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $allLogTypeVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
         for (my $index = 0; $index < $size; $index++) {
             my $logConfigInfo = $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->{objectArray}->[$index];
@@ -114,7 +120,7 @@ sub getTypeList {
 # throws Exception
 sub getNumberOfLogConfigs {
     my ($self) = @_;
-        return unpack('l', pack('L', ($org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size()) & 0xffffffff));
+        return $org::allbinary::logic::communication::log::config::LoggingInitInfo::logConfigInfoList->size();
 }
 
 
@@ -122,14 +128,16 @@ sub toString {
     my ($self) = @_;
         try {
             return undef;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return "Error";
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

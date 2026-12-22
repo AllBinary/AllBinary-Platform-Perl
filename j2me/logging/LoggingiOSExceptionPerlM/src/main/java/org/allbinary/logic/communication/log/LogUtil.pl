@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
+    $self->{logFormatUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance();
     $self->{LOG_SUCCESS} = "org.allbinary: ";
 }
 
@@ -72,7 +72,7 @@ sub putFS {
 
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
-        my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+        my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         if (defined(ref($anyType))) {
             $className = ("" . ref($anyType));
         }
@@ -83,8 +83,8 @@ sub put {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
 use org::allbinary::logic::communication::log::LogFactory ();
 use java::lang::System ();
 

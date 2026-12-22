@@ -47,10 +47,10 @@ sub asImage {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::opengles::OpenGLUtil ();
-use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::image::opengles::OpenGLESImageExclusionUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLUtil ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImage ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImageExclusionUtil ();
 
 1;
 

@@ -60,9 +60,11 @@ sub keyPressedByDevice {
             my $keyCodeAsInteger = $self->{smallIntegerSingletonFactory}->getAtNoThrow($keyCode);
             $self->{downKeyEventHandler}->fireEventI($keyCodeAsInteger);
             $self->{downKeyEventHandler}->getInstanceForDevice($deviceId)->fireEventI($keyCodeAsInteger);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{ADD_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -87,9 +89,11 @@ sub removeGameKeyEvent {
             } else {
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

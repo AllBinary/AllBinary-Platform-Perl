@@ -43,16 +43,16 @@ sub toXmlNode {
         my $hashMap = $self->{itemInterface}->toHashMap();
         my $keySet = $hashMap->keySet();
         my $node = $document->createElement(($org::allbinary::business::user::commerce::inventory::item::ItemData::ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::ItemData', 'ITEM')));
-        my $basicItemView = 'org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($self->{itemInterface}, $self->{vector});
+        my $basicItemView = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemView'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemView'))->new($self->{itemInterface}, $self->{vector});
         $node->appendChild($basicItemView->toXmlNode($document));
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $nameArray = $keySet->toArray();
         my $size = scalar(@{$nameArray});
         for (my $index = 0; $index < $size; $index++) {
             my $name = $nameArray->[$index];
             my $value = $hashMap->get($name);
             $value = $stringUtil->getNonNull($value);
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+            $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, $name, $value));
         }
         my $shippingAddressNode = $document->createElement(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')));
         $shippingAddressNode->appendChild($self->{itemInterface}->getShippingAddress()->toXmlNode($document));
@@ -62,15 +62,15 @@ sub toXmlNode {
 use java::lang::Object ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::business::user::address::StreetAddressData ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::business::user::commerce::inventory::item::ItemData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
 
 1;
 

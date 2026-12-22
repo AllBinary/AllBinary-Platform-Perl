@@ -41,7 +41,7 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::GPoint ();
 
 1;
 

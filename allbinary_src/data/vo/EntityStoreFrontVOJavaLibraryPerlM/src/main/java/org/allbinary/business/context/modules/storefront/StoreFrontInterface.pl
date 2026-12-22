@@ -473,9 +473,9 @@ sub install {
     die "abstract method install";
 }
 
-use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
 use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

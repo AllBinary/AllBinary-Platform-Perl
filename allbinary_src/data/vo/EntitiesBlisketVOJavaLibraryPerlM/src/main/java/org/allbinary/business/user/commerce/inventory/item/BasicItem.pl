@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object','org::allbinary::business::user::comm
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{basicItemData} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemData'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemData'))->getInstance();
     $self->{itemId} = undef unless exists $self->{itemId};
     $self->{number} = undef unless exists $self->{number};
     $self->{inBaskets} = undef unless exists $self->{inBaskets};
@@ -69,14 +69,14 @@ sub _new1 {
     my ($class, $itemHashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "Constructor(HashMap)");
         }
         $self->{itemId} = $itemHashMap->get($self->{basicItemData}->{ID});
         $self->{number} = $itemHashMap->get($self->{basicItemData}->{NUMBER});
         $self->{inBaskets} = $itemHashMap->get($self->{basicItemData}->{INBASKETS});
         $self->{weight} = $itemHashMap->get($self->{basicItemData}->{WEIGHT});
-        $self->{enabled} = $itemHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE});
+        $self->{enabled} = $itemHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENABLE});
         $self->{newOrUsed} = $itemHashMap->get($self->{basicItemData}->{NEWORUSED});
         $self->{summary} = $itemHashMap->get($self->{basicItemData}->{SUMMARY});
         $self->{distributor} = $itemHashMap->get($self->{basicItemData}->{DISTRIBUTOR});
@@ -91,9 +91,9 @@ sub _new1 {
         $self->{smallImage} = $itemHashMap->get($self->{basicItemData}->{SMALLIMAGE});
         $self->{mediumImage} = $itemHashMap->get($self->{basicItemData}->{MEDIUMIMAGE});
         $self->{largeImage} = $itemHashMap->get($self->{basicItemData}->{LARGEIMAGE});
-        $self->{timeEntered} = $itemHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $itemHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
-        $self->{price} = 'org::allbinary::business::user::commerce::money::Money'->new($itemHashMap->get($self->{basicItemData}->{PRICE}));
+        $self->{timeEntered} = $itemHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED});
+        $self->{lastModified} = $itemHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED});
+        $self->{price} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new($itemHashMap->get($self->{basicItemData}->{PRICE}));
         $self->{comment} = $itemHashMap->get($self->{basicItemData}->{COMMENT});
         $self->{customs} = $itemHashMap->get($self->{basicItemData}->{CUSTOMS});
         $self->setDownloads($itemHashMap->get($self->{basicItemData}->{DOWNLOADS}));
@@ -109,12 +109,12 @@ sub _new0 {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
-        my $EMPTY = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-        $self->{itemId} = 'org::allbinary::data::generator::ProductIdGenerator'->new()->getNext();
-        $self->{number} = 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO};
+        my $EMPTY = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+        $self->{itemId} = ($java::lang::Object::jloaded{'org::allbinary::data::generator::ProductIdGenerator'} // java::lang::Object::jload('org::allbinary::data::generator::ProductIdGenerator'))->new()->getNext();
+        $self->{number} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO};
         $self->{inBaskets} = $EMPTY;
         $self->{weight} = $EMPTY;
         $self->{enabled} = $EMPTY;
@@ -134,7 +134,7 @@ sub _new0 {
         $self->{largeImage} = $EMPTY;
         $self->{timeEntered} = $EMPTY;
         $self->{lastModified} = $EMPTY;
-        $self->{price} = 'org::allbinary::business::user::commerce::money::Money'->new();
+        $self->{price} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
         $self->{comment} = $EMPTY;
         $self->{customs} = $EMPTY;
         $self->setDownloads($EMPTY);
@@ -287,7 +287,7 @@ sub setCustoms {
 sub setDownloads {
     my ($self, $value) = @_;
         $self->{downloads} = $value;
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($self->{downloads}))) {
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($self->{downloads}))) {
             my $downloadInteger = ("" . ($self->{downloads}));
             if (int($downloadInteger) != 0) {
                 $self->setDownloadable(1);
@@ -514,7 +514,7 @@ sub getEnabled {
 
 sub getTotal {
     my ($self) = @_;
-        my $itemTotal = 'org::allbinary::business::user::commerce::money::Money'->new($self->{price});
+        my $itemTotal = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new($self->{price});
         $itemTotal->multiply(int($self->{number}));
         return $itemTotal;
 }
@@ -522,15 +522,15 @@ sub getTotal {
 
 sub toHashMap {
     my ($self) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toHashMap");
         }
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put($self->{basicItemData}->{ID}, $self->{itemId});
         $hashMap->put($self->{basicItemData}->{NUMBER}, $self->{number});
         $hashMap->put($self->{basicItemData}->{INBASKETS}, $self->{inBaskets});
         $hashMap->put($self->{basicItemData}->{WEIGHT}, $self->{weight});
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $self->{enabled});
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENABLE}, $self->{enabled});
         $hashMap->put($self->{basicItemData}->{NEWORUSED}, $self->{newOrUsed});
         $hashMap->put($self->{basicItemData}->{SUMMARY}, $self->{summary});
         $hashMap->put($self->{basicItemData}->{DISTRIBUTOR}, $self->{distributor});
@@ -547,7 +547,7 @@ sub toHashMap {
         $hashMap->put($self->{basicItemData}->{LARGEIMAGE}, $self->{largeImage});
         my $calendar = 'java::util::Calendar'->getInstance();
         my $time = java::lang::Object::jstring($calendar->getTimeInMillis());
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         $hashMap->put($self->{basicItemData}->{PRICE}, java::lang::Object::jstring($self->{price}));
         $hashMap->put($self->{basicItemData}->{COMMENT}, $self->{comment});
         $hashMap->put($self->{basicItemData}->{CUSTOMS}, $self->{customs});
@@ -562,10 +562,10 @@ sub toHashMap {
 
 sub toVector {
     my ($self) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toVector");
         }
-        my $values = 'org::allbinary::util::BasicArrayListD'->new();
+        my $values = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $values->add($self->{itemId});
         $values->add($self->{number});
         $values->add($self->{inBaskets});
@@ -610,22 +610,22 @@ sub getKey {
 use java::lang::Object ();
 use java::util::Calendar ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::generator::ProductIdGenerator ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::user::commerce::money::Money ();
+# lazy: use org::allbinary::business::user::commerce::money::MoneyException ();
+# lazy: use org::allbinary::data::generator::ProductIdGenerator ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
 
 1;
 

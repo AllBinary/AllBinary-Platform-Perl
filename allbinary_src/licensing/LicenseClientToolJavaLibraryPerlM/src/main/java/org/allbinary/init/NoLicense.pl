@@ -31,11 +31,11 @@ sub new {
 # throws Exception
 sub init {
     my ($class, $classLoader, $pathString) = @_;
-        'org::allbinary::globals::Globals'->init($classLoader, $pathString);
+        ($java::lang::Object::jloaded{'org::allbinary::globals::Globals'} // java::lang::Object::jload('org::allbinary::globals::Globals'))->init($classLoader, $pathString);
 }
 
 use java::lang::Object ();
-use org::allbinary::globals::Globals ();
+# lazy: use org::allbinary::globals::Globals ();
 
 1;
 

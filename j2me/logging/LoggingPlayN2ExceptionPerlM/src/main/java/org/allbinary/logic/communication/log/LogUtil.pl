@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
+    $self->{logFormatUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance();
     $self->{LOG_SUCCESS} = "org.allbinary: ";
 }
 
@@ -58,13 +58,13 @@ sub putL {
 
 sub putF {
     my ($self, $specialMessage, $anyType, $functionName) = @_;
-        my $className = 'org::allbinary::logic::communication::log::PreLogUtil'->getClassName($anyType);
+        my $className = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->getClassName($anyType);
         if (!defined($className)) {
-            $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+            $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         }
         my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
         my $playN = 'playn::core::PlayN'->getInstance();
-        $playN->log()->debug($self->{LOG_SUCCESS} . $message);
+        $playN->log()->debug(($self->{LOG_SUCCESS} // 'null') . ($message // 'null'));
 }
 
 
@@ -72,34 +72,34 @@ sub putFS {
     my ($self, $specialMessage, $className, $functionName) = @_;
         my $message = $self->{logFormatUtil}->getS($className, $functionName, $specialMessage);
         my $playN = 'playn::core::PlayN'->getInstance();
-        $playN->log()->debug($self->{LOG_SUCCESS} . $message);
+        $playN->log()->debug(($self->{LOG_SUCCESS} // 'null') . ($message // 'null'));
 }
 
 
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
-        my $className = 'org::allbinary::logic::communication::log::PreLogUtil'->getClassName($anyType);
+        my $className = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->getClassName($anyType);
         if (!defined($className)) {
-            $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+            $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         }
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
         my $playN = 'playn::core::PlayN'->getInstance();
         if (defined($exception)) {
-            $playN->log()->error($self->{LOG_SUCCESS} . $message, $exception);
+            $playN->log()->error(($self->{LOG_SUCCESS} // 'null') . ($message // 'null'), $exception);
         } else {
-            $playN->log()->debug($self->{LOG_SUCCESS} . $message);
+            $playN->log()->debug(($self->{LOG_SUCCESS} // 'null') . ($message // 'null'));
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use playn::core::PlayN ();
 # use jsinterop::annotations::JsMethod ();
 # use jsinterop::annotations::JsConstructor ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 
 1;
 

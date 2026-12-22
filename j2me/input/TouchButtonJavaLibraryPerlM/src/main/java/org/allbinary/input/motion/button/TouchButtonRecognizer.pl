@@ -69,7 +69,7 @@ sub releaseTouchButtonInput {
             my $rectangle = undef;
             my $point = undef;
             my $touchButton = undef;
-            for (my $index = $list->size() - 1; $index >= 0; $index--) {
+            for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
                 $touchButton = $list->{objectArray}->[$index];
                 $rectangle = $touchButton->getRectangle();
                 $point = $rectangle->getPoint();
@@ -93,7 +93,7 @@ sub pressTouchButtonInput {
         my $touchButton = undef;
         my $touchButtonInput = undef;
         my $gameKeyEvent = undef;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $touchButton = $list->{objectArray}->[$index];
             $rectangle = $touchButton->getRectangle();
             $point = $rectangle->getPoint();

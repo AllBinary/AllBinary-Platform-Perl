@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::control::validate::Validation','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{storeFrontInterface} = undef unless exists $self->{storeFrontInterface};
     $self->{metaValidationVector} = undef unless exists $self->{metaValidationVector};
 }
@@ -45,12 +45,12 @@ sub _new1_1 {
     my ($class, $storeName) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($storeName);
-        $self->{metaValidationVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        my $contentValue = $self->{storeFrontInterface}->getName() . " E-Commerce Site";
-        my $keywordsMetaValidation = 'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'->new('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{NAME}, "Keywords", 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'->getInstance()->{KEYWORDS}, $contentValue);
-        my $abstractMetaValidation = 'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'->new('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{NAME}, "Abstract", 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'->getInstance()->{ABSTRACT}, $contentValue);
-        my $descriptionMetaValidation = 'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'->new('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'->getInstance()->{NAME}, "Description", 'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'->getInstance()->{DESCRIPTION}, $contentValue);
+        $self->{storeFrontInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($storeName);
+        $self->{metaValidationVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        my $contentValue = ($self->{storeFrontInterface}->getName() // 'null') . " E-Commerce Site";
+        my $keywordsMetaValidation = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'))->getInstance()->{NAME}, "Keywords", ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'))->getInstance()->{KEYWORDS}, $contentValue);
+        my $abstractMetaValidation = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'))->getInstance()->{NAME}, "Abstract", ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'))->getInstance()->{ABSTRACT}, $contentValue);
+        my $descriptionMetaValidation = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'))->getInstance()->{NAME}, "Description", ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData'))->getInstance()->{DESCRIPTION}, $contentValue);
         $self->{metaValidationVector}->add($keywordsMetaValidation);
         $self->{metaValidationVector}->add($abstractMetaValidation);
         $self->{metaValidationVector}->add($descriptionMetaValidation);
@@ -62,7 +62,7 @@ sub _new1_2 {
     my ($class, $document) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED});
     return $self;
 }
 
@@ -73,12 +73,14 @@ sub isValid {
         try {
             my $valid = 1;
             return $valid;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -86,14 +88,16 @@ sub validationInfo {
     my ($self) = @_;
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -115,7 +119,7 @@ sub toValidationInfoNode {
 sub toXmlNode {
     my ($self, $document) = @_;
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
-        my $node = $document->createElement('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetasData'->getInstance()->{NAME});
+        my $node = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetasData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetasData'))->getInstance()->{NAME});
         my $metaArray = $self->{metaValidationVector}->toArrayType([(undef) x ($self->{metaValidationVector}->size())]);
         my $size = scalar(@{$metaArray});
         for (my $i = 0; $i < $size; $i++) {
@@ -126,24 +130,24 @@ sub toXmlNode {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory ();
-use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData ();
-use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetasData ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory ();
+# lazy: use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeValuesData ();
+# lazy: use org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetasData ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::includes::meta::MetaValidation ();
 
 1;
 

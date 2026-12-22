@@ -22,7 +22,7 @@ use parent -norequire,'views::business::context::modules::storefront::HttpStoreC
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{shippingMethods} = undef unless exists $self->{shippingMethods};
     $self->{storeFrontInterface} = undef unless exists $self->{storeFrontInterface};
 }
@@ -33,8 +33,8 @@ sub new {
     my $self = $class->SUPER::new($transformInfoInterface);
     _init_fields($self);
         # super(...) made $self above
-        $self->{storeFrontInterface} = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getTransformInfoInterface()->getStoreName());
-        $self->{shippingMethods} = 'org::allbinary::business::user::commerce::shipping::ShippingMethods'->new($self->{abeClientInformation}, $self->{storeFrontInterface});
+        $self->{storeFrontInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->getTransformInfoInterface()->getStoreName());
+        $self->{shippingMethods} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::shipping::ShippingMethods'} // java::lang::Object::jload('org::allbinary::business::user::commerce::shipping::ShippingMethods'))->new($self->{abeClientInformation}, $self->{storeFrontInterface});
     return $self;
 }
 
@@ -47,7 +47,7 @@ sub toXmlNode {
             my $shippingMethodsNode = $document->createElement(($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGMETHODSORDERSUMMARIES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SHIPPINGMETHODSORDERSUMMARIES')));
             my $order = $self->getWeblisketSession()->getOrder();
             my $basket = $self->getWeblisketSession()->getOrder()->getBasket();
-            my $shippingAddressesEntityInterface = 'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory'->getInstance()->getInstance($self->getWeblisketSession()->getUserName());
+            my $shippingAddressesEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory'))->getInstance()->getInstance($self->getWeblisketSession()->getUserName());
             my $streetAddress = $shippingAddressesEntityInterface->getDefault();
             my $shippingVector = $self->{shippingMethods}->get();
             my $size = $shippingVector->size();
@@ -58,29 +58,31 @@ sub toXmlNode {
                 $shippingMethodNode->appendChild($shippingView->toXmlNode($document));
                 my $shippingCost = $shipping->getCost($order);
                 my $subTotal = $basket->getSubTotal();
-                my $taxRate = 'org::allbinary::business::user::commerce::money::tax::TaxFactory'->getInstance()->getInstance($self->{abeClientInformation}, $self->{storeFrontInterface})->getTaxRate($streetAddress, $self->{storeFrontInterface});
-                my $tax = 'org::allbinary::business::user::commerce::money::Money'->new();
-                my $total = 'org::allbinary::business::user::commerce::money::Money'->new();
+                my $taxRate = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::tax::TaxFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::tax::TaxFactory'))->getInstance()->getInstance($self->{abeClientInformation}, $self->{storeFrontInterface})->getTaxRate($streetAddress, $self->{storeFrontInterface});
+                my $tax = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
+                my $total = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
                 $total->add(java::lang::Object::jstring($shippingCost));
                 $total->add(java::lang::Object::jstring($subTotal));
                 $tax->add(java::lang::Object::jstring($total));
                 $tax->multiply($taxRate);
                 $total->add(java::lang::Object::jstring($tax));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGCOST // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SHIPPINGCOST')), java::lang::Object::jstring($shippingCost)));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAXRATE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TAXRATE')), ("" . ($taxRate))));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SUBTOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SUBTOTAL')), java::lang::Object::jstring($subTotal)));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TAX')), java::lang::Object::jstring($tax)));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TOTAL')), java::lang::Object::jstring($total)));
-                $shippingMethodNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, $self->{shippingMethods}->getDefault()->getName()));
+                $shippingMethodNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SHIPPINGCOST // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SHIPPINGCOST')), java::lang::Object::jstring($shippingCost)));
+                $shippingMethodNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAXRATE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TAXRATE')), ("" . ($taxRate))));
+                $shippingMethodNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::SUBTOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'SUBTOTAL')), java::lang::Object::jstring($subTotal)));
+                $shippingMethodNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TAX')), java::lang::Object::jstring($tax)));
+                $shippingMethodNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::TOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'TOTAL')), java::lang::Object::jstring($total)));
+                $shippingMethodNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{DEFAULT}, $self->{shippingMethods}->getDefault()->getName()));
                 $shippingMethodsNode->appendChild($shippingMethodNode);
             }
             return $shippingMethodsNode;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{XSLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -97,39 +99,41 @@ sub view {
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $error = "Failed to view ShippingMethods";
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             return $error;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::user::address::StreetAddress ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::business::user::commerce::money::tax::TaxFactory ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethods ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::user::address::StreetAddress ();
+# lazy: use org::allbinary::business::user::commerce::inventory::basket::BasketInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::Money ();
+# lazy: use org::allbinary::business::user::commerce::money::tax::TaxFactory ();
+# lazy: use org::allbinary::business::user::commerce::shipping::ShippingMethods ();
 use org::allbinary::business::user::commerce::shipping::ShippingMethodsData ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-use org::allbinary::data::tables::user::address::StreetAddressesEntityInterface ();
-use org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory ();
+# lazy: use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
+# lazy: use org::allbinary::data::tables::user::address::StreetAddressesEntityInterface ();
+# lazy: use org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntityFactory ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::business::context::modules::storefront::HttpStoreComponentView ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

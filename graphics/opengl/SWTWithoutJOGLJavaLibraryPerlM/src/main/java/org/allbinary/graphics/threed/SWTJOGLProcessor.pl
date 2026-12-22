@@ -32,7 +32,7 @@ sub _init_fields {
             my ($self, $renderer) = @_;
         }
         }
-        my $anonymous = 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'->can('new') ? 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'->new() : bless({}, 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'); $anonymous->{jouter} = $self; $anonymous
+        my $anonymous = 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'->can('new') ? 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'->new() : bless({}, 'org::allbinary::graphics::threed::SWTJOGLProcessor::AnonymousN65771'); $anonymous
     };
 }
 
@@ -129,25 +129,25 @@ sub setRatioProcessor {
 
 sub charWidth {
     my ($self, $font, $ch) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub charsWidth {
     my ($self, $font, $ch, $offset, $length) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub stringWidth {
     my ($self, $font, $str) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub substringWidth {
     my ($self, $font, $str, $offset, $len) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::graphics::form::ItemPaintableFactory';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{lockedIndex} = undef unless exists $self->{lockedIndex};
+    $self->{lockedIndex} = 0 unless exists $self->{lockedIndex};
 }
 
 
@@ -39,15 +39,15 @@ sub new {
 sub getInstanceItemPaintable {
     my ($self, $paintableForm) = @_;
     return $self->SUPER::getInstanceItemPaintable(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::PaintableForm'))) && __PACKAGE__->can('SUPER::getInstanceItemPaintable');
-        return 'org::allbinary::game::displayable::canvas::PreGameLockablePaintable'->new($paintableForm, $self->{lockedIndex});
+        return ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::PreGameLockablePaintable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::PreGameLockablePaintable'))->new($paintableForm, $self->{lockedIndex});
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::form::ItemPaintable ();
+# lazy: use org::allbinary::graphics::form::ItemPaintable ();
 use org::allbinary::graphics::form::ItemPaintableFactory ();
-use org::allbinary::graphics::form::PaintableForm ();
-use org::allbinary::graphics::form::ScrollCurrentSelectionForm ();
-use org::allbinary::game::displayable::canvas::PreGameLockablePaintable ();
+# lazy: use org::allbinary::graphics::form::PaintableForm ();
+# lazy: use org::allbinary::graphics::form::ScrollCurrentSelectionForm ();
+# lazy: use org::allbinary::game::displayable::canvas::PreGameLockablePaintable ();
 
 1;
 

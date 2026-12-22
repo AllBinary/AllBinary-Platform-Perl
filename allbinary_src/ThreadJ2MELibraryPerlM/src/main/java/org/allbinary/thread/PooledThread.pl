@@ -51,11 +51,14 @@ sub run {
                 $task2 = $self->{threadPool}->getTask();
                 $self->{threadPool}->{runningTask} = 1;
                 $self->{threadPool}->startTask($task2);
-            } catch ($ex) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::InterruptedException')) { my $ex = $jexception;
                 my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 $logUtil->putF($self->{INTERRUPT_EXCEPTION}, $self, $self->{commonStrings}->{RUN});
                 last;
-            }
+                } else { die $jexception; }
+        }
             if (java::lang::Object::jsame($task2, $self->{threadObjectUtil}->{NULL_PRIORITY_RUNNABLE})
             ) {
                 last;
@@ -64,10 +67,13 @@ sub run {
                 $task2->run();
                 $self->{threadPool}->completedTask($task2);
                 $self->{threadPool}->{runningTask} = 0;
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 $logUtil->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($task2))), $self, $self->{commonStrings}->{RUN}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
         $self->{threadPool}->threadStopped();
 }

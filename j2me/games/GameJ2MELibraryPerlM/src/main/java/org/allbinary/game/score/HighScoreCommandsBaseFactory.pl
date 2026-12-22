@@ -38,7 +38,7 @@ sub new {
 
 sub isHighScoreCommand {
     my ($self, $command) = @_;
-        for (my $index = scalar(@{$self->{HIGH_SCORE_COMMANDS}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{HIGH_SCORE_COMMANDS}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             if (java::lang::Object::jsame($command, $self->{HIGH_SCORE_COMMANDS}->[$index])
             ) {
                 return 1;
@@ -51,13 +51,13 @@ sub isHighScoreCommand {
 # throws Exception
 sub getIndex {
     my ($self, $command) = @_;
-        for (my $index = scalar(@{$self->{HIGH_SCORE_COMMANDS}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{HIGH_SCORE_COMMANDS}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             if (java::lang::Object::jsame($command, $self->{HIGH_SCORE_COMMANDS}->[$index])
             ) {
-                return unpack('l', pack('L', ($index) & 0xffffffff));
+                return $index;
             }
         }
-        die ("No Such Command");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No Such Command");
 }
 
 use java::lang::Object ();

@@ -22,9 +22,9 @@ use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{edgeMinimum} = undef unless exists $self->{edgeMinimum};
-    $self->{minPathWeight} = undef unless exists $self->{minPathWeight};
-    $self->{maxPathWeight} = undef unless exists $self->{maxPathWeight};
+    $self->{edgeMinimum} = 0 unless exists $self->{edgeMinimum};
+    $self->{minPathWeight} = 0 unless exists $self->{minPathWeight};
+    $self->{maxPathWeight} = 0 unless exists $self->{maxPathWeight};
 }
 
 
@@ -42,14 +42,14 @@ sub new {
 sub getInstance {
     my ($self, $geographicMapInterface) = @_;
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::getInstance');
-        return 'org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor'->new($geographicMapInterface, $self->{edgeMinimum}, $self->{minPathWeight}, $self->{maxPathWeight});
+        return ($java::lang::Object::jloaded{'org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor'} // java::lang::Object::jload('org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor'))->new($geographicMapInterface, $self->{edgeMinimum}, $self->{minPathWeight}, $self->{maxPathWeight});
 }
 
 use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
 use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorFactoryBase ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorBase ();
-use org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorBase ();
+# lazy: use org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor ();
 
 1;
 

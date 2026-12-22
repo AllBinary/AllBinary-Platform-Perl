@@ -24,7 +24,7 @@ use parent -norequire,'org::allbinary::media::audio::BasicPlayer';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{audioInputStream} = undef unless exists $self->{audioInputStream};
     $self->{clip} = undef unless exists $self->{clip};
 }
@@ -34,18 +34,20 @@ sub new {
     my ($class, $inputStream) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $audioInputStream = 'javax::sound::sampled::AudioInputStream'->new('java::io::ByteArrayInputStream'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY}), ($org::allbinary::media::audio::NullAudioFormat::NULL_AUDIO_FORMAT // java::lang::Object::jstatic('org::allbinary::media::audio::NullAudioFormat', 'NULL_AUDIO_FORMAT')), 0);
-        my $clip = 'org::allbinary::media::audio::NullClip'->new();
+        my $audioInputStream = 'javax::sound::sampled::AudioInputStream'->new('java::io::ByteArrayInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY}), ($org::allbinary::media::audio::NullAudioFormat::NULL_AUDIO_FORMAT // java::lang::Object::jstatic('org::allbinary::media::audio::NullAudioFormat', 'NULL_AUDIO_FORMAT')), 0);
+        my $clip = ($java::lang::Object::jloaded{'org::allbinary::media::audio::NullClip'} // java::lang::Object::jload('org::allbinary::media::audio::NullClip'))->new();
         try {
             $audioInputStream = 'javax::sound::sampled::AudioSystem'->getAudioInputStream($inputStream);
             $clip = $self->create($audioInputStream);
             if (!defined($clip)) {
-                $self->{logUtil}->put("Clip was null", $self, $self->{commonStrings}->{CONSTRUCTOR}, ("Exception"));
-                die ("RuntimeException");
+                $self->{logUtil}->put("Clip was null", $self, $self->{commonStrings}->{CONSTRUCTOR}, java::lang::Throwable::jnew('java::lang::Exception'));
+                die java::lang::Throwable::jnew('java::lang::RuntimeException');
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
         $self->{audioInputStream} = $audioInputStream;
         $self->{clip} = $clip;
     return $self;
@@ -55,7 +57,7 @@ sub new {
 sub close {
     my ($self) = @_;
     return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
-        'org::allbinary::thread::MusicThreadPool'->getInstance()->runTask(do {
+        ($java::lang::Object::jloaded{'org::allbinary::thread::MusicThreadPool'} // java::lang::Object::jload('org::allbinary::thread::MusicThreadPool'))->getInstance()->runTask(do {
             package org::allbinary::media::audio::PCClipWavPlayer::AnonymousN66744 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
             
 
@@ -63,9 +65,12 @@ sub close {
                 my ($self) = @_;
                 try {
                     $self->{jouter}->close2();
-                } catch ($e) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-                }
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN66744'->can('new') ? 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN66744'->new() : bless({}, 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN66744'); $anonymous->{jouter} = $self; $anonymous
@@ -86,7 +91,7 @@ sub close2 {
 sub getContentType {
     my ($self) = @_;
     return $self->SUPER::getContentType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getContentType');
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -94,7 +99,7 @@ sub getContentType {
 sub start {
     my ($self) = @_;
     return $self->SUPER::start(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::start');
-        'org::allbinary::thread::MusicThreadPool'->getInstance()->runTask(do {
+        ($java::lang::Object::jloaded{'org::allbinary::thread::MusicThreadPool'} // java::lang::Object::jload('org::allbinary::thread::MusicThreadPool'))->getInstance()->runTask(do {
             package org::allbinary::media::audio::PCClipWavPlayer::AnonymousN67156 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
             
 
@@ -102,9 +107,12 @@ sub start {
                 my ($self) = @_;
                 try {
                     $self->{jouter}->start2();
-                } catch ($e) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-                }
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN67156'->can('new') ? 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN67156'->new() : bless({}, 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN67156'); $anonymous->{jouter} = $self; $anonymous
@@ -138,7 +146,7 @@ sub create {
 sub stop {
     my ($self) = @_;
     return $self->SUPER::stop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stop');
-        'org::allbinary::thread::MusicThreadPool'->getInstance()->runTask(do {
+        ($java::lang::Object::jloaded{'org::allbinary::thread::MusicThreadPool'} // java::lang::Object::jload('org::allbinary::thread::MusicThreadPool'))->getInstance()->runTask(do {
             package org::allbinary::media::audio::PCClipWavPlayer::AnonymousN67738 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
             
 
@@ -146,9 +154,12 @@ sub stop {
                 my ($self) = @_;
                 try {
                     $self->{jouter}->stop2();
-                } catch ($e) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-                }
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN67738'->can('new') ? 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN67738'->new() : bless({}, 'org::allbinary::media::audio::PCClipWavPlayer::AnonymousN67738'); $anonymous->{jouter} = $self; $anonymous
@@ -168,7 +179,7 @@ sub stop2 {
 sub getControl {
     my ($self, $controlType) = @_;
     return $self->SUPER::getControl(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getControl');
-        return 'org::allbinary::media::audio::NullControl'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::media::audio::NullControl'} // java::lang::Object::jload('org::allbinary::media::audio::NullControl'))->new();
 }
 
 
@@ -198,7 +209,7 @@ sub setVolumeF {
     my ($self, $volume) = @_;
     return $self->SUPER::setVolumeF(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setVolumeF');
         if ($volume < 0 || $volume > 1) {
-            die ("Volume: " . $volume);
+            die java::lang::Throwable::jnew('java::lang::IllegalArgumentException', "Volume: " . java::lang::Object::jfloat_text($volume));
         }
         my $masterGainFloatControl = $self->{clip}->getControl(($javax::sound::sampled::FloatControl::Type // java::lang::Object::jstatic('javax::sound::sampled::FloatControl', 'Type'))->{MASTER_GAIN});
         $masterGainFloatControl->setValue(20 * 'Math'->log10($volume));
@@ -228,8 +239,8 @@ use java::lang::Object ();
 use org::allbinary::thread::ARunnable ();
 use java::io::ByteArrayInputStream ();
 use java::io::InputStream ();
-use javax::microedition::media::Control ();
-use javax::microedition::media::MediaException ();
+# lazy: use javax::microedition::media::Control ();
+# lazy: use javax::microedition::media::MediaException ();
 use javax::microedition::media::PlayerListener ();
 use javax::sound::sampled::AudioInputStream ();
 use javax::sound::sampled::AudioSystem ();
@@ -237,15 +248,15 @@ use javax::sound::sampled::Clip ();
 use javax::sound::sampled::FloatControl ();
 use javax::sound::sampled::LineEvent ();
 # use javax::sound::sampled::LineListener ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::thread::MusicThreadPool ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::thread::MusicThreadPool ();
 use org::allbinary::media::audio::BasicPlayer ();
 use org::allbinary::media::audio::NullAudioFormat ();
-use org::allbinary::media::audio::NullClip ();
-use org::allbinary::media::audio::NullControl ();
+# lazy: use org::allbinary::media::audio::NullClip ();
+# lazy: use org::allbinary::media::audio::NullControl ();
 
 1;
 

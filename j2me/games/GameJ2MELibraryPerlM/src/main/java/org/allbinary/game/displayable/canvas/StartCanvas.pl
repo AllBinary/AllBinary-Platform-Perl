@@ -103,9 +103,11 @@ sub onDisplayChangeEvent {
                 $scrollSelectionForm->init($rectangle, $formType);
             }
             $self->{overlayPaintable}->init();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -136,8 +138,11 @@ sub getCustomCommands {
                     $commandList->add($gameCommandsFactory->{DISPLAY_LOAD_FORM});
                     $commandList->add(($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'DISPLAY')));
                 }
-            } catch ($e) {
-            }
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                } else { die $jexception; }
+        }
             $commandList->add($gameCommandsFactory->{DISPLAY_ABOUT});
             my $commandArray = $commandList->toArray();
             return $commandArray;
@@ -209,7 +214,7 @@ sub close {
 sub getSourceId {
     my ($self) = @_;
     return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
-        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::StartCanvas::id) & 0xffffffff));
+        return (((($org::allbinary::game::displayable::canvas::StartCanvas::id) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -269,9 +274,11 @@ sub addGameKeyEvent {
             } else {
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{ADD_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -287,9 +294,11 @@ sub removeGameKeyEvent {
             } else {
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -391,7 +400,7 @@ sub processGameOver {
 sub demoStateChange {
     my ($self) = @_;
     return $self->SUPER::demoStateChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::demoStateChange');
-        my $newState = $self->{state} + 1;
+        my $newState = (((($self->{state} + 1) & 4294967295) ^ 2147483648) - 2147483648);
         if ($newState > 2) {
             $newState = 0;
         } elsif ($newState == 2) {
@@ -435,7 +444,7 @@ sub updateDemoState {
 sub getNextRandom {
     my ($self) = @_;
     return $self->SUPER::getNextRandom(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNextRandom');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -443,7 +452,7 @@ sub getNextRandom {
 sub createGameLayerManager {
     my ($self, $randomValue) = @_;
     return $self->SUPER::createGameLayerManager(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createGameLayerManager');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -451,7 +460,7 @@ sub createGameLayerManager {
 sub createRunnable {
     my ($self, $randomLevel) = @_;
     return $self->SUPER::createRunnable(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createRunnable');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -541,9 +550,11 @@ sub run {
                 }
                 $self->end();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
         $self->{logUtil}->putF($self->{commonStrings}->{END_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
 }
 
@@ -558,9 +569,11 @@ sub setRunning {
                 $currentDisplayableFactory->clearRunnable();
                 $self->end();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{SET_RUNNING}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -596,7 +609,7 @@ sub getGameState {
 sub getState {
     my ($self) = @_;
     return $self->SUPER::getState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getState');
-        return unpack('l', pack('L', ($self->{state}) & 0xffffffff));
+        return $self->{state};
 }
 
 
@@ -738,7 +751,7 @@ sub setTempWait {
 sub getTempWait {
     my ($self) = @_;
     return $self->SUPER::getTempWait(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTempWait');
-        return unpack('l', pack('L', ($self->{tempWait}) & 0xffffffff));
+        return $self->{tempWait};
 }
 
 
@@ -786,7 +799,7 @@ sub isPaused {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ($self->SUPER::getType()) & 0xffffffff));
+        return (((($self->SUPER::getType()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

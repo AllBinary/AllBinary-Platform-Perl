@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlColumn';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{EQUAL_QUOTE} = "=\"";
     $self->{ESCAPE_QUOTES} = "\\\"";
     $self->{GET_ROW} = "Row Value: ";
@@ -52,7 +52,7 @@ sub new {
 sub getValue {
     my ($self, $value) = @_;
     return $self->SUPER::getValue(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getValue');
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($value)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($value)) {
             return $self->{stringUtil}->{EMPTY_STRING};
         } else {
             return $value;
@@ -62,7 +62,7 @@ sub getValue {
 
 sub updateWhere_j3 {
     my ($self, $key, $value, $updatedKeyValuePairs) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{UPDATE});
         $stringBuffer->append($self->getTableName());
         $stringBuffer->append($self->{sqlStrings}->{SET});
@@ -78,11 +78,11 @@ sub updateWhere_j3 {
                 if (!defined($columnValue)) {
                     $columnValue = $self->{stringUtil}->{EMPTY_STRING};
                 } else {
-                    $columnValue = 'org::allbinary::logic::string::regex::replace::Replace'->new($self->{sqlStrings}->{CLOSE_QUOTE}, $self->{ESCAPE_QUOTES})->all($columnValue);
+                    $columnValue = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new($self->{sqlStrings}->{CLOSE_QUOTE}, $self->{ESCAPE_QUOTES})->all($columnValue);
                 }
                 $stringBuffer->append($self->getValue($columnValue));
                 $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                if ($i < $size - 1) {
+                if ($i < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append($self->{commonSeps}->{COMMA});
                 }
             }
@@ -93,21 +93,23 @@ sub updateWhere_j3 {
             $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             $self->executeSQLStatement($sqlStatement);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{SUCCESS_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_UPDATE_WHERE});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{SUCCESS_SQL_STATEMENT} // 'null') . ($sqlStatement // 'null'), $self, $self->{METHOD_UPDATE_WHERE});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} + $stringBuffer, $self, $self->{METHOD_UPDATE_WHERE}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_UPDATE_WHERE}, $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub updateWhere_j2 {
     my ($self, $whereKeyValuePairs, $updatedKeyValuePairs) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{UPDATE});
         $stringBuffer->append($self->getTableName());
         $stringBuffer->append($self->{sqlStrings}->{SET});
@@ -119,18 +121,18 @@ sub updateWhere_j2 {
                 $stringBuffer->append($self->{commonSeps}->{SPACE});
                 $stringBuffer->append($columnName);
                 $stringBuffer->append($self->{EQUAL_QUOTE});
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{COLUMN_NAME_LABEL} . $columnName, $self, $self->{METHOD_UPDATE_WHERE});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                    $self->{logUtil}->putF(($self->{COLUMN_NAME_LABEL} // 'null') . ($columnName // 'null'), $self, $self->{METHOD_UPDATE_WHERE});
                 }
                 my $columnValue = $updatedKeyValuePairs->get($columnName);
                 if (!defined($columnValue)) {
                     $columnValue = $self->{stringUtil}->{EMPTY_STRING};
                 } else {
-                    $columnValue = 'org::allbinary::logic::string::regex::replace::Replace'->new($self->{sqlStrings}->{CLOSE_QUOTE}, $self->{ESCAPE_QUOTES})->all($columnValue);
+                    $columnValue = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new($self->{sqlStrings}->{CLOSE_QUOTE}, $self->{ESCAPE_QUOTES})->all($columnValue);
                 }
                 $stringBuffer->append($self->getValue($columnValue));
                 $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                if ($i < $size - 1) {
+                if ($i < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append($self->{commonSeps}->{COMMA});
                 }
             }
@@ -146,22 +148,24 @@ sub updateWhere_j2 {
                     $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
                     $stringBuffer->append($self->getValue($value));
                     $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                    if ($i < $size2 - 1) {
+                    if ($i < (((($size2 - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                         $stringBuffer->append($self->{sqlStrings}->{AND});
                     }
                 }
             }
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             $self->executeSQLStatement($sqlStatement);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{SUCCESS_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_UPDATE_WHERE});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{SUCCESS_SQL_STATEMENT} // 'null') . ($sqlStatement // 'null'), $self, $self->{METHOD_UPDATE_WHERE});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} + $stringBuffer, $self, $self->{METHOD_UPDATE_WHERE}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_UPDATE_WHERE}, $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 sub updateWhere {
@@ -175,7 +179,7 @@ sub updateWhere {
 
 sub deleteWhere_j2 {
     my ($self, $key, $value) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{DELETE});
         $stringBuffer->append($self->{sqlStrings}->{FROM});
         $stringBuffer->append($self->getTableName());
@@ -187,20 +191,22 @@ sub deleteWhere_j2 {
         try {
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             $self->executeSQLStatement($sqlStatement);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{SUCCESS_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_DELETE_WHERE});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{SUCCESS_SQL_STATEMENT} // 'null') . ($sqlStatement // 'null'), $self, $self->{METHOD_DELETE_WHERE});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD_DELETE_WHERE}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . (java::lang::Object::jstring($stringBuffer) // 'null'), $self, $self->{METHOD_DELETE_WHERE}, $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
 sub deleteWhere_j1 {
     my ($self, $keysAndValues) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{DELETE});
         $stringBuffer->append($self->{sqlStrings}->{FROM});
         $stringBuffer->append($self->getTableName());
@@ -216,20 +222,22 @@ sub deleteWhere_j1 {
                 $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
                 $stringBuffer->append($self->getValue($value));
                 $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                if ($i < $size - 1) {
+                if ($i < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append($self->{sqlStrings}->{AND});
                 }
             }
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             $self->executeSQLStatement($sqlStatement);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{SUCCESS_SQL_STATEMENT} . $sqlStatement, $self, $self->{METHOD_DELETE_WHERE});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{SUCCESS_SQL_STATEMENT} // 'null') . ($sqlStatement // 'null'), $self, $self->{METHOD_DELETE_WHERE});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD_DELETE_WHERE}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . (java::lang::Object::jstring($stringBuffer) // 'null'), $self, $self->{METHOD_DELETE_WHERE}, $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 sub deleteWhere {
@@ -244,38 +252,40 @@ sub deleteWhere {
 sub insert {
     my ($self, $values) = @_;
     return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{INSERT_INTO});
         $stringBuffer->append($self->getTableName());
         $stringBuffer->append($self->{sqlStrings}->{VALUES});
         try {
-            for (my $i = 0; $i < $values->size() - 1; $i++) {
+            for (my $i = 0; $i < (((($values->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $i++) {
                 my $value = $self->getValue($values->get($i));
-                $value = 'org::allbinary::logic::string::regex::replace::Replace'->new($self->{sqlStrings}->{ESCAPE}, $self->{sqlStrings}->{DOUBLE_ESCAPE})->all($value);
+                $value = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new($self->{sqlStrings}->{ESCAPE}, $self->{sqlStrings}->{DOUBLE_ESCAPE})->all($value);
                 $stringBuffer->append($value);
                 $stringBuffer->append($self->{sqlStrings}->{SINGLE_QUOTE_COMMA_SEP});
             }
-            my $value = $self->getValue($values->get($values->size() - 1));
-            $value = 'org::allbinary::logic::string::regex::replace::Replace'->new($self->{sqlStrings}->{ESCAPE}, $self->{sqlStrings}->{DOUBLE_ESCAPE})->all($value);
+            my $value = $self->getValue($values->get((((($values->size() - 1) & 4294967295) ^ 2147483648) - 2147483648)));
+            $value = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new($self->{sqlStrings}->{ESCAPE}, $self->{sqlStrings}->{DOUBLE_ESCAPE})->all($value);
             $stringBuffer->append($value);
             $stringBuffer->append($self->{INSERT_END});
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             $self->executeSQLStatement($sqlStatement);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{SUCCESS_SQL_STATEMENT} . $sqlStatement, $self, $self->{INSERT});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{SUCCESS_SQL_STATEMENT} // 'null') . ($sqlStatement // 'null'), $self, $self->{INSERT});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} . java::lang::Object::jstring($stringBuffer), $self, java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlRow', 'INSERT'), $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . (java::lang::Object::jstring($stringBuffer) // 'null'), $self, java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlRow', 'INSERT'), $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getRow {
     my ($self, $keysAndValues) = @_;
     return $self->SUPER::getRow(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getRow');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{SELECT_ALL_FROM});
         $stringBuffer->append($self->getTableName());
         $stringBuffer->append($self->{sqlStrings}->{WHERE});
@@ -291,13 +301,13 @@ sub getRow {
                 $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
                 $stringBuffer->append($self->getValue($value));
                 $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                if ($index < $size - 1) {
+                if ($index < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append($self->{sqlStrings}->{AND});
                 }
             }
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{sqlStrings}->{SQL_STATEMENT_LABEL} . $sqlStatement, $self, $self->{METHOD_GET_ROW});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{sqlStrings}->{SQL_STATEMENT_LABEL} // 'null') . ($sqlStatement // 'null'), $self, $self->{METHOD_GET_ROW});
             }
             my $rset = $self->executeSQLStatement($sqlStatement);
             my $resultSetMetaData = $rset->getMetaData();
@@ -309,38 +319,40 @@ sub getRow {
                     my $field = $rset->getString($columnName);
                     $result->put($columnName, $field);
                 }
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{ROW_VALUE_LABEL} . java::lang::Object::jstring($result), $self, $self->{METHOD_GET_ROW});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                    $self->{logUtil}->putF(($self->{ROW_VALUE_LABEL} // 'null') . (java::lang::Object::jstring($result) // 'null'), $self, $self->{METHOD_GET_ROW});
                 }
                 return $result;
             }
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
                 $self->{logUtil}->putF($self->{NO_RESULTS_IN_RESULT_SET}, $self, $self->{METHOD_GET_ROW});
             }
             return undef;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} + $stringBuffer, $self, $self->{METHOD_GET_ROW}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_GET_ROW}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getRows_j1 {
     my ($self, $keysAndValues) = @_;
-        return $self->getRows($keysAndValues, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        return $self->getRows($keysAndValues, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 sub getRows_j2 {
     my ($self, $keysAndValues, $more) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{SELECT_ALL_FROM});
         $stringBuffer->append($self->getTableName());
         $stringBuffer->append($self->{sqlStrings}->{WHERE});
         try {
-            my $rows = 'org::allbinary::util::BasicArrayListD'->new();
+            my $rows = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $set = $keysAndValues->keySet();
             my $keyArray = $set->toArray();
             my $size = scalar(@{$keyArray});
@@ -351,12 +363,12 @@ sub getRows_j2 {
                 $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
                 $stringBuffer->append($self->getValue($value));
                 $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                if ($index < $size - 1) {
+                if ($index < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append($self->{sqlStrings}->{AND});
                 }
             }
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{sqlStrings}->{SQL_STATEMENT_LABEL} + $stringBuffer, $self, $self->{METHOD_GET_ROWS});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{sqlStrings}->{SQL_STATEMENT_LABEL} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_GET_ROWS});
             }
             $stringBuffer->append($more);
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
@@ -371,18 +383,20 @@ sub getRows_j2 {
                     $result->put($columnName, $field);
                 }
                 my $resultAsString = java::lang::Object::jstring($result);
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{GET_ROW} . $resultAsString, $self, $self->{METHOD_GET_ROWS});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                    $self->{logUtil}->putF(($self->{GET_ROW} // 'null') . ($resultAsString // 'null'), $self, $self->{METHOD_GET_ROWS});
                 }
                 $rows->add($result);
             }
             return $rows;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} + $stringBuffer, $self, $self->{METHOD_GET_ROWS}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_GET_ROWS}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 sub getRows {
@@ -397,14 +411,14 @@ sub getRows {
 sub getAllRows {
     my ($self) = @_;
     return $self->SUPER::getAllRows(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAllRows');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{SELECT_ALL_FROM});
         $stringBuffer->append($self->getTableName());
         try {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{sqlStrings}->{SQL_STATEMENT_LABEL} + $stringBuffer, $self, $self->{METHOD_GET_ALL_ROWS});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{sqlStrings}->{SQL_STATEMENT_LABEL} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_GET_ALL_ROWS});
             }
-            my $rows = 'org::allbinary::util::BasicArrayListD'->new();
+            my $rows = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             my $rset = $self->executeSQLStatement($sqlStatement);
             my $resultSetMetaData = $rset->getMetaData();
@@ -416,28 +430,30 @@ sub getAllRows {
                     my $field = $rset->getString($columnName);
                     $result->put($columnName, $field);
                 }
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{ROW_VALUES_LABEL} . java::lang::Object::jstring($result), $self, $self->{METHOD_GET_ALL_ROWS});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                    $self->{logUtil}->putF(($self->{ROW_VALUES_LABEL} // 'null') . (java::lang::Object::jstring($result) // 'null'), $self, $self->{METHOD_GET_ALL_ROWS});
                 }
                 $rows->add($result);
             }
             return $rows;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} + $stringBuffer, $self, $self->{METHOD_GET_ALL_ROWS}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_GET_ALL_ROWS}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getRowsWhereBetween_j4 {
     my ($self, $whereKeyValuePairs, $betweenColumn, $smallest, $largest) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{SELECT_ALL_FROM});
         $stringBuffer->append($self->getTableName());
         try {
-            my $rows = 'org::allbinary::util::BasicArrayListD'->new();
+            my $rows = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $stringBuffer->append($self->{sqlStrings}->{WHERE});
             my $set = $whereKeyValuePairs->keySet();
             my $key = undef;
@@ -463,8 +479,8 @@ sub getRowsWhereBetween_j4 {
             $stringBuffer->append($largest);
             $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{sqlStrings}->{SQL_STATEMENT_LABEL} . $sqlStatement, $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{sqlStrings}->{SQL_STATEMENT_LABEL} // 'null') . ($sqlStatement // 'null'), $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN});
             }
             my $rset = $self->executeSQLStatement($sqlStatement);
             my $resultSetMetaData = $rset->getMetaData();
@@ -475,35 +491,37 @@ sub getRowsWhereBetween_j4 {
             my $field = undef;
             while ($rset->next()) {
                 $result = $self->{stdUtil}->createHashMap();
-                $columnNames = 'org::allbinary::util::BasicArrayListD'->new();
+                $columnNames = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
                 $columnCount = $resultSetMetaData->getColumnCount();
                 for (my $index = 1; $index <= $columnCount; $index++) {
                     $columnName = $resultSetMetaData->getColumnName($index);
                     $field = $rset->getString($columnName);
                     $result->put($columnName, $field);
                 }
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{ROW_VALUE_LABEL} . java::lang::Object::jstring($result), $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                    $self->{logUtil}->putF(($self->{ROW_VALUE_LABEL} // 'null') . (java::lang::Object::jstring($result) // 'null'), $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN});
                 }
                 $rows->add($result);
             }
             return $rows;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} + $stringBuffer, $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getRowsWhereBetween_j3 {
     my ($self, $betweenColumn, $smallest, $largest) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{SELECT_ALL_FROM});
         $stringBuffer->append($self->getTableName());
         try {
-            my $rows = 'org::allbinary::util::BasicArrayListD'->new();
+            my $rows = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $stringBuffer->append($self->{sqlStrings}->{WHERE});
             $stringBuffer->append($betweenColumn);
             $stringBuffer->append($self->{sqlStrings}->{MORE_THAN_QUOTE});
@@ -515,8 +533,8 @@ sub getRowsWhereBetween_j3 {
             $stringBuffer->append($largest);
             $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                $self->{logUtil}->putF($self->{sqlStrings}->{SQL_STATEMENT_LABEL} . $sqlStatement, $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                $self->{logUtil}->putF(($self->{sqlStrings}->{SQL_STATEMENT_LABEL} // 'null') . ($sqlStatement // 'null'), $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN});
             }
             my $rset = $self->executeSQLStatement($sqlStatement);
             my $resultSetMetaData = $rset->getMetaData();
@@ -527,25 +545,27 @@ sub getRowsWhereBetween_j3 {
             my $columnCount = 0;
             while ($rset->next()) {
                 $result = $self->{stdUtil}->createHashMap();
-                $columnNames = 'org::allbinary::util::BasicArrayListD'->new();
+                $columnNames = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
                 $columnCount = $resultSetMetaData->getColumnCount();
                 for (my $index = 1; $index <= $columnCount; $index++) {
                     $columnName = $resultSetMetaData->getColumnName($index);
                     $field = $rset->getString($columnName);
                     $result->put($columnName, $field);
                 }
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    $self->{logUtil}->putF($self->{ROW_VALUE_LABEL} . java::lang::Object::jstring($result), $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                    $self->{logUtil}->putF(($self->{ROW_VALUE_LABEL} // 'null') . (java::lang::Object::jstring($result) // 'null'), $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN});
                 }
                 $rows->add($result);
             }
             return $rows;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                $self->{logUtil}->put($self->{FAILED_SQL_STATEMENT} + $stringBuffer, $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                $self->{logUtil}->put(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self, $self->{METHOD_GET_ROWS_WHERE_BETWEEN}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 sub getRowsWhereBetween {
@@ -561,15 +581,15 @@ use java::lang::Object ();
 # use java::sql::ResultSetMetaData ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::init::db::DbConnectionInfo ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::string::regex::replace::Replace ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::communication::sql::AbSqlColumn ();
 

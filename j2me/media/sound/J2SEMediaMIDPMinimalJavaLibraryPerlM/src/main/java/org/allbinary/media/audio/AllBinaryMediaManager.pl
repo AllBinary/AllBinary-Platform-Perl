@@ -51,39 +51,42 @@ sub update {
 # throws Exception
 sub init {
     my ($class, $soundsFactoryInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonString = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonString = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $logUtil->putF($commonString->{START}, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, $commonString->{INIT});
-        'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance()->addNormalPortion(50, "Media Manager");
-        'org::allbinary::media::audio::Sounds'->new($soundsFactoryInterface)->init();
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance()->addNormalPortion(50, "Media Manager");
+        ($java::lang::Object::jloaded{'org::allbinary::media::audio::Sounds'} // java::lang::Object::jload('org::allbinary::media::audio::Sounds'))->new($soundsFactoryInterface)->init();
 }
 
 
 # throws Exception
 sub shutdown {
     my ($class, $soundsFactoryInterface) = @_;
-        'org::allbinary::media::audio::Sounds'->new($soundsFactoryInterface)->stopAll();
-        'org::allbinary::media::audio::Sounds'->new($soundsFactoryInterface)->closeAll();
-        'org::allbinary::TsUtil'->getInstance()->gc();
+        ($java::lang::Object::jloaded{'org::allbinary::media::audio::Sounds'} // java::lang::Object::jload('org::allbinary::media::audio::Sounds'))->new($soundsFactoryInterface)->stopAll();
+        ($java::lang::Object::jloaded{'org::allbinary::media::audio::Sounds'} // java::lang::Object::jload('org::allbinary::media::audio::Sounds'))->new($soundsFactoryInterface)->closeAll();
+        ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->gc();
 }
 
 
 # throws Exception
 sub createPlayer {
     my ($class, $resource) = @_;
-        if ((index($resource, ($javax::microedition::media::Manager::TONE_DEVICE_LOCATOR // java::lang::Object::jstatic('javax::microedition::media::Manager', 'TONE_DEVICE_LOCATOR'))) == 0)) {
-            return 'org::allbinary::media::audio::AllBinaryMediaManager'->createPlayerFromInputStream('java::io::ByteArrayInputStream'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY}), 'org::allbinary::audio::AudioContentTypeDataFactory'->getInstance()->{MIME_AUDIO_TONE}->getName());
-        } elsif ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{SOUND})) {
+        if (defined($resource) && defined(($javax::microedition::media::Manager::TONE_DEVICE_LOCATOR // java::lang::Object::jstatic('javax::microedition::media::Manager', 'TONE_DEVICE_LOCATOR'))) && (index($resource, ($javax::microedition::media::Manager::TONE_DEVICE_LOCATOR // java::lang::Object::jstatic('javax::microedition::media::Manager', 'TONE_DEVICE_LOCATOR'))) == 0)) {
+            return 'org::allbinary::media::audio::AllBinaryMediaManager'->createPlayerFromInputStream('java::io::ByteArrayInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY}), ($java::lang::Object::jloaded{'org::allbinary::audio::AudioContentTypeDataFactory'} // java::lang::Object::jload('org::allbinary::audio::AudioContentTypeDataFactory'))->getInstance()->{MIME_AUDIO_TONE}->getName());
+        } elsif (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance()->{SOUND})) {
             try {
-                my $inputStream = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceAsStream($resource);
+                my $inputStream = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getResourceAsStream($resource);
                 my $bufferedInputStream = 'java::io::BufferedInputStream'->new($inputStream);
-                return 'org::allbinary::media::audio::PCClipWavPlayer'->new($bufferedInputStream);
-            } catch ($e) {
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonString = 'org::allbinary::string::CommonStrings'->getInstance();
+                return ($java::lang::Object::jloaded{'org::allbinary::media::audio::PCClipWavPlayer'} // java::lang::Object::jload('org::allbinary::media::audio::PCClipWavPlayer'))->new($bufferedInputStream);
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                my $commonString = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $logUtil->put($commonString->{EXCEPTION}, $org::allbinary::media::audio::AllBinaryMediaManager::THIS, $CREATE_PLAYER, $e);
                 return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
-            }
+                } else { die $jexception; }
+        }
         } else {
             return ($org::allbinary::media::audio::NoPlayer::NO_PLAYER // java::lang::Object::jstatic('org::allbinary::media::audio::NoPlayer', 'NO_PLAYER'));
         }
@@ -93,14 +96,14 @@ sub createPlayer {
 # throws IOException, MediaException
 sub createPlayerFromInputStream {
     my ($class, $stream, $type) = @_;
-        die ("No Impl");
+        die ($java::lang::Object::jloaded{'javax::microedition::media::MediaException'} // java::lang::Object::jload('javax::microedition::media::MediaException'))->new("No Impl");
 }
 
 
 # throws MediaException
 sub playTone {
     my ($class, $frequency, $time, $volume) = @_;
-        die ("No Impl");
+        die ($java::lang::Object::jloaded{'javax::microedition::media::MediaException'} // java::lang::Object::jload('javax::microedition::media::MediaException'))->new("No Impl");
 }
 
 
@@ -115,20 +118,20 @@ use java::io::ByteArrayInputStream ();
 # use java::io::IOException ();
 use java::io::InputStream ();
 use javax::microedition::media::Manager ();
-use javax::microedition::media::MediaException ();
-use javax::microedition::media::Player ();
-use org::allbinary::TsUtil ();
-use org::allbinary::audio::AudioContentTypeDataFactory ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::audio::Sounds ();
+# lazy: use javax::microedition::media::MediaException ();
+# lazy: use javax::microedition::media::Player ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::audio::AudioContentTypeDataFactory ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::audio::Sounds ();
 use org::allbinary::media::audio::NoPlayer ();
-use org::allbinary::media::audio::PCClipWavPlayer ();
+# lazy: use org::allbinary::media::audio::PCClipWavPlayer ();
 
 1;
 

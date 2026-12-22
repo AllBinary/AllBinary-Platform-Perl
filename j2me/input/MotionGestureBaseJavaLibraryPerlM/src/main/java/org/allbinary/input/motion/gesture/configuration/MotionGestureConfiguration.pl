@@ -85,7 +85,7 @@ sub setDiagonalMotionGestureAllowed {
 
 sub getDiagonalTolerance {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{diagonalTolerance}) & 0xffffffff));
+        return $self->{diagonalTolerance};
 }
 
 
@@ -97,7 +97,7 @@ sub setDiagonalTolerance {
 
 sub getMinimumMotionGesture {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{minimumMotionGesture}) & 0xffffffff));
+        return $self->{minimumMotionGesture};
 }
 
 
@@ -133,7 +133,7 @@ sub setColor {
 
 sub getMouseButtonMask {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{mouseButtonMask}) & 0xffffffff));
+        return $self->{mouseButtonMask};
 }
 
 

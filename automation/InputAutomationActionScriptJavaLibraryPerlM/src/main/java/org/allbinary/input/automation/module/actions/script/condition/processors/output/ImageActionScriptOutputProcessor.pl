@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -37,27 +37,27 @@ sub new {
 # throws Exception
 sub process {
     my ($class, $imageActionScriptOutputInterface, $frame) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF("Start - Processing at: " . java::lang::Object::jstring($imageActionScriptOutputInterface), "ImageActionScriptOutputProcessor", $commonStrings->{PROCESS});
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        $logUtil->putF("Start - Processing at: " . (java::lang::Object::jstring($imageActionScriptOutputInterface) // 'null'), "ImageActionScriptOutputProcessor", $commonStrings->{PROCESS});
         my $imageTypes = $imageActionScriptOutputInterface->getImageTypes();
         my $vector = $imageTypes->getVector();
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $imageType = $vector->get($index);
-            my $imageIOInterface = 'org::allbinary::input::media::image::InputImageIOInterfaceFactory'->getInstance($imageType);
+            my $imageIOInterface = ($java::lang::Object::jloaded{'org::allbinary::input::media::image::InputImageIOInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::media::image::InputImageIOInterfaceFactory'))->getInstance($imageType);
             $imageIOInterface->save($frame);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::media::image::InputImageIOInterfaceFactory ();
-use org::allbinary::input::media::image::InputImageType ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::io::ImageIOInterface ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::input::media::image::InputImageIOInterfaceFactory ();
+# lazy: use org::allbinary::input::media::image::InputImageType ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::image::io::ImageIOInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

@@ -52,10 +52,10 @@ sub processTick {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
 use org::allbinary::media::graphics::geography::map::drop::DropCellPositionGeneratorInterface ();
 
 1;

@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::image::io::Im
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -36,24 +36,24 @@ sub new {
 # throws Exception
 sub save_j1 {
     my ($self, $frame) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $capturedBufferedImageCacheable = (('org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'->getInstance())->get($frame));
-        $self->{logUtil}->putF(("Saving: " . java::lang::Object::jstring($capturedBufferedImageCacheable)), $self, $commonStrings->{SAVE});
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        my $capturedBufferedImageCacheable = ((($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'))->getInstance())->get($frame));
+        $self->{logUtil}->putF(("Saving: " . (java::lang::Object::jstring($capturedBufferedImageCacheable) // 'null')), $self, $commonStrings->{SAVE});
         $self->save($capturedBufferedImageCacheable->getBufferedImage(), $frame);
 }
 
 
 sub save_j2 {
     my ($self, $bufferedImage, $frame) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
-        my $filePathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        my $imageUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
+        my $filePathStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $filePathStringBuffer->append(($org::allbinary::input::automation::ImageOutputData::SAVE_PATH // java::lang::Object::jstatic('org::allbinary::input::automation::ImageOutputData', 'SAVE_PATH')));
-        $filePathStringBuffer->append('org::allbinary::logic::java::number::LongUtil'->fillIn(("" . ($frame))));
-        $filePathStringBuffer->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
+        $filePathStringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::java::number::LongUtil'} // java::lang::Object::jload('org::allbinary::logic::java::number::LongUtil'))->fillIn(("" . ($frame))));
+        $filePathStringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaDataFactory'))->getInstance()->{JPG}->getExtension());
         my $filePath = java::lang::Object::jstring($filePathStringBuffer);
-        $self->{logUtil}->putF(("Image File Path: " . $filePath . $imageUtil->toString($bufferedImage)), $self, $commonStrings->{SAVE});
-        my $imagePersistanceUtil = 'org::allbinary::media::image::ImagePersistanceUtil'->getInstance();
+        $self->{logUtil}->putF(("Image File Path: " . ($filePath // 'null') . ($imageUtil->toString($bufferedImage) // 'null')), $self, $commonStrings->{SAVE});
+        my $imagePersistanceUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImagePersistanceUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImagePersistanceUtil'))->getInstance();
         $imagePersistanceUtil->saveWithImageIO($filePath, $bufferedImage);
 }
 
@@ -67,17 +67,17 @@ sub save {
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
 use org::allbinary::input::automation::ImageOutputData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::number::LongUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-use org::allbinary::logic::visual::media::MediaDataFactory ();
-use org::allbinary::media::image::ImagePersistanceUtil ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::cache::BufferedImageFrameCacheable ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::java::number::LongUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
+# lazy: use org::allbinary::logic::visual::media::MediaDataFactory ();
+# lazy: use org::allbinary::media::image::ImagePersistanceUtil ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::media::image::cache::BufferedImageFrameCacheable ();
 use org::allbinary::media::image::io::ImageIOInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton ();
 
 1;
 

@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::Dom
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{downloadableItem} = undef unless exists $self->{downloadableItem};
 }
 
@@ -40,7 +40,7 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{PRODUCTSEARCHLOGGING})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PRODUCTSEARCHLOGGING})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toXmlNode");
         }
         my $hashMap = $self->{downloadableItem}->toHashMap();
@@ -59,22 +59,22 @@ sub toXmlNode {
         my $hourDelta = $calendar->get(($java::util::Calendar::HOUR // java::lang::Object::jstatic('java::util::Calendar', 'HOUR')));
         my $minuteDelta = $calendar->get(($java::util::Calendar::MINUTE // java::lang::Object::jstatic('java::util::Calendar', 'MINUTE')));
         my $secondDelta = $calendar->get(($java::util::Calendar::SECOND // java::lang::Object::jstatic('java::util::Calendar', 'SECOND')));
-        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_YEARS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_YEARS')), ("" . ($yearDelta - $year)));
-        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_MONTHS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_MONTHS')), ("" . ($monthDelta - $month)));
-        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_DAYS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_DAYS')), ("" . ($dayDelta - $day)));
-        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_HOURS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_HOURS')), ("" . ($hourDelta - $hour)));
-        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_MINUTES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_MINUTES')), ("" . ($minuteDelta - $minute)));
-        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_SECONDS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_SECONDS')), ("" . ($secondDelta - $second)));
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_YEARS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_YEARS')), ("" . ((((($yearDelta - $year) & 4294967295) ^ 2147483648) - 2147483648))));
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_MONTHS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_MONTHS')), ("" . ((((($monthDelta - $month) & 4294967295) ^ 2147483648) - 2147483648))));
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_DAYS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_DAYS')), ("" . ((((($dayDelta - $day) & 4294967295) ^ 2147483648) - 2147483648))));
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_HOURS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_HOURS')), ("" . ((((($hourDelta - $hour) & 4294967295) ^ 2147483648) - 2147483648))));
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_MINUTES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_MINUTES')), ("" . ((((($minuteDelta - $minute) & 4294967295) ^ 2147483648) - 2147483648))));
+        $hashMap->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME_SECONDS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME_SECONDS')), ("" . ((((($secondDelta - $second) & 4294967295) ^ 2147483648) - 2147483648))));
         my $keySet = $hashMap->keySet();
         my $node = $document->createElement(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'NAME')));
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $nameArray = $keySet->toArray();
         my $size = scalar(@{$nameArray});
         for (my $index = 0; $index < $size; $index++) {
             my $name = $nameArray->[$index];
             my $value = $hashMap->get($name);
             $value = $stringUtil->getNonNull($value);
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+            $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, $name, $value));
         }
         return $node;
 }
@@ -96,13 +96,13 @@ use java::util::Calendar ();
 use java::util::HashMap ();
 use java::util::Set ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData ();
 

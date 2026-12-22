@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{imageUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
 }
 
 
@@ -68,7 +68,7 @@ sub getAverage {
         for (my $index = 0; $index < $end; $index++) {
             $ratio += ($bufferedImageArray->[$index]->getWidth() / $bufferedImageArray->[$index]->getHeight());
         }
-        return ($ratio / $end);
+        return (do { my $jl = $ratio; my $jr = $end; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
 }
 
 
@@ -80,14 +80,14 @@ sub fudge_j2 {
         my $newHeight = $bufferedImage->getHeight();
         my $newWidth = $bufferedImage->getWidth();
         if ($ratio > $imageRatio) {
-            $newWidth = int(($bufferedImage->getHeight() * $ratio));
+            $newWidth = java::lang::Object::jd2i(($bufferedImage->getHeight() * $ratio));
             $point->{x} = ($newWidth - $bufferedImage->getWidth()) / 2;
         } else {
-            $newHeight = int(($bufferedImage->getWidth() / $ratio));
+            $newHeight = java::lang::Object::jd2i((do { my $jl = $bufferedImage->getWidth(); my $jr = $ratio; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) }));
             $point->{y} = ($newHeight - $bufferedImage->getHeight()) / 2;
         }
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        $self->{logUtil}->putF($commonLabels->{WIDTH_LABEL} + $bufferedImage->getWidth() . " newWidth: " . $newWidth . $commonLabels->{HEIGHT_LABEL} . $bufferedImage->getHeight() . " newHeight: " . $newHeight . " needed ratio: " . ($newWidth / $newHeight), $self, "fudge");
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+        $self->{logUtil}->putF(($commonLabels->{WIDTH_LABEL} // 'null') . ($bufferedImage->getWidth() // 'null') . " newWidth: " . $newWidth . ($commonLabels->{HEIGHT_LABEL} // 'null') . ($bufferedImage->getHeight() // 'null') . " newHeight: " . $newHeight . " needed ratio: " . java::lang::Object::jdouble_text((do { my $jl = $newWidth; my $jr = $newHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) })), $self, "fudge");
         my $newBufferedImage = $self->{imageUtil}->create($newWidth, $newHeight);
         my $g = $newBufferedImage->createGraphics();
         if ($point->{x} > 0) {
@@ -96,7 +96,7 @@ sub fudge_j2 {
             $self->{logUtil}->putF("Draw some columns to fill in gap", $self, "fudge");
             for (my $index = 0; $index < $point->{x}; $index++) {
                 $g->drawImage($firstColumnBufferedImage, $index, 0, undef);
-                $g->drawImage($lastColumnBufferedImage, $newWidth - $index, 0, undef);
+                $g->drawImage($lastColumnBufferedImage, (((($newWidth - $index) & 4294967295) ^ 2147483648) - 2147483648), 0, undef);
             }
         }
         if ($point->{y} > 0) {
@@ -105,7 +105,7 @@ sub fudge_j2 {
             $self->{logUtil}->putF("Draw some rows to fill in gap", $self, "fudge");
             for (my $index = 0; $index < $point->{y}; $index++) {
                 $g->drawImage($firstRowBufferedImage, 0, $index, undef);
-                $g->drawImage($lastRowBufferedImage, 0, $newHeight - $index, undef);
+                $g->drawImage($lastRowBufferedImage, 0, (((($newHeight - $index) & 4294967295) ^ 2147483648) - 2147483648), undef);
             }
         }
         $g->drawImage($bufferedImage, $point->{x}, $point->{y}, $bufferedImage->getWidth(), $bufferedImage->getHeight(), undef);
@@ -139,9 +139,9 @@ use java::lang::LazyStatic ();
 # use java::awt::Point ();
 # use java::awt::Graphics2D ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
 
 1;
 

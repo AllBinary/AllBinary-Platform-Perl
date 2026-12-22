@@ -45,42 +45,42 @@ sub setOwner {
 sub getMinimumWidth {
     my ($self) = @_;
     return $self->SUPER::getMinimumWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinimumWidth');
-        return unpack('l', pack('L', ($self->{tiledLayer}->getWidth()) & 0xffffffff));
+        return $self->{tiledLayer}->getWidth();
 }
 
 
 sub getMinimumHeight {
     my ($self) = @_;
     return $self->SUPER::getMinimumHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinimumHeight');
-        return unpack('l', pack('L', ($self->{tiledLayer}->getHeight()) & 0xffffffff));
+        return $self->{tiledLayer}->getHeight();
 }
 
 
 sub getMinContentHeight {
     my ($self) = @_;
     return $self->SUPER::getMinContentHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinContentHeight');
-        return unpack('l', pack('L', ($self->{tiledLayer}->getHeight()) & 0xffffffff));
+        return $self->{tiledLayer}->getHeight();
 }
 
 
 sub getMinContentWidth {
     my ($self) = @_;
     return $self->SUPER::getMinContentWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinContentWidth');
-        return unpack('l', pack('L', ($self->{tiledLayer}->getWidth()) & 0xffffffff));
+        return $self->{tiledLayer}->getWidth();
 }
 
 
 sub getPrefContentHeight {
     my ($self, $width) = @_;
     return $self->SUPER::getPrefContentHeight(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getPrefContentHeight');
-        return unpack('l', pack('L', ($self->{tiledLayer}->getHeight()) & 0xffffffff));
+        return $self->{tiledLayer}->getHeight();
 }
 
 
 sub getPrefContentWidth {
     my ($self, $height) = @_;
     return $self->SUPER::getPrefContentWidth(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getPrefContentWidth');
-        return unpack('l', pack('L', ($self->{tiledLayer}->getWidth()) & 0xffffffff));
+        return $self->{tiledLayer}->getWidth();
 }
 
 
@@ -105,11 +105,11 @@ sub getLabel {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Screen ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Screen ();
 use org::allbinary::graphics::form::item::ABCustomItem ();
 use org::allbinary::graphics::form::item::ABCustomItemInterface ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 
 1;
 

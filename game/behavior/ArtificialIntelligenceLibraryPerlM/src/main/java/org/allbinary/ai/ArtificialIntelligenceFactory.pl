@@ -30,7 +30,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $anyType) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

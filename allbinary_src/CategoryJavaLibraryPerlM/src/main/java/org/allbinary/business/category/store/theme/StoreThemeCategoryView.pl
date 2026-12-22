@@ -36,7 +36,7 @@ sub toXmlNode {
         my $node = $self->SUPER::toXmlNode($document);
         my $storeThemeCategoryInterface = $self->getCategoryInterface();
         my $themeValidationArray = $storeThemeCategoryInterface->getThemes()->toArray();
-        'java::util::Arrays'->sort($themeValidationArray, 'org::allbinary::business::category::store::theme::ThemeComparator'->new());
+        'java::util::Arrays'->sort($themeValidationArray, ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::ThemeComparator'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::ThemeComparator'))->new());
         my $size = scalar(@{$themeValidationArray});
         for (my $index = 0; $index < $size; $index++) {
             my $themeValidation = $themeValidationArray->[$index];
@@ -49,10 +49,10 @@ use java::lang::Object ();
 # use java::util::Arrays ();
 use org::allbinary::business::category::CategoryView ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::visual::theme::ThemeValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::store::theme::ThemeComparator ();
+# lazy: use org::allbinary::logic::visual::theme::ThemeValidation ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::business::category::store::theme::ThemeComparator ();
 
 1;
 

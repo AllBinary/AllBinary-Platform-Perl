@@ -34,7 +34,7 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Document ();
 
 1;
 

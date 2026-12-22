@@ -22,9 +22,9 @@ use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHa
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{bufferedImageVector} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{bufferedImageVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{imageComparatorConstraintsInterface} = undef unless exists $self->{imageComparatorConstraintsInterface};
     $self->{imageComparator} = undef unless exists $self->{imageComparator};
     $self->{running} = 0 unless exists $self->{running};
@@ -37,7 +37,7 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{imageComparatorConstraintsInterface} = $imageComparatorConstraintsInterface;
-        $self->{imageComparator} = 'org::allbinary::media::image::comparison::ImageComparator'->new($imageComparatorConstraintsInterface);
+        $self->{imageComparator} = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::ImageComparator'} // java::lang::Object::jload('org::allbinary::media::image::comparison::ImageComparator'))->new($imageComparatorConstraintsInterface);
     return $self;
 }
 
@@ -79,7 +79,7 @@ sub run {
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
+            my $timeHelper = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(1000);
             $timeHelper->setStartTimeTNT();
             if ($self->{imageComparatorConstraintsInterface}->isFrameAllowed($self->{index2})) {
                 my $capturedImageWorkerResultsEvent = [(undef) x (2)];
@@ -88,42 +88,44 @@ sub run {
                 if ($self->{imageComparatorConstraintsInterface}->isImageValid($capturedImageWorkerResultsEvent->[0]->getBufferedImage()) && $self->{imageComparatorConstraintsInterface}->isImageValid($capturedImageWorkerResultsEvent->[1]->getBufferedImage())) {
                     my $imageComparisonResult = $self->{imageComparator}->compare($capturedImageWorkerResultsEvent->[0]->getBufferedImage(), $capturedImageWorkerResultsEvent->[1]->getBufferedImage(), $capturedImageWorkerResultsEvent->[0]->getFrame(), $capturedImageWorkerResultsEvent->[1]->getFrame(), 0);
                     my $frame = $capturedImageWorkerResultsEvent->[1]->getFrame();
-                    my $imageComparisonResultFrameCacheable = 'org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable'->new($imageComparisonResult, $frame);
-                    'org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton'->getInstance()->add($imageComparisonResultFrameCacheable);
-                    $self->fireEvent('org::allbinary::media::image::comparison::ImageComparisonResultsEvent'->new($self, $imageComparisonResult));
-                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Image Comparison Result: ")->append(java::lang::Object::jstring($imageComparisonResult))->append(" for frame: ")->appendlong($frame)), $self, $self->{commonStrings}->{RUN});
+                    my $imageComparisonResultFrameCacheable = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable'} // java::lang::Object::jload('org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable'))->new($imageComparisonResult, $frame);
+                    ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton'} // java::lang::Object::jload('org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton'))->getInstance()->add($imageComparisonResultFrameCacheable);
+                    $self->fireEvent(($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::ImageComparisonResultsEvent'} // java::lang::Object::jload('org::allbinary::media::image::comparison::ImageComparisonResultsEvent'))->new($self, $imageComparisonResult));
+                    $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Image Comparison Result: ")->append(java::lang::Object::jstring($imageComparisonResult))->append(" for frame: ")->appendlong($frame)), $self, $self->{commonStrings}->{RUN});
                 } else {
                     $self->{logUtil}->putF("An Image Was Not Valid: Image Worker Event Processing terminated", $self, $self->{commonStrings}->{RUN});
                 }
             }
             $self->{bufferedImageVector}->remove(0);
-            $self->{index2}++;
-            my $message = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Frame: ")->appendint($self->{index2})->append('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED})->appendlong(int($timeHelper->getElapsedTNT())));
+            (++$self->{index2} > 2147483647 && ($self->{index2} = -2147483648));
+            my $message = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Frame: ")->appendint($self->{index2})->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{ELAPSED})->appendlong($timeHelper->getElapsedTNT()));
             $self->{logUtil}->putF($message, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(0);
             $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::media::image::capture::CapturedImageWorkerResultsEvent ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::input::media::image::capture::CapturedImageWorkerResultsEvent ();
 use org::allbinary::input::media::image::capture::CapturedImageWorkerResultsListener ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::media::image::comparison::ImageComparator ();
-use org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable ();
-use org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton ();
-use org::allbinary::media::image::comparison::ImageComparisonResultsEvent ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparator ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResultFrameCacheable ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResultsEvent ();
 
 1;
 

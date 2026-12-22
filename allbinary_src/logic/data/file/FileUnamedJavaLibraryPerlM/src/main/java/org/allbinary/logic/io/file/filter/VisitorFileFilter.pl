@@ -37,7 +37,7 @@ sub new {
 
 sub accept_j1_1 {
     my ($self, $file) = @_;
-        my $abFile = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($file);
+        my $abFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFile($file);
         my $isFileAcceptable = ($self->{booleanVisitorInterface}->visit($abFile));
         return $isFileAcceptable || $file->isDirectory();
 }
@@ -64,9 +64,9 @@ sub accept_j1 {
 use java::lang::Object ();
 use java::io::File ();
 # use java::io::FileFilter ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::logic::util::visitor::VisitorInterface ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FileWrapperUtil ();
+# lazy: use org::allbinary::logic::util::visitor::VisitorInterface ();
 
 1;
 

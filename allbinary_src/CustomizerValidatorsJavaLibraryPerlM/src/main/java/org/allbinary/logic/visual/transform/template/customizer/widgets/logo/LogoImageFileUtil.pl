@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
+    $self->{directory} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::Directory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::Directory'))->getInstance();
     $self->{fileName} = undef unless exists $self->{fileName};
     $self->{imageFileAbPath} = undef unless exists $self->{imageFileAbPath};
 }
@@ -42,23 +42,23 @@ sub new {
 sub saveFiles {
     my ($self, $fileItem) = @_;
         if (!defined($self->{fileName})) {
-            die ("Image File Name Was Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Image File Name Was Null");
         }
         if (!($self->{directory}->create($self->{imageFileAbPath}))) {
-            die ("Unable to save file to non creatable directory");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Unable to save file to non creatable directory");
         }
-        my $originalImageFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($self->{imageFileAbPath}) . $self->{fileName});
+        my $originalImageFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile((java::lang::Object::jstring($self->{imageFileAbPath}) // 'null') . ($self->{fileName} // 'null'));
         $originalImageFile->createNewFile();
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->write('java::io::ByteArrayInputStream'->new($fileItem->get()), $originalImageFile);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileUtil'))->getInstance()->write('java::io::ByteArrayInputStream'->new($fileItem->get()), $originalImageFile);
 }
 
 use java::lang::Object ();
 use java::io::ByteArrayInputStream ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::directory::Directory ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::apache::commons::fileupload::FileItem ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FileUtil ();
+# lazy: use org::allbinary::logic::io::file::directory::Directory ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::apache::commons::fileupload::FileItem ();
 
 1;
 

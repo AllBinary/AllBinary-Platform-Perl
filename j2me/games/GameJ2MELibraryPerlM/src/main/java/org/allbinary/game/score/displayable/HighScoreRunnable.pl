@@ -61,9 +61,11 @@ sub run {
             $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
             $logUtil->putF(java::lang::Object::jstring($stringMaker->append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")->appendlong($currentTimeMillis)), $self, $commonStrings->{RUN});
             $highScoresCanvas->executeUpdate();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

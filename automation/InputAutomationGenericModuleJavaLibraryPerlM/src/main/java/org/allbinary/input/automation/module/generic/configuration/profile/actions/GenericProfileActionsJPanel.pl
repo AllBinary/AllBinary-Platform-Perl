@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{genericProfileActions} = undef unless exists $self->{genericProfileActions};
     $self->{genericProfileActionJPanel} = undef unless exists $self->{genericProfileActionJPanel};
     $self->{blankGenericProfileActionJPanel} = undef unless exists $self->{blankGenericProfileActionJPanel};
@@ -162,9 +162,11 @@ sub saveJButtonActionPerformed {
     return $self->SUPER::saveJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::saveJButtonActionPerformed');
         try {
             $self->getGenericProfileActions()->save();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "saveJButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -174,7 +176,7 @@ sub updateProfileActionUI {
         $self->{blankGenericProfileActionJPanel}->removeAll();
         if (defined($profileActionNameString)) {
             my $genericProfileAction = $self->getGenericProfileActions()->getAction($profileActionNameString);
-            $self->setGenericProfileActionJPanel('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel'->new());
+            $self->setGenericProfileActionJPanel(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel'))->new());
             $self->getGenericProfileActionJPanel()->setGenericProfileAction($genericProfileAction);
             $self->getGenericProfileActionJPanel()->updateProfileActionUI();
             my $layout = $self->{blankGenericProfileActionJPanel}->getLayout();
@@ -191,9 +193,11 @@ sub genericProfileActionsJListValueChanged {
         try {
             my $profileActionNameString = $self->{genericProfileActionsJList}->getSelectedValue();
             $self->updateProfileActionUI($profileActionNameString);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "genericProfileActionsJListValueChanged", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -207,9 +211,11 @@ sub okNewProfileActionJButtonActionPerformed {
             $self->{genericProfileActionsJList}->setSelectedValue($newActionName, 1);
             $self->{newProfileActionJDialog}->setVisible(0);
             $self->updateProfileActionUI($newActionName);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "okNewProfileActionJButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -223,9 +229,11 @@ sub deleteActionJButtonActionPerformed {
                 $self->getGenericProfileActions()->remove($nextSelectedValueString);
             }
             $self->selectFirstElement();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "deleteActionJButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -279,9 +287,9 @@ sub newActionJButtonActionPerformed {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::module::DefaultListModelHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::automation::module::DefaultListModelHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();
@@ -296,7 +304,7 @@ use org::allbinary::string::CommonStrings ();
 # use javax::swing::LayoutStyle ();
 # use javax::swing::event::ListSelectionEvent ();
 # use javax::swing::event::ListSelectionListener ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel ();
 
 1;
 

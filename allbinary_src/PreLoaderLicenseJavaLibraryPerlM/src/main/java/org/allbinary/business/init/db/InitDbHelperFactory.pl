@@ -34,9 +34,9 @@ sub getInstance_j2 {
     my ($class, $abeClientInformation, $databaseConnectionInfoInterface) = @_;
         my $params = [(undef) x (1)];
         my $classes = [(undef) x (1)];
-        $classes->[0] = 'org::allbinary::business::init::db::DatabaseConnectionInfoInterface';
+        $classes->[0] = ($java::lang::Object::jloaded{'org::allbinary::business::init::db::DatabaseConnectionInfoInterface'} // java::lang::Object::jload('org::allbinary::business::init::db::DatabaseConnectionInfoInterface'));
         $params->[0] = $databaseConnectionInfoInterface;
-        my $anyType = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $CLASSNAME, $classes, $params);
+        my $anyType = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance()->getInstance($abeClientInformation, $CLASSNAME, $classes, $params);
         return $anyType;
 }
 
@@ -44,7 +44,7 @@ sub getInstance_j2 {
 # throws LicensingException
 sub getInstance_j1 {
     my ($class, $abeClientInformation) = @_;
-        my $anyType = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $CLASSNAME, undef, undef);
+        my $anyType = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance()->getInstance($abeClientInformation, $CLASSNAME, undef, undef);
         return $anyType;
 }
 
@@ -56,9 +56,9 @@ sub getInstance {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::system::loader::AbeFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 
 1;
 

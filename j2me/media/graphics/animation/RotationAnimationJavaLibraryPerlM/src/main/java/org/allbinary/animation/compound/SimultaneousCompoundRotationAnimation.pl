@@ -39,7 +39,7 @@ sub new {
 sub setFrame {
     my ($self, $frameIndex) = @_;
     return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->setFrame($frameIndex);
         }
 }
@@ -48,7 +48,7 @@ sub setFrame {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{animationInterfaceArray}->[0]->getFrame()) & 0xffffffff));
+        return (((($self->{animationInterfaceArray}->[0]->getFrame()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -56,21 +56,21 @@ sub getFrame {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->{animationInterfaceArray}->[0]->getAnimationSize()) & 0xffffffff));
+        return (((($self->{animationInterfaceArray}->[0]->getAnimationSize()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{animationInterfaceArray}->[0]->getSize()) & 0xffffffff));
+        return (((($self->{animationInterfaceArray}->[0]->getSize()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub previousFrame {
     my ($self) = @_;
     return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->previousFrame();
         }
 }
@@ -80,7 +80,7 @@ sub previousFrame {
 sub nextFrame {
     my ($self) = @_;
     return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->nextFrame();
         }
 }
@@ -89,7 +89,7 @@ sub nextFrame {
 sub previousRotation {
     my ($self) = @_;
     return $self->SUPER::previousRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousRotation');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->previousRotation();
         }
 }
@@ -98,7 +98,7 @@ sub previousRotation {
 sub nextRotation {
     my ($self) = @_;
     return $self->SUPER::nextRotation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextRotation');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->nextRotation();
         }
 }
@@ -120,7 +120,7 @@ sub getSequence {
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->paintXY($graphics, $x, $y);
         }
 }
@@ -129,7 +129,7 @@ sub paintXY {
 sub paintThreedXYZ {
     my ($self, $graphics, $x, $y, $z) = @_;
     return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->paintThreedXYZ($graphics, $x, $y, $z);
         }
 }
@@ -138,7 +138,7 @@ sub paintThreedXYZ {
 sub setFrameByDirection {
     my ($self, $direction) = @_;
     return $self->SUPER::setFrameByDirection(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::direction::Direction'))) && __PACKAGE__->can('SUPER::setFrameByDirection');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->setFrameByDirection($direction);
         }
 }
@@ -147,7 +147,7 @@ sub setFrameByDirection {
 sub setFrameToAngle {
     my ($self, $angle) = @_;
     return $self->SUPER::setFrameToAngle(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::math::Angle'))) && __PACKAGE__->can('SUPER::setFrameToAngle');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->setFrameToAngle($angle);
         }
 }
@@ -163,7 +163,7 @@ sub adjustFrameToAngle {
 sub adjustFrame {
     my ($self, $angle) = @_;
     return $self->SUPER::adjustFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::adjustFrame');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->adjustFrame($angle);
         }
 }
@@ -194,7 +194,7 @@ sub setAnimationInterfaceArray {
 sub set {
     my ($self, $gl) = @_;
     return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->set($gl);
         }
 }

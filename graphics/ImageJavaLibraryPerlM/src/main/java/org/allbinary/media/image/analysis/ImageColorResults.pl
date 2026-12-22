@@ -31,14 +31,14 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->setColorRange('org::allbinary::media::image::analysis::ColorRange'->new());
+        $self->setColorRange(($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ColorRange'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ColorRange'))->new());
         $self->getColorRange()->setMaxRed(-1);
         $self->getColorRange()->setMaxGreen(-1);
         $self->getColorRange()->setMaxBlue(-1);
         $self->getColorRange()->setMinRed(256);
         $self->getColorRange()->setMinGreen(256);
         $self->getColorRange()->setMinBlue(256);
-        $self->setColorAverage('org::allbinary::media::image::analysis::ColorAverage'->new());
+        $self->setColorAverage(($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ColorAverage'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ColorAverage'))->new());
     return $self;
 }
 
@@ -67,8 +67,8 @@ sub setColorAverage {
 }
 
 use java::lang::Object ();
-use org::allbinary::media::image::analysis::ColorRange ();
-use org::allbinary::media::image::analysis::ColorAverage ();
+# lazy: use org::allbinary::media::image::analysis::ColorRange ();
+# lazy: use org::allbinary::media::image::analysis::ColorAverage ();
 
 1;
 

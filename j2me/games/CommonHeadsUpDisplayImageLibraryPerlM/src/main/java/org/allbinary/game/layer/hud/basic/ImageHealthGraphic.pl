@@ -32,13 +32,13 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{image} = [(undef) x ($self->{healthInterface}->getMaxHealth())];
-        my $imageCacheFactory = 'org::allbinary::image::ImageCacheFactory'->getInstance();
+        my $imageCacheFactory = ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance();
         for (my $numOfHealth = 0; $numOfHealth <= $self->{max}; $numOfHealth++) {
-            $self->{image}->[$numOfHealth] = $imageCacheFactory->get($self, $numOfHealth + 1 * 10, 10);
+            do { my $ja = $self->{image}; my $ji = $numOfHealth; $ja->[$ji] = $imageCacheFactory->get($self, (((($numOfHealth + ((((1 * 10) & 4294967295) ^ 2147483648) - 2147483648)) & 4294967295) ^ 2147483648) - 2147483648), 10) };
         }
         for (my $numOfHealth = 0; $numOfHealth <= $self->{max}; $numOfHealth++) {
             for (my $index = 0; $index < $numOfHealth; $index++) {
-                $self->{animationInterface}->paint($self->{image}->[$numOfHealth]->getGraphics(), $numOfHealth * 10, 0);
+                $self->{animationInterface}->paint($self->{image}->[$numOfHealth]->getGraphics(), (((($numOfHealth * 10) & 4294967295) ^ 2147483648) - 2147483648), 0);
             }
         }
     return $self;
@@ -52,12 +52,12 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationInterface ();
-use org::allbinary::game::health::HealthInterface ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationInterface ();
+# lazy: use org::allbinary::game::health::HealthInterface ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::image::ImageCacheFactory ();
+# lazy: use org::allbinary::image::ImageCacheFactory ();
 
 1;
 

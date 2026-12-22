@@ -30,13 +30,13 @@ sub new {
 
 sub getInstance {
     my ($self, $key) = @_;
-        return 'org::allbinary::graphics::color::ColorCacheable'->new($key);
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::color::ColorCacheable'} // java::lang::Object::jload('org::allbinary::graphics::color::ColorCacheable'))->new($key);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::util::cache::CacheableInterface ();
+# lazy: use org::allbinary::logic::util::cache::CacheableInterface ();
 use org::allbinary::logic::util::cache::CacheableInterfaceFactoryInterface ();
-use org::allbinary::graphics::color::ColorCacheable ();
+# lazy: use org::allbinary::graphics::color::ColorCacheable ();
 
 1;
 

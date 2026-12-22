@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+    my $self = $class->SUPER::new($transformInfoInterface, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
     _init_fields($self);
         # super(...) made $self above
         $self->getFormData();
@@ -40,9 +40,9 @@ sub new {
 sub getFormData {
     my ($self) = @_;
     return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
-        my $hashMap = 'org::allbinary::logic::communication::http::request::RequestParams'->new($self->{request})->toHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($self->{request})->toHashMap();
         if (!defined($hashMap)) {
-            die ("No Request Params Found");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Request Params Found");
         }
         $self->{id} = $hashMap->get($self->{basicItemData}->{ID});
 }
@@ -52,16 +52,16 @@ sub getFormData {
 sub isValid {
     my ($self) = @_;
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
-        if (!defined($self->{id}) || !('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id}))) {
+        if (!defined($self->{id}) || !(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($self->{id}))) {
             return 0;
         }
-        $self->{itemInterface} = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{id});
+        $self->{itemInterface} = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance()->getItem($self->{id});
         if (!defined($self->{itemInterface})) {
             return 0;
         }
         my $downloadable = java::lang::Object::jparse_int($self->{itemInterface}->getDownloads());
         if ($downloadable != 0) {
-            my $downloadItemsEntity = 'org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'->getInstance()->getDownloadItemsEntityInstance();
+            my $downloadItemsEntity = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory'))->getInstance()->getDownloadItemsEntityInstance();
             $self->{downloadableItemVector} = $downloadItemsEntity->getForItem($self->{itemInterface}->getId());
         }
         return 1;
@@ -86,11 +86,11 @@ sub toValidationInfoNode {
 sub validationInfo {
     my ($self) = @_;
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        if (!defined($self->{id}) || !('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($self->{id}))) {
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        if (!defined($self->{id}) || !(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($self->{id}))) {
             $stringBuffer->append("Id is not valid.<br />");
         }
-        if (!defined('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance()->getItem($self->{id}))) {
+        if (!defined(($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance()->getItem($self->{id}))) {
             $stringBuffer->append("Item does not exist.<br />");
         }
         return java::lang::Object::jstring($stringBuffer);
@@ -106,19 +106,19 @@ sub getTransformInfoInterface {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntity ();
-use org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
+# lazy: use org::allbinary::business::user::commerce::money::MoneyException ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntity ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::downloads::DownloadItemsEntityFactory ();
+# lazy: use org::allbinary::logic::communication::http::request::RequestParams ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::admin::inventory::InventoryItemView ();
 
 1;

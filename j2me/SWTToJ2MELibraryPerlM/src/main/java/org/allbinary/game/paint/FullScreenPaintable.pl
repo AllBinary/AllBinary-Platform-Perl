@@ -24,8 +24,8 @@ use parent -norequire,'org::allbinary::graphics::paint::Paintable','org::allbina
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{displayInfo} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{displayInfo} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{FULLSCREEN_TEXT} = "F11 - Toggle Fullscreen";
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{Y} = 0 unless exists $self->{Y};
@@ -51,9 +51,9 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{Y} = 4 * $font->getHeight();
-        $self->{beginWidth} = (POSIX::floor(($font->stringWidth($self->{FULLSCREEN_TEXT})) / (2 ** (1))));
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{Y} = ((((4 * $font->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{beginWidth} = (do { use integer; $font->stringWidth($self->{FULLSCREEN_TEXT}) >> 1 });
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -63,17 +63,17 @@ sub paint {
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
         my $height = $self->{displayInfo}->getLastHeight();
-        $graphics->drawString($self->{FULLSCREEN_TEXT}, $halfWidth - $self->{beginWidth}, $height - $self->{Y}, $self->{anchor});
+        $graphics->drawString($self->{FULLSCREEN_TEXT}, (((($halfWidth - $self->{beginWidth}) & 4294967295) ^ 2147483648) - 2147483648), (((($height - $self->{Y}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
 use org::allbinary::graphics::paint::Paintable ();
 
 1;

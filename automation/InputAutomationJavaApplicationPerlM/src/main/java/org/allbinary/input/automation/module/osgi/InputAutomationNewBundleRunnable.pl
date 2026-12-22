@@ -26,8 +26,8 @@ our $MODULES_START_LEVEL = 8;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{inputAutomationBundleActivator} = undef unless exists $self->{inputAutomationBundleActivator};
     $self->{running} = 0 unless exists $self->{running};
     $self->{fileBasicArrayList} = undef unless exists $self->{fileBasicArrayList};
@@ -39,7 +39,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{inputAutomationBundleActivator} = $inputAutomationBundleActivator;
-        $self->{fileBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{fileBasicArrayList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -82,9 +82,9 @@ sub updateModules {
 sub getAllJarSymbolicNameHashMap {
     my ($self) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getAllJarSymbolicNameHashMap");
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $jarFileBasicArrayList = $self->getJarModuleFileBasicArrayList();
-        $self->{logUtil}->putF("Jar Module Files: " . $jarFileBasicArrayList, $self, "getAllJarSymbolicNameHashMap");
+        $self->{logUtil}->putF("Jar Module Files: " . ($jarFileBasicArrayList // 'null'), $self, "getAllJarSymbolicNameHashMap");
         my $size = $jarFileBasicArrayList->size();
         my $file = undef;
         for (my $index = 0; $index < $size; $index++) {
@@ -97,7 +97,7 @@ sub getAllJarSymbolicNameHashMap {
                 } else {
                     my $symbolicName = $manifest->getMainAttributes()->getValue(($org::osgi::framework::Constants::BUNDLE_SYMBOLICNAME // java::lang::Object::jstatic('org::osgi::framework::Constants', 'BUNDLE_SYMBOLICNAME')));
                     if (defined($symbolicName)) {
-                        $hashMap->put($symbolicName, 'java::net::URL'->new($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE + $file->getAbsolutePath()));
+                        $hashMap->put($symbolicName, 'java::net::URL'->new(($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE // 'null') . ($file->getAbsolutePath() // 'null')));
                     }
                 }
             }
@@ -111,14 +111,14 @@ sub getJarModuleFileBasicArrayList {
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getJarModuleFileBasicArrayList");
         my $baseJarPath = 'java::lang::System'->getProperty($JAR_DIR_PROP);
         if ((index($baseJarPath, $org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE) == 0)) {
-            $baseJarPath = substr($baseJarPath, java::lang::Object::jstring_call($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE, 'length'));
+            $baseJarPath = ((java::lang::Object::jstring_call($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE, 'length')) >= 0 && (java::lang::Object::jstring_call($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE, 'length')) <= length($baseJarPath) ? substr($baseJarPath, (java::lang::Object::jstring_call($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE, 'length'))) : java::lang::Object::jsubstring($baseJarPath, (java::lang::Object::jstring_call($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::FILE, 'length'))));
         }
-        my $jarFileFilter = 'org::allbinary::logic::io::file::filter::BasicFileFilterUtil'->getInstance(".jar");
-        my $path = $baseJarPath . $org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH;
-        $self->{logUtil}->putF("Path: " . $path, $self, "getJarModuleFileBasicArrayList");
+        my $jarFileFilter = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::filter::BasicFileFilterUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::filter::BasicFileFilterUtil'))->getInstance(".jar");
+        my $path = ($baseJarPath // 'null') . ($org::allbinary::input::automation::module::osgi::InputAutomationNewBundleRunnable::INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH // 'null');
+        $self->{logUtil}->putF("Path: " . ($path // 'null'), $self, "getJarModuleFileBasicArrayList");
         my $file = 'java::io::File'->new($path);
-        $self->{logUtil}->putF("File: " . $file->getAbsolutePath() . " isDirectory: " . $file->isDirectory(), $self, "getJarModuleFileBasicArrayList");
-        return 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance()->search($jarFileFilter, 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($file));
+        $self->{logUtil}->putF("File: " . ($file->getAbsolutePath() // 'null') . " isDirectory: " . ($file->isDirectory() ? "true" : "false"), $self, "getJarModuleFileBasicArrayList");
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::SubDirectory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::SubDirectory'))->getInstance()->search($jarFileFilter, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFile($file));
 }
 
 
@@ -126,7 +126,7 @@ sub getJarModuleFileBasicArrayList {
 sub getInstalledJarSymbolicNameBasicArrayList {
     my ($self) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstalledJarSymbolicNameBasicArrayList");
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $bundleContext = 'bundle::input::automation::InputAutomationBundleActivator'->getBundleContext();
         my $bundleArray = $bundleContext->getBundles();
         if (defined($bundleArray)) {
@@ -143,7 +143,7 @@ sub getInstalledJarSymbolicNameBasicArrayList {
 # throws Exception
 sub isInstalled {
     my ($self, $symbolicName) = @_;
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . $symbolicName, $self, "isInstalled");
+        $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START} // 'null') . ($symbolicName // 'null'), $self, "isInstalled");
         my $list = $self->getInstalledJarSymbolicNameBasicArrayList();
         my $size = $list->size();
         my $nextSymbolicName = undef;
@@ -161,9 +161,9 @@ sub isInstalled {
 sub findNewModules {
     my ($self) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "findNewModules");
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $hashMap = $self->getAllJarSymbolicNameHashMap();
-        $self->{logUtil}->putF("All: " . $hashMap, $self, "findNewModules");
+        $self->{logUtil}->putF("All: " . ($hashMap // 'null'), $self, "findNewModules");
         my $set = $hashMap->keySet();
         my $symbolicNameArray = $set->toArray();
         my $size = scalar(@{$symbolicNameArray});
@@ -180,7 +180,7 @@ sub findNewModules {
 # throws Exception
 sub install {
     my ($self, $url) = @_;
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} + $url, $self, "install");
+        $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START} // 'null') . ($url // 'null'), $self, "install");
         my $bundleContext = 'bundle::input::automation::InputAutomationBundleActivator'->getBundleContext();
         return $bundleContext->installBundle(java::lang::Object::jstring($url));
 }
@@ -191,17 +191,19 @@ sub run {
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
+            my $timeHelper = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(1000);
             while ($self->isRunning()) {
                 $timeHelper->setStartTimeTNT();
-                $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
+                $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{ELAPSED} // 'null') . $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
                 $self->updateModules();
                 last;
             }
             $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -213,21 +215,21 @@ use java::util::HashMap ();
 use java::util::Set ();
 # use java::util::jar::JarInputStream ();
 # use java::util::jar::Manifest ();
-use org::osgi::framework::Bundle ();
-use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::Bundle ();
+# lazy: use org::osgi::framework::BundleContext ();
 use org::osgi::framework::Constants ();
 use bundle::input::automation::InputAutomationBundleActivator ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::io::file::filter::BasicFileFilterUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::FileWrapperUtil ();
+# lazy: use org::allbinary::logic::io::file::directory::SubDirectory ();
+# lazy: use org::allbinary::logic::io::file::filter::BasicFileFilterUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::thread::RunnableInterface ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use java::lang::System ();
 
 1;

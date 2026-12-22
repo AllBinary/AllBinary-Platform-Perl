@@ -30,11 +30,11 @@ sub new {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-        my $androidResources = 'org::allbinary::AndroidResources'->getInstance();
-        my $RESOURCE_STRING_ARRAY = ['org::allbinary::input::motion::button::TouchButtonBlankResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonGenericActionResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonStartResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonUpResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonDownResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonTurnLeftResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonTurnRightResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonStrafeLeftResource'->getInstance(), 'org::allbinary::input::motion::button::TouchButtonStrafeRightResource'->getInstance()];
+        my $resourceUtil = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance();
+        my $androidResources = ($java::lang::Object::jloaded{'org::allbinary::AndroidResources'} // java::lang::Object::jload('org::allbinary::AndroidResources'))->getInstance();
+        my $RESOURCE_STRING_ARRAY = [($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonBlankResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonBlankResource'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonGenericActionResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonGenericActionResource'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonStartResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonStartResource'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonUpResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonUpResource'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonDownResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonDownResource'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonTurnLeftResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonTurnLeftResource'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonTurnRightResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonTurnRightResource'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonStrafeLeftResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonStrafeLeftResource'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonStrafeRightResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonStrafeRightResource'))->getInstance()];
         my $RESOURCE_ARRAY = [(0) x (scalar(@{$RESOURCE_STRING_ARRAY}))];
-        if ('org::allbinary::input::motion::button::CommonButtons'->getInstance()->{STANDARD_BUTTON_SIZE} == 128) {
+        if (($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance()->{STANDARD_BUTTON_SIZE} == 128) {
             $RESOURCE_ARRAY->[0] = $androidResources->{raw}->{touch_button_128_by_128};
             $RESOURCE_ARRAY->[1] = $androidResources->{raw}->{touch_button_generic_action_128_by_128};
             $RESOURCE_ARRAY->[2] = $androidResources->{raw}->{touch_button_start_128_by_128};
@@ -44,7 +44,7 @@ sub init {
             $RESOURCE_ARRAY->[6] = $androidResources->{raw}->{touch_button_turn_right_arrow_128_by_128};
             $RESOURCE_ARRAY->[7] = $androidResources->{raw}->{touch_button_strafe_left_arrow_128_by_128};
             $RESOURCE_ARRAY->[8] = $androidResources->{raw}->{touch_button_strafe_right_arrow_128_by_128};
-            if ('org::allbinary::logic::system::os::OperatingSystemFactory'->getInstance()->getOperatingSystemInstance()->isOverScan()) {
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystemFactory'))->getInstance()->getOperatingSystemInstance()->isOverScan()) {
                 $resourceUtil->addResource($RESOURCE_STRING_ARRAY->[2]->{HINT}, ("" . ($androidResources->{raw}->{ouya_o})));
             }
         } else {
@@ -64,21 +64,21 @@ sub init {
 }
 
 use java::lang::Object ();
-use org::allbinary::AndroidResources ();
-use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::AndroidResources ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
 use org::allbinary::init::Init ();
-use org::allbinary::input::motion::button::CommonButtons ();
-use org::allbinary::input::motion::button::TouchButtonBlankResource ();
-use org::allbinary::input::motion::button::TouchButtonDownResource ();
-use org::allbinary::input::motion::button::TouchButtonGenericActionResource ();
-use org::allbinary::input::motion::button::TouchButtonResource ();
-use org::allbinary::input::motion::button::TouchButtonStartResource ();
-use org::allbinary::input::motion::button::TouchButtonStrafeLeftResource ();
-use org::allbinary::input::motion::button::TouchButtonStrafeRightResource ();
-use org::allbinary::input::motion::button::TouchButtonTurnLeftResource ();
-use org::allbinary::input::motion::button::TouchButtonTurnRightResource ();
-use org::allbinary::input::motion::button::TouchButtonUpResource ();
-use org::allbinary::logic::system::os::OperatingSystemFactory ();
+# lazy: use org::allbinary::input::motion::button::CommonButtons ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonBlankResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonDownResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonGenericActionResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonStartResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonStrafeLeftResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonStrafeRightResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonTurnLeftResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonTurnRightResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonUpResource ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystemFactory ();
 
 1;
 

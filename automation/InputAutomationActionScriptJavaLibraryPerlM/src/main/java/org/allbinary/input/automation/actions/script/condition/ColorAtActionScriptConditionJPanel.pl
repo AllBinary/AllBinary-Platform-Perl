@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{colorAtActionScriptConditionInterface} = undef unless exists $self->{colorAtActionScriptConditionInterface};
     $self->{blueJLabel} = undef unless exists $self->{blueJLabel};
     $self->{colorAtActionJButton} = undef unless exists $self->{colorAtActionJButton};
@@ -89,12 +89,12 @@ sub update {
         $colorRangeInterface->setMinBlue(int(("" . ($self->getMinBlueJTextField()->getText()))));
         $colorRangeInterface->setMaxBlue(int(("" . ($self->getMaxBlueJTextField()->getText()))));
         my $xString = $self->getColorAtXJTextField()->getText();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($xString)) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($xString)) {
-            $self->{colorAtActionScriptConditionInterface}->getPoint()->{x} = java::lang::Object::jparse_int($xString);
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($xString)) && ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($xString)) {
+            do { my $jo = $self->{colorAtActionScriptConditionInterface}->getPoint(); $jo->{x} = java::lang::Object::jparse_int($xString) };
         }
         my $yString = $self->getColorAtYJTextField()->getText();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($yString)) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($yString)) {
-            $self->{colorAtActionScriptConditionInterface}->getPoint()->{y} = java::lang::Object::jparse_int($xString);
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($yString)) && ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($yString)) {
+            do { my $jo = $self->{colorAtActionScriptConditionInterface}->getPoint(); $jo->{y} = java::lang::Object::jparse_int($xString) };
         }
         $self->{colorAtActionScriptConditionInterface}->log();
 }
@@ -328,10 +328,10 @@ sub colorAtActionJButtonActionPerformed {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::media::image::analysis::ColorRangeInterface ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::media::image::analysis::ColorRangeInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();

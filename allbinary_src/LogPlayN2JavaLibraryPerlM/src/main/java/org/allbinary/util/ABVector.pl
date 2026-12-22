@@ -37,14 +37,14 @@ sub ensureCapacity {
 sub capacity {
     my ($self) = @_;
     return $self->SUPER::capacity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::capacity');
-        return unpack('l', pack('L', ($self->SUPER::capacity()) & 0xffffffff));
+        return (((($self->SUPER::capacity()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub size {
     my ($self) = @_;
     return $self->SUPER::size(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::size');
-        return unpack('l', pack('L', ($self->SUPER::size()) & 0xffffffff));
+        return $self->SUPER::size();
 }
 
 
@@ -65,14 +65,14 @@ sub contains {
 sub indexOf {
     my ($self, $obj) = @_;
     return $self->SUPER::indexOf(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::indexOf');
-        return unpack('l', pack('L', ($self->SUPER::indexOf($obj)) & 0xffffffff));
+        return (((($self->SUPER::indexOf($obj)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub lastIndexOf {
     my ($self, $obj) = @_;
     return $self->SUPER::lastIndexOf(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::lastIndexOf');
-        return unpack('l', pack('L', ($self->SUPER::lastIndexOf($obj)) & 0xffffffff));
+        return (((($self->SUPER::lastIndexOf($obj)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -215,21 +215,21 @@ sub clear {
 sub equals {
     my ($self, $obj) = @_;
     return $self->SUPER::equals(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::equals');
-        return java::lang::Object::jequals($self, $obj);
+        return $self->SUPER::equals($obj);
 }
 
 
 sub hashCode {
     my ($self) = @_;
     return $self->SUPER::hashCode(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::hashCode');
-        return unpack('l', pack('L', ($self->SUPER::hashCode()) & 0xffffffff));
+        return $self->SUPER::hashCode();
 }
 
 
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring($self);
+        return $self->SUPER::toString();
 }
 
 

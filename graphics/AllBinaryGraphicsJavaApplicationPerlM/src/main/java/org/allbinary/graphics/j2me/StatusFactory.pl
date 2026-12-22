@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::j2
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{SETSTATUS} = "setStatus";
     $self->{STATUS_LABEL} = "Status: ";
 }
@@ -51,12 +51,12 @@ sub setStatusNoLog {
 sub setStatus {
     my ($self, $status) = @_;
         $self->setStatusNoLog($status);
-        $self->{logUtil}->putF($self->{STATUS_LABEL} . $status, $self, $self->{SETSTATUS});
+        $self->{logUtil}->putF(($self->{STATUS_LABEL} // 'null') . ($status // 'null'), $self, $self->{SETSTATUS});
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::graphics::j2me::MyFrame ();
 
 1;

@@ -81,16 +81,18 @@ sub updateRectangle {
     return $self->SUPER::updateRectangle(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateRectangle');
         try {
             my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
-            my $x = $self->{rawRectangle}->getWidth() * $self->{cellPositionP}->getColumn();
-            my $y = $self->{rawRectangle}->getHeight() * $self->{cellPositionP}->getRow();
-            $self->{rectangleP} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY($x + $self->{xBorder}, $y + $self->{yBorder}), $self->{rawRectangle}->getWidth(), $self->{rawRectangle}->getHeight());
+            my $x = (((($self->{rawRectangle}->getWidth() * $self->{cellPositionP}->getColumn()) & 4294967295) ^ 2147483648) - 2147483648);
+            my $y = (((($self->{rawRectangle}->getHeight() * $self->{cellPositionP}->getRow()) & 4294967295) ^ 2147483648) - 2147483648);
+            $self->{rectangleP} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY((((($x + $self->{xBorder}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{yBorder}) & 4294967295) ^ 2147483648) - 2147483648)), $self->{rawRectangle}->getWidth(), $self->{rawRectangle}->getHeight());
             my $point = $self->{rectangleP}->getPoint();
             $self->{animationX} = $point->getX();
             $self->{animationY} = $point->getY();
-            $self->{hintAnimationY} = $self->{animationY} - 32;
-        } catch ($e) {
+            $self->{hintAnimationY} = (((($self->{animationY} - 32) & 4294967295) ^ 2147483648) - 2147483648);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "updateRectangle", $e);
-        }
+            } else { die $jexception; }}
 }
 
 

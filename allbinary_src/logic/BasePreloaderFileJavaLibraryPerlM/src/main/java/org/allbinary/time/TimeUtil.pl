@@ -74,7 +74,7 @@ sub getTotalTime {
         my $time = $org::allbinary::time::TimeUtil::calendar->getTimeInMillis();
         $self->setExpirationCalendar($org::allbinary::time::TimeUtil::calendar, $yearString, $monthString, $dayString, $hourString, $minuteString, $secondString);
         my $timeDelta = $org::allbinary::time::TimeUtil::calendar->getTimeInMillis();
-        return $timeDelta - $time;
+        return do { use integer; $timeDelta - $time };
 }
 
 use java::lang::Object ();

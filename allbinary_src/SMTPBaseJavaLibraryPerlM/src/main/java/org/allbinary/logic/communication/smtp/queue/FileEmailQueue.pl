@@ -34,7 +34,7 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::DomDocumentQueueInterface ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentQueueInterface ();
 
 1;
 

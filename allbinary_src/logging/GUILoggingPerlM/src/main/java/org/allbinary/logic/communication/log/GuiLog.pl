@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logFormatUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 
@@ -45,7 +45,7 @@ sub new {
 sub showDialog {
     my ($self, $msg) = @_;
         my $error = 'javax::swing::JDialog'->new();
-        my $size = length($msg) * 9;
+        my $size = ((((length($msg) * 9) & 4294967295) ^ 2147483648) - 2147483648);
         my $x = $size;
         if ($x > 550) {
             $x = 550;
@@ -77,10 +77,12 @@ sub put_j4_1 {
             $self->showDialog($data);
             print($data, "\n");
             return $data;
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, "put", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, "put", $e);
             return "Logging Error";
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -97,10 +99,12 @@ sub put_j4_2 {
             $self->showDialog($data);
             print($data, "\n");
             return $data;
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, "put", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self, "put", $e);
             return "Logging Error";
-        }
+            } else { die $jexception; }}
 }
 
 sub put {
@@ -126,13 +130,13 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::awt::GridLayout ();
 # use javax::swing::JDialog ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use javax::swing::JLabel ();
 # use javax::swing::JScrollPane ();
 # use javax::swing::JTextArea ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
 use java::lang::System ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 
 1;
 

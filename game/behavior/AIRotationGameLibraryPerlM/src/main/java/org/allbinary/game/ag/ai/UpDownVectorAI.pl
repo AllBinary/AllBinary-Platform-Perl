@@ -43,17 +43,17 @@ sub new {
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
-        my $y = $self->getOwnerLayerInterface()->getHeight() * 270;
+        my $y = (((($self->getOwnerLayerInterface()->getHeight() * 270) & 4294967295) ^ 2147483648) - 2147483648);
         if ($self->{index} < 5) {
             my $basicDecimal = $self->{velocityInterface}->getVelocityYBasicDecimalP();
             $basicDecimal->setint(0);
             $basicDecimal->addint($y);
-            $self->{index}++;
+            (++$self->{index} > 2147483647 && ($self->{index} = -2147483648));
         } elsif ($self->{index} < 10) {
             my $basicDecimal = $self->{velocityInterface}->getVelocityYBasicDecimalP();
             $basicDecimal->setint(0);
             $basicDecimal->subtractint($y);
-            $self->{index}++;
+            (++$self->{index} > 2147483647 && ($self->{index} = -2147483648));
         } else {
             $self->{index} = 0;
             $self->processAI($allBinaryLayerManager);

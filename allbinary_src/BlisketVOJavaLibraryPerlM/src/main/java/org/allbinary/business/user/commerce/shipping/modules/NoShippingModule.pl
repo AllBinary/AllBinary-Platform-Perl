@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::business::user::comm
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{name} = "No Shipping";
     $self->{description} = "This shipping method is for items that are not shipped.";
 }
@@ -38,7 +38,7 @@ sub new {
 
 sub getCost {
     my ($self, $order) = @_;
-        return 'org::allbinary::business::user::commerce::money::Money'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
 }
 
 
@@ -54,9 +54,9 @@ sub getName {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::Money ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
 
 1;

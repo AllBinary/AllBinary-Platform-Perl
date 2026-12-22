@@ -44,7 +44,7 @@ sub new {
 sub isSupported {
     my ($self, $mediaFileType) = @_;
         $mediaFileType = lc($mediaFileType);
-        for (my $index = $self->{list}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{list}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $name = $self->{list}->get($index);
             if (($mediaFileType cmp $name) == 0) {
                 return 1;

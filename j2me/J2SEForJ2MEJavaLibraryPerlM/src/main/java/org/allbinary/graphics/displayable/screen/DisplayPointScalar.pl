@@ -37,13 +37,13 @@ sub new {
 
 sub processX {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', ($value) & 0xffffffff));
+        return $value;
 }
 
 
 sub processY {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', ($value) & 0xffffffff));
+        return $value;
 }
 
 

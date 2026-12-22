@@ -79,7 +79,7 @@ sub toggle {
 sub setList {
     my ($self, $list) = @_;
         if (!defined($list)) {
-            die ("Null List");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Null List");
         }
         $self->{list} = $list;
 }

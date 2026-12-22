@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{tsUtil} = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
 }
 
 
@@ -46,18 +46,20 @@ sub new {
 sub getInstance_j1 {
     my ($self, $os) = @_;
         try {
-            my $operatingSystems = 'org::allbinary::logic::system::os::OperatingSystems'->getInstance();
+            my $operatingSystems = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystems'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystems'))->getInstance();
             if ($self->{tsUtil}->compareTo($os->getName(), $operatingSystems->{ANDROID}) == 0) {
-                return 'org::allbinary::logic::system::hardware::android::AndroidHardware'->new();
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::android::AndroidHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::android::AndroidHardware'))->new();
             } elsif ($self->{tsUtil}->compareTo($os->getName(), $operatingSystems->{HARMONY}) == 0) {
-                return 'org::allbinary::logic::system::hardware::android::AndroidHardware'->new();
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::android::AndroidHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::android::AndroidHardware'))->new();
             }
-            die ("No Hardware Imp for: " . $os->getName());
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Hardware Imp for: " . ($os->getName() // 'null'));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put("Ignoring Exception Returning NoHardware", $self, $commonStrings->{GET_INSTANCE}, $e);
-            return 'org::allbinary::logic::system::hardware::NoHardware'->new();
-        }
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::NoHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::NoHardware'))->new();
+            } else { die $jexception; }}
 }
 
 sub getInstance {
@@ -69,13 +71,13 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::TsUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::hardware::android::AndroidHardware ();
-use org::allbinary::logic::system::os::GenericOperatingSystem ();
-use org::allbinary::logic::system::os::OperatingSystems ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::hardware::NoHardware ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::hardware::android::AndroidHardware ();
+# lazy: use org::allbinary::logic::system::os::GenericOperatingSystem ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystems ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::hardware::NoHardware ();
 
 1;
 

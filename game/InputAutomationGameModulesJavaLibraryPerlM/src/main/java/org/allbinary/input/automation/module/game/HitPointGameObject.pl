@@ -91,10 +91,10 @@ sub setDamaged {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{HP_LABEL});
-        $stringBuffer->append(java::lang::Object::jstring($self));
+        $stringBuffer->append($self->SUPER::toString());
         $stringBuffer->append($commonSeps->{NEW_LINE});
         $stringBuffer->append($self->{IS_DAMAGED_LABEL});
         $stringBuffer->appendboolean($self->isDamaged());
@@ -106,8 +106,8 @@ sub toString {
 
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::input::automation::module::game::MeteredGameObject ();
 use org::allbinary::input::automation::module::game::HitPointGameObjectInterface ();
 

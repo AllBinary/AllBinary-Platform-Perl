@@ -25,13 +25,13 @@ our $NAME = "Selection Tool";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{canvasJPanel} = undef unless exists $self->{canvasJPanel};
     $self->{active} = 1;
     $self->{controlIdDown} = 0 unless exists $self->{controlIdDown};
-    $self->{rectColor} = 'java::awt::Color'->new(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}));
-    $self->{startPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
+    $self->{rectColor} = 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}));
+    $self->{startPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
     $self->{endPoint} = $self->{startPoint};
 }
 
@@ -129,16 +129,16 @@ sub getAngle {
 sub makeSelection {
     my ($self) = @_;
         my $xRect = $self->getXRect();
-        my $xRect2 = abs($self->{endPoint}->getX() - $self->{startPoint}->getX()) + $xRect;
+        my $xRect2 = abs((((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648)) + $xRect;
         my $yRect = $self->getYRect();
-        my $yRect2 = abs($self->{endPoint}->getY() - $self->{startPoint}->getY()) + $yRect;
+        my $yRect2 = abs((((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648)) + $yRect;
         my $hashMap = $self->{canvasJPanel}->getGraphicItemHashMap();
         my $graphicItemArray = $hashMap->keySet()->toArray();
         my $size = scalar(@{$graphicItemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $hashMap->get($graphicItemArray->[$index]);
-            if ($item->getName() eq 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName()) {
-                if ('org::allbinary::math::RectangleCollisionPointUtil'->allPointsInsideCell($xRect, $yRect, $xRect2, $yRect2, $item->getPointsInterface()->getPoints(), $self->{canvasJPanel}->getXPixelsPerWorkAreaPixel(), $self->{canvasJPanel}->getYPixelsPerWorkAreaPixel())) {
+            if ($item->getName() eq ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName()) {
+                if (($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionPointUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionPointUtil'))->allPointsInsideCell($xRect, $yRect, $xRect2, $yRect2, $item->getPointsInterface()->getPoints(), $self->{canvasJPanel}->getXPixelsPerWorkAreaPixel(), $self->{canvasJPanel}->getYPixelsPerWorkAreaPixel())) {
                     $item->setColor(($java::awt::Color::YELLOW // java::lang::Object::jstatic('java::awt::Color', 'YELLOW')));
                     $item->activate();
                 } elsif (!($self->{controlIdDown})) {
@@ -152,23 +152,23 @@ sub makeSelection {
 
 sub getXRect {
     my ($self) = @_;
-        my $xDiff = $self->{endPoint}->getX() - $self->{startPoint}->getX();
+        my $xDiff = (((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648);
         my $xRect = $self->{startPoint}->getX();
         if ($xDiff < 0) {
             $xRect = $self->{endPoint}->getX();
         }
-        return unpack('l', pack('L', ($xRect) & 0xffffffff));
+        return $xRect;
 }
 
 
 sub getYRect {
     my ($self) = @_;
-        my $yDiff = $self->{endPoint}->getY() - $self->{startPoint}->getY();
+        my $yDiff = (((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648);
         my $yRect = $self->{startPoint}->getY();
         if ($yDiff < 0) {
             $yRect = $self->{endPoint}->getY();
         }
-        return unpack('l', pack('L', ($yRect) & 0xffffffff));
+        return $yRect;
 }
 
 
@@ -176,9 +176,9 @@ sub paint {
     my ($self, $g, $canvasAngle, $dimension, $x, $y) = @_;
         $g->setColor($self->{rectColor});
         my $xRect = $self->getXRect();
-        my $width = abs($self->{endPoint}->getX() - $self->{startPoint}->getX());
+        my $width = abs((((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648));
         my $yRect = $self->getYRect();
-        my $height = abs($self->{endPoint}->getY() - $self->{startPoint}->getY());
+        my $height = abs((((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648));
         $g->drawRect($xRect, $yRect, $width, $height);
 }
 
@@ -235,16 +235,16 @@ sub mouseExited {
 
 sub mousePressed {
     my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, 'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_PRESSED});
-        $self->{startPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
+        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'))->getInstance()->{MOUSE_PRESSED});
+        $self->{startPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
         $self->{endPoint} = $self->{startPoint};
 }
 
 
 sub mouseReleased {
     my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, 'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'->getInstance()->{MOUSE_RELEASED});
-        $self->{endPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
+        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::MouseStrings'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::MouseStrings'))->getInstance()->{MOUSE_RELEASED});
+        $self->{endPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
         $self->{active} = 0;
         $self->makeSelection();
 }
@@ -252,7 +252,7 @@ sub mouseReleased {
 
 sub mouseDragged {
     my ($self, $mouseEvent, $xPixelsPerCell, $yPixelsPerCell) = @_;
-        $self->{endPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
+        $self->{endPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($mouseEvent->getX(), $mouseEvent->getY());
 }
 
 
@@ -290,21 +290,21 @@ use java::lang::Object ();
 # use java::awt::Graphics ();
 use java::util::HashMap ();
 # use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
-use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::math::RectangleCollisionPointUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::math::RectangleCollisionPointUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Node ();
 # use java::awt::event::KeyEvent ();
 # use java::awt::event::MouseEvent ();
 use org::allbinary::graphics::j2me::workarea::tools::GraphicItemInterface ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-use org::allbinary::graphics::j2me::workarea::tools::MouseStrings ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::MouseStrings ();
 
 1;
 

@@ -116,21 +116,21 @@ sub addVelocityWithBigDecimal {
 
 sub setVelocity {
     my ($self, $magnitude, $angle, $otherAngle) = @_;
-        $self->setVelocityi($magnitude, int($angle->getValue()), int($otherAngle->getValue()));
+        $self->setVelocityi($magnitude, $angle->getValue(), $otherAngle->getValue());
 }
 
 
 sub addVelocity {
     my ($self, $magnitude, $angle, $otherAngle) = @_;
-        $self->addVelocityi($magnitude, int($angle->getValue()), int($otherAngle->getValue()));
+        $self->addVelocityi($magnitude, $angle->getValue(), $otherAngle->getValue());
 }
 
 
 sub setVelocityi {
     my ($self, $magnitude, $angle, $otherAngle) = @_;
-        my $xVector = ($self->{axisMathVectorUtil}->calculateX($magnitude, $angle) / $self->{velocityXBasicDecimal}->getScaledFactorValue());
-        my $yVector = ($self->{axisMathVectorUtil}->calculateY($magnitude, $angle) / $self->{velocityYBasicDecimal}->getScaledFactorValue());
-        my $zVector = ($self->{axisMathVectorUtil}->calculateZ($magnitude, $otherAngle) / $self->{velocityZBasicDecimal}->getScaledFactorValue());
+        my $xVector = (do { use integer; $self->{axisMathVectorUtil}->calculateX($magnitude, $angle) / $self->{velocityXBasicDecimal}->getScaledFactorValue() });
+        my $yVector = (do { use integer; $self->{axisMathVectorUtil}->calculateY($magnitude, $angle) / $self->{velocityYBasicDecimal}->getScaledFactorValue() });
+        my $zVector = (do { use integer; $self->{axisMathVectorUtil}->calculateZ($magnitude, $otherAngle) / $self->{velocityZBasicDecimal}->getScaledFactorValue() });
         $self->{velocityXBasicDecimal}->setlong($xVector);
         $self->{velocityYBasicDecimal}->setlong($yVector);
         $self->{velocityZBasicDecimal}->setlong($zVector);
@@ -139,9 +139,9 @@ sub setVelocityi {
 
 sub addVelocityi {
     my ($self, $magnitude, $angle, $otherAngle) = @_;
-        my $xVector = ($self->{axisMathVectorUtil}->calculateX($magnitude, $angle) / $self->{velocityXBasicDecimal}->getScaledFactorValue());
-        my $yVector = ($self->{axisMathVectorUtil}->calculateY($magnitude, $angle) / $self->{velocityYBasicDecimal}->getScaledFactorValue());
-        my $zVector = ($self->{axisMathVectorUtil}->calculateZ($magnitude, $otherAngle) / $self->{velocityZBasicDecimal}->getScaledFactorValue());
+        my $xVector = (do { use integer; $self->{axisMathVectorUtil}->calculateX($magnitude, $angle) / $self->{velocityXBasicDecimal}->getScaledFactorValue() });
+        my $yVector = (do { use integer; $self->{axisMathVectorUtil}->calculateY($magnitude, $angle) / $self->{velocityYBasicDecimal}->getScaledFactorValue() });
+        my $zVector = (do { use integer; $self->{axisMathVectorUtil}->calculateZ($magnitude, $otherAngle) / $self->{velocityZBasicDecimal}->getScaledFactorValue() });
         $self->{velocityXBasicDecimal}->addlong($xVector);
         $self->{velocityYBasicDecimal}->addlong($yVector);
         $self->{velocityZBasicDecimal}->addlong($zVector);

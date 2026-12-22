@@ -31,9 +31,9 @@ sub visit {
     my ($self, $lastMap, $mapData) = @_;
     return $self->SUPER::visit(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::mapeditor::core::TiledMap'))) && __PACKAGE__->can('SUPER::visit');
         my $size = scalar(@{$mapData});
-        my $size2 = scalar(@{$mapData->[0]}) - 7;
+        my $size2 = ((((scalar(@{$mapData->[0]}) - 7) & 4294967295) ^ 2147483648) - 2147483648);
         for (my $index = 0; $index < $size; $index++) {
-            for (my $index2 = 0; $index2 < $size2; $index2 += 7) {
+            for (my $index2 = 0; $index2 < $size2; $index2 = (((($index2 + (7)) & 4294967295) ^ 2147483648) - 2147483648)) {
                 $mapData->[$index]->[$index2] = 1;
                 $mapData->[$index]->[$index2 + 1] = 17;
                 $mapData->[$index]->[$index2 + 2] = 33;
@@ -46,7 +46,7 @@ sub visit {
 }
 
 use java::lang::Object ();
-use org::mapeditor::core::TiledMap ();
+# lazy: use org::mapeditor::core::TiledMap ();
 use org::allbinary::game::behavior::topview::placement::TileMapPlacementVisitor ();
 
 1;

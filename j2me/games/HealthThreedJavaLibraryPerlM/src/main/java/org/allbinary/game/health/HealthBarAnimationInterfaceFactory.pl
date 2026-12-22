@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub getInstanceByLocation {
     my ($self, $layerInterface, $location) = @_;
-        return 'org::allbinary::game::health::HealthBarThreedAnimation'->new($layerInterface, $location);
+        return ($java::lang::Object::jloaded{'org::allbinary::game::health::HealthBarThreedAnimation'} // java::lang::Object::jload('org::allbinary::game::health::HealthBarThreedAnimation'))->new($layerInterface, $location);
 }
 
 
@@ -54,12 +54,12 @@ sub setInitialScale {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::Animation ();
 use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
 use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::game::health::HealthBarThreedAnimation ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::ScaleProperties ();
+# lazy: use org::allbinary::game::health::HealthBarThreedAnimation ();
 
 1;
 

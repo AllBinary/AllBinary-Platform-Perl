@@ -50,11 +50,11 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{titleBeginWidth} = (POSIX::floor(($font->stringWidth($self->{title})) / (2 ** (1))));
+        $self->{titleBeginWidth} = (do { use integer; $font->stringWidth($self->{title}) >> 1 });
         $self->{charHeight} = $font->getHeight();
         my $size = scalar(@{$self->{inputInfo}});
         for (my $index = 0; $index < $size; $index++) {
-            $self->{beginWidthArray}->[$index] = (POSIX::floor(($font->stringWidth($self->{inputInfo}->[$index])) / (2 ** (1))));
+            do { my $ja = $self->{beginWidthArray}; my $ji = $index; $ja->[$ji] = (do { use integer; $font->stringWidth($self->{inputInfo}->[$index]) >> 1 }) };
         }
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
@@ -75,10 +75,10 @@ sub paint {
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
         $graphics->setColor(int($self->{basicColor}));
-        $graphics->drawString($self->{title}, $halfWidth - $self->{titleBeginWidth}, $self->{charHeight}, $self->{anchor});
+        $graphics->drawString($self->{title}, (((($halfWidth - $self->{titleBeginWidth}) & 4294967295) ^ 2147483648) - 2147483648), $self->{charHeight}, $self->{anchor});
         my $size = scalar(@{$self->{inputInfo}});
         for (my $index = 0; $index < $size; $index++) {
-            $graphics->drawString($self->{inputInfo}->[$index], $halfWidth - $self->{beginWidthArray}->[$index], ($index + 3) * $self->{charHeight}, $self->{anchor});
+            $graphics->drawString($self->{inputInfo}->[$index], (((($halfWidth - $self->{beginWidthArray}->[$index]) & 4294967295) ^ 2147483648) - 2147483648), ((((((((($index + 3) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{charHeight}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         }
 }
 

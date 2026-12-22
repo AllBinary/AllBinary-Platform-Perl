@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::osgi::servic
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,7 +44,7 @@ sub new {
 # throws Exception
 sub getServicesObjectVector {
     my ($self, $bundleContext, $serviceReferences) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         if (defined($serviceReferences)) {
             my $size = scalar(@{$serviceReferences});
             $self->{logUtil}->putF("Service References: " . $size, $self, "getServicesObjectVector");
@@ -53,7 +53,7 @@ sub getServicesObjectVector {
                 if (defined($serviceReference)) {
                     my $osgiServiceInterface = $bundleContext->getService($serviceReference);
                     if (!defined($osgiServiceInterface)) {
-                        die ("No Service For Reference");
+                        die java::lang::Throwable::jnew('java::lang::Exception', "No Service For Reference");
                     }
                     $vector->add($osgiServiceInterface);
                 }
@@ -64,13 +64,13 @@ sub getServicesObjectVector {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceReference ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIServiceInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::ServiceReference ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::osgi::OSGIServiceInterface ();
 
 1;
 

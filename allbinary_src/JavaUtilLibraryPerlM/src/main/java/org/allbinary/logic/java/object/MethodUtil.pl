@@ -30,7 +30,7 @@ sub new {
 
 sub viewAll {
     my ($class, $myClass, $lineBreak) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $method = $myClass->getMethods();
         $stringBuffer->append("Methods: ");
         $stringBuffer->append($lineBreak);
@@ -39,7 +39,7 @@ sub viewAll {
             $stringBuffer->append(" ");
             $stringBuffer->append($method->[$index]->getName());
             $stringBuffer->append("(");
-            'org::allbinary::logic::java::anyType::ParamsUtil'->viewParams($method->[$index]->getParameterTypes());
+            ($java::lang::Object::jloaded{'org::allbinary::logic::java::anyType::ParamsUtil'} // java::lang::Object::jload('org::allbinary::logic::java::anyType::ParamsUtil'))->viewParams($method->[$index]->getParameterTypes());
             $stringBuffer->append(")");
             $stringBuffer->append($lineBreak);
         }
@@ -48,8 +48,8 @@ sub viewAll {
 
 use java::lang::Object ();
 # use java::lang::reflect::Method ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::java::anyType::ParamsUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::java::anyType::ParamsUtil ();
 
 1;
 

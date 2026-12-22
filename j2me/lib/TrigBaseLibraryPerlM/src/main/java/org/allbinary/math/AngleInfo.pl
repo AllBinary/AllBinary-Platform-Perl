@@ -46,7 +46,7 @@ sub new {
 
 sub adjustAngle {
     my ($self, $frame) = @_;
-        my $newAngle = $self->{angleIncrementInfo}->getAngleIncrement() * $frame - 90;
+        my $newAngle = (((((((($self->{angleIncrementInfo}->getAngleIncrement() * $frame) & 4294967295) ^ 2147483648) - 2147483648) - 90) & 4294967295) ^ 2147483648) - 2147483648);
         $self->setAngle(((int($self->{frameUtil}->adjustAngleToFrameAngle($newAngle)) + 32768) % 65536 - 32768));
 }
 

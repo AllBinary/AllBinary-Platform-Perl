@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::layer::behavior::GameLayerBehavior'
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{maxGravityActionIndex} = undef unless exists $self->{maxGravityActionIndex};
+    $self->{maxGravityActionIndex} = 0 unless exists $self->{maxGravityActionIndex};
     $self->{isJumpAction} = 1;
     $self->{isJumpOver} = 0;
     $self->{isFallingWithoutJumpAttempt} = 0;
@@ -43,7 +43,7 @@ sub gravity {
     my ($self) = @_;
     return $self->SUPER::gravity(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::gravity');
         if ($self->{gravityActionIndex} == 0) {
-            $self->{gravityActionIndex}++;
+            (++$self->{gravityActionIndex} > 2147483647 && ($self->{gravityActionIndex} = -2147483648));
             $self->{isFallingWithoutJumpAttempt} = 1;
         }
 }
@@ -72,10 +72,10 @@ sub up {
     return $self->SUPER::up(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::physics::velocity::VelocityProperties')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::physics::acceleration::BasicAccelerationProperties'))) && __PACKAGE__->can('SUPER::up');
         if (!($self->{isJumpOver})) {
             if ($self->{gravityActionIndex} < $self->{maxGravityActionIndex}) {
-                my $acceleration2 = -$acceleration->getForward() * $accelerationMultiplier;
+                my $acceleration2 = ((((((((-($acceleration->getForward())) & 4294967295) ^ 2147483648) - 2147483648) * $accelerationMultiplier) & 4294967295) ^ 2147483648) - 2147483648);
                 $velocityProperties->getVelocityYBasicDecimalP()->addint($acceleration2);
                 $velocityProperties->limitXYToForwardAndReverseMaxVelocity();
-                $self->{gravityActionIndex}++;
+                (++$self->{gravityActionIndex} > 2147483647 && ($self->{gravityActionIndex} = -2147483648));
             } else {
             }
         } else {
@@ -97,8 +97,8 @@ sub inputFrames {
 
 use java::lang::Object ();
 use org::allbinary::game::layer::behavior::GameLayerBehavior ();
-use org::allbinary::game::physics::acceleration::BasicAccelerationProperties ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
+# lazy: use org::allbinary::game::physics::acceleration::BasicAccelerationProperties ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityProperties ();
 
 1;
 

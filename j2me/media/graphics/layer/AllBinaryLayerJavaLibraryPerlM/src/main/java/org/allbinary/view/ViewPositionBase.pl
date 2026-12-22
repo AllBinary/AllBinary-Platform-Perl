@@ -33,21 +33,21 @@ sub new {
 sub getX2 {
     my ($self) = @_;
     return $self->SUPER::getX2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX2');
-        return unpack('l', pack('L', ($self->getX()) & 0xffffffff));
+        return $self->getX();
 }
 
 
 sub getY2 {
     my ($self) = @_;
     return $self->SUPER::getY2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY2');
-        return unpack('l', pack('L', ($self->getY()) & 0xffffffff));
+        return $self->getY();
 }
 
 
 sub getZ2 {
     my ($self) = @_;
     return $self->SUPER::getZ2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ2');
-        return unpack('l', pack('L', ($self->getZ()) & 0xffffffff));
+        return $self->getZ();
 }
 
 

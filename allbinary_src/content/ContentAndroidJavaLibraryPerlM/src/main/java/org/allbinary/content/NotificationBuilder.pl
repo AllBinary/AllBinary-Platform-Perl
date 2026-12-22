@@ -36,7 +36,7 @@ sub build {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::android::NullParcelable ();
-use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::Command ();
 # use android::app::PendingIntent ();
 # use android::content::Context ();
 # use android::os::Parcelable ();

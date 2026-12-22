@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::view::ViewPosition';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{tiledLayer} = 'org::allbinary::layer::NullLayer'->getInstance();
+    $self->{tiledLayer} = ($java::lang::Object::jloaded{'org::allbinary::layer::NullLayer'} // java::lang::Object::jload('org::allbinary::layer::NullLayer'))->getInstance();
 }
 
 
@@ -38,21 +38,21 @@ sub new {
 sub getX {
     my ($self) = @_;
     return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
-        return unpack('l', pack('L', ($self->SUPER::getX() - $self->{tiledLayer}->getXP()) & 0xffffffff));
+        return (((($self->SUPER::getX() - $self->{tiledLayer}->getXP()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getY {
     my ($self) = @_;
     return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
-        return unpack('l', pack('L', ($self->SUPER::getY() - $self->{tiledLayer}->getYP()) & 0xffffffff));
+        return (((($self->SUPER::getY() - $self->{tiledLayer}->getYP()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getZ {
     my ($self) = @_;
     return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
-        return unpack('l', pack('L', ($self->SUPER::getZ() - $self->{tiledLayer}->getZP()) & 0xffffffff));
+        return (((($self->SUPER::getZ() - $self->{tiledLayer}->getZP()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -63,9 +63,9 @@ sub setTiledLayer {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::layer::Layer ();
-use org::allbinary::layer::NullLayer ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::layer::Layer ();
+# lazy: use org::allbinary::layer::NullLayer ();
 use org::allbinary::view::ViewPosition ();
 
 1;

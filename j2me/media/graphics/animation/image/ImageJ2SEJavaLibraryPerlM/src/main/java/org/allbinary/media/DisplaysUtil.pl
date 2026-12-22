@@ -37,7 +37,7 @@ sub getInstance {
 sub getPrimaryScreenSize {
     my ($self) = @_;
         my $dimension = 'java::awt::Toolkit'->getDefaultToolkit()->getScreenSize();
-        return 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, $dimension->{width}, $dimension->{height});
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, $dimension->{width}, $dimension->{height});
 }
 
 
@@ -53,7 +53,7 @@ sub getScreenSizesAsRectangleArray {
         for (my $index = 0; $index < $size; $index++) {
             $graphicsDevice = $graphicsDeviceArray->[$index];
             $displayMode = $graphicsDevice->getDisplayMode();
-            $rectangle = 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, $displayMode->getWidth(), $displayMode->getHeight());
+            $rectangle = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, $displayMode->getWidth(), $displayMode->getHeight());
             $rectangleArray->[$index] = $rectangle;
         }
         return $rectangleArray;
@@ -66,8 +66,8 @@ use java::lang::LazyStatic ();
 # use java::awt::GraphicsDevice ();
 # use java::awt::GraphicsEnvironment ();
 # use java::awt::Toolkit ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 
 1;
 

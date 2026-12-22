@@ -30,7 +30,7 @@ sub new {
 
 sub describeContents {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 

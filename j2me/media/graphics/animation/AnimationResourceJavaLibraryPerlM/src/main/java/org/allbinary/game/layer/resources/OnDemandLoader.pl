@@ -61,7 +61,7 @@ sub initAll {
         my $index = 0;
         my $portion = 120;
         my $onDemandResources = undef;
-        for (my $onDemandIndex = $self->{onDemandResourcesFactory}->size(); --$onDemandIndex >= 0; ) {
+        for (my $onDemandIndex = $self->{onDemandResourcesFactory}->size(); (--$onDemandIndex < -2147483648 ? ($onDemandIndex = 2147483647) : $onDemandIndex) >= 0; ) {
             $onDemandResources = $self->{onDemandResourcesFactory}->remove($onDemandIndex);
             if (!java::lang::Object::jsame($onDemandResources, ($org::allbinary::game::layer::resources::OnDemandResources::NULL_ON_DEMAND_RESOURCES // java::lang::Object::jstatic('org::allbinary::game::layer::resources::OnDemandResources', 'NULL_ON_DEMAND_RESOURCES')))
             ) {
@@ -80,7 +80,7 @@ sub initLevel {
         my $onDemandArray = $layerPlacementInterfaceBasicArrayListFactoryInterface->getOnDemandResources();
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($commonStrings->{START})->appendint(scalar(@{$onDemandArray}))), $self, "initLevel");
         my $onDemandResources = undef;
-        for (my $onDemandIndex = scalar(@{$onDemandArray}); --$onDemandIndex >= 0; ) {
+        for (my $onDemandIndex = scalar(@{$onDemandArray}); (--$onDemandIndex < -2147483648 ? ($onDemandIndex = 2147483647) : $onDemandIndex) >= 0; ) {
             $onDemandResources = $self->{onDemandResourcesFactory}->remove($onDemandArray->[$onDemandIndex]);
             if (!java::lang::Object::jsame($onDemandResources, ($org::allbinary::game::layer::resources::OnDemandResources::NULL_ON_DEMAND_RESOURCES // java::lang::Object::jstatic('org::allbinary::game::layer::resources::OnDemandResources', 'NULL_ON_DEMAND_RESOURCES')))
             ) {

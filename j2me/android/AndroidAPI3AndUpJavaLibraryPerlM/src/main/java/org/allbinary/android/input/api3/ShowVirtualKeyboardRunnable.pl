@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{activity} = undef unless exists $self->{activity};
 }
 
@@ -42,14 +42,16 @@ sub run {
             my $inputMethodManager = $self->{activity}->getSystemService(($android::content::Context::INPUT_METHOD_SERVICE // java::lang::Object::jstatic('android::content::Context', 'INPUT_METHOD_SERVICE')));
             my $viewCompositeInterface = $self->{activity};
             if (!defined($viewCompositeInterface)) {
-                'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Activity Null", $self);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log("Activity Null", $self);
             }
             my $view = $viewCompositeInterface->getView();
             $inputMethodManager->toggleSoftInputFromWindow($view->getWindowToken(), ($android::view::inputmethod::InputMethodManager::SHOW_FORCED // java::lang::Object::jstatic('android::view::inputmethod::InputMethodManager', 'SHOW_FORCED')), 0);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -57,10 +59,10 @@ use java::lang::Object ();
 # use android::content::Context ();
 # use android::view::View ();
 # use android::view::inputmethod::InputMethodManager ();
-use org::allbinary::android::activity::ViewCompositeInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::android::activity::ViewCompositeInterface ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

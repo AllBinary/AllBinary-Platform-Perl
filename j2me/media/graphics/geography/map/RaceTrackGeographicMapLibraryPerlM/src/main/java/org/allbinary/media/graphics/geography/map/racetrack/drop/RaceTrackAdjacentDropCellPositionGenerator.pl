@@ -23,11 +23,11 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::media::grap
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{layerCoveringCellPositionsUtil} = 'org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil'->getInstance();
-    $self->{groupCommonFactory} = 'org::allbinary::game::identification::GroupCommonFactory'->getInstance();
+    $self->{layerCoveringCellPositionsUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil'} // java::lang::Object::jload('org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil'))->getInstance();
+    $self->{groupCommonFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::identification::GroupCommonFactory'} // java::lang::Object::jload('org::allbinary::game::identification::GroupCommonFactory'))->getInstance();
     $self->{surroundingCellPositions} = [(undef) x (4)];
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-    $self->{geographicMapDirectionUtil} = 'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'->getInstance();
+    $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
+    $self->{geographicMapDirectionUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'))->getInstance();
 }
 
 
@@ -51,15 +51,15 @@ sub getFirstNonRoadAdjacentCellPosition {
     return $self->SUPER::getFirstNonRoadAdjacentCellPosition(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getFirstNonRoadAdjacentCellPosition');
         my $nonRoadGeographicMapCellPosition = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
         my $geographicMapCellPositionFactory = $self->{raceTrackGeographicMap}->getGeographicMapCellPositionFactory();
-        $self->{surroundingCellPositions}->[0] = $geographicMapCellPositionFactory->getAt($column, $row - 1);
-        $self->{surroundingCellPositions}->[1] = $geographicMapCellPositionFactory->getAt($column, $row + 1);
-        $self->{surroundingCellPositions}->[2] = $geographicMapCellPositionFactory->getAt($column - 1, $row);
-        $self->{surroundingCellPositions}->[3] = $geographicMapCellPositionFactory->getAt($column + 1, $row);
+        do { my $ja = $self->{surroundingCellPositions}; my $ji = 0; $ja->[$ji] = $geographicMapCellPositionFactory->getAt($column, (((($row - 1) & 4294967295) ^ 2147483648) - 2147483648)) };
+        do { my $ja = $self->{surroundingCellPositions}; my $ji = 1; $ja->[$ji] = $geographicMapCellPositionFactory->getAt($column, (((($row + 1) & 4294967295) ^ 2147483648) - 2147483648)) };
+        do { my $ja = $self->{surroundingCellPositions}; my $ji = 2; $ja->[$ji] = $geographicMapCellPositionFactory->getAt((((($column - 1) & 4294967295) ^ 2147483648) - 2147483648), $row) };
+        do { my $ja = $self->{surroundingCellPositions}; my $ji = 3; $ja->[$ji] = $geographicMapCellPositionFactory->getAt((((($column + 1) & 4294967295) ^ 2147483648) - 2147483648), $row) };
         my $baseRaceTrackGeographicMap = $self->{raceTrackGeographicMap};
         my $raceTrackGeographicMapCellTypeFactory = $baseRaceTrackGeographicMap->getGeographicMapCellTypeFactory();
         my $geographicMapCellPosition = undef;
         my $raceTrackGeographicMapCellType = undef;
-        for (my $index = scalar(@{$self->{surroundingCellPositions}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{surroundingCellPositions}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $geographicMapCellPosition = $self->{surroundingCellPositions}->[$index];
             $raceTrackGeographicMapCellType = $self->{raceTrackGeographicMap}->getCellTypeAt($geographicMapCellPosition);
             if (!($raceTrackGeographicMapCellTypeFactory->isPath($raceTrackGeographicMapCellType))) {
@@ -89,27 +89,27 @@ sub drop {
         if (!defined($randomGeographicMapCellPosition)) {
             return;
         }
-        my $dropCellPositionHistory = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance();
+        my $dropCellPositionHistory = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'))->getInstance();
         if (!($dropCellPositionHistory->isCellPositionWithDrop($geographicMapCellPosition))) {
             my $direction = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToAdjacentCellPosition($randomGeographicMapCellPosition, $geographicMapCellPosition);
             my $objectCanBeNull = $self->{hashtable}->get($self->{groupCommonFactory}->{ID});
             if (defined($objectCanBeNull)) {
             } else {
-                $self->{hashtable}->put($self->{groupCommonFactory}->{ID}, 'org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY});
+                $self->{hashtable}->put($self->{groupCommonFactory}->{ID}, ($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance()->{NONE_ARRAY});
             }
-            $self->{hashtable}->put('org::allbinary::direction::DirectionFactory'->getInstance()->{NAME}, $direction);
+            $self->{hashtable}->put(($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{NAME}, $direction);
             my $point = $randomGeographicMapCellPosition->getPoint();
             my $x = $point->getX();
             my $y = $point->getY();
             my $z = $point->getZ();
-            my $layerInterface = 'org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory'->getInstance()->getRandomInstance()->getNextInstance($self->{hashtable}, $x, $y, $z);
+            my $layerInterface = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory'))->getInstance()->getRandomInstance()->getNextInstance($self->{hashtable}, $x, $y, $z);
             my $baseRaceTrackGeographicMap = $self->{raceTrackGeographicMap};
-            my $list = $self->{layerCoveringCellPositionsUtil}->getAll($baseRaceTrackGeographicMap, $randomGeographicMapCellPosition, $layerInterface, 'org::allbinary::util::BasicArrayListD'->new());
+            my $list = $self->{layerCoveringCellPositionsUtil}->getAll($baseRaceTrackGeographicMap, $randomGeographicMapCellPosition, $layerInterface, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
             if ($dropCellPositionHistory->anyCellPositionWithDrop($list)) {
                 return;
             }
             my $geographicMapCellType = undef;
-            for (my $index2 = $list->size(); --$index2 >= 0; ) {
+            for (my $index2 = $list->size(); (--$index2 < -2147483648 ? ($index2 = 2147483647) : $index2) >= 0; ) {
                 $geographicMapCellType = $self->{raceTrackGeographicMap}->getCellTypeAt($list->get($index2));
                 if ($self->{raceTrackGeographicMapCellTypeFactory}->isPath($geographicMapCellType)) {
                     return;
@@ -122,32 +122,32 @@ sub drop {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::identification::GroupCommonFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::identification::BasicGroupFactory ();
+# lazy: use org::allbinary::game::identification::GroupCommonFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::game::identification::BasicGroupFactory ();
 use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
+# lazy: use org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionGeneratorInterface ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
-use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::media::graphics::geography::map::drop::DropCellPositionGeneratorInterface ();
+# lazy: use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackDropCellPositionGenerator ();
-use org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory ();
 
 1;
 

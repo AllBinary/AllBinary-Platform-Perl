@@ -37,7 +37,7 @@ sub getInstance {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::media::audio::CompositeSound ();
-use org::allbinary::media::audio::Sound ();
+# lazy: use org::allbinary::media::audio::Sound ();
 
 1;
 

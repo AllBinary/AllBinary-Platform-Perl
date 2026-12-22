@@ -63,22 +63,22 @@ sub setName {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append((('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPrimaryKey') =~ s/::/./gr));
-        $stringBuffer->append((('org::allbinary::business::context::modules::storefront::StoreFront') =~ s/::/./gr));
+        $stringBuffer->append(((($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFront'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFront'))) =~ s/::/./gr));
         $stringBuffer->append(" =");
         $stringBuffer->append($self->getStoreName());
-        $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-        $stringBuffer->append((('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGateway') =~ s/::/./gr));
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
+        $stringBuffer->append(((($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::gateway::PaymentGateway'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGateway'))) =~ s/::/./gr));
         $stringBuffer->append("=");
         $stringBuffer->append($self->getName());
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
-use org::allbinary::business::context::modules::storefront::StoreFront ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFront ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 # use java::io::Serializable ();
 
 1;

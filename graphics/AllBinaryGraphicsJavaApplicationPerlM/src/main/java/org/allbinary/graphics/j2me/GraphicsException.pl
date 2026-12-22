@@ -17,13 +17,13 @@ use strict;
 use warnings;
 use feature 'try';
 no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
+use parent -norequire,'java::lang::Exception';
 
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{guiLog} = 'org::allbinary::logic::communication::log::GuiLog'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{guiLog} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::GuiLog'} // java::lang::Object::jload('org::allbinary::logic::communication::log::GuiLog'))->getInstance();
 }
 
 sub new {
@@ -48,8 +48,10 @@ sub _new3_1 {
         try {
             $self->{guiLog}->showDialog($msg);
             $self->{logUtil}->put($msg, $obj, $method, $self);
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -62,14 +64,16 @@ sub _new3_2 {
         try {
             $self->{guiLog}->showDialog($msg);
             $self->{logUtil}->put($msg, $className, $method, $self);
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
     return $self;
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::GuiLog ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::GuiLog ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

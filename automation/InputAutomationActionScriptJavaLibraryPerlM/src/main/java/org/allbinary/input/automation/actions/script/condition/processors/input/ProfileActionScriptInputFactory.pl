@@ -32,23 +32,23 @@ sub new {
 sub getInstance {
     my ($class, $node) = @_;
         my $profileActionScriptInputInterface = undef;
-        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'NAME')), $node->getChildNodes()))) {
-            $profileActionScriptInputInterface = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'->new($node);
-        } elsif (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'NAME')), $node->getChildNodes()))) {
-            $profileActionScriptInputInterface = 'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'->new($node);
+        if (defined(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'NAME')), $node->getChildNodes()))) {
+            $profileActionScriptInputInterface = ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'))->new($node);
+        } elsif (defined(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'NAME')), $node->getChildNodes()))) {
+            $profileActionScriptInputInterface = ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'))->new($node);
         } else {
-            die ("No Such ActionScript Input");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Such ActionScript Input");
         }
         return $profileActionScriptInputInterface;
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData ();
 use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput ();
 
 1;
 

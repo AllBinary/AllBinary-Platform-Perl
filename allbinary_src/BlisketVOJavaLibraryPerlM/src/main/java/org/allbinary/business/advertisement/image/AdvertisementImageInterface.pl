@@ -38,7 +38,7 @@ sub getTwoDimensionalConstraint {
     die "abstract method getTwoDimensionalConstraint";
 }
 
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
+# lazy: use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
 
 1;
 

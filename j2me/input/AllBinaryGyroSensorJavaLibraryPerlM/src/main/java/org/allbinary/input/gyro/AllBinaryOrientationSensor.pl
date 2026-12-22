@@ -47,7 +47,7 @@ sub new {
 sub getOrientation {
     my ($self) = @_;
     return $self->SUPER::getOrientation(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOrientation');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 use java::lang::Object ();

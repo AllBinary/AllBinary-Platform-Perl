@@ -88,10 +88,12 @@ sub close {
                 $inputStream->close();
             }
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CLOSE}, $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

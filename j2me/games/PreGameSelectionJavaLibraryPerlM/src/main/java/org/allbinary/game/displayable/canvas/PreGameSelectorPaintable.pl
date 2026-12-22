@@ -33,8 +33,8 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{title} = $title;
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $self->{canvasDrawLineString} = 'org::allbinary::graphics::draw::CanvasDrawLineString'->new($displayInfo->getLastHalfWidth(), 0);
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        $self->{canvasDrawLineString} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::CanvasDrawLineString'} // java::lang::Object::jload('org::allbinary::graphics::draw::CanvasDrawLineString'))->new($displayInfo->getLastHalfWidth(), 0);
         $self->{preGameScrollSelectionForm} = $preGameScrollSelectionForm;
     return $self;
 }
@@ -43,15 +43,15 @@ sub new {
 sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $self->{canvasDrawLineString} = 'org::allbinary::graphics::draw::CanvasDrawLineString'->new($displayInfo->getLastHalfWidth(), 0);
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        $self->{canvasDrawLineString} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::CanvasDrawLineString'} // java::lang::Object::jload('org::allbinary::graphics::draw::CanvasDrawLineString'))->new($displayInfo->getLastHalfWidth(), 0);
 }
 
 
 sub paint {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
-        $graphics->setColor(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}));
+        $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}));
         $self->{canvasDrawLineString}->paint($graphics, $self->{title}, 0);
         $self->getPreGameSelectionForm()->paint($graphics);
 }
@@ -64,10 +64,10 @@ sub getPreGameSelectionForm {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::draw::CanvasDrawLineString ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::draw::CanvasDrawLineString ();
 use org::allbinary::graphics::paint::InitUpdatePaintable ();
 
 1;

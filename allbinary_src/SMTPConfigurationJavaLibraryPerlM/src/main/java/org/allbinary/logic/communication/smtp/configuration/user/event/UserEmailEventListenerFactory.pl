@@ -33,16 +33,16 @@ sub getInstance {
     my ($class, $abeClientInformation, $userEmailEventConfigurationInterface, $userInterface) = @_;
         my $params = [(undef) x (1)];
         my $classes = [(undef) x (1)];
-        $classes->[0] = 'org::allbinary::business::user::UserInterface';
+        $classes->[0] = ($java::lang::Object::jloaded{'org::allbinary::business::user::UserInterface'} // java::lang::Object::jload('org::allbinary::business::user::UserInterface'));
         $params->[0] = $userInterface;
-        return 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $userEmailEventConfigurationInterface->getEventListenerClassPath(), $classes, $params);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance()->getInstance($abeClientInformation, $userEmailEventConfigurationInterface->getEventListenerClassPath(), $classes, $params);
 }
 
 use java::lang::Object ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::business::user::UserInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
+# lazy: use org::allbinary::logic::system::loader::AbeFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 
 1;
 

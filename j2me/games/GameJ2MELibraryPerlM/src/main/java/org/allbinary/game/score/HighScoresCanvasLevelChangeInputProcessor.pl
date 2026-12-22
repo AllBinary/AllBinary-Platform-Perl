@@ -87,8 +87,8 @@ sub paint {
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $width = $self->{displayInfoSingleton}->getLastWidth();
-        my $topScoresWidth = (POSIX::floor(($graphics->getFont()->stringWidth($self->{INSTRUCTIONS})) / (2 ** (1))));
-        $graphics->drawString($self->{INSTRUCTIONS}, (POSIX::floor(($width) / (2 ** (1)))) - $topScoresWidth, $self->{fontHeight} * 2, $self->{anchor});
+        my $topScoresWidth = (do { use integer; $graphics->getFont()->stringWidth($self->{INSTRUCTIONS}) >> 1 });
+        $graphics->drawString($self->{INSTRUCTIONS}, (((((do { use integer; $width >> 1 }) - $topScoresWidth) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{fontHeight} * 2) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
 }
 
 use java::lang::Object ();

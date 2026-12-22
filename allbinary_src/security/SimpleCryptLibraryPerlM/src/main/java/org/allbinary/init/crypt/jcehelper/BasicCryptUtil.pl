@@ -58,7 +58,7 @@ sub getDecryptedInputStream {
         my $decryptedString = pack("C*", @{$decrypted});
         my $index = index($decryptedString, $self->{XML_START});
         if ($index > 0) {
-            $decryptedString = substr($decryptedString, $index);
+            $decryptedString = (($index) >= 0 && ($index) <= length($decryptedString) ? substr($decryptedString, ($index)) : java::lang::Object::jsubstring($decryptedString, ($index)));
         }
         return 'java::io::ByteArrayInputStream'->new($self->{tsUtil}->getByteArray($decryptedString));
 }

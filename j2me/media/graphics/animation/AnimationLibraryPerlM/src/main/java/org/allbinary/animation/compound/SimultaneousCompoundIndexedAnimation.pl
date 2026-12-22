@@ -40,7 +40,7 @@ sub setFrame {
     my ($self, $frameIndex) = @_;
     return $self->SUPER::setFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setFrame');
         my $indexedAnimation = undef;
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $indexedAnimation = $self->{animationInterfaceArray}->[$index];
             $indexedAnimation->setFrame($frameIndex);
         }
@@ -51,7 +51,7 @@ sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
         my $indexedAnimation = $self->{animationInterfaceArray}->[0];
-        return unpack('l', pack('L', ($indexedAnimation->getFrame()) & 0xffffffff));
+        return $indexedAnimation->getFrame();
 }
 
 
@@ -59,7 +59,7 @@ sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
         my $indexedAnimation = $self->{animationInterfaceArray}->[0];
-        return unpack('l', pack('L', ($indexedAnimation->getSize()) & 0xffffffff));
+        return $indexedAnimation->getSize();
 }
 
 
@@ -67,7 +67,7 @@ sub previousFrame {
     my ($self) = @_;
     return $self->SUPER::previousFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::previousFrame');
         my $indexedAnimation = undef;
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $indexedAnimation = $self->{animationInterfaceArray}->[$index];
             $indexedAnimation->previousFrame();
         }
@@ -91,7 +91,7 @@ sub getSequence {
 sub nextFrame {
     my ($self) = @_;
     return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->nextFrame();
         }
 }

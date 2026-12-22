@@ -72,7 +72,7 @@ sub isFrameAllowed {
 # use java::awt::Rectangle ();
 # use java::awt::Color ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::GPoint ();
 
 1;
 

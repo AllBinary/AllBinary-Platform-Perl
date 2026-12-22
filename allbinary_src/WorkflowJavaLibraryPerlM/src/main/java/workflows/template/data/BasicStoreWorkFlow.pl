@@ -33,13 +33,13 @@ sub new {
 sub getStoreName {
     my ($self) = @_;
     return $self->SUPER::getStoreName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStoreName');
-        return $self->getPropertiesHashMap()->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
+        return $self->getPropertiesHashMap()->get(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME});
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
 use org::allbinary::logic::control::workflow::StoreWorkFlowInterface ();
 use workflows::template::data::BasicWorkFlow ();
 

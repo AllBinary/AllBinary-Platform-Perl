@@ -35,16 +35,18 @@ sub doStartTag {
         try {
             $self->setName("Add Validation Customizers View");
             $self->setObjectFile("views.admin.customizers.CustomizersValidationView");
-            return unpack('l', pack('L', ($self->SUPER::doStartTag()) & 0xffffffff));
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagRedirect($self->{pageContext}, $e);
-            return unpack('l', pack('L', (java::lang::Object::jstatic('tags::admin::customizers::ViewCustomizersTag', 'SKIP_BODY')) & 0xffffffff));
-        }
+            return (((($self->SUPER::doStartTag()) & 4294967295) ^ 2147483648) - 2147483648);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('tags::admin::customizers::ViewCustomizersTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 # use javax::servlet::jsp::JspTagException ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
+# lazy: use org::allbinary::logic::communication::http::request::AbResponseHandler ();
 use tags::StoreValidationTransformTag ();
 
 1;

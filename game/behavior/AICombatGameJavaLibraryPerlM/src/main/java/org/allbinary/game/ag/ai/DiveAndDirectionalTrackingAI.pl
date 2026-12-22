@@ -104,19 +104,19 @@ sub target {
         }
         my $x = $self->{lastTrackingLayerInterface}->getXP();
         my $y = $self->{lastTrackingLayerInterface}->getYP();
-        my $yDistance = $ownerLayerInterface->getYP() - $y - $ownerLayerInterface->getHeight();
-        my $xDistance = $ownerLayerInterface->getXP() - $x - $ownerLayerInterface->getWidth();
+        my $yDistance = (((($ownerLayerInterface->getYP() - $y - $ownerLayerInterface->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
+        my $xDistance = (((($ownerLayerInterface->getXP() - $x - $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
         my $directionFactory = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance();
         if ($self->{mathUtil}->abs($yDistance) > $self->{mathUtil}->abs($xDistance)) {
             if ($yDistance > $self->{MIN_DISTANCE}) {
                 $self->{directionOfTarget} = $directionFactory->{UP};
-            } elsif ($yDistance < -$self->{MIN_DISTANCE}) {
+            } elsif ($yDistance < ((((-($self->{MIN_DISTANCE})) & 4294967295) ^ 2147483648) - 2147483648)) {
                 $self->{directionOfTarget} = $directionFactory->{DOWN};
             }
         } else {
             if ($xDistance > $self->{MIN_DISTANCE}) {
                 $self->{directionOfTarget} = $directionFactory->{LEFT};
-            } elsif ($xDistance < -$self->{MIN_DISTANCE}) {
+            } elsif ($xDistance < ((((-($self->{MIN_DISTANCE})) & 4294967295) ^ 2147483648) - 2147483648)) {
                 $self->{directionOfTarget} = $directionFactory->{RIGHT};
             }
         }
@@ -151,7 +151,7 @@ sub verticalTargeting {
         if ($ownerLayerInterface->getXP() > $x) {
             $self->moveLeft();
         }
-        if ($ownerLayerInterface->getXP() > $x - 3 && $ownerLayerInterface->getXP() < $x + 3) {
+        if ($ownerLayerInterface->getXP() > (((($x - 3) & 4294967295) ^ 2147483648) - 2147483648) && $ownerLayerInterface->getXP() < (((($x + 3) & 4294967295) ^ 2147483648) - 2147483648)) {
             $self->setDive();
         }
 }
@@ -168,7 +168,7 @@ sub horizontalTargeting {
         if ($ownerLayerInterface->getYP() > $y) {
             $self->moveUp();
         }
-        if ($ownerLayerInterface->getYP() > $y - 3 && $ownerLayerInterface->getYP() < $y + 3) {
+        if ($ownerLayerInterface->getYP() > (((($y - 3) & 4294967295) ^ 2147483648) - 2147483648) && $ownerLayerInterface->getYP() < (((($y + 3) & 4294967295) ^ 2147483648) - 2147483648)) {
             $self->setDive();
         }
 }
@@ -256,28 +256,28 @@ sub isBeyondTarget {
     return $self->SUPER::isBeyondTarget(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isBeyondTarget');
         if (java::lang::Object::jsame($self->{directionOfTarget}, $self->{directionFactory}->{DOWN})
             ) {
-            if ($self->getOwnerLayerInterface()->getYP() > $self->{lastTrackingLayerInterface}->getYP() + $self->{MIN_DISTANCE}) {
+            if ($self->getOwnerLayerInterface()->getYP() > (((($self->{lastTrackingLayerInterface}->getYP() + $self->{MIN_DISTANCE}) & 4294967295) ^ 2147483648) - 2147483648)) {
                 return 1;
             } else {
                 return 0;
             }
         } elsif (java::lang::Object::jsame($self->{directionOfTarget}, $self->{directionFactory}->{UP})
             ) {
-            if ($self->getOwnerLayerInterface()->getYP() < $self->{lastTrackingLayerInterface}->getYP() + $self->{MIN_DISTANCE}) {
+            if ($self->getOwnerLayerInterface()->getYP() < (((($self->{lastTrackingLayerInterface}->getYP() + $self->{MIN_DISTANCE}) & 4294967295) ^ 2147483648) - 2147483648)) {
                 return 1;
             } else {
                 return 0;
             }
         } elsif (java::lang::Object::jsame($self->{directionOfTarget}, $self->{directionFactory}->{RIGHT})
             ) {
-            if ($self->getOwnerLayerInterface()->getXP() > $self->{lastTrackingLayerInterface}->getXP() + $self->{MIN_DISTANCE}) {
+            if ($self->getOwnerLayerInterface()->getXP() > (((($self->{lastTrackingLayerInterface}->getXP() + $self->{MIN_DISTANCE}) & 4294967295) ^ 2147483648) - 2147483648)) {
                 return 1;
             } else {
                 return 0;
             }
         } elsif (java::lang::Object::jsame($self->{directionOfTarget}, $self->{directionFactory}->{LEFT})
             ) {
-            if ($self->getOwnerLayerInterface()->getXP() < $self->{lastTrackingLayerInterface}->getXP() + $self->{MIN_DISTANCE}) {
+            if ($self->getOwnerLayerInterface()->getXP() < (((($self->{lastTrackingLayerInterface}->getXP() + $self->{MIN_DISTANCE}) & 4294967295) ^ 2147483648) - 2147483648)) {
                 return 1;
             } else {
                 return 0;
@@ -309,6 +309,7 @@ sub onDestroyed {
             ) {
             ($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventHandler'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventHandler'))->getInstance()->removeListener($self);
             ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::event::DestroyedEventHandler'))->getInstance()->removeListener($self);
+            $self->{list}->clear();
         }
 }
 
@@ -328,17 +329,13 @@ sub setLastKey {
     my ($self, $lastKey) = @_;
     return $self->SUPER::setLastKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setLastKey');
         $self->SUPER::setLastKey($lastKey);
-        if (java::lang::Object::jsame($self->getLastKey(), ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')))
-            ) {
+        if ($self->getLastKey() == ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))) {
             $self->{lastDirection} = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{LEFT};
-        } elsif (java::lang::Object::jsame($self->getLastKey(), ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN')))
-            ) {
+        } elsif ($self->getLastKey() == ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))) {
             $self->{lastDirection} = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{DOWN};
-        } elsif (java::lang::Object::jsame($self->getLastKey(), ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP')))
-            ) {
+        } elsif ($self->getLastKey() == ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))) {
             $self->{lastDirection} = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{UP};
-        } elsif (java::lang::Object::jsame($self->getLastKey(), ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')))
-            ) {
+        } elsif ($self->getLastKey() == ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))) {
             $self->{lastDirection} = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{RIGHT};
         }
 }

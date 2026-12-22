@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::game::behavior::topview::placement::TileM
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{randomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{randomFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
 }
 
 sub new {
@@ -48,7 +48,7 @@ sub visit {
                 } else {
                     $self->visit2($mapArray, $mapData, $index, $index2);
                 }
-                if ($index % 7 == 0) {
+                if (do { use integer; $index % 7 } == 0) {
                     if ($mapArray->[$index]->[$index2] == 19) {
                         my $randomInt = $self->{randomFactory}->getAbsoluteNextIntAllowZero(3);
                         if ($randomInt == 0) {
@@ -69,7 +69,7 @@ sub visit {
                         }
                     }
                 }
-                if ($index2 % 7 == 0) {
+                if (do { use integer; $index2 % 7 } == 0) {
                     if ($mapArray->[$index]->[$index2] == 34) {
                         my $randomInt = $self->{randomFactory}->getAbsoluteNextIntAllowZero(4);
                         if ($randomInt == 0) {
@@ -91,42 +91,42 @@ sub visit {
 sub visit2 {
     my ($self, $mapArray, $mapData, $index, $index2) = @_;
     return $self->SUPER::visit2(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::visit2');
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         my $countX = 0;
         my $countY = 0;
-        my $index3 = $index - 1;
-        for (my $index4 = $index2 - 1; $index4 > 0; $index4--) {
-            $index3--;
+        my $index3 = (((($index - 1) & 4294967295) ^ 2147483648) - 2147483648);
+        for (my $index4 = (((($index2 - 1) & 4294967295) ^ 2147483648) - 2147483648); $index4 > 0; $index4--) {
+            (--$index3 < -2147483648 && ($index3 = 2147483647));
             if ($index3 < 0 || $index4 < 0) {
                 return;
             }
             if ($mapArray->[$index3]->[$index4] != 14 || $mapData->[$index3]->[$index4] != 0) {
                 if ($countX > 10 && $countY > 10) {
-                    for (my $index5 = $index3 + 1; $index5 < $index - 1; $index5++) {
-                        for (my $index6 = $index4 + 1; $index6 < $index2 - 1; $index6++) {
+                    for (my $index5 = (((($index3 + 1) & 4294967295) ^ 2147483648) - 2147483648); $index5 < (((($index - 1) & 4294967295) ^ 2147483648) - 2147483648); $index5++) {
+                        for (my $index6 = (((($index4 + 1) & 4294967295) ^ 2147483648) - 2147483648); $index6 < (((($index2 - 1) & 4294967295) ^ 2147483648) - 2147483648); $index6++) {
                             if ($mapArray->[$index5]->[$index6] != 14 || $mapData->[$index5]->[$index6] != 0) {
                                 return;
                             }
                         }
                     }
-                    my $x = $index - (int($countX / 2));
-                    my $y = $index2 - (int($countY / 2));
+                    my $x = (((($index - (int($countX / 2))) & 4294967295) ^ 2147483648) - 2147483648);
+                    my $y = (((($index2 - (int($countY / 2))) & 4294967295) ^ 2147483648) - 2147483648);
                     if ($x >= 0 && $y >= 0 && $x < scalar(@{$mapData}) && $y < scalar(@{$mapData->[0]})) {
                     }
                 }
                 return;
             }
-            $countY++;
-            $countX++;
+            (++$countY > 2147483647 && ($countY = -2147483648));
+            (++$countX > 2147483647 && ($countX = -2147483648));
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::mapeditor::core::TileLayer ();
-use org::mapeditor::core::TiledMap ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::mapeditor::core::TileLayer ();
+# lazy: use org::mapeditor::core::TiledMap ();
 use org::allbinary::game::behavior::topview::placement::TileMapPlacementVisitor ();
 
 1;

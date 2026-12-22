@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $gameInfo) = @_;
-    my $self = $class->SUPER::new('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}, $gameInfo);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}, $gameInfo);
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -57,8 +57,8 @@ sub geographicMapCellTypeArray {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::game::GameInfo ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();

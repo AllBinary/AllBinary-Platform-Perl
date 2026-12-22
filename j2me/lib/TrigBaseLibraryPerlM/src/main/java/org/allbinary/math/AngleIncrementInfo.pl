@@ -39,17 +39,17 @@ sub new {
         $self->{angleIncrement} = $angleIncrement;
         my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
         my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
-        $self->{DOWN_FRAME} = $smallIntegerSingletonFactory->getAt($angleFactory->{DOWN}->getValue() / $self->{angleIncrement});
-        $self->{UP_FRAME} = $smallIntegerSingletonFactory->getAt(int($angleFactory->{UP}->getValue()));
-        $self->{LEFT_FRAME} = $smallIntegerSingletonFactory->getAt($angleFactory->{LEFT}->getValue() / $self->{angleIncrement});
-        $self->{RIGHT_FRAME} = $smallIntegerSingletonFactory->getAt($angleFactory->{RIGHT}->getValue() / $self->{angleIncrement});
+        $self->{DOWN_FRAME} = $smallIntegerSingletonFactory->getAt(((((int($angleFactory->{DOWN}->getValue() / $self->{angleIncrement})) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->{UP_FRAME} = $smallIntegerSingletonFactory->getAt($angleFactory->{UP}->getValue());
+        $self->{LEFT_FRAME} = $smallIntegerSingletonFactory->getAt(((((int($angleFactory->{LEFT}->getValue() / $self->{angleIncrement})) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->{RIGHT_FRAME} = $smallIntegerSingletonFactory->getAt(((((int($angleFactory->{RIGHT}->getValue() / $self->{angleIncrement})) & 4294967295) ^ 2147483648) - 2147483648));
     return $self;
 }
 
 
 sub getFrameAngle {
     my ($self, $frame) = @_;
-        return unpack('l', pack('L', ($self->{frameUtil}->getFrameAngle($frame, $self->{angleIncrement})) & 0xffffffff));
+        return $self->{frameUtil}->getFrameAngle($frame, $self->{angleIncrement});
 }
 
 
@@ -80,7 +80,7 @@ sub getClosestGeneralDirection {
         if (int($self->{RIGHT_FRAME}) - $angle < int($closestDirection) - $angle) {
             $closestDirection = $self->{RIGHT_FRAME};
         }
-        return unpack('l', pack('L', (int($closestDirection)) & 0xffffffff));
+        return ((((int($closestDirection)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $vector, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
+tie our $vector, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new() };
 
 
 sub new {
@@ -54,8 +54,8 @@ sub isNotified {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::net::URL ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::help::HelpSet ();
 
 1;

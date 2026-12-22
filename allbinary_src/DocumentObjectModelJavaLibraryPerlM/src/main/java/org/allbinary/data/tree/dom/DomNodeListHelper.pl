@@ -29,20 +29,20 @@ sub new {
 
 sub getVector {
     my ($class, $nodeList) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $nodeList->getLength();
         for (my $index = 0; $index < $size; $index++) {
-            $vector->add('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($nodeList->item($index)));
+            $vector->add(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($nodeList->item($index)));
         }
         return $vector;
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
 
 1;
 

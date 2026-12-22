@@ -11,16 +11,16 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::op
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{renderStrings} = 'org::allbinary::graphics::opengles::renderer::RendererStrings'->getInstance();
-    $self->{canvasStrings} = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-    $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
-    $self->{lockObject} = 'org::allbinary::thread::SynchObject'->new();
-    $self->{anyType} = 'org::allbinary::thread::SynchObject'->new();
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{runnableList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{renderStrings} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::renderer::RendererStrings'} // java::lang::Object::jload('org::allbinary::graphics::opengles::renderer::RendererStrings'))->getInstance();
+    $self->{canvasStrings} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance();
+    $self->{displayInfoSingleton} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+    $self->{preResourceImageUtil} = ($java::lang::Object::jloaded{'org::allbinary::image::PreResourceImageUtil'} // java::lang::Object::jload('org::allbinary::image::PreResourceImageUtil'))->getInstance();
+    $self->{lockObject} = ($java::lang::Object::jloaded{'org::allbinary::thread::SynchObject'} // java::lang::Object::jload('org::allbinary::thread::SynchObject'))->new();
+    $self->{anyType} = ($java::lang::Object::jloaded{'org::allbinary::thread::SynchObject'} // java::lang::Object::jload('org::allbinary::thread::SynchObject'))->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{runnableList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{created} = 0;
     $self->{surfaceCreatedAndInitialized} = 0;
 }
@@ -44,11 +44,13 @@ sub onSurfaceCreated_j1 {
         try {
             if (!($self->{created})) {
                 $self->{created} = 1;
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL} . java::lang::Object::jstring('org::allbinary::graphics::opengles::OpenGLCapabilities'->getInstance()), $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL} // 'null') . (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLCapabilities'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLCapabilities'))->getInstance()) // 'null'), $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -56,10 +58,12 @@ sub onSurfaceCreated_j2 {
     my ($self, $gl, $loadTextures) = @_;
         try {
             $loadTextures->load($gl);
-            'org::allbinary::graphics::opengles::OpenGLLogUtil'->getInstance()->logError($gl);
-        } catch ($e) {
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLLogUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLLogUtil'))->getInstance()->logError($gl);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 sub onSurfaceCreated {
@@ -78,9 +82,9 @@ sub onSurfaceChanged {
             $self->{surfaceCreatedAndInitialized} = 1;
         }
         $graphics->update();
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
+        my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
         $progressCanvas->update($graphics);
-        ('org::allbinary::image::opengles::OpenGLImageCacheFactory'->getInstance())->update($gl);
+        (($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLImageCacheFactory'))->getInstance())->update($gl);
         $self->processRunnables();
         $self->set($gl);
 }
@@ -146,28 +150,28 @@ sub set {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::device::LoadTextures ();
-use org::allbinary::device::OpenGLESGraphics ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::opengles::renderer::RendererStrings ();
-use org::allbinary::image::PreResourceImageUtil ();
-use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::image::opengles::OpenGLImageCache ();
-use org::allbinary::image::opengles::OpenGLImageCacheFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::SynchObject ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::opengles::OpenGLCapabilities ();
-use org::allbinary::graphics::opengles::OpenGLLogUtil ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::device::LoadTextures ();
+# lazy: use org::allbinary::device::OpenGLESGraphics ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::opengles::renderer::RendererStrings ();
+# lazy: use org::allbinary::image::PreResourceImageUtil ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImage ();
+# lazy: use org::allbinary::image::opengles::OpenGLImageCache ();
+# lazy: use org::allbinary::image::opengles::OpenGLImageCacheFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::thread::SynchObject ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLCapabilities ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLLogUtil ();
 
 1;
 

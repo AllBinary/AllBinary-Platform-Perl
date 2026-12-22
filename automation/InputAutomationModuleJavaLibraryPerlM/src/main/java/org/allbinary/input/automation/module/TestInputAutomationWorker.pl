@@ -35,10 +35,10 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{captureWorker} = 'org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'->new();
-        $self->{changedPixelsImageComparisonResultsWorker} = 'org::allbinary::media::image::comparison::SaveImageComparisonWorker'->new();
-        $self->{saveMotionRectanglesAsImagesWorker} = 'org::allbinary::media::image::comparison::motion::SaveMotionRectanglesResultsWorker'->new();
-        $self->{moveMouseToFirstMotionRectanglesResultsWorker} = 'org::allbinary::media::image::comparison::motion::TestInputForMotionRectanglesResultsWorker'->new();
+        $self->{captureWorker} = ($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'))->new();
+        $self->{changedPixelsImageComparisonResultsWorker} = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::SaveImageComparisonWorker'} // java::lang::Object::jload('org::allbinary::media::image::comparison::SaveImageComparisonWorker'))->new();
+        $self->{saveMotionRectanglesAsImagesWorker} = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::SaveMotionRectanglesResultsWorker'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::SaveMotionRectanglesResultsWorker'))->new();
+        $self->{moveMouseToFirstMotionRectanglesResultsWorker} = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::TestInputForMotionRectanglesResultsWorker'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::TestInputForMotionRectanglesResultsWorker'))->new();
         $self->{motionRectanglesWorker}->addListenerInterface($self->{saveMotionRectanglesAsImagesWorker});
         $self->{motionRectanglesWorker}->addListenerInterface($self->{moveMouseToFirstMotionRectanglesResultsWorker});
         $self->{imageComparisonWorker}->addListenerInterface($self->{changedPixelsImageComparisonResultsWorker});
@@ -48,12 +48,12 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker ();
-use org::allbinary::media::image::comparison::ImageComparisonWorker ();
-use org::allbinary::media::image::comparison::SaveImageComparisonWorker ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesWorker ();
-use org::allbinary::media::image::comparison::motion::SaveMotionRectanglesResultsWorker ();
-use org::allbinary::media::image::comparison::motion::TestInputForMotionRectanglesResultsWorker ();
+# lazy: use org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonWorker ();
+# lazy: use org::allbinary::media::image::comparison::SaveImageComparisonWorker ();
+# lazy: use org::allbinary::media::image::comparison::motion::MotionRectanglesWorker ();
+# lazy: use org::allbinary::media::image::comparison::motion::SaveMotionRectanglesResultsWorker ();
+# lazy: use org::allbinary::media::image::comparison::motion::TestInputForMotionRectanglesResultsWorker ();
 
 1;
 

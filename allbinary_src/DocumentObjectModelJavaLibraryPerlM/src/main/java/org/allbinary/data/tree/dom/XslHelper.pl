@@ -22,6 +22,29 @@ use parent -norequire,'java::lang::Object';
 
 tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tree::dom::XslHelper'->new() };
 
+sub _init_fields {
+    my ($self) = @_;
+    $self->{processor} = ($org::allbinary::data::tree::dom::Processor::JAXP // java::lang::Object::jstatic('org::allbinary::data::tree::dom::Processor', 'JAXP'));
+}
+
+
+sub getProcessor {
+    my ($self) = @_;
+        return $self->{processor};
+}
+
+
+sub setProcessor {
+    my ($self, $processor) = @_;
+        $self->{processor} = 'java::util::Objects'->requireNonNull($processor);
+}
+
+
+sub newTransformerFactory {
+    my ($self) = @_;
+        return $self->{processor}->newTransformerFactory();
+}
+
 
 sub getInstance {
     my ($class) = @_;
@@ -32,6 +55,7 @@ sub getInstance {
 sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
+    _init_fields($self);
     return $self;
 }
 
@@ -40,13 +64,15 @@ sub new {
 sub translate_j3_1 {
     my ($self, $xsltStreamSource, $xmlStreamSource, $streamResult) = @_;
         try {
-            my $transformerFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
+            my $transformerFactory = $self->newTransformerFactory();
             my $transformer = $transformerFactory->newTransformer($xsltStreamSource);
             $transformer->transform($xmlStreamSource, $streamResult);
             return $streamResult->getOutputStream();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -54,14 +80,16 @@ sub translate_j3_1 {
 sub translate_j4 {
     my ($self, $resolver, $xsltStreamSource, $xmlStreamSource, $streamResult) = @_;
         try {
-            my $tFactory = 'javax::xml::transform::TransformerFactory'->newInstance();
+            my $tFactory = $self->newTransformerFactory();
             $tFactory->setURIResolver($resolver);
             my $transformer = $tFactory->newTransformer($xsltStreamSource);
             $transformer->transform($xmlStreamSource, $streamResult);
             return $streamResult->getOutputStream();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -73,9 +101,11 @@ sub translateTemplate {
             my $streamResult = 'javax::xml::transform::stream::StreamResult'->new($outputStream);
             $templates->newTransformer()->transform($xmlStreamSource, $streamResult);
             return java::lang::Object::jstring($streamResult->getOutputStream());
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -84,10 +114,12 @@ sub translate_j2_1 {
     my ($self, $xsltStreamSource, $xmlDocument) = @_;
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return java::lang::Object::jstring($self->translate($xsltStreamSource, 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
-        } catch ($e) {
+            return java::lang::Object::jstring($self->translate($xsltStreamSource, 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -97,9 +129,11 @@ sub translate_j2_2 {
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
             return java::lang::Object::jstring($self->translate($xsltStreamSource, $xmlStreamSource, 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -109,9 +143,11 @@ sub translate_j3_2 {
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
             return java::lang::Object::jstring($self->translate($resolver, $xsltStreamSource, $xmlStreamSource, 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 sub translate {
@@ -140,11 +176,125 @@ sub export {
     my ($self, $outputFile, $xsltFilePath, $xmlDocument) = @_;
         try {
             $outputFile->createNewFile();
-            $self->translate('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputFile));
-        } catch ($e) {
+            $self->translate('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputFile));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
+{
+    package org::allbinary::data::tree::dom::Processor;
+    use strict;
+    use warnings;
+    use feature 'try';
+    no warnings 'experimental::try';
+    use parent -norequire,'java::lang::Object';
+    
+    our $QUIXSLT_FACTORY_PROPERTY = "allbinary.xslt.quixslt.factory";
+    tie our $GAE, 'java::lang::LazyStatic', sub { __PACKAGE__->named("GAE", "org.apache.xalan.processor.TransformerFactoryImpl") };
+    tie our $JAXP, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tree::dom::Processor'->new("JAXP", # Otherwise - expression - MethodReferenceExpr
+) };
+    tie our $JDK_XSLTC, 'java::lang::LazyStatic', sub { __PACKAGE__->named("JDK_XSLTC", "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl") };
+    tie our $SAXON, 'java::lang::LazyStatic', sub { __PACKAGE__->named("SAXON", "net.sf.saxon.TransformerFactoryImpl") };
+    tie our $XALAN, 'java::lang::LazyStatic', sub { __PACKAGE__->named("XALAN", "org.apache.xalan.xsltc.trax.TransformerFactoryImpl") };
+    tie our $QUIXSLT, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tree::dom::Processor'->new("QUIXSLT", # Otherwise - expression - MethodReferenceExpr
+) };
+
+    sub _init_fields {
+        my ($self) = @_;
+        $self->{name} = undef unless exists $self->{name};
+        $self->{factory} = undef unless exists $self->{factory};
+    }
+    
+
+    sub new {
+        my ($class, $name, $factory) = @_;
+        my $self = bless({}, $class);
+        _init_fields($self);
+            $self->{name} = $name;
+            $self->{factory} = $factory;
+        return $self;
+    }
+    
+
+    sub named {
+        my ($class, $name, $factoryClass) = @_;
+            return 'org::allbinary::data::tree::dom::Processor'->new($name, # Otherwise - expression - LambdaExpr
+);
+    }
+    
+
+    sub loadFactory {
+        my ($class, $factoryClass) = @_;
+            return 'javax::xml::transform::TransformerFactory'->newInstance($factoryClass, 'java::lang::Thread'->currentThread()->getContextClassLoader());
+    }
+    
+
+    sub newQuiXsltFactory {
+        my ($class) = @_;
+            my $factoryClass = ('java::lang::System'->getProperty($QUIXSLT_FACTORY_PROPERTY, "") =~ s/^\s+|\s+$//gr);
+            if ((length($factoryClass) == 0)) {
+                die java::lang::Throwable::jnew('javax::xml::transform::TransformerFactoryConfigurationError', "QuiXSLT requires a JAXP adapter on the classpath. Set " . ($QUIXSLT_FACTORY_PROPERTY // 'null') . " to its TransformerFactory class name.");
+            }
+            return __PACKAGE__->loadFactory($factoryClass);
+    }
+    
+
+    sub newTransformerFactory {
+        my ($self) = @_;
+            return $self->{factory}->get();
+    }
+    
+
+    sub toString {
+        my ($self) = @_;
+            return $self->{name};
+    }
+    }
+
+{
+    # Caches a single stylesheet and recompiles it when the selected processor changes. 
+    package org::allbinary::data::tree::dom::TemplatesCache;
+    use strict;
+    use warnings;
+    use feature 'try';
+    no warnings 'experimental::try';
+    use parent -norequire,'java::lang::Object';
+    
+
+    sub _init_fields {
+        my ($self) = @_;
+        $self->{resolver} = undef unless exists $self->{resolver};
+        $self->{processor} = undef unless exists $self->{processor};
+        $self->{templates} = undef unless exists $self->{templates};
+    }
+    
+
+    sub new {
+        my ($class, $resolver) = @_;
+        my $self = bless({}, $class);
+        _init_fields($self);
+            $self->{resolver} = $resolver;
+        return $self;
+    }
+    
+
+    # throws Exception
+    sub get {
+        my ($self, $stylesheet) = @_;
+            my $selected = 'org::allbinary::data::tree::dom::XslHelper'->getInstance()->getProcessor();
+            if (!defined($self->{templates}) || !java::lang::Object::jsame($self->{processor}, $selected)
+            ) {
+                my $factory = $selected->newTransformerFactory();
+                $factory->setURIResolver($self->{resolver});
+                $self->{templates} = $factory->newTemplates($stylesheet->call());
+                $self->{processor} = $selected;
+            }
+            return $self->{templates};
+    }
+    }
+
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
@@ -152,14 +302,21 @@ use java::io::ByteArrayOutputStream ();
 use java::io::File ();
 # use java::io::OutputStream ();
 # use java::io::StringBufferInputStream ();
+# use java::util::Objects ();
+# use java::util::concurrent::Callable ();
+# use java::util::function::Supplier ();
+# use javax::xml::transform::Source ();
 # use javax::xml::transform::Templates ();
 # use javax::xml::transform::Transformer ();
 # use javax::xml::transform::TransformerFactory ();
+# use javax::xml::transform::TransformerFactoryConfigurationError ();
 # use javax::xml::transform::URIResolver ();
 # use javax::xml::transform::stream::StreamResult ();
 # use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
+# lazy: use org::w3c::dom::Document ();
+use java::lang::Thread ();
+use java::lang::System ();
 
 1;
 

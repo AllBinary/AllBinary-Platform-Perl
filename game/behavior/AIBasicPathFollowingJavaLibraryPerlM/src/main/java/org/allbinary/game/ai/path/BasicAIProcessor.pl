@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{geographicMapCellPositionBasicArrayList} = undef unless exists $self->{geographicMapCellPositionBasicArrayList};
     $self->{geographicMapCellPathHistoryInfo} = undef unless exists $self->{geographicMapCellPathHistoryInfo};
     $self->{basicAI} = undef unless exists $self->{basicAI};
-    $self->{geographicMapDirectionUtil} = 'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'->getInstance();
+    $self->{geographicMapDirectionUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'))->getInstance();
 }
 
 
@@ -41,7 +41,7 @@ sub new {
         $self->{geographicMapCellPathHistoryInfo} = $geographicMapCellPathHistoryInfo;
         $self->setName($name);
         $self->setNewPath($geographicMapCellHistory, $chosenPathList);
-        $self->{basicAI} = 'org::allbinary::game::ai::path::BasicDirectionAIHelper'->new($self->getName(), $angleInfo);
+        $self->{basicAI} = ($java::lang::Object::jloaded{'org::allbinary::game::ai::path::BasicDirectionAIHelper'} // java::lang::Object::jload('org::allbinary::game::ai::path::BasicDirectionAIHelper'))->new($self->getName(), $angleInfo);
     return $self;
 }
 
@@ -56,9 +56,9 @@ sub setNewPath {
 
 sub init {
     my ($self) = @_;
-        $self->{geographicMapCellPathHistoryInfo} = 'org::allbinary::media::graphics::geography::pathfinding::GeographicMapCellPathHistoryInfo'->new();
-        $self->{geographicMapCellPathHistoryInfo}->setPreviousOnPathGeographicMapCellPosition($self->{geographicMapCellPositionBasicArrayList}->get($self->{geographicMapCellPositionBasicArrayList}->size() - 1));
-        $self->{geographicMapCellPathHistoryInfo}->setNextOnPathGeographicMapCellPosition($self->{geographicMapCellPositionBasicArrayList}->get($self->{geographicMapCellPositionBasicArrayList}->size() - 1));
+        $self->{geographicMapCellPathHistoryInfo} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::GeographicMapCellPathHistoryInfo'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::GeographicMapCellPathHistoryInfo'))->new();
+        $self->{geographicMapCellPathHistoryInfo}->setPreviousOnPathGeographicMapCellPosition($self->{geographicMapCellPositionBasicArrayList}->get((((($self->{geographicMapCellPositionBasicArrayList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648)));
+        $self->{geographicMapCellPathHistoryInfo}->setNextOnPathGeographicMapCellPosition($self->{geographicMapCellPositionBasicArrayList}->get((((($self->{geographicMapCellPositionBasicArrayList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648)));
         $self->update();
 }
 
@@ -69,12 +69,12 @@ sub goTowardNextChosenOnPathPosition {
         my $keyDirection = -1;
         my $goToGeographicMapCellPosition = $self->{geographicMapCellPathHistoryInfo}->getNextChosenOnPathGeographicMapCellPosition();
         my $geographicMapDirectionData = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToAdjacentCellPosition($currentGeographicMapCellPosition, $goToGeographicMapCellPosition);
-        if (java::lang::Object::jsame($geographicMapDirectionData, 'org::allbinary::direction::DirectionFactory'->getInstance()->{NOT_BORDERED_WITH})
+        if (java::lang::Object::jsame($geographicMapDirectionData, ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{NOT_BORDERED_WITH})
             ) {
             $geographicMapDirectionData = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToCellPosition($currentGeographicMapCellPosition, $goToGeographicMapCellPosition);
         }
         $keyDirection = $self->{basicAI}->getAIKeyPressedFromDirection($geographicMapDirectionData);
-        return unpack('l', pack('L', ($keyDirection) & 0xffffffff));
+        return $keyDirection;
 }
 
 
@@ -96,7 +96,7 @@ sub processAI {
         } else {
             $keyDirection = $self->goTowardNextChosenOnPathPosition($currentGeographicMapCellPosition);
         }
-        return unpack('l', pack('L', ($keyDirection) & 0xffffffff));
+        return $keyDirection;
 }
 
 
@@ -136,16 +136,16 @@ sub setGeographicMapCellHistory {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
-use org::allbinary::media::graphics::geography::pathfinding::GeographicMapCellPathHistoryInfo ();
-use org::allbinary::game::ai::path::BasicDirectionAIHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::GeographicMapCellPathHistoryInfo ();
+# lazy: use org::allbinary::game::ai::path::BasicDirectionAIHelper ();
 
 1;
 

@@ -78,7 +78,7 @@ sub _new1_2 {
 sub toXmlNode {
     my ($self, $document) = @_;
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
-        my $transformInfoData = 'org::allbinary::logic::visual::transform::info::TransformInfoData'->getInstance();
+        my $transformInfoData = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance();
         my $subViewNode = $document->createElement($transformInfoData->{NAME});
         my $viewNameAttr = $document->createAttribute($transformInfoData->{NAME});
         $viewNameAttr->setValue($self->getTransformInfoInterface()->getName());
@@ -94,12 +94,12 @@ sub toXmlNode {
 
 use java::lang::Object ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::w3c::dom::Attr ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::NamedNodeMap ();
-use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::Attr ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::NamedNodeMap ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::logic::visual::transform::info::TransformInfoDomNode ();
-use org::allbinary::logic::visual::transform::info::TransformInfoData ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoData ();
 
 1;
 

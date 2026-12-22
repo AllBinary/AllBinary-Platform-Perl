@@ -348,7 +348,7 @@ sub getUsableSpace {
 
 sub compareTo {
     my ($self, $pathname) = @_;
-        return unpack('l', pack('L', ($self->{file}->compareTo($pathname)) & 0xffffffff));
+        return $self->{file}->compareTo($pathname);
 }
 
 
@@ -360,7 +360,7 @@ sub equals {
 
 sub hashCode {
     my ($self) = @_;
-        return unpack('l', pack('L', (java::lang::Object::jhash($self->{file})) & 0xffffffff));
+        return java::lang::Object::jhash($self->{file});
 }
 
 

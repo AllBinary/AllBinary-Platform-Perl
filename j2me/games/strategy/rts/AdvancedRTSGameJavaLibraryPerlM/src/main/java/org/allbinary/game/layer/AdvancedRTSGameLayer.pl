@@ -24,18 +24,18 @@ sub _init_fields {
     my ($self) = @_;
     $self->{shakeListener} = undef unless exists $self->{shakeListener};
     $self->{vibration} = undef unless exists $self->{vibration};
-    $self->{duration} = undef unless exists $self->{duration};
+    $self->{duration} = 0 unless exists $self->{duration};
     $self->{parentLayer} = ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER'));
-    $self->{waypointBehaviorBase} = 'org::allbinary::game::tick::NullTickable'->getInstance();
+    $self->{waypointBehaviorBase} = ($java::lang::Object::jloaded{'org::allbinary::game::tick::NullTickable'} // java::lang::Object::jload('org::allbinary::game::tick::NullTickable'))->getInstance();
 }
 
 
 # throws Exception
 sub createSimulated {
     my ($class) = @_;
-        my $nullAnimationInterfaceFactoryInterface = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance();
-        my $nullIndexedAnimationInterfaceFactoryInterface = 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance();
-        return 'org::allbinary::game::layer::AdvancedRTSGameLayer'->new(($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), 'org::allbinary::game::layer::AdvancedRTSProperties'->createPropertiesSimulated(), 'org::allbinary::game::identification::GroupFactory'->getInstance()->{NULL_GROUP_ARRAY}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, ($org::allbinary::game::health::Health::NULL_HEALTH // java::lang::Object::jstatic('org::allbinary::game::health::Health', 'NULL_HEALTH')), 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance(), $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance(), ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), 0, 0, 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
+        my $nullAnimationInterfaceFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance();
+        my $nullIndexedAnimationInterfaceFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::animation::NullIndexedAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullIndexedAnimationFactory'))->getFactoryInstance();
+        return 'org::allbinary::game::layer::AdvancedRTSGameLayer'->new(($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), ($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER // java::lang::Object::jstatic('org::allbinary::game::layer::NullPathFindingLayer', 'NULL_PATH_FINDING_LAYER')), ($java::lang::Object::jloaded{'org::allbinary::game::layer::AdvancedRTSProperties'} // java::lang::Object::jload('org::allbinary::game::layer::AdvancedRTSProperties'))->createPropertiesSimulated(), ($java::lang::Object::jloaded{'org::allbinary::game::identification::GroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::GroupFactory'))->getInstance()->{NULL_GROUP_ARRAY}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($org::allbinary::game::health::Health::NULL_HEALTH // java::lang::Object::jstatic('org::allbinary::game::health::Health', 'NULL_HEALTH')), ($java::lang::Object::jloaded{'org::allbinary::game::input::form::NullRTSFormInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::form::NullRTSFormInputFactory'))->getInstance(), $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, ($java::lang::Object::jloaded{'org::allbinary::animation::NullIndexedAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullIndexedAnimationFactory'))->getFactoryInstance(), ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')), 0, 0, ($java::lang::Object::jloaded{'org::allbinary::game::view::TileLayerPositionIntoViewPosition'} // java::lang::Object::jload('org::allbinary::game::view::TileLayerPositionIntoViewPosition'))->new());
 }
 
 
@@ -45,7 +45,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->setVisible(0);
-        $self->setWaypointBehavior('org::allbinary::game::layer::WaypointBehaviorBase'->new());
+        $self->setWaypointBehavior(($java::lang::Object::jloaded{'org::allbinary::game::layer::WaypointBehaviorBase'} // java::lang::Object::jload('org::allbinary::game::layer::WaypointBehaviorBase'))->new());
         $self->{shakeListener} = $advancedRTSProperties->{shakeListener};
         $self->{vibration} = $advancedRTSProperties->{vibration};
         $self->{duration} = $advancedRTSProperties->{duration};
@@ -67,7 +67,7 @@ sub initVisibility {
     my ($self, $rtsPlayerLayerInterface) = @_;
     return $self->SUPER::initVisibility(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initVisibility');
         my $advancedRTSPlayerLayerInterface = $rtsPlayerLayerInterface;
-        if ($advancedRTSPlayerLayerInterface->isLocalPlayer() || java::lang::Object::jsame($advancedRTSPlayerLayerInterface->getGameType(), 'org::allbinary::game::GameTypeFactory'->getInstance()->{BOT})
+        if ($advancedRTSPlayerLayerInterface->isLocalPlayer() || java::lang::Object::jsame($advancedRTSPlayerLayerInterface->getGameType(), ($java::lang::Object::jloaded{'org::allbinary::game::GameTypeFactory'} // java::lang::Object::jload('org::allbinary::game::GameTypeFactory'))->getInstance()->{BOT})
             ) {
             $self->setVisible(1);
         } else {
@@ -82,7 +82,7 @@ sub construct {
     return $self->SUPER::construct(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::construct');
         $self->SUPER::construct($rtsPlayerLayerInterface);
         $self->initVisibility($rtsPlayerLayerInterface);
-        'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->addListenerInterface($self->getWaypointBehavior()->getWaypoint());
+        ($java::lang::Object::jloaded{'org::allbinary::game::layer::building::event::BuildingEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::building::event::BuildingEventHandler'))->getInstance()->addListenerInterface($self->getWaypointBehavior()->getWaypoint());
 }
 
 
@@ -92,10 +92,10 @@ sub setDestroyed {
     return $self->SUPER::setDestroyed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setDestroyed');
         $self->SUPER::setDestroyed($destroyed);
         if ($self->isDestroyed()) {
-            'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->removeListener($self->getWaypointBehavior()->getWaypoint());
-            'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->removeListener($self);
-            'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'->getInstance()->addListener($self);
-            'org::allbinary::game::layer::RTSLayerUtil'->getInstance()->destroyAndClear($self->getWaypointBehavior()->getOwnedWaypointList());
+            ($java::lang::Object::jloaded{'org::allbinary::game::layer::building::event::BuildingEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::building::event::BuildingEventHandler'))->getInstance()->removeListener($self->getWaypointBehavior()->getWaypoint());
+            ($java::lang::Object::jloaded{'org::allbinary::game::layer::building::event::BuildingEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::building::event::BuildingEventHandler'))->getInstance()->removeListener($self);
+            ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::event::DestroyedEventHandler'))->getInstance()->addListener($self);
+            ($java::lang::Object::jloaded{'org::allbinary::game::layer::RTSLayerUtil'} // java::lang::Object::jload('org::allbinary::game::layer::RTSLayerUtil'))->getInstance()->destroyAndClear($self->getWaypointBehavior()->getOwnedWaypointList());
         }
 }
 
@@ -178,11 +178,11 @@ sub buildingChase {
     my ($self, $allbinaryLayer, $cellPosition) = @_;
     return $self->SUPER::buildingChase(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::buildingChase');
         my $geographicMapCellPosition = $self->getCurrentGeographicMapCellPosition();
-        my $buildingDirection = 'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'->getInstance()->getDirectionFromCellPositionToAdjacentCellPosition($geographicMapCellPosition, $cellPosition);
+        my $buildingDirection = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'))->getInstance()->getDirectionFromCellPositionToAdjacentCellPosition($geographicMapCellPosition, $cellPosition);
         my $angleInfo = $self->getRotationAnimationInterface()->getAngleInfoP();
-        my $angle = 'org::allbinary::math::FrameUtil'->getInstance()->adjustAngleToFrameAngle($angleInfo->getAngle() + 90);
-        my $gameKeyEventFactory = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
-        if (java::lang::Object::jsame($buildingDirection, 'org::allbinary::direction::DirectionFactory'->getInstance()->{UP})
+        my $angle = ($java::lang::Object::jloaded{'org::allbinary::math::FrameUtil'} // java::lang::Object::jload('org::allbinary::math::FrameUtil'))->getInstance()->adjustAngleToFrameAngle((((($angleInfo->getAngle() + 90) & 4294967295) ^ 2147483648) - 2147483648));
+        my $gameKeyEventFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEventFactory'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEventFactory'))->getInstance();
+        if (java::lang::Object::jsame($buildingDirection, ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{UP})
             ) {
             $self->{rtsLayer2LogHelper}->buildingAbove($self);
             if ($angle > 180 && $angle < 360) {
@@ -198,7 +198,7 @@ sub buildingChase {
                     return 1;
                 }
             }
-        } elsif (java::lang::Object::jsame($buildingDirection, 'org::allbinary::direction::DirectionFactory'->getInstance()->{DOWN})
+        } elsif (java::lang::Object::jsame($buildingDirection, ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{DOWN})
             ) {
             $self->{rtsLayer2LogHelper}->buildingDown($self);
             if ($angle > 180 && $angle < 360) {
@@ -214,7 +214,7 @@ sub buildingChase {
                     return 1;
                 }
             }
-        } elsif (java::lang::Object::jsame($buildingDirection, 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT})
+        } elsif (java::lang::Object::jsame($buildingDirection, ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{LEFT})
             ) {
             $self->{rtsLayer2LogHelper}->buildingLeft();
             if ($angle > 90 && $angle < 270) {
@@ -230,7 +230,7 @@ sub buildingChase {
                     return 1;
                 }
             }
-        } elsif (java::lang::Object::jsame($buildingDirection, 'org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT})
+        } elsif (java::lang::Object::jsame($buildingDirection, ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{RIGHT})
             ) {
             $self->{rtsLayer2LogHelper}->buildingRight();
             if ($angle > 90 && $angle < 270) {
@@ -270,13 +270,13 @@ sub setSelected {
         $self->SUPER::setSelected($selected);
         if ($self->{debug}) {
             if ($selected) {
-                $self->{waypointLogHelperP} = 'org::allbinary::game::layer::waypoint::WaypointSelectedLogHelper'->getInstance();
-                $self->{waypoint2LogHelperP} = 'org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper'->getInstance();
-                $self->{waypointRunnableLogHelperP} = 'org::allbinary::game::layer::waypoint::WaypointRunnableSelectedLogHelper'->getInstance();
+                $self->{waypointLogHelperP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointSelectedLogHelper'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointSelectedLogHelper'))->getInstance();
+                $self->{waypoint2LogHelperP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper'))->getInstance();
+                $self->{waypointRunnableLogHelperP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointRunnableSelectedLogHelper'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointRunnableSelectedLogHelper'))->getInstance();
             } else {
-                $self->{waypointLogHelperP} = 'org::allbinary::game::layer::waypoint::WaypointLogHelper'->getInstance();
-                $self->{waypoint2LogHelperP} = 'org::allbinary::game::layer::waypoint::Waypoint2LogHelper'->getInstance();
-                $self->{waypointRunnableLogHelperP} = 'org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper'->getInstance();
+                $self->{waypointLogHelperP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointLogHelper'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointLogHelper'))->getInstance();
+                $self->{waypoint2LogHelperP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::Waypoint2LogHelper'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::Waypoint2LogHelper'))->getInstance();
+                $self->{waypointRunnableLogHelperP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper'))->getInstance();
             }
         }
 }
@@ -289,64 +289,66 @@ sub onDestroyed {
             my $layerInterface = $destroyedEvent->getLayerInterface();
             if (java::lang::Object::jsame($layerInterface, $self)
             ) {
-                'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'->getInstance()->removeListener($self);
+                ($java::lang::Object::jloaded{'org::allbinary::game::combat::destroy::event::DestroyedEventHandler'} // java::lang::Object::jload('org::allbinary::game::combat::destroy::event::DestroyedEventHandler'))->getInstance()->removeListener($self);
                 my $waypoint = $self->getWaypointBehavior()->getWaypoint();
                 $waypoint->reset();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onDestroyed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::animation::NullIndexedAnimationFactory ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::transition::shake::ShakeAnimationListener ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::GameTypeFactory ();
-use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
-use org::allbinary::game::combat::destroy::event::DestroyedEventHandler ();
+# lazy: use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::animation::NullIndexedAnimationFactory ();
+# lazy: use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::transition::shake::ShakeAnimationListener ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::game::GameTypeFactory ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyedEventHandler ();
 use org::allbinary::game::combat::destroy::event::DestroyedEventListenerInterface ();
 use org::allbinary::game::health::Health ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::identification::GroupFactory ();
-use org::allbinary::game::input::event::GameKeyEventFactory ();
-use org::allbinary::game::input::form::NullRTSFormInputFactory ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::layer::building::event::BuildingEventHandler ();
-use org::allbinary::game::layer::waypoint::Waypoint2LogHelper ();
-use org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper ();
-use org::allbinary::game::layer::waypoint::WaypointBase ();
-use org::allbinary::game::layer::waypoint::WaypointLogHelper ();
-use org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper ();
-use org::allbinary::game::layer::waypoint::WaypointRunnableSelectedLogHelper ();
-use org::allbinary::game::layer::waypoint::WaypointSelectedLogHelper ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::identification::GroupFactory ();
+# lazy: use org::allbinary::game::input::event::GameKeyEventFactory ();
+# lazy: use org::allbinary::game::input::form::NullRTSFormInputFactory ();
+# lazy: use org::allbinary::game::input::form::RTSFormInput ();
+# lazy: use org::allbinary::game::layer::building::event::BuildingEventHandler ();
+# lazy: use org::allbinary::game::layer::waypoint::Waypoint2LogHelper ();
+# lazy: use org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointBase ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointLogHelper ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointRunnableSelectedLogHelper ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointSelectedLogHelper ();
 use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::game::tick::NullTickable ();
-use org::allbinary::game::tick::TickableInterface ();
-use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
-use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::game::tick::NullTickable ();
+# lazy: use org::allbinary::game::tick::TickableInterface ();
+# lazy: use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
+# lazy: use org::allbinary::graphics::Rectangle ();
 use org::allbinary::graphics::RectangleFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::math::FrameUtil ();
-use org::allbinary::media::AllBinaryVibrationME ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::math::FrameUtil ();
+# lazy: use org::allbinary::media::AllBinaryVibrationME ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::layer::RTSLayer ();
 use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::layer::AdvancedRTSProperties ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::layer::RTSLayerUtil ();
+# lazy: use org::allbinary::game::layer::AdvancedRTSProperties ();
+# lazy: use org::allbinary::game::layer::WaypointBehaviorBase ();
+# lazy: use org::allbinary::game::layer::RTSLayerUtil ();
 
 1;
 

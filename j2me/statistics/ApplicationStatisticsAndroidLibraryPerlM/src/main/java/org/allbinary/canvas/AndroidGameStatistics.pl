@@ -34,7 +34,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         for (my $index = 0; $index < scalar(@{$self->{ANDROID_STRING_ARRAY}}); $index++) {
             $self->{ANDROID_STRING_ARRAY}->[$index] = $stringUtil->{EMPTY_STRING};
         }
@@ -46,7 +46,7 @@ sub initView {
     my ($self, $view) = @_;
     return $self->SUPER::initView(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initView');
         $self->SUPER::init();
-        $self->{view} = 'org::allbinary::android::view::ViewWrapper'->new($view);
+        $self->{view} = ($java::lang::Object::jloaded{'org::allbinary::android::view::ViewWrapper'} // java::lang::Object::jload('org::allbinary::android::view::ViewWrapper'))->new($view);
         $self->{totalOnDraws} = 0;
 }
 
@@ -61,7 +61,7 @@ sub process {
 sub nextOnDraw {
     my ($self) = @_;
     return $self->SUPER::nextOnDraw(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextOnDraw');
-        $self->{totalOnDraws}++;
+        $self->{totalOnDraws} = do { use integer; $self->{totalOnDraws} + 1 };
 }
 
 
@@ -73,11 +73,11 @@ sub toStringArray {
             $self->{ANDROID_STRING_ARRAY}->[$index] = $stringArray->[$index];
         }
         my $totalTime = $self->getTimeDelayHelper()->getElapsed($self->{gameTickTimeDelayHelper}->{startTime});
-        $totalTime = (int($totalTime / 10000));
+        $totalTime = (do { use integer; $totalTime / 10000 });
         $self->{ANDROID_STRING_ARRAY}->[10] = $self->{TOTAL_ONDRAWS};
-        $self->{ANDROID_STRING_ARRAY}->[11] = ("" . ($self->{totalOnDraws}));
+        do { my $ja = $self->{ANDROID_STRING_ARRAY}; my $ji = 11; $ja->[$ji] = ("" . ($self->{totalOnDraws})) };
         $self->{ANDROID_STRING_ARRAY}->[12] = $self->{ONDRAWS_RATE};
-        $self->{ANDROID_STRING_ARRAY}->[13] = ("" . (int($self->{totalOnDraws} / $totalTime)));
+        do { my $ja = $self->{ANDROID_STRING_ARRAY}; my $ji = 13; $ja->[$ji] = ("" . (do { use integer; $self->{totalOnDraws} / $totalTime })) };
         return $self->{ANDROID_STRING_ARRAY};
 }
 
@@ -86,15 +86,15 @@ sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
         my $totalTime = $self->getTimeDelayHelper()->getElapsed($self->{gameTickTimeDelayHelper}->{startTime});
-        $totalTime = (int($totalTime / 1000));
+        $totalTime = (do { use integer; $totalTime / 1000 });
         if ($totalTime > 0) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->SUPER::toStringAt($totalTime));
             if ($self->{totalOnDraws} > 0) {
                 $stringBuffer->append($self->{TOTAL_ONDRAWS});
                 $stringBuffer->append(("" . ($self->{totalOnDraws})));
                 $stringBuffer->append($self->{ONDRAWS_RATE});
-                my $drawsOverTime = ("" . (int($self->{totalOnDraws} / $totalTime)));
+                my $drawsOverTime = ("" . (do { use integer; $self->{totalOnDraws} / $totalTime }));
                 $stringBuffer->append($drawsOverTime);
             }
             return java::lang::Object::jstring($stringBuffer);
@@ -106,9 +106,9 @@ sub toString {
 use java::lang::Object ();
 # use android::view::View ();
 use org::allbinary::android::view::BaseViewWrapper ();
-use org::allbinary::android::view::ViewWrapper ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::android::view::ViewWrapper ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::canvas::BaseGameStatistics ();
 
 1;

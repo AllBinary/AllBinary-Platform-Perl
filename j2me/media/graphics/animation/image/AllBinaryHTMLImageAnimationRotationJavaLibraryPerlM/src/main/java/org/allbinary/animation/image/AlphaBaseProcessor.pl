@@ -40,8 +40,8 @@ sub setAlpha {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::media::image::ImageModifierUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::media::image::ImageModifierUtil ();
 
 1;
 

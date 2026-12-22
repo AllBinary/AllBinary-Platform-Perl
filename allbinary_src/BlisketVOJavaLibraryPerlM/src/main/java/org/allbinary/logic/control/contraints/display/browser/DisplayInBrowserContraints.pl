@@ -85,7 +85,7 @@ sub setMountedLink {
 }
 
 use java::lang::Object ();
-use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
 
 1;

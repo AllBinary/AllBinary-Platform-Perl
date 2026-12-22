@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{resourceCallbackStrings} = 'org::microemu::device::ResourceCallbackStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{resourceCallbackStrings} = ($java::lang::Object::jloaded{'org::microemu::device::ResourceCallbackStrings'} // java::lang::Object::jload('org::microemu::device::ResourceCallbackStrings'))->getInstance();
     $self->{alphaArray} = undef unless exists $self->{alphaArray};
 }
 
@@ -109,33 +109,33 @@ sub handleImage {
     my ($self, $imageArray, $index, $image) = @_;
         my $image3 = ($image)->getImage();
         if (defined($image3)) {
-            if ($image3->isReady() || $image3->width() + $image3->height() <= 0 || $image->getName() eq $self->{resourceCallbackStrings}->{FROM_DATA}) {
+            if ($image3->isReady() || $image3->width() + $image3->height() <= 0.0 || $image->getName() eq $self->{resourceCallbackStrings}->{FROM_DATA}) {
                 $self->copy($imageArray, $index, $image, $image3);
             } else {
                 my $callback = do {
-                    package org::allbinary::media::image::ImageModifierUtil::AnonymousN68494 { our @ISA = ('playn::core::util::Callback', 'java::lang::Object');
+                    package org::allbinary::media::image::ImageModifierUtil::AnonymousN68450 { our @ISA = ('playn::core::util::Callback', 'java::lang::Object');
                     
 
                     sub onSuccess {
                         my ($self, $resource) = @_;
-                        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                        $logUtil->putF($self->{jouter}->{resourceCallbackStrings}->{DONE} . $self->{jcaptures}->{image}->getName(), $self, $self->{jouter}->{resourceCallbackStrings}->{HANDLE_IMAGE});
+                        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                        $logUtil->putF(($self->{jouter}->{resourceCallbackStrings}->{DONE} // 'null') . ($self->{jcaptures}->{image}->getName() // 'null'), $self, $self->{jouter}->{resourceCallbackStrings}->{HANDLE_IMAGE});
                         $self->{jouter}->copy($self->{jcaptures}->{imageArray}, $self->{jcaptures}->{index}, $self->{jcaptures}->{image}, $self->{jcaptures}->{image3});
                     }
                     
 
                     sub onFailure {
                         my ($self, $e) = @_;
-                        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                        $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{jouter}->{commonStrings}->{EXCEPTION_LABEL})->append($self->{jouter}->{resourceCallbackStrings}->{ERROR})->append($self->{jcaptures}->{image}->getName())), $self, $self->{jouter}->{resourceCallbackStrings}->{HANDLE_IMAGE});
+                        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                        $logUtil->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{jouter}->{commonStrings}->{EXCEPTION_LABEL})->append($self->{jouter}->{resourceCallbackStrings}->{ERROR})->append($self->{jcaptures}->{image}->getName())), $self, $self->{jouter}->{resourceCallbackStrings}->{HANDLE_IMAGE});
                     }
                     }
-                    my $anonymous = 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68494'->can('new') ? 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68494'->new() : bless({}, 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68494'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{image3} = $image3; $anonymous->{jcaptures}->{imageArray} = $imageArray; $anonymous->{jcaptures}->{index} = $index; $anonymous->{jcaptures}->{image} = $image; $anonymous
+                    my $anonymous = 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68450'->can('new') ? 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68450'->new() : bless({}, 'org::allbinary::media::image::ImageModifierUtil::AnonymousN68450'); $anonymous->{jouter} = $self; $anonymous->{jcaptures}->{image3} = $image3; $anonymous->{jcaptures}->{imageArray} = $imageArray; $anonymous->{jcaptures}->{index} = $index; $anonymous->{jcaptures}->{image} = $image; $anonymous
                 };
                 $image3->addCallback($callback);
             }
         } else {
-            $self->{logUtil}->putF($self->{resourceCallbackStrings}->{NULL} + $image->isMutable(), $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
+            $self->{logUtil}->putF(($self->{resourceCallbackStrings}->{NULL} // 'null') . ($image->isMutable() ? "true" : "false"), $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
         }
 }
 
@@ -143,13 +143,15 @@ sub handleImage {
 sub copy {
     my ($self, $imageArray, $index, $image, $image3) = @_;
         try {
-            my $image2 = 'javax::microedition::lcdui::Image'->createImage($image3->width(), $image3->height());
+            my $image2 = ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($image3->width(), $image3->height());
             my $graphics = $image2->getGraphics();
             $graphics->drawImage($image, 0, 0, ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT')));
             $imageArray->[$index] = $image2;
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION_LABEL} + $self->{resourceCallbackStrings}->{DONE}, $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->putF(($self->{commonStrings}->{EXCEPTION_LABEL} // 'null') . ($self->{resourceCallbackStrings}->{DONE} // 'null'), $self, $self->{resourceCallbackStrings}->{HANDLE_IMAGE});
+            } else { die $jexception; }}
 }
 
 
@@ -162,18 +164,19 @@ sub reset {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::microemu::device::playn::PlaynImage ();
-use org::microemu::device::ResourceCallbackStrings ();
-use playn::core::Canvas ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::microemu::device::playn::PlaynImage ();
+# lazy: use org::microemu::device::ResourceCallbackStrings ();
+use playn::core::CoreCanvas ();
 use playn::core::CanvasImage ();
 use playn::core::util::Callback ();
+use playn::core::CoreImage ();
 
 1;
 

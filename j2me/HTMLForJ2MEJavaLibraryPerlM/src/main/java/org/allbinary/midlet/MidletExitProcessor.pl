@@ -42,7 +42,7 @@ sub process {
 }
 
 use java::lang::Object ();
-use javax::microedition::midlet::MIDlet ();
+# lazy: use javax::microedition::midlet::MIDlet ();
 use org::allbinary::canvas::Processor ();
 
 1;

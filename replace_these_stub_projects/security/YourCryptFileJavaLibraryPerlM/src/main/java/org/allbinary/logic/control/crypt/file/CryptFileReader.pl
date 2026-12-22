@@ -31,7 +31,7 @@ sub getInputStream {
 
 use java::lang::Object ();
 use java::io::InputStream ();
-use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
 
 1;
 

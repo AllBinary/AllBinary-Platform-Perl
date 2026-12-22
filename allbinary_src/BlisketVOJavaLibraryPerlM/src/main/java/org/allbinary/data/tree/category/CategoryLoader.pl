@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::data::tree::category::CategoryModifierTre
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -31,7 +31,7 @@ sub new {
     my $self = $class->SUPER::new($categoryFactoryInterface);
     _init_fields($self);
         # super(...) made $self above
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)");
         }
     return $self;
@@ -44,33 +44,38 @@ sub getDoc {
         try {
             if (defined($categoryInterface->getProperties()->getPath($categoryInterface->getHierarchy()))) {
                 if ($categoryInterface->getHierarchy()->getLevel() == 1) {
-                    my $rootAbFile = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($categoryInterface->getRootFilePath());
+                    my $rootAbFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($categoryInterface->getRootFilePath());
                     if (!($rootAbFile->isDirectory())) {
                         $rootAbFile->mkdirs();
                         if (!($rootAbFile->isDirectory())) {
-                            die ("Could Not Create Directory");
+                            die java::lang::Throwable::jnew('java::lang::Exception', "Could Not Create Directory");
                         }
                         $self->save($categoryInterface);
                     }
                 }
                 my $fileAbPath = $categoryInterface->getFilePath();
-                my $cryptFileReader = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::business::category::CategoryData'->getInstance()->{ENCRYPTED_EXTENSION});
-                my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($cryptFileReader->get($fileAbPath));
+                my $cryptFileReader = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileReader'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileReader'))->new(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{UNCRYPTED_EXTENSION}, ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{ENCRYPTED_EXTENSION});
+                my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($cryptFileReader->get($fileAbPath));
                 return $document;
             } else {
-                die ("Null Category");
+                die java::lang::Throwable::jnew('java::lang::Exception', "Null Category");
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 try {
                     $categoryInterface->log();
-                } catch ($e2) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e2 = $jexception;
                     $self->{logUtil}->put("Could Not Log Category", $self, "getDoc", $e);
-                }
+                    } else { die $jexception; }
+            }
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "getDoc", $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -78,29 +83,33 @@ sub get_j1_1 {
     my ($self, $categoryInterface) = @_;
         try {
             my $document = $self->getDoc($categoryInterface);
-            my $categoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $document->getChildNodes());
+            my $categoryNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}, $document->getChildNodes());
             return $self->addProperties($categoryInterface, $categoryNode->getChildNodes());
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub get_j1_2 {
     my ($self, $document) = @_;
         try {
-            my $categoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $document->getChildNodes());
+            my $categoryNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}, $document->getChildNodes());
             my $loadedCategoryInterface = $self->{categoryFactoryInterface}->getRootInstanceFromNode($categoryNode);
             return $self->addProperties($loadedCategoryInterface, $categoryNode->getChildNodes());
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 sub get {
@@ -122,27 +131,31 @@ sub getAll_j1_1 {
         try {
             my $document = $self->getDoc($categoryInterface);
             return $self->getAll($document);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getAll_j1_2 {
     my ($self, $document) = @_;
         try {
-            my $categoryNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $document->getChildNodes());
+            my $categoryNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}, $document->getChildNodes());
             my $loadedCategoryInterface = $self->{categoryFactoryInterface}->getRootInstanceFromNode($categoryNode);
             return $self->addProperties($loadedCategoryInterface, $categoryNode->getChildNodes());
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -152,19 +165,21 @@ sub getAll_j2 {
             if (defined($categoryNodeList)) {
                 for (my $index = 0; $index < $categoryNodeList->getLength(); $index++) {
                     my $categoryNode = $categoryNodeList->item($index);
-                    if (defined($categoryNode) && $categoryNode->getNodeName()->compareTo('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}) == 0) {
+                    if (defined($categoryNode) && $categoryNode->getNodeName()->compareTo(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}) == 0) {
                         my $categoryInterface = $self->{categoryFactoryInterface}->getInstance($parentCategoryInterface->getHierarchy()->getRoot(), $parentCategoryInterface, $categoryNode);
                         $parentCategoryInterface->addChild($categoryInterface);
                     }
                 }
             }
             return $parentCategoryInterface;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 sub getAll {
@@ -189,37 +204,39 @@ sub addProperties {
             if (defined($categoryNodeList)) {
                 for (my $index = 0; $index < $categoryNodeList->getLength(); $index++) {
                     my $categoryNode = $categoryNodeList->item($index);
-                    if (defined($categoryNode) && $categoryNode->getNodeName()->compareTo('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}) == 0) {
-                        my $categoryPropertiesInterface = 'org::allbinary::business::category::properties::CategoryProperties'->new($categoryNode);
+                    if (defined($categoryNode) && $categoryNode->getNodeName()->compareTo(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}) == 0) {
+                        my $categoryPropertiesInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryProperties'))->new($categoryNode);
                         $loadedCategoryInterface->addChildProperty($categoryPropertiesInterface);
                     }
                 }
             }
             return $loadedCategoryInterface;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{GET}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryFactoryInterface ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::business::category::properties::CategoryProperties ();
-use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::business::category::CategoryData ();
+# lazy: use org::allbinary::business::category::CategoryFactoryInterface ();
+# lazy: use org::allbinary::business::category::CategoryInterface ();
+# lazy: use org::allbinary::business::category::properties::CategoryProperties ();
+# lazy: use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::crypt::file::CryptFileReader ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::data::tree::category::CategoryModifierTree ();
 use org::allbinary::data::tree::category::CategoryLoaderInterface ();

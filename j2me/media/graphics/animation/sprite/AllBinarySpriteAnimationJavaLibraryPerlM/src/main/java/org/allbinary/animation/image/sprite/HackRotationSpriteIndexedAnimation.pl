@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $sprite, $image, $angleInfo, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
+    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(((((int(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement())) & 4294967295) ^ 2147483648) - 2147483648)), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{sprite} = $sprite;
@@ -42,7 +42,7 @@ sub new {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 
@@ -86,7 +86,7 @@ sub previousRotation {
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{sprite}->getRawFrameCount()) & 0xffffffff));
+        return $self->{sprite}->getRawFrameCount();
 }
 
 
@@ -100,7 +100,7 @@ sub setFrame {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{sprite}->getFrame()) & 0xffffffff));
+        return $self->{sprite}->getFrame();
 }
 
 

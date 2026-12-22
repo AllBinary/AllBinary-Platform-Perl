@@ -33,16 +33,16 @@ sub _init_fields {
 
 sub new {
     my ($class, $geographicMapInterface, $viewPosition) = @_;
-    my $self = $class->SUPER::new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->createXY(0, $viewPosition->getY()), $geographicMapInterface->getAllBinaryTiledLayer()->getWidth(), $geographicMapInterface->getAllBinaryTiledLayer()->getHeight()), $viewPosition);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(0, $viewPosition->getY()), $geographicMapInterface->getAllBinaryTiledLayer()->getWidth(), $geographicMapInterface->getAllBinaryTiledLayer()->getHeight()), $viewPosition);
     _init_fields($self);
         # super(...) made $self above
         $self->{allBinaryTiledLayer} = $geographicMapInterface->getAllBinaryTiledLayer();
         $self->{geographicMapCellPositionFactory} = $geographicMapInterface->getGeographicMapCellPositionFactory();
-        $self->{animationInterface} = 'org::allbinary::animation::vector::CircleFilledAnimation'->new($self->{allBinaryTiledLayer}->getCellWidth(), $self->{allBinaryTiledLayer}->getCellHeight(), 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
-        $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{basicColorList} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{positionList} = 'org::allbinary::util::BasicArrayListD'->new();
-        'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler'->getInstance()->addListener($self);
+        $self->{animationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::vector::CircleFilledAnimation'} // java::lang::Object::jload('org::allbinary::animation::vector::CircleFilledAnimation'))->new($self->{allBinaryTiledLayer}->getCellWidth(), $self->{allBinaryTiledLayer}->getCellHeight(), ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
+        $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->{basicColorList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->{positionList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler'))->getInstance()->addListener($self);
         $self->init();
     return $self;
 }
@@ -59,7 +59,7 @@ sub init {
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -100,7 +100,7 @@ sub onGeographicMapCellPositionEvent {
             my $basicColor = $colorCompositeInterface->getBasicColorP();
             $self->{basicColorList}->add($basicColor);
             $self->{positionList}->add($point);
-            $layerIndex = $self->{basicColorList}->size() - 1;
+            $layerIndex = (((($self->{basicColorList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648);
         } else {
             $self->{positionList}->set($layerIndex, $point);
         }
@@ -115,12 +115,12 @@ sub paintDots {
         my $length = $localPositionList->size();
         my $point = undef;
         my $basicColor = undef;
-        for (my $index = $length; --$index >= 0; ) {
+        for (my $index = $length; (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $point = $localPositionList->get($index);
             $basicColor = $localBasicColorList->get($index);
             $graphics->setColor(int($basicColor));
             $self->{animationInterface}->setBasicColorP($basicColor);
-            $self->{animationInterface}->paintXY($graphics, $point->getX() + $self->{x}, $point->getY() + $self->{y});
+            $self->{animationInterface}->paintXY($graphics, (((($point->getX() + $self->{x}) & 4294967295) ^ 2147483648) - 2147483648), (((($point->getY() + $self->{y}) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
@@ -133,29 +133,29 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::animation::vector::CircleFilledAnimation ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::color::ColorCompositeInterface ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::animation::vector::CircleFilledAnimation ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::color::ColorCompositeInterface ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent ();
-use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent ();
+# lazy: use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler ();
 use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventListenerInterface ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 
 1;
 

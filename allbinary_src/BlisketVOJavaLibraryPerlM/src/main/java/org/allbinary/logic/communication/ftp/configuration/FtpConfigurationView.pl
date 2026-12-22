@@ -43,15 +43,15 @@ sub _new1_1 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->setFtpConfigurationInterface('org::allbinary::logic::communication::ftp::configuration::FtpConfiguration'->new());
+        $self->setFtpConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::logic::communication::ftp::configuration::FtpConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::ftp::configuration::FtpConfiguration'))->new());
         my $chileNodeList = $node->getChildNodes();
-        my $server = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'SERVER')), $chileNodeList);
+        my $server = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'SERVER')), $chileNodeList);
         $self->getFtpConfigurationInterface()->setServer($server);
-        my $userName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'USERNAME')), $chileNodeList);
+        my $userName = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::USERNAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'USERNAME')), $chileNodeList);
         $self->getFtpConfigurationInterface()->setUserName($userName);
-        my $password = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PASSWORD')), $chileNodeList);
+        my $password = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PASSWORD // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PASSWORD')), $chileNodeList);
         $self->getFtpConfigurationInterface()->setPassword($password);
-        my $path = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PATH')), $chileNodeList);
+        my $path = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue(($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::PATH // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'PATH')), $chileNodeList);
         $self->getFtpConfigurationInterface()->setPath($path);
     return $self;
 }
@@ -69,9 +69,9 @@ sub _new1_2 {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $ftpConfigurationMapping = 'org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping'->new($self->getFtpConfigurationInterface());
+        my $ftpConfigurationMapping = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping'} // java::lang::Object::jload('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping'))->new($self->getFtpConfigurationInterface());
         my $hashMap = $ftpConfigurationMapping->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'NAME')), $hashMap);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData', 'NAME')), $hashMap);
         return $node;
 }
 
@@ -89,15 +89,15 @@ sub setFtpConfigurationInterface {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::ftp::configuration::FtpConfiguration ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::communication::ftp::configuration::FtpConfiguration ();
 use org::allbinary::logic::communication::ftp::configuration::FtpConfigurationData ();
-use org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping ();
+# lazy: use org::allbinary::logic::communication::ftp::configuration::FtpConfigurationMapping ();
 
 1;
 

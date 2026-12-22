@@ -39,7 +39,7 @@ sub getSystemProperties {
 }
 
 # use java::util::Map ();
-use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::BundleContext ();
 
 1;
 

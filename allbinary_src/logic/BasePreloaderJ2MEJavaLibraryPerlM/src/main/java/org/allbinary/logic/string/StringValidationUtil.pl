@@ -55,12 +55,12 @@ sub isNumber {
     my ($self, $value) = @_;
         my $numberOfDecimalPoints = 0;
         for (my $index = 0; $index < length($value); $index++) {
-            my $digit = substr($value, $index, 1);
+            my $digit = (($index) >= 0 && ($index) < length($value) ? substr($value, $index, 1) : java::lang::Object::jsioobe($index, $value));
             if (!($self->isNumberFromChar($digit)) && $digit ne ".") {
                 return 0;
             }
             if ($digit eq ".") {
-                $numberOfDecimalPoints++;
+                (++$numberOfDecimalPoints > 2147483647 && ($numberOfDecimalPoints = -2147483648));
                 if ($numberOfDecimalPoints > 1) {
                     return 0;
                 }

@@ -69,7 +69,7 @@ sub selectHighScores {
         my $index = 0;
         while ($highScores->getTotal() < 1 && $index < scalar(@{$self->{highScoresArrayP}})) {
             $highScores = $self->{highScoresArrayP}->[$self->{circularIndexUtil}->next()];
-            $index++;
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         $self->setSelectedHighScores($highScores);
 }

@@ -173,8 +173,8 @@ sub setUserName {
     die "abstract method setUserName";
 }
 
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
-use org::allbinary::business::user::role::UserRole ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
+# lazy: use org::allbinary::business::user::role::UserRole ();
 
 1;
 

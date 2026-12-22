@@ -35,7 +35,7 @@ sub new {
     _init_fields($self);
         $self->{name} = $name;
         $self->setImageComparisonResult($imageComparisonResult);
-        $self->setVector('org::allbinary::util::BasicArrayListD'->new());
+        $self->setVector(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
     return $self;
 }
 
@@ -70,9 +70,9 @@ sub setImageComparisonResult {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::media::image::comparison::ImageComparisonResult ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResult ();
 
 1;
 

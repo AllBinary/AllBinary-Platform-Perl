@@ -42,26 +42,26 @@ sub getInstance {
 
 sub getDistance {
     my ($self, $layerInterface, $layerInterface2) = @_;
-        my $dx = ($layerInterface->getXP() + $layerInterface->getHalfWidth()) - ($layerInterface2->getXP() + $layerInterface2->getHalfWidth());
-        my $dy = ($layerInterface->getYP() + $layerInterface->getHalfHeight()) - ($layerInterface2->getYP() + $layerInterface2->getHalfHeight());
-        return unpack('l', pack('L', (int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)))) & 0xffffffff));
+        my $dx = ((((($layerInterface->getXP() + $layerInterface->getHalfWidth()) - ($layerInterface2->getXP() + $layerInterface2->getHalfWidth())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $dy = ((((($layerInterface->getYP() + $layerInterface->getHalfHeight()) - ($layerInterface2->getYP() + $layerInterface2->getHalfHeight())) & 4294967295) ^ 2147483648) - 2147483648);
+        return $self->{mathUtil}->sqrt(((((((((($dx * $dx) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($dy * $dy) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub getDistance3D {
     my ($self, $layerInterface, $layerInterface2) = @_;
-        my $dx = ($layerInterface->getXP() + $layerInterface->getHalfWidth()) - ($layerInterface2->getXP() + $layerInterface2->getHalfWidth());
-        my $dy = ($layerInterface->getYP() + $layerInterface->getHalfHeight()) - ($layerInterface2->getYP() + $layerInterface2->getHalfHeight());
-        my $dz = ($layerInterface->getZP() + $layerInterface->getHalfDepth()) - ($layerInterface2->getZP() + $layerInterface2->getHalfDepth());
-        return unpack('l', pack('L', (int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy) + ($dz * $dz)))) & 0xffffffff));
+        my $dx = ((((($layerInterface->getXP() + $layerInterface->getHalfWidth()) - ($layerInterface2->getXP() + $layerInterface2->getHalfWidth())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $dy = ((((($layerInterface->getYP() + $layerInterface->getHalfHeight()) - ($layerInterface2->getYP() + $layerInterface2->getHalfHeight())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $dz = ((((($layerInterface->getZP() + $layerInterface->getHalfDepth()) - ($layerInterface2->getZP() + $layerInterface2->getHalfDepth())) & 4294967295) ^ 2147483648) - 2147483648);
+        return $self->{mathUtil}->sqrt(((((((((($dx * $dx) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($dy * $dy) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($dz * $dz) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub getDistanceAt {
     my ($self, $layerInterface, $point) = @_;
-        my $dx = $layerInterface->getXP() - $point->getX();
-        my $dy = $layerInterface->getYP() - $point->getY();
-        return unpack('l', pack('L', (int($self->{mathUtil}->sqrt(($dx * $dx) + ($dy * $dy)))) & 0xffffffff));
+        my $dx = (((($layerInterface->getXP() - $point->getX()) & 4294967295) ^ 2147483648) - 2147483648);
+        my $dy = (((($layerInterface->getYP() - $point->getY()) & 4294967295) ^ 2147483648) - 2147483648);
+        return $self->{mathUtil}->sqrt(((((((((($dx * $dx) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($dy * $dy) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();

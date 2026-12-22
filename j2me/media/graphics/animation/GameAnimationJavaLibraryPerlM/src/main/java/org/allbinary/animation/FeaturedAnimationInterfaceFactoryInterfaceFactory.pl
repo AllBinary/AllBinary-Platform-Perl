@@ -58,11 +58,11 @@ sub getRectangleXY {
                 my $rectangle = $featureInterface->getRectangle($resource);
                 if (!java::lang::Object::jsame($rectangle, ($org::allbinary::graphics::RectangleFactory::SINGLETON // java::lang::Object::jstatic('org::allbinary::graphics::RectangleFactory', 'SINGLETON')))
             ) {
-                    return ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY($x, $y), (POSIX::floor((($rectangle->getWidth() * $scale)) / (2 ** (1)))), (POSIX::floor((($rectangle->getHeight() * $scale)) / (2 ** (1)))));
+                    return ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY($x, $y), (do { use integer; ((((($rectangle->getWidth() * $scale) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 }), (do { use integer; ((((($rectangle->getHeight() * $scale) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 }));
                 }
             }
         }
-        die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("No rectangle available for current feature selection or Resource: ")->append($resource)));
+        die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("No rectangle available for current feature selection or Resource: ")->append($resource)));
 }
 
 
@@ -131,7 +131,7 @@ sub getBasicAnimationInterfaceFactoryInstance {
                     $stringBuffer->append($RESOURCES_LABEL);
                 }
             }
-            die (java::lang::Object::jstring($stringBuffer));
+            die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring($stringBuffer));
         } else {
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             for (my $index = 0; $index < $size; $index++) {
@@ -141,7 +141,7 @@ sub getBasicAnimationInterfaceFactoryInstance {
             }
             my $result = java::lang::Object::jstring($stringBuffer);
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-            die (java::lang::Object::jstring($stringBuffer->append("No feature resource type available for Resource: ")->append($resource)->append(" Resource Factories Available: ")->append($result)));
+            die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring($stringBuffer->append("No feature resource type available for Resource: ")->append($resource)->append(" Resource Factories Available: ")->append($result)));
         }
 }
 

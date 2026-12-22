@@ -22,15 +22,15 @@ use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{basicItemData} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemData'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemData'))->getInstance();
     $self->{tableName} = "basicgroupeditems";
 }
 
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('org::allbinary::business::init::db::InventoryDbInitInfo'->new());
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::business::init::db::InventoryDbInitInfo'} // java::lang::Object::jload('org::allbinary::business::init::db::InventoryDbInitInfo'))->new());
     _init_fields($self);
         # super(...) made $self above
         $self->setTableName($self->{tableName});
@@ -43,14 +43,16 @@ sub insert {
     return $self->SUPER::insert(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::insert');
         try {
             $self->SUPER::insert($values);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::user::commerce::inventory::item::groups::BasicGroupItemsEntity', 'INSERT'));
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, java::lang::Object::jstatic('org::allbinary::data::tables::user::commerce::inventory::item::groups::BasicGroupItemsEntity', 'INSERT'), $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -59,22 +61,24 @@ sub delete {
     return $self->SUPER::delete(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::delete');
         try {
             $self->SUPER::deleteWhere($self->{basicItemData}->{ID}, $value);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{SUCCESS}, $self, $self->{commonStrings}->{delete});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, $self->{commonStrings}->{delete}, $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
 sub createTableStatement {
     my ($self) = @_;
     return $self->SUPER::createTableStatement(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createTableStatement');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{basicItemData}->{ID})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_ONE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_ONE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_TWO // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_TWO')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_THREE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_THREE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_FOUR // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_FOUR')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_FIVE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_FIVE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_SIX // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_SIX')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_SEVEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_SEVEN')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_EIGHT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_EIGHT')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_NINE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_NINE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_TEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_TEN')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{basicItemData}->{ID})->append($self->{sqlStrings}->{END});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append($self->{sqlStrings}->{CREATE_TABLE})->append($self->{tableName})->append($self->{sqlStrings}->{START})->append($self->{basicItemData}->{ID})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_ONE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_ONE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_TWO // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_TWO')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_THREE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_THREE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_FOUR // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_FOUR')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_FIVE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_FIVE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_SIX // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_SIX')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_SEVEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_SEVEN')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_EIGHT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_EIGHT')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_NINE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_NINE')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData::ITEM_TEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData', 'ITEM_TEN')))->append($self->{sqlTypeStrings}->{MAX_CHAR_COLUMN_NOT_NULL})->append(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED})->append($self->{sqlTypeStrings}->{MAX_BIG_INT_UNSIGNED_NOT_NULL})->append($self->{sqlStrings}->{PRIMARY_KEY})->append($self->{basicItemData}->{ID})->append($self->{sqlStrings}->{END});
         return java::lang::Object::jstring($stringBuffer);
 }
 
@@ -101,16 +105,16 @@ sub dropTable {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::init::db::InventoryDbInitInfo ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::init::db::InventoryDbInitInfo ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
 use org::allbinary::business::user::commerce::inventory::item::group::BasicGroupItemData ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::communication::sql::AbSqlBean ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::data::tables::user::commerce::inventory::item::groups::BasicGroupItemsEntityInterface ();
 

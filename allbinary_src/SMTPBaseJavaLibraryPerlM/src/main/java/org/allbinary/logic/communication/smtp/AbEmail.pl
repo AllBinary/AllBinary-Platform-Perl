@@ -30,10 +30,10 @@ sub new {
     my ($class, $server, $from, $to, $subject, $textBody, $htmlAttachment, $contentBase) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{EMAILLOGGINGERROR})) {
-            $self->{email} = 'org::allbinary::logic::communication::smtp::Email'->new($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase, 1);
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGINGERROR})) {
+            $self->{email} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::Email'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::Email'))->new($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase, 1);
         } else {
-            $self->{email} = 'org::allbinary::logic::communication::smtp::Email'->new($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase);
+            $self->{email} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::Email'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::Email'))->new($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase);
         }
     return $self;
 }
@@ -87,12 +87,12 @@ sub toXmlDoc {
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::mail::internet::MimeMessage ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::communication::smtp::EmailInterface ();
-use org::allbinary::logic::communication::smtp::Email ();
+# lazy: use org::allbinary::logic::communication::smtp::Email ();
 
 1;
 

@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::osgi::OSGIServiceVis
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 
@@ -48,14 +48,16 @@ sub visit_j1_2 {
             my $inputAutomationRobotServiceInterface = $osgiServiceInterface;
             my $inputRobotInterfaceArray = $inputAutomationRobotServiceInterface->getInputRobotInterfaceArray();
             for (my $index = 0; $index < scalar(@{$inputRobotInterfaceArray}); $index++) {
-                $self->{logUtil}->putF("Adding: " . $inputRobotInterfaceArray->[$index]->getName(), $self, "visit");
-                'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->add($inputRobotInterfaceArray->[$index]);
+                $self->{logUtil}->putF("Adding: " . ($inputRobotInterfaceArray->[$index]->getName() // 'null'), $self, "visit");
+                ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->add($inputRobotInterfaceArray->[$index]);
             }
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "visit", $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 sub visit {
@@ -72,12 +74,12 @@ sub visit_j1 {
 
 use java::lang::Object ();
 use bundle::input::automation::robot::InputAutomationRobotServiceInterface ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIServiceInterface ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotFactory ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::osgi::OSGIServiceInterface ();
 use org::allbinary::osgi::OSGIServiceVisitorInterface ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

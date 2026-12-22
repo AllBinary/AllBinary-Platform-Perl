@@ -47,7 +47,7 @@ sub new {
 sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -71,7 +71,7 @@ sub setLastKey {
 sub getLastKey {
     my ($self) = @_;
     return $self->SUPER::getLastKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLastKey');
-        return unpack('l', pack('L', ($self->{lastKey}) & 0xffffffff));
+        return $self->{lastKey};
 }
 
 

@@ -30,11 +30,11 @@ sub new {
 
 sub toString {
     my ($class, $hashtable, $x, $y, $z) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $positionStrings = 'org::allbinary::math::PositionStrings'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $positionStrings = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($org::allbinary::game::layer::LayerUtil::HASHTABLE);
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable));
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($hashtable));
         $stringBuffer->append($commonSeps->{SPACE});
         $stringBuffer->append($positionStrings->{X_LABEL});
         $stringBuffer->appendint($x);
@@ -48,11 +48,11 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

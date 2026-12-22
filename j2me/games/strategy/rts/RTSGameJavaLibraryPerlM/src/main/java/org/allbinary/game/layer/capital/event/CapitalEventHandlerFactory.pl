@@ -29,30 +29,30 @@ sub new {
 
 
 { # Java static initializer
-        for (my $index = scalar(@{$org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray}) - 1; $index >= 0; $index--) {
-            $org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray->[$index] = 'org::allbinary::game::layer::capital::event::CapitalEventHandler'->new();
+        for (my $index = ((((scalar(@{$org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            do { my $ja = $org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::capital::event::CapitalEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::capital::event::CapitalEventHandler'))->new() };
         }
 }
 
 
 sub getInstance {
     my ($class, $groupInterface) = @_;
-        my $groupId = int($groupInterface->getGroupId());
+        my $groupId = $groupInterface->getGroupId();
         return $org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray->[$groupId];
 }
 
 
 sub removeAll {
     my ($class) = @_;
-        for (my $index = scalar(@{$org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray->[$index]->removeAllListeners();
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::capital::event::CapitalEventHandler ();
+# lazy: use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::layer::capital::event::CapitalEventHandler ();
 
 1;
 

@@ -51,18 +51,20 @@ sub remove_j1_1 {
 sub create_j1_2 {
     my ($self, $directory) = @_;
         try {
-            my $directoryFile = 'org::allbinary::logic::io::file::FileFactory'->getInstance()->getInstance($directory);
+            my $directoryFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileFactory'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileFactory'))->getInstance()->getInstance($directory);
             if (!($directoryFile->isDirectory())) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("Creating Directories: " . $directory, $self, "create");
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Creating Directories: " . ($directory // 'null'), $self, "create");
                 if (!($directoryFile->mkdirs())) {
                     return 0;
                 }
             }
             return 1;
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Error Creating Directories: " . $directory, $self, "create", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("Error Creating Directories: " . ($directory // 'null'), $self, "create", $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 sub create {
@@ -81,15 +83,15 @@ sub create_j1 {
 # throws Exception
 sub remove_j1_2 {
     my ($self, $existingDirectory) = @_;
-        my $existingDirectoryFile = 'org::allbinary::logic::io::file::FileFactory'->getInstance()->getInstance($existingDirectory);
+        my $existingDirectoryFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileFactory'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileFactory'))->getInstance()->getInstance($existingDirectory);
         if ($existingDirectoryFile->isDirectory()) {
             if (scalar(@{$existingDirectoryFile->list()}) > 0) {
-                die ("Did not remove category: " . $existingDirectory . " because files exist");
+                die java::lang::Throwable::jnew('java::lang::Exception', "Did not remove category: " . ($existingDirectory // 'null') . " because files exist");
             } elsif ($existingDirectoryFile->delete()) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("Successfully Removed: " . $existingDirectory, "Directory", "remove");
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Successfully Removed: " . ($existingDirectory // 'null'), "Directory", "remove");
             }
         } else {
-            die ("Category Directory Is Missing:" . $existingDirectory);
+            die java::lang::Throwable::jnew('java::lang::Exception', "Category Directory Is Missing:" . ($existingDirectory // 'null'));
         }
 }
 
@@ -114,14 +116,14 @@ sub search_j2_1 {
 
 sub search_j3_1 {
     my ($self, $fileFilter, $file, $isRecursiveSearch) = @_;
-        my $fileList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $fileList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $recursiveFileList = undef;
         if ($file->isDirectory()) {
             my $fileArray = $file->listFilesFileFilter($fileFilter);
             if (!defined($fileArray)) {
                 return $fileList;
             }
-            my $files = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fileArray);
+            my $files = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFiles($fileArray);
             if (!defined($files)) {
                 return $fileList;
             }
@@ -146,14 +148,14 @@ sub search_j1 {
 
 sub search_j2_2 {
     my ($self, $file, $isRecursiveSearch) = @_;
-        my $fileList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $fileList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $recursiveFileList = undef;
         if ($file->isDirectory()) {
             my $fileArray = $file->listFiles();
             if (!defined($fileArray)) {
                 return $fileList;
             }
-            my $files = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fileArray);
+            my $files = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFiles($fileArray);
             if (!defined($files)) {
                 return $fileList;
             }
@@ -177,14 +179,14 @@ sub search_j2_3 {
 
 sub search_j3_2 {
     my ($self, $searchValue, $file, $isRecursiveSearch) = @_;
-        my $fileList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $fileList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $recursiveFileList = undef;
         if ($file->isDirectory()) {
             my $fileArray = $file->listFiles();
             if (!defined($fileArray)) {
                 return $fileList;
             }
-            my $files = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fileArray);
+            my $files = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFiles($fileArray);
             if (!defined($files)) {
                 return $fileList;
             }
@@ -210,14 +212,14 @@ sub search_j2_4 {
 
 sub search_j3_3 {
     my ($self, $level, $file, $isRecursiveSearch) = @_;
-        my $fileList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $fileList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $recursiveFileList = undef;
         if ($file->isDirectory()) {
             my $fileArray = $file->listFiles();
             if (!defined($fileArray)) {
                 return $fileList;
             }
-            my $files = 'org::allbinary::logic::io::file::FileWrapperUtil'->wrapFiles($fileArray);
+            my $files = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFiles($fileArray);
             if (!defined($files)) {
                 return $fileList;
             }
@@ -226,7 +228,7 @@ sub search_j3_3 {
                 if ($level <= 0) {
                     return $fileList;
                 }
-                $recursiveFileList = $self->search($level - 1, $files->[$index], $isRecursiveSearch);
+                $recursiveFileList = $self->search((((($level - 1) & 4294967295) ^ 2147483648) - 2147483648), $files->[$index], $isRecursiveSearch);
                 $fileList->addAllList($recursiveFileList);
             }
         }
@@ -259,13 +261,13 @@ sub search_j3 {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::FileFilter ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FileFactory ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FileFactory ();
+# lazy: use org::allbinary::logic::io::file::FileWrapperUtil ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

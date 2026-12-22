@@ -55,8 +55,8 @@ sub setWaypointLayer {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::waypoint::WaypointLayer ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointLayer ();
 
 1;
 

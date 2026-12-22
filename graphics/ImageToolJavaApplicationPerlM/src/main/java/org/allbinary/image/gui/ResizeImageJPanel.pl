@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::image::ImageP
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{imageProcessorInput} = undef unless exists $self->{imageProcessorInput};
     $self->{aboveJButton} = undef unless exists $self->{aboveJButton};
     $self->{adjustFor16AboveJButton} = undef unless exists $self->{adjustFor16AboveJButton};
@@ -71,9 +71,9 @@ sub process {
 
             sub run {
                 my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 try {
-                    my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
+                    my $imageUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
                     my $percent = ("" . ($self->{jouter}->{jComboBox1}->getSelectedItem()));
                     my $percentAsFloat = ($self->{jouter}->{floatPercentJTextField}->getText() + 0);
                     my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
@@ -94,14 +94,17 @@ sub process {
                     } else {
                         print("Found Alpha Channel In Result", "\n");
                     }
-                    my $imagePersistanceUtil = 'org::allbinary::media::image::ImagePersistanceUtil'->getInstance();
+                    my $imagePersistanceUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImagePersistanceUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImagePersistanceUtil'))->getInstance();
                     for (my $index = 0; $index < scalar(@{$generatedBufferedImageArray}); $index++) {
-                        $imagePersistanceUtil->saveWithBatik('org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($files->[$index]), $generatedBufferedImageArray->[$index]);
+                        $imagePersistanceUtil->saveWithBatik(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFile($files->[$index]), $generatedBufferedImageArray->[$index]);
                     }
                     $self->{jouter}->getParent()->repaint();
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
-                }
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN66834'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN66834'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN66834'); $anonymous->{jouter} = $self; $anonymous
@@ -118,7 +121,7 @@ sub update {
 
             sub run {
                 my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 try {
                     my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $size = scalar(@{$imageProcessorInput->getBufferedImageArray()});
@@ -130,9 +133,12 @@ sub update {
                         $self->{jouter}->{jTextField2}->setText(("" . ($bufferedImage->getHeight())));
                     }
                     $self->{jouter}->getParent()->repaint();
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
-                }
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN68307'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN68307'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN68307'); $anonymous->{jouter} = $self; $anonymous
@@ -149,7 +155,7 @@ sub updateFor16Above {
 
             sub run {
                 my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 try {
                     my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $size = scalar(@{$imageProcessorInput->getBufferedImageArray()});
@@ -161,9 +167,12 @@ sub updateFor16Above {
                         $self->{jouter}->{jTextField2}->setText(("" . ($bufferedImage->getHeight() / 16 * 16)));
                     }
                     $self->{jouter}->getParent()->repaint();
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
-                }
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69006'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69006'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69006'); $anonymous->{jouter} = $self; $anonymous
@@ -180,7 +189,7 @@ sub updateFor16Below {
 
             sub run {
                 my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 try {
                     my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $size = scalar(@{$imageProcessorInput->getBufferedImageArray()});
@@ -192,9 +201,12 @@ sub updateFor16Below {
                         $self->{jouter}->{jTextField2}->setText(("" . ((($bufferedImage->getHeight() / 16) + 1) * 16)));
                     }
                     $self->{jouter}->getParent()->repaint();
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
-                }
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69741'->can('new') ? 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69741'->new() : bless({}, 'org::allbinary::image::gui::ResizeImageJPanel::AnonymousN69741'); $anonymous->{jouter} = $self; $anonymous
@@ -322,13 +334,13 @@ use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
 # use java::awt::image::Raster ();
 use java::io::File ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::media::image::ImagePersistanceUtil ();
-use org::allbinary::media::image::ImageProcessorInput ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::FileWrapperUtil ();
+# lazy: use org::allbinary::media::image::ImagePersistanceUtil ();
+# lazy: use org::allbinary::media::image::ImageProcessorInput ();
 use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();

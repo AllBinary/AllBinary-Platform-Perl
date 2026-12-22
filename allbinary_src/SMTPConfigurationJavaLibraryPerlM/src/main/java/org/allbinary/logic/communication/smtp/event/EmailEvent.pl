@@ -49,7 +49,7 @@ sub getEmailInfo {
 sub getAttempts {
     my ($self) = @_;
     return $self->SUPER::getAttempts(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAttempts');
-        return unpack('l', pack('L', ($self->{attempts}) & 0xffffffff));
+        return $self->{attempts};
 }
 
 
@@ -63,7 +63,7 @@ sub setAttempts {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("EmailEvent Log: \n");
         $stringBuffer->append("Event Name: ");
         $stringBuffer->append(java::lang::Object::jstring($self->{userEmailEventNameData}));
@@ -75,8 +75,8 @@ sub toString {
 
 use java::lang::Object ();
 # use java::util::EventObject ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::communication::smtp::info::EmailInfo ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

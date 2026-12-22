@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','admin::taghelpers::TagHelperInterfac
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -33,7 +33,7 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use admin::taghelpers::TagHelperInterface ();
 
 1;

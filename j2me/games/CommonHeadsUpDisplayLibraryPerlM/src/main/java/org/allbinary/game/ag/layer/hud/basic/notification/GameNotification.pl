@@ -56,7 +56,7 @@ sub clear {
 
 sub getSize {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{stringList}->size()) & 0xffffffff));
+        return $self->{stringList}->size();
 }
 
 use java::lang::Object ();

@@ -19,8 +19,8 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $hashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
-tie our $TYPE_VECTOR, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
+tie our $hashMap, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap() };
+tie our $TYPE_VECTOR, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new() };
 tie our $CAPTURE, 'java::lang::LazyStatic', sub { 'org::allbinary::input::media::image::InputImageType'->new("Capture", 0) };
 tie our $COMPARISON, 'java::lang::LazyStatic', sub { 'org::allbinary::input::media::image::InputImageType'->new("Comparison", 1) };
 tie our $MOTION, 'java::lang::LazyStatic', sub { 'org::allbinary::input::media::image::InputImageType'->new("Motion", 2) };
@@ -28,7 +28,7 @@ tie our $MOTION, 'java::lang::LazyStatic', sub { 'org::allbinary::input::media::
 sub _init_fields {
     my ($self) = @_;
     $self->{name} = undef unless exists $self->{name};
-    $self->{index} = undef unless exists $self->{index};
+    $self->{index} = 0 unless exists $self->{index};
 }
 
 
@@ -46,7 +46,7 @@ sub new {
 
 sub toString {
     my ($self) = @_;
-        return "ImageType: " . $self->getName();
+        return "ImageType: " . ($self->getName() // 'null');
 }
 
 
@@ -70,15 +70,15 @@ sub getAllAsVector {
 
 sub getIndex {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
+        return $self->{index};
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
 
 1;
 

@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::image::opengles::OpenGLESImage';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{textureVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(4 * 4 * 2)->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
+    $self->{textureVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(((((((((4 * 4) & 4294967295) ^ 2147483648) - 2147483648) * 2) & 4294967295) ^ 2147483648) - 2147483648))->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
     $self->{realOpenGLESImageDraw} = do {
         package org::allbinary::image::opengles::OpenGLESGL10Image::AnonymousN66017 { our @ISA = ('org::allbinary::image::opengles::OpenGLESImageDraw', 'java::lang::Object');
         
@@ -47,7 +47,7 @@ sub _init_fields {
             $self->{regionTextureRectangleFloatArray}->[7] = $self->{regionTextureRectangleFloatArray}->[5];
             my $u_center = ($self->{regionTextureRectangleFloatArray}->[0] + $self->{regionTextureRectangleFloatArray}->[2]) / 2.0;
             my $v_center = ($self->{regionTextureRectangleFloatArray}->[5] + $self->{regionTextureRectangleFloatArray}->[1]) / 2.0;
-            $self->{glUtil}->rotateUVs($self->{regionTextureRectangleFloatArray}, -$self->{openGLESImageProperties}->{angle}, $u_center, $v_center);
+            $self->{glUtil}->rotateUVs($self->{regionTextureRectangleFloatArray}, ((((-($self->{openGLESImageProperties}->{angle})) & 4294967295) ^ 2147483648) - 2147483648), $u_center, $v_center);
             $gl->glPushMatrix();
             my $imageProcessor = $self->{jouter}->{imageProcessor};
             $self->{jouter}->{openGLESImageTranslate}->translate($gl, $self->{jouter}, $x, -$y);
@@ -76,7 +76,7 @@ sub _init_fields {
             my ($self, $gl, $x, $y, $z) = @_;
             my $width = $self->{jouter}->getWidth();
             my $height = $self->{jouter}->getHeight();
-            $self->{regionRectangleFloatArray}->[7] = $self->{displayInfoSingleton}->getLastHeight();
+            do { my $ja = $self->{regionRectangleFloatArray}; my $ji = 7; $ja->[$ji] = $self->{displayInfoSingleton}->getLastHeight() };
             $self->{regionRectangleFloatArray}->[1] = $self->{regionRectangleFloatArray}->[7] - $height;
             $self->{regionRectangleFloatArray}->[3] = $width;
             $self->{regionRectangleFloatArray}->[4] = $self->{regionRectangleFloatArray}->[1];
@@ -103,7 +103,7 @@ sub _init_fields {
             $gl->glEnable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
             $gl->glBindTexture(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')), $self->{openGLESImageProperties}->{textureID});
             $gl->glEnableClientState(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_COORD_ARRAY')));
-            $self->{glUtil}->rotateUVs($self->{regionTextureRectangleFloatArray}, -$self->{openGLESImageProperties}->{angle}, 0.5, 0.5);
+            $self->{glUtil}->rotateUVs($self->{regionTextureRectangleFloatArray}, ((((-($self->{openGLESImageProperties}->{angle})) & 4294967295) ^ 2147483648) - 2147483648), 0.5, 0.5);
             $self->{glUtil}->position($self->{textureVertexFloatBuffer}, 0);
             $self->{textureVertexFloatBuffer}->put($self->{regionTextureRectangleFloatArray});
             $self->{glUtil}->position($self->{textureVertexFloatBuffer}, 0);
@@ -116,13 +116,13 @@ sub _init_fields {
         }
         sub _init_anonymous_fields {
             my ($self) = @_;
-            $self->{glUtil} = 'org::allbinary::opengles::GLUtil'->getInstance();
-            $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+            $self->{glUtil} = ($java::lang::Object::jloaded{'org::allbinary::opengles::GLUtil'} // java::lang::Object::jload('org::allbinary::opengles::GLUtil'))->getInstance();
+            $self->{displayInfoSingleton} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
             $self->{textureVertexFloatBuffer} = $self->{jouter}->{textureVertexFloatBuffer};
             $self->{regionTextureRectangleFloatArray} = [(0.0) x (8)];
-            $self->{regionTextureVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(4 * 4 * 2)->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
+            $self->{regionTextureVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(((((((((4 * 4) & 4294967295) ^ 2147483648) - 2147483648) * 2) & 4294967295) ^ 2147483648) - 2147483648))->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
             $self->{regionRectangleFloatArray} = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-            $self->{regionRectangleVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(4 * 4 * 3)->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
+            $self->{regionRectangleVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(((((((((4 * 4) & 4294967295) ^ 2147483648) - 2147483648) * 3) & 4294967295) ^ 2147483648) - 2147483648))->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
             $self->{openGLESImageProperties} = $self->{jouter}->{openGLESImageProperties};
         }
         }
@@ -165,7 +165,7 @@ sub set {
             $self->{textureFactory}->load($gl10, ($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')), 0, $self, 0, 1);
             $gl10->glDisable(($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D // java::lang::Object::jstatic('javax::microedition::khronos::opengles::GL10', 'GL_TEXTURE_2D')));
             $self->{openGLESImageDraw} = $self->{realOpenGLESImageDraw};
-            'org::allbinary::graphics::opengles::OpenGLLogUtil'->getInstance()->logError($gl10, $self);
+            ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLLogUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLLogUtil'))->getInstance()->logError($gl10, $self);
         }
 }
 
@@ -187,14 +187,14 @@ use java::lang::Object ();
 # use java::nio::ByteBuffer ();
 # use java::nio::ByteOrder ();
 # use java::nio::FloatBuffer ();
-use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
 use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::opengles::OpenGLLogUtil ();
-use org::allbinary::opengles::GLUtil ();
-use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
-use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLLogUtil ();
+# lazy: use org::allbinary::opengles::GLUtil ();
+# lazy: use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
+# lazy: use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
 use org::allbinary::image::opengles::OpenGLESImage ();
 use org::allbinary::image::opengles::OpenGLESImageDraw ();
 

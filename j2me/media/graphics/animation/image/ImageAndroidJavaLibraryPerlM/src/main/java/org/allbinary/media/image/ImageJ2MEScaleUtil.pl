@@ -40,7 +40,7 @@ sub scaleArray {
     my ($self, $images, $width, $height) = @_;
         for (my $index = 0; $index < scalar(@{$images}); $index++) {
             my $image = $images->[$index];
-            $images->[$index] = 'org::allbinary::media::image::ImageScaleUtil'->getInstance()->createImage2('org::allbinary::image::GameFeatureImageCacheFactory'->getInstance(), $image, $width / 2.0, $image->getWidth(), $height, $image->getHeight(), 0);
+            $images->[$index] = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageScaleUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageScaleUtil'))->getInstance()->createImage2(($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance(), $image, $width / 2.0, $image->getWidth(), $height, $image->getHeight(), 0);
         }
         return $images;
 }
@@ -49,14 +49,14 @@ sub scaleArray {
 # throws Exception
 sub scale {
     my ($self, $image, $width, $height) = @_;
-        return 'org::allbinary::media::image::ImageScaleUtil'->getInstance()->createImage2('org::allbinary::image::GameFeatureImageCacheFactory'->getInstance(), $image, $width, $image->getWidth(), $height, $image->getHeight(), 0);
+        return ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageScaleUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageScaleUtil'))->getInstance()->createImage2(($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance(), $image, $width, $image->getWidth(), $height, $image->getHeight(), 0);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::media::image::ImageScaleUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::image::GameFeatureImageCacheFactory ();
+# lazy: use org::allbinary::media::image::ImageScaleUtil ();
 
 1;
 

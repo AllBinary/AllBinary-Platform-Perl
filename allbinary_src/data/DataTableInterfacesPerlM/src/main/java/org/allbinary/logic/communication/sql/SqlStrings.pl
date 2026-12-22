@@ -22,7 +22,7 @@ sub _init_fields {
     $self->{AND} = " AND ";
     $self->{UPDATE} = "UPDATE ";
     $self->{SET} = " SET ";
-    $self->{SELECT_ALL_FROM} = $self->{SELECT_ALL} . $self->{FROM};
+    $self->{SELECT_ALL_FROM} = ($self->{SELECT_ALL} // 'null') . ($self->{FROM} // 'null');
     $self->{DELETE} = "DELETE";
     $self->{LIKE_QUOTE} = " LIKE \"";
     $self->{INSERT_INTO} = "INSERT INTO ";
@@ -34,7 +34,7 @@ sub _init_fields {
     $self->{PRIMARY_KEY} = "PRIMARY KEY(";
     $self->{END} = ") )";
     $self->{EQUAL_QUOTE} = " = \"";
-    $self->{CLOSE_QUOTE} = 'org::allbinary::string::CommonSeps'->getInstance()->{QUOTE};
+    $self->{CLOSE_QUOTE} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{QUOTE};
     $self->{EQUAL_QUOTE_NO_SPACE} = "=\"";
     $self->{ESCAPE} = "\\";
     $self->{DOUBLE_ESCAPE} = "\\\\";
@@ -63,7 +63,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

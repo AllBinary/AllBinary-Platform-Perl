@@ -27,7 +27,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { do {
             my ($self, $gl) = @_;
         }
         }
-        my $anonymous = 'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746'->can('new') ? 'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746'->new('org::allbinary::graphics::opengles::OpenGLCapabilities'->getInstance()->{VERSION_2_0}, ['org::allbinary::graphics::opengles::shader::Shader'->new(), 'org::allbinary::graphics::opengles::shader::Shader'->new()], 'org::allbinary::graphics::opengles::shader::CompositeShaderUpdater'->getInstance(), 'org::allbinary::graphics::opengles::shader::ShaderInitializer'->getInstance(), 'org::allbinary::graphics::opengles::shader::ModelViewProjection'->getInstance(), 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance(), 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance(), 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance()) : bless({}, 'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746'); $anonymous
+        my $anonymous = 'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746'->can('new') ? 'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746'->new(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLCapabilities'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLCapabilities'))->getInstance()->{VERSION_2_0}, [($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::Shader'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::Shader'))->new(), ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::Shader'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::Shader'))->new()], ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::CompositeShaderUpdater'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::CompositeShaderUpdater'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::ShaderInitializer'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::ShaderInitializer'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::ModelViewProjection'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::ModelViewProjection'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance()) : bless({}, 'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746'); $anonymous
     } };
 
 
@@ -41,21 +41,21 @@ sub new {
     my ($class, $requiresOpenGLVersion, $shaderArray, $compositeShaderUpdater, $shaderInitializer, $modelViewProjection, $colorOpenGLProcessor, $vertexOpenGLProcessor, $disableProgramShaderOpenGLProcessor) = @_;
     my $self = $class->SUPER::new($requiresOpenGLVersion, $shaderArray, $compositeShaderUpdater, $shaderInitializer, $modelViewProjection, $colorOpenGLProcessor, $vertexOpenGLProcessor, $disableProgramShaderOpenGLProcessor);
         # super(...) made $self above
-        $self->{useProgramShaderOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
+        $self->{useProgramShaderOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
-use org::allbinary::graphics::opengles::OpenGLCapabilities ();
-use org::allbinary::graphics::opengles::OpenGLProcessor ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLCapabilities ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLProcessor ();
 use org::allbinary::graphics::opengles::shader::ShaderComposite ();
-use org::allbinary::graphics::opengles::shader::Shader ();
-use org::allbinary::graphics::opengles::shader::CompositeShaderUpdater ();
-use org::allbinary::graphics::opengles::shader::ShaderInitializer ();
-use org::allbinary::graphics::opengles::shader::ModelViewProjection ();
+# lazy: use org::allbinary::graphics::opengles::shader::Shader ();
+# lazy: use org::allbinary::graphics::opengles::shader::CompositeShaderUpdater ();
+# lazy: use org::allbinary::graphics::opengles::shader::ShaderInitializer ();
+# lazy: use org::allbinary::graphics::opengles::shader::ModelViewProjection ();
 
 1;
 

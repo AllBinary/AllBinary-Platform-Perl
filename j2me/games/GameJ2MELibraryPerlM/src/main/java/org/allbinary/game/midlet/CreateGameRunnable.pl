@@ -53,9 +53,11 @@ sub run {
             $self->{demoGameMidlet}->startGameCanvasRunnableInterface();
             ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletEventHandler'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletEventHandler'))->getInstance()->fireEvent($self->{startGameMidletEvent});
             $self->{logUtil}->putF($self->{commonStrings}->{END_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

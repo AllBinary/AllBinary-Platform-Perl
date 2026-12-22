@@ -48,7 +48,7 @@ sub init {
         $self->{circularIndexUtil}->setIndex(0);
         my $size = $self->{circularIndexUtil}->getSize();
         for (my $index = 0; $index < $size; $index++) {
-            $self->{OBJECT_ARRAY}->[$index] = $allBinaryObjectFactoryInterface->getInstance();
+            do { my $ja = $self->{OBJECT_ARRAY}; my $ji = $index; $ja->[$ji] = $allBinaryObjectFactoryInterface->getInstance() };
         }
 }
 

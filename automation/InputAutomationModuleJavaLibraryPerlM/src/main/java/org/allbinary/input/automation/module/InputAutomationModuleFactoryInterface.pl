@@ -54,7 +54,7 @@ sub getInstance {
 use java::lang::Object ();
 # use javax::help::HelpSet ();
 # use javax::swing::JPanel ();
-use org::allbinary::thread::RunnableInterface ();
+# lazy: use org::allbinary::thread::RunnableInterface ();
 
 1;
 

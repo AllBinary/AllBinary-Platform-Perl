@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::canvas::Game
 sub _init_fields {
     my ($self) = @_;
     $self->{newCanvas} = 1;
-    $self->{newDisplaybleTime} = int((-2147483648));
+    $self->{newDisplaybleTime} = (-2147483648);
     $self->{point} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
 }
 

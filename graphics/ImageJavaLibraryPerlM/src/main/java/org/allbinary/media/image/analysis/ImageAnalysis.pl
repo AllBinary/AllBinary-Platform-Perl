@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,8 +44,8 @@ sub new {
 # throws Exception
 sub process_j2_1 {
     my ($self, $bufferedImageArray, $colorRangeInterface) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . java::lang::Object::jstring($colorRangeInterface), $self, $commonStrings->{PROCESS});
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START} // 'null') . (java::lang::Object::jstring($colorRangeInterface) // 'null'), $self, $commonStrings->{PROCESS});
         my $imageAnalysisResultsArray = [(undef) x (scalar(@{$bufferedImageArray}))];
         for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
             $imageAnalysisResultsArray->[$index] = 'org::allbinary::media::image::analysis::ImageAnalysis'->process($bufferedImageArray->[$index], $colorRangeInterface);
@@ -57,27 +57,27 @@ sub process_j2_1 {
 # throws Exception
 sub process_j2_2 {
     my ($class, $bufferedImage, $colorRangeInterface) = @_;
-        my $imageAnalysisResults = 'org::allbinary::media::image::analysis::ImageAnalysisResults'->new();
+        my $imageAnalysisResults = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ImageAnalysisResults'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ImageAnalysisResults'))->new();
         my $redTotal = 0;
         my $greenTotal = 0;
         my $blueTotal = 0;
         for (my $indexY = 0; $indexY < $bufferedImage->getHeight(); $indexY++) {
             for (my $indexX = 0; $indexX < $bufferedImage->getWidth(); $indexX++) {
                 my $keyInteger = ("" . ($bufferedImage->getRGB($indexX, $indexY)));
-                my $colorCacheable = 'org::allbinary::graphics::color::ColorCacheFactory'->getInstance()->get($keyInteger);
+                my $colorCacheable = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::ColorCacheFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::ColorCacheFactory'))->getInstance()->get($keyInteger);
                 my $color = $colorCacheable->getColor();
                 'org::allbinary::media::image::analysis::ImageAnalysis'->processColorRangeResults($imageAnalysisResults, $colorRangeInterface, $color);
                 'org::allbinary::media::image::analysis::ImageAnalysis'->processImageColorResults($imageAnalysisResults->getImageColorResults(), $colorRangeInterface, $color);
-                $redTotal += $color->getRed();
-                $greenTotal += $color->getGreen();
-                $blueTotal += $color->getBlue();
+                $redTotal = do { use integer; $redTotal + ($color->getRed()) };
+                $greenTotal = do { use integer; $greenTotal + ($color->getGreen()) };
+                $blueTotal = do { use integer; $blueTotal + ($color->getBlue()) };
             }
         }
         my $totalPixels = $imageAnalysisResults->getImageColorRangeResults()->getTotalPixelsChecked();
         my $colorAverage = $imageAnalysisResults->getImageColorResults()->getColorAverage();
-        $colorAverage->setAvgRed($redTotal / $totalPixels);
-        $colorAverage->setAvgGreen($greenTotal / $totalPixels);
-        $colorAverage->setAvgBlue($blueTotal / $totalPixels);
+        $colorAverage->setAvgRed(do { my $jl = $redTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        $colorAverage->setAvgGreen(do { my $jl = $greenTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        $colorAverage->setAvgBlue(do { my $jl = $blueTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
         return $imageAnalysisResults;
 }
 
@@ -130,12 +130,12 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::awt::Color ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::graphics::color::ColorCacheFactory ();
-use org::allbinary::graphics::color::ColorCacheable ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::analysis::ImageAnalysisResults ();
+# lazy: use org::allbinary::graphics::color::ColorCacheFactory ();
+# lazy: use org::allbinary::graphics::color::ColorCacheable ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::image::analysis::ImageAnalysisResults ();
 
 1;
 

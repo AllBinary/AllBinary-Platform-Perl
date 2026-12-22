@@ -54,7 +54,7 @@ sub getBasicColorP {
 sub getColor {
     my ($self) = @_;
     return $self->SUPER::getColor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColor');
-        return unpack('l', pack('L', ($self->{colorP}) & 0xffffffff));
+        return $self->{colorP};
 }
 
 

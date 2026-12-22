@@ -38,10 +38,12 @@ sub new {
         try {
             $self->setTouch(1);
             $self->setMultiTouch(0);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $org::allbinary::input::motion::button::TouchScreenFactory::SINGLETON, $commonStrings->{GET_INSTANCE}, $e);
-        }
+            } else { die $jexception; }}
     return $self;
 }
 

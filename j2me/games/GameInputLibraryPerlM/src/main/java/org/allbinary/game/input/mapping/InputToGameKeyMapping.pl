@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub getNullInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::mapping::InputToGameKeyMapping::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::input::mapping::InputToGameKeyMapping::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::mapping::InputToGameKeyMapping::instance = 'org::allbinary::game::input::mapping::InputToGameKeyMapping'->new();
         }
@@ -53,7 +53,7 @@ sub new {
 sub clear {
     my ($self) = @_;
     return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
-        for (my $index = scalar(@{$self->{platformToGameKeyMapping}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{platformToGameKeyMapping}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $self->{platformToGameKeyMapping}->[$index] = $self->{gameKeyFactory}->{NONE};
         }
 }
@@ -70,7 +70,7 @@ sub removeAll {
 sub addMapping {
     my ($self, $inputToGameKeyMapping) = @_;
     return $self->SUPER::addMapping(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addMapping');
-        for (my $index = $inputToGameKeyMapping->getMaxMappable() - 1; $index >= 0; $index--) {
+        for (my $index = (((($inputToGameKeyMapping->getMaxMappable() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $input = $inputToGameKeyMapping->getInstance($index);
             if (!java::lang::Object::jsame($input, $self->{gameKeyFactory}->{NONE})
             ) {
@@ -83,7 +83,7 @@ sub addMapping {
 sub addAll {
     my ($self, $input, $list) = @_;
     return $self->SUPER::addAll(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::Input')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::addAll');
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $mappedToInput = $list->{objectArray}->[$index];
             $self->add($input, $mappedToInput);
         }
@@ -120,7 +120,7 @@ sub set {
 sub getMaxMappable {
     my ($self) = @_;
     return $self->SUPER::getMaxMappable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMaxMappable');
-        return unpack('l', pack('L', (scalar(@{$self->{platformToGameKeyMapping}})) & 0xffffffff));
+        return scalar(@{$self->{platformToGameKeyMapping}});
 }
 
 
@@ -146,15 +146,15 @@ sub initGameKey {
     my ($self, $canvas, $gameKey) = @_;
     return $self->SUPER::initGameKey(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::input::GameKey'))) && __PACKAGE__->can('SUPER::initGameKey');
         my $key = $canvas->getKeyCode($gameKey->getId());
-        if ($key < 0 && -$key < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {
-            $self->{negativePlatformToGameKeyMapping}->[-$key] = $gameKey;
+        if ($key < 0 && ((((-($key)) & 4294967295) ^ 2147483648) - 2147483648) < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {
+            $self->{negativePlatformToGameKeyMapping}->[((((-($key)) & 4294967295) ^ 2147483648) - 2147483648)] = $gameKey;
         } elsif ($key > 0) {
             if (java::lang::Object::jsame($self->{platformToGameKeyMapping}->[$key], $self->{gameKeyFactory}->{NONE})
             ) {
                 $self->{platformToGameKeyMapping}->[$key] = $gameKey;
             }
         } else {
-            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(java::lang::Object::jstring($gameKey))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON_SEP})->appendint($key)), $self, $self->{commonStrings}->{INIT}, ("Exception"));
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(java::lang::Object::jstring($gameKey))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON_SEP})->appendint($key)), $self, $self->{commonStrings}->{INIT}, java::lang::Throwable::jnew('java::lang::Exception'));
         }
 }
 
@@ -165,13 +165,13 @@ sub getSmallestCanvasGameKeyCode {
     return $self->SUPER::getSmallestCanvasGameKeyCode(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getSmallestCanvasGameKeyCode');
         my $nextKey = 0;
         my $smallestKey = 0;
-        for (my $index = scalar(@{$self->{mappedGameKeys}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{mappedGameKeys}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $nextKey = $canvas->getKeyCode($self->{mappedGameKeys}->[$index]->getId());
             if ($nextKey < $smallestKey) {
                 $smallestKey = $nextKey;
             }
         }
-        return unpack('l', pack('L', ($smallestKey) & 0xffffffff));
+        return $smallestKey;
 }
 
 
@@ -182,22 +182,24 @@ sub init {
             my $negativePlatformToGameKeyMapping = [(undef) x (0)];
             my $smallestKey = $self->getSmallestCanvasGameKeyCode($canvas);
             if ($smallestKey < 0) {
-                $smallestKey--;
+                (--$smallestKey < -2147483648 && ($smallestKey = 2147483647));
                 if ($smallestKey < -256) {
                     $smallestKey = -256;
                 }
-                $negativePlatformToGameKeyMapping = [(undef) x (-$smallestKey)];
-                for (my $index = scalar(@{$negativePlatformToGameKeyMapping}); --$index >= 0; ) {
+                $negativePlatformToGameKeyMapping = [(undef) x (((((-($smallestKey)) & 4294967295) ^ 2147483648) - 2147483648))];
+                for (my $index = scalar(@{$negativePlatformToGameKeyMapping}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
                     $negativePlatformToGameKeyMapping->[$index] = $self->{gameKeyFactory}->{NONE};
                 }
                 $self->{negativePlatformToGameKeyMapping} = $negativePlatformToGameKeyMapping;
             }
-            for (my $index = scalar(@{$self->{mappedGameKeys}}); --$index >= 0; ) {
+            for (my $index = scalar(@{$self->{mappedGameKeys}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
                 $self->initGameKey($canvas, $self->{mappedGameKeys}->[$index]);
             }
-        } catch ($t) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if (1) { my $t = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $t);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -206,8 +208,8 @@ sub getInstanceForCanvas {
     return $self->SUPER::getInstanceForCanvas(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getInstanceForCanvas');
         if ($id >= 0 && $id < scalar(@{$self->{platformToGameKeyMapping}})) {
             return $self->{platformToGameKeyMapping}->[$id];
-        } elsif ($id < 0 && -$id < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {
-            return $self->{negativePlatformToGameKeyMapping}->[-$id];
+        } elsif ($id < 0 && ((((-($id)) & 4294967295) ^ 2147483648) - 2147483648) < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {
+            return $self->{negativePlatformToGameKeyMapping}->[((((-($id)) & 4294967295) ^ 2147483648) - 2147483648)];
         } else {
             return $self->{gameKeyFactory}->{NONE};
         }
@@ -219,8 +221,8 @@ sub getInstance {
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
         if ($id >= 0 && $id < scalar(@{$self->{platformToGameKeyMapping}})) {
             return $self->{platformToGameKeyMapping}->[$id];
-        } elsif ($id < 0 && -$id < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {
-            return $self->{negativePlatformToGameKeyMapping}->[-$id];
+        } elsif ($id < 0 && ((((-($id)) & 4294967295) ^ 2147483648) - 2147483648) < scalar(@{$self->{negativePlatformToGameKeyMapping}})) {
+            return $self->{negativePlatformToGameKeyMapping}->[((((-($id)) & 4294967295) ^ 2147483648) - 2147483648)];
         } else {
             return $self->{gameKeyFactory}->{NONE};
         }

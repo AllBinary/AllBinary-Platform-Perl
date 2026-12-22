@@ -23,7 +23,7 @@ tie our $cacheInterface, 'java::lang::LazyStatic', sub { undef }, sub { __PACKAG
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -32,17 +32,19 @@ sub _static_initializer1 {
     our $_static_initialized1;
     return if $_static_initialized1;
     $_static_initialized1 = 1;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         my $STATIC_BLOCK = "Static Block";
         my $instance = "MotionRectanglesResultsCacheSingleton";
         try {
             $logUtil->putF($commonStrings->{START}, $instance, $STATIC_BLOCK);
-            $org::allbinary::media::image::comparison::motion::AllMotionRectanglesResultsCacheSingleton::cacheInterface = 'org::allbinary::logic::util::cache::CacheInterfaceFactory'->getInstance('org::allbinary::logic::util::cache::CacheTypeFactory'->getInstance()->{CACHE}, 'org::allbinary::logic::util::cache::CachePolicyFactory'->getInstance()->{ONE_MINUTE_FIVE_MAX});
+            $org::allbinary::media::image::comparison::motion::AllMotionRectanglesResultsCacheSingleton::cacheInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CacheInterfaceFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CacheInterfaceFactory'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CacheTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CacheTypeFactory'))->getInstance()->{CACHE}, ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicyFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicyFactory'))->getInstance()->{ONE_MINUTE_FIVE_MAX});
             $logUtil->putF($commonStrings->{END}, $instance, $STATIC_BLOCK);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $logUtil->put($commonStrings->{EXCEPTION}, $instance, $STATIC_BLOCK, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -61,12 +63,12 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::CacheInterface ();
-use org::allbinary::logic::util::cache::CacheInterfaceFactory ();
-use org::allbinary::logic::util::cache::CachePolicyFactory ();
-use org::allbinary::logic::util::cache::CacheTypeFactory ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::cache::CacheInterface ();
+# lazy: use org::allbinary::logic::util::cache::CacheInterfaceFactory ();
+# lazy: use org::allbinary::logic::util::cache::CachePolicyFactory ();
+# lazy: use org::allbinary::logic::util::cache::CacheTypeFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

@@ -46,14 +46,16 @@ sub new {
 sub getInstance_j1 {
     my ($self, $operatingSystemInterface) = @_;
         try {
-            if (java::lang::Object::jsame($self->{hardwareInterface}, ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::NoHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::NoHardware'))->getInstance())
+            if (java::lang::Object::jsame(do { my $jc = $self->{hardwareInterface}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::NoHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::NoHardware'))->getInstance())
             ) {
                 $self->{hardwareInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::HardwareFactory'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::HardwareFactory'))->getInstance()->getInstance($operatingSystemInterface);
             }
             $self->{logUtil}->putF("Found Hardware", $self, $self->{commonStrings}->{CONSTRUCTOR});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
         return $self->{hardwareInterface};
 }
 

@@ -47,7 +47,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
-        my $adjustedFontHeight = int(-($self->{fontHeight} * 2.00));
+        my $adjustedFontHeight = java::lang::Object::jd2i(-($self->{fontHeight} * 2.00));
         $self->{offsetY} = (($java::lang::Object::jloaded{'org::allbinary::graphics::threed::SWTJOGLProcessor'} // java::lang::Object::jload('org::allbinary::graphics::threed::SWTJOGLProcessor'))->getInstance()->isJOGL() ? $adjustedFontHeight : 0);
         $self->{textChangeListener}->onMeasure();
         $self->{textChangeListener} = ($java::lang::Object::jloaded{'org::allbinary::animation::text::TextChangeListener'} // java::lang::Object::jload('org::allbinary::animation::text::TextChangeListener'))->getInstance();
@@ -76,7 +76,7 @@ sub paintXYNoUpdate {
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
         my $size = scalar(@{$self->{textArrayP}});
         for (my $index = 0; $index < $size; $index++) {
-            $graphics->drawString($self->{textArrayP}->[$index], $x, $y + $self->{offsetY} + ($index * $self->{fontHeight}), $self->{anchor});
+            $graphics->drawString($self->{textArrayP}->[$index], $x, (((($y + $self->{offsetY} + ((((($index * $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         }
 }
 
@@ -104,11 +104,11 @@ sub setText {
                 if ($index < 0) {
                     $endIndex = length($text);
                 }
-                $list->add(substr($text, $startIndex, ($endIndex) - ($startIndex)));
+                $list->add((($startIndex) >= 0 && ($endIndex) <= length($text) && ($startIndex) <= ($endIndex) ? substr($text, ($startIndex), ($endIndex) - ($startIndex)) : java::lang::Object::jsubstring($text, ($startIndex), ($endIndex))));
                 if ($index < 0) {
                     last;
                 }
-                $index++;
+                (++$index > 2147483647 && ($index = -2147483648));
             }
         }
         if ($list->size() > 0) {
@@ -135,7 +135,7 @@ sub getTextArray {
 sub getFontHeight {
     my ($self) = @_;
     return $self->SUPER::getFontHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFontHeight');
-        return unpack('l', pack('L', ($self->{fontHeight}) & 0xffffffff));
+        return $self->{fontHeight};
 }
 
 use java::lang::Object ();

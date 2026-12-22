@@ -43,7 +43,7 @@ sub paint {
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{colorFillPaintable}->paint($graphics);
         $graphics->setColor($self->{foregroundColor});
-        for (my $index = scalar(@{$self->{paintableArray}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{paintableArray}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $self->{paintableArray}->[$index]->paint($graphics);
         }
         $self->SUPER::paint($graphics);

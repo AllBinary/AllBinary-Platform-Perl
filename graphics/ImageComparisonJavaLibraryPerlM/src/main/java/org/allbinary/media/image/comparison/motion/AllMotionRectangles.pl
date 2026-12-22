@@ -75,7 +75,7 @@ sub addPixelDeltaToAMotionRectangle {
     return $self->SUPER::addPixelDeltaToAMotionRectangle(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::comparison::pixel::PixelDelta'))) && __PACKAGE__->can('SUPER::addPixelDeltaToAMotionRectangle');
         if (!($self->addPixelDeltaToExistingMotionRectangle($pixelDelta))) {
             my $newRectangle = 'java::awt::Rectangle'->new($pixelDelta->getPoint()->getX(), $pixelDelta->getPoint()->getY(), 1, 1);
-            my $motionRectangle = 'org::allbinary::media::image::comparison::motion::MotionRectangle'->new($newRectangle);
+            my $motionRectangle = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::MotionRectangle'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::MotionRectangle'))->new($newRectangle);
             $motionRectangle->getPixelDeltaVector()->add($pixelDelta);
             $self->getVector()->add($motionRectangle);
         }
@@ -87,10 +87,10 @@ sub shouldPixelDeltaPartOfMotionRectangle {
     my ($self, $motionRectangle, $pixelDelta) = @_;
     return $self->SUPER::shouldPixelDeltaPartOfMotionRectangle(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::image::comparison::pixel::PixelDelta'))) && __PACKAGE__->can('SUPER::shouldPixelDeltaPartOfMotionRectangle');
         my $isPixelLeftOfTheRectangle = 0;
-        if ($motionRectangle->getRectangle()->{y} > $pixelDelta->getPoint()->getY()) {
-            die ("PixelAboveTheRectangle");
+        if (do { my $jc = $motionRectangle->getRectangle()->{y}; $jc } > $pixelDelta->getPoint()->getY()) {
+            die java::lang::Throwable::jnew('java::lang::Exception', "PixelAboveTheRectangle");
         }
-        if ($motionRectangle->getRectangle()->{x} > $pixelDelta->getPoint()->getX()) {
+        if (do { my $jc = $motionRectangle->getRectangle()->{x}; $jc } > $pixelDelta->getPoint()->getX()) {
             $isPixelLeftOfTheRectangle = 1;
         }
         if (!($isPixelLeftOfTheRectangle)) {
@@ -104,10 +104,10 @@ sub shouldPixelDeltaPartOfMotionRectangle {
 sub isPixelDeltaLikelyPartOfMotionRectangle {
     my ($self, $motionRectangle, $pixelDelta) = @_;
     return $self->SUPER::isPixelDeltaLikelyPartOfMotionRectangle(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::image::comparison::pixel::PixelDelta'))) && __PACKAGE__->can('SUPER::isPixelDeltaLikelyPartOfMotionRectangle');
-        my $maxX = $motionRectangle->getRectangle()->{x} + $motionRectangle->getRectangle()->{width};
-        my $maxY = $motionRectangle->getRectangle()->{y} + $motionRectangle->getRectangle()->{height};
-        my $horizontalDistance = $pixelDelta->getPoint()->getX() - $maxX;
-        my $verticalDistance = $pixelDelta->getPoint()->getY() - $maxY;
+        my $maxX = do { my $jc = $motionRectangle->getRectangle()->{x}; $jc } + $motionRectangle->getRectangle()->{width};
+        my $maxY = do { my $jc = $motionRectangle->getRectangle()->{y}; $jc } + $motionRectangle->getRectangle()->{height};
+        my $horizontalDistance = (((($pixelDelta->getPoint()->getX() - $maxX) & 4294967295) ^ 2147483648) - 2147483648);
+        my $verticalDistance = (((($pixelDelta->getPoint()->getY() - $maxY) & 4294967295) ^ 2147483648) - 2147483648);
         if ($horizontalDistance < $self->{MAX_PIXEL_DISTANCE_THRESHOLD} && $verticalDistance < $self->{MAX_PIXEL_DISTANCE_THRESHOLD}) {
             return 1;
         }
@@ -116,12 +116,12 @@ sub isPixelDeltaLikelyPartOfMotionRectangle {
 
 use java::lang::Object ();
 # use java::awt::Rectangle ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::media::image::comparison::ImageComparisonResult ();
-use org::allbinary::media::image::comparison::pixel::PixelDelta ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResult ();
+# lazy: use org::allbinary::media::image::comparison::pixel::PixelDelta ();
 use org::allbinary::media::image::comparison::motion::MotionRectangles ();
-use org::allbinary::media::image::comparison::motion::MotionRectangle ();
+# lazy: use org::allbinary::media::image::comparison::motion::MotionRectangle ();
 
 1;
 

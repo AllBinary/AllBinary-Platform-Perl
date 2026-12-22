@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::business::context::c
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{emailServerConfigurationInterface} = undef unless exists $self->{emailServerConfigurationInterface};
 }
 
@@ -40,7 +40,7 @@ sub _new0 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "ContextConfiguration");
-        $self->setEmailServerConfigurationInterface('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'->new());
+        $self->setEmailServerConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'))->new());
     return $self;
 }
 
@@ -50,7 +50,7 @@ sub _new1 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "ContextConfiguration(HashMap)");
-        $self->setEmailServerConfigurationInterface('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'->new($hashMap));
+        $self->setEmailServerConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'))->new($hashMap));
     return $self;
 }
 
@@ -68,10 +68,10 @@ sub setEmailServerConfigurationInterface {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::business::context::configuration::ContextConfigurationInterface ();
 
 1;

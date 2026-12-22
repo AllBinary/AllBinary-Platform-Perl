@@ -22,9 +22,9 @@ use parent -norequire,'org::allbinary::game::physics::FrictionProperties';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{WATER_FRICTION_NOMINATOR} = undef unless exists $self->{WATER_FRICTION_NOMINATOR};
-    $self->{AIR_FRICTION_NOMINATOR} = undef unless exists $self->{AIR_FRICTION_NOMINATOR};
-    $self->{COLLISION_FRICTION_NOMINATOR} = undef unless exists $self->{COLLISION_FRICTION_NOMINATOR};
+    $self->{WATER_FRICTION_NOMINATOR} = 0 unless exists $self->{WATER_FRICTION_NOMINATOR};
+    $self->{AIR_FRICTION_NOMINATOR} = 0 unless exists $self->{AIR_FRICTION_NOMINATOR};
+    $self->{COLLISION_FRICTION_NOMINATOR} = 0 unless exists $self->{COLLISION_FRICTION_NOMINATOR};
 }
 
 
@@ -32,9 +32,9 @@ sub new {
     my ($class, $airFriction, $waterFriction, $collisionFriction) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{AIR_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $airFriction;
-        $self->{COLLISION_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $collisionFriction;
-        $self->{WATER_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $waterFriction;
+        $self->{AIR_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $airFriction) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{COLLISION_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $collisionFriction) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{WATER_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $waterFriction) & 4294967295) ^ 2147483648) - 2147483648);
     return $self;
 }
 
@@ -42,26 +42,26 @@ sub new {
 sub getWATER_FRICTION_NOMINATOR {
     my ($self) = @_;
     return $self->SUPER::getWATER_FRICTION_NOMINATOR(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWATER_FRICTION_NOMINATOR');
-        return unpack('l', pack('L', ($self->{WATER_FRICTION_NOMINATOR}) & 0xffffffff));
+        return $self->{WATER_FRICTION_NOMINATOR};
 }
 
 
 sub getAIR_FRICTION_NOMINATOR {
     my ($self) = @_;
     return $self->SUPER::getAIR_FRICTION_NOMINATOR(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAIR_FRICTION_NOMINATOR');
-        return unpack('l', pack('L', ($self->{AIR_FRICTION_NOMINATOR}) & 0xffffffff));
+        return $self->{AIR_FRICTION_NOMINATOR};
 }
 
 
 sub getCOLLISION_FRICTION_NOMINATOR {
     my ($self) = @_;
     return $self->SUPER::getCOLLISION_FRICTION_NOMINATOR(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCOLLISION_FRICTION_NOMINATOR');
-        return unpack('l', pack('L', ($self->{COLLISION_FRICTION_NOMINATOR}) & 0xffffffff));
+        return $self->{COLLISION_FRICTION_NOMINATOR};
 }
 
 use java::lang::Object ();
 use org::allbinary::game::physics::FrictionProperties ();
-use org::allbinary::game::physics::friction::FrictionData ();
+# lazy: use org::allbinary::game::physics::friction::FrictionData ();
 
 1;
 

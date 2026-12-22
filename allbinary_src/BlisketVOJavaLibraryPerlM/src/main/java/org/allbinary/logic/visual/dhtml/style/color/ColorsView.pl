@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::data::tree::dom::Dom
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonPhoneStrings} = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
+    $self->{commonPhoneStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance();
     $self->{HEXRADIX} = 16;
     $self->{MAX} = 255;
     $self->{delta} = 20;
@@ -40,20 +40,20 @@ sub new {
 # throws Exception
 sub getColorNode {
     my ($self, $document, $redIndex, $greenIndex, $blueIndex) = @_;
-        my $hexColorStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $hexColorStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if ($redIndex < $self->{HEXRADIX}) {
             $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
         }
-        $hexColorStringBuffer->append('Integer'->toString($redIndex, $self->{HEXRADIX}));
+        $hexColorStringBuffer->append(java::lang::Object::jto_radix($redIndex, $self->{HEXRADIX}));
         if ($greenIndex < $self->{HEXRADIX}) {
             $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
         }
-        $hexColorStringBuffer->append('Integer'->toString($greenIndex, $self->{HEXRADIX}));
+        $hexColorStringBuffer->append(java::lang::Object::jto_radix($greenIndex, $self->{HEXRADIX}));
         if ($blueIndex < $self->{HEXRADIX}) {
             $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
         }
-        $hexColorStringBuffer->append('Integer'->toString($blueIndex, $self->{HEXRADIX}));
-        my $colorNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, java::lang::Object::jstring($hexColorStringBuffer));
+        $hexColorStringBuffer->append(java::lang::Object::jto_radix($blueIndex, $self->{HEXRADIX}));
+        my $colorNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::color::ColorData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::color::ColorData'))->getInstance()->{NAME}, java::lang::Object::jstring($hexColorStringBuffer));
         return $colorNode;
 }
 
@@ -61,52 +61,52 @@ sub getColorNode {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorsData'->getInstance()->{NAME}, "RGB Colors In Hex");
-        my $blackNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, "000000");
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::color::ColorsData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::color::ColorsData'))->getInstance()->{NAME}, "RGB Colors In Hex");
+        my $blackNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::color::ColorData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::color::ColorData'))->getInstance()->{NAME}, "000000");
         $node->appendChild($blackNode);
-        for (my $index = 0; $index < $self->{MAX}; $index += $self->{delta}) {
-            my $hexColorStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        for (my $index = 0; $index < $self->{MAX}; $index = (((($index + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
+            my $hexColorStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             if ($index < $self->{HEXRADIX}) {
                 $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
             }
-            $hexColorStringBuffer->append('Integer'->toString($index, $self->{HEXRADIX}));
+            $hexColorStringBuffer->append(java::lang::Object::jto_radix($index, $self->{HEXRADIX}));
             if ($index < $self->{HEXRADIX}) {
                 $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
             }
-            $hexColorStringBuffer->append('Integer'->toString($index, $self->{HEXRADIX}));
+            $hexColorStringBuffer->append(java::lang::Object::jto_radix($index, $self->{HEXRADIX}));
             if ($index < $self->{HEXRADIX}) {
                 $hexColorStringBuffer->append($self->{commonPhoneStrings}->{ZERO});
             }
-            $hexColorStringBuffer->append('Integer'->toString($index, $self->{HEXRADIX}));
-            my $colorNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, java::lang::Object::jstring($hexColorStringBuffer));
+            $hexColorStringBuffer->append(java::lang::Object::jto_radix($index, $self->{HEXRADIX}));
+            my $colorNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::color::ColorData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::color::ColorData'))->getInstance()->{NAME}, java::lang::Object::jstring($hexColorStringBuffer));
             $node->appendChild($colorNode);
         }
-        my $whiteNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::dhtml::style::color::ColorData'->getInstance()->{NAME}, "FFFFFF");
+        my $whiteNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::color::ColorData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::color::ColorData'))->getInstance()->{NAME}, "FFFFFF");
         $node->appendChild($whiteNode);
-        for (my $blueIndex = int($self->{MAX} / 2); $blueIndex < $self->{MAX}; $blueIndex += $self->{delta}) {
-            for (my $greenIndex = 0; $greenIndex < int($self->{MAX} / 2); $greenIndex += $self->{delta}) {
-                for (my $redIndex = 0; $redIndex < int($self->{MAX} / 2); $redIndex += $self->{delta}) {
+        for (my $blueIndex = int($self->{MAX} / 2); $blueIndex < $self->{MAX}; $blueIndex = (((($blueIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
+            for (my $greenIndex = 0; $greenIndex < int($self->{MAX} / 2); $greenIndex = (((($greenIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
+                for (my $redIndex = 0; $redIndex < int($self->{MAX} / 2); $redIndex = (((($redIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $node->appendChild($self->getColorNode($document, $redIndex, $greenIndex, $blueIndex));
                 }
             }
         }
-        for (my $redIndex = int($self->{MAX} / 2); $redIndex < $self->{MAX}; $redIndex += $self->{delta}) {
-            for (my $greenIndex = 0; $greenIndex < int($self->{MAX} / 2); $greenIndex += $self->{delta}) {
-                for (my $blueIndex = 0; $blueIndex < int($self->{MAX} / 2); $blueIndex += $self->{delta}) {
+        for (my $redIndex = int($self->{MAX} / 2); $redIndex < $self->{MAX}; $redIndex = (((($redIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
+            for (my $greenIndex = 0; $greenIndex < int($self->{MAX} / 2); $greenIndex = (((($greenIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
+                for (my $blueIndex = 0; $blueIndex < int($self->{MAX} / 2); $blueIndex = (((($blueIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $node->appendChild($self->getColorNode($document, $redIndex, $greenIndex, $blueIndex));
                 }
             }
         }
-        for (my $greenIndex = int($self->{MAX} / 2); $greenIndex < $self->{MAX}; $greenIndex += $self->{delta}) {
-            for (my $redIndex = 0; $redIndex < int($self->{MAX} / 2); $redIndex += $self->{delta}) {
-                for (my $blueIndex = 0; $blueIndex < int($self->{MAX} / 2); $blueIndex += $self->{delta}) {
+        for (my $greenIndex = int($self->{MAX} / 2); $greenIndex < $self->{MAX}; $greenIndex = (((($greenIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
+            for (my $redIndex = 0; $redIndex < int($self->{MAX} / 2); $redIndex = (((($redIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
+                for (my $blueIndex = 0; $blueIndex < int($self->{MAX} / 2); $blueIndex = (((($blueIndex + ($self->{delta})) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $node->appendChild($self->getColorNode($document, $redIndex, $greenIndex, $blueIndex));
                 }
             }
         }
-        for (my $greenIndex = 0; $greenIndex < $self->{MAX}; $greenIndex += 2 * $self->{delta}) {
-            for (my $redIndex = 0; $redIndex < $self->{MAX}; $redIndex += 2 * $self->{delta}) {
-                for (my $blueIndex = 0; $blueIndex < $self->{MAX}; $blueIndex += 2 * $self->{delta}) {
+        for (my $greenIndex = 0; $greenIndex < $self->{MAX}; $greenIndex = (((($greenIndex + (((((2 * $self->{delta}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)) {
+            for (my $redIndex = 0; $redIndex < $self->{MAX}; $redIndex = (((($redIndex + (((((2 * $self->{delta}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)) {
+                for (my $blueIndex = 0; $blueIndex < $self->{MAX}; $blueIndex = (((($blueIndex + (((((2 * $self->{delta}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $node->appendChild($self->getColorNode($document, $redIndex, $greenIndex, $blueIndex));
                 }
             }
@@ -116,13 +116,13 @@ sub toXmlNode {
 
 use java::lang::Object ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::dhtml::style::color::ColorData ();
-use org::allbinary::logic::visual::dhtml::style::color::ColorsData ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::color::ColorData ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::color::ColorsData ();
 
 1;
 

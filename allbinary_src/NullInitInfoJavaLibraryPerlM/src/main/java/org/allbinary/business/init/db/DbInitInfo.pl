@@ -34,7 +34,7 @@ sub getUrl {
     my ($self) = @_;
     return $self->SUPER::getUrl(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getUrl');
         my $url = $self->SUPER::getUrl();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Url: " . $url, $self, "getUrl");
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Url: " . ($url // 'null'), $self, "getUrl");
         return $url;
 }
 
@@ -59,7 +59,7 @@ sub setHasRead {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
 use org::allbinary::business::init::db::DbConnectionInfo ();
 
 1;

@@ -58,7 +58,7 @@ sub translate {
         for (my $index = 0; $index < $size; $index++) {
             $secondPoint = $self->{pointBasicArrayList}->{objectArray}->[$index];
             if ($secondPoint->getX() != 1000) {
-                $newBasicArrayList->add($pointFactory->createXY($secondPoint->getX() + $x, $secondPoint->getY() + $y));
+                $newBasicArrayList->add($pointFactory->createXY((((($secondPoint->getX() + $x) & 4294967295) ^ 2147483648) - 2147483648), (((($secondPoint->getY() + $y) & 4294967295) ^ 2147483648) - 2147483648)));
             } else {
                 $newBasicArrayList->add($secondPoint);
             }
@@ -70,7 +70,7 @@ sub translate {
 # throws Exception
 sub rotateToAngle {
     my ($self, $angle) = @_;
-        $self->rotate(int($angle->getValue()));
+        $self->rotate($angle->getValue());
 }
 
 
@@ -92,10 +92,10 @@ sub rotate {
             if ($secondPoint->getX() != 1000) {
                 $sin = $self->{noDecimalTrigTable}->sin($angle);
                 $cos = $self->{noDecimalTrigTable}->cos($angle);
-                $y = $secondPoint->getY() * $sin;
-                $secondX = ($secondPoint->getX() * $cos) - $y;
-                $secondY = ($secondPoint->getX() * $sin) + ($secondPoint->getY() * $cos);
-                $point = $pointFactory->createXY(int($secondX / 10000), int($secondY / 10000));
+                $y = do { use integer; $secondPoint->getY() * $sin };
+                $secondX = do { use integer; (do { use integer; $secondPoint->getX() * $cos }) - $y };
+                $secondY = do { use integer; (do { use integer; $secondPoint->getX() * $sin }) + (do { use integer; $secondPoint->getY() * $cos }) };
+                $point = $pointFactory->createXY(int((((($secondX) & 4294967295) ^ 2147483648) - 2147483648) / 10000), int((((($secondY) & 4294967295) ^ 2147483648) - 2147483648) / 10000));
                 $newBasicArrayList->add($point);
             } else {
                 $newBasicArrayList->add($secondPoint);
@@ -109,7 +109,7 @@ sub rotate {
 sub mirror {
     my ($self, $width) = @_;
         my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
-        my $halfWidth = (POSIX::floor(($width) / (2 ** (1))));
+        my $halfWidth = (do { use integer; $width >> 1 });
         my $newBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $secondPoint = undef;
         my $newX = 0;
@@ -120,9 +120,9 @@ sub mirror {
             if ($secondPoint->getX() != 1000) {
                 $newX = 0;
                 if ($secondPoint->getX() > $halfWidth) {
-                    $newX = $halfWidth - ($secondPoint->getX() - $halfWidth);
+                    $newX = (((($halfWidth - ($secondPoint->getX() - $halfWidth)) & 4294967295) ^ 2147483648) - 2147483648);
                 } else {
-                    $newX = $halfWidth + ($halfWidth - $secondPoint->getX());
+                    $newX = (((($halfWidth + ($halfWidth - $secondPoint->getX())) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 $point = $pointFactory->createXY($newX, $secondPoint->getY());
                 $newBasicArrayList->add($point);

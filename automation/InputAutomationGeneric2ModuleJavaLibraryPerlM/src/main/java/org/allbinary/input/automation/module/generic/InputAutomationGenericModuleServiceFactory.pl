@@ -23,7 +23,7 @@ tie our $inputAutomationGenericModuleServiceFactory, 'java::lang::LazyStatic', s
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -33,11 +33,13 @@ sub new {
     _init_fields($self);
         try {
             my $inputAutomationModuleInterfaceArray = [(undef) x (1)];
-            $inputAutomationModuleInterfaceArray->[0] = 'org::allbinary::input::automation::module::generic::GenericModuleFactory'->new();
+            $inputAutomationModuleInterfaceArray->[0] = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::GenericModuleFactory'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::GenericModuleFactory'))->new();
             $self->setInputAutomationModuleInterfaceArray($inputAutomationModuleInterfaceArray);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -49,10 +51,10 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
 use org::allbinary::input::automation::module::osgi::InputAutomationModuleServiceFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::input::automation::module::generic::GenericModuleFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::input::automation::module::generic::GenericModuleFactory ();
 
 1;
 

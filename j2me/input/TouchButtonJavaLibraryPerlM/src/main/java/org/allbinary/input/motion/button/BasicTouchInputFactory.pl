@@ -44,7 +44,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::input::motion::button::BasicTouchInputFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::input::motion::button::BasicTouchInputFactory::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::input::motion::button::BasicTouchInputFactory::instance = 'org::allbinary::input::motion::button::BasicTouchInputFactory'->new();
         }
@@ -57,19 +57,19 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         my $MAX = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX};
-        $self->{SPECIAL_BUTTON_SEVEN_TESTING_ONLY} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 41, "Button 7 - Testing Only May Cross Over Key Values");
-        $self->{SPECIAL_BUTTON_EIGHT_TESTING_ONLY} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 42, "Button 8 - Testing Only May Cross Over Key Values");
-        $self->{SPECIAL_BUTTON_SIX} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 30, "Button 6");
-        $self->{SPECIAL_BUTTON_FIVE} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 31, "Button 5");
-        $self->{SPECIAL_BUTTON_FOUR} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 32, "Button 4");
-        $self->{SPECIAL_BUTTON_THREE} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 33, "Button 3");
-        $self->{SPECIAL_BUTTON_TWO} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 34, "Button 2");
-        $self->{SPECIAL_BUTTON_ONE} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 35, "Button 1");
-        $self->{UP} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 36, "Up Button");
-        $self->{LEFT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 37, "Left Button");
-        $self->{RIGHT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 38, "Right Button");
-        $self->{DOWN} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 39, "Down Button");
-        $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new($MAX - 40, "No Button");
+        $self->{SPECIAL_BUTTON_SEVEN_TESTING_ONLY} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 41) & 4294967295) ^ 2147483648) - 2147483648), "Button 7 - Testing Only May Cross Over Key Values");
+        $self->{SPECIAL_BUTTON_EIGHT_TESTING_ONLY} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 42) & 4294967295) ^ 2147483648) - 2147483648), "Button 8 - Testing Only May Cross Over Key Values");
+        $self->{SPECIAL_BUTTON_SIX} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 30) & 4294967295) ^ 2147483648) - 2147483648), "Button 6");
+        $self->{SPECIAL_BUTTON_FIVE} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 31) & 4294967295) ^ 2147483648) - 2147483648), "Button 5");
+        $self->{SPECIAL_BUTTON_FOUR} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 32) & 4294967295) ^ 2147483648) - 2147483648), "Button 4");
+        $self->{SPECIAL_BUTTON_THREE} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 33) & 4294967295) ^ 2147483648) - 2147483648), "Button 3");
+        $self->{SPECIAL_BUTTON_TWO} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 34) & 4294967295) ^ 2147483648) - 2147483648), "Button 2");
+        $self->{SPECIAL_BUTTON_ONE} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 35) & 4294967295) ^ 2147483648) - 2147483648), "Button 1");
+        $self->{UP} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 36) & 4294967295) ^ 2147483648) - 2147483648), "Up Button");
+        $self->{LEFT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 37) & 4294967295) ^ 2147483648) - 2147483648), "Left Button");
+        $self->{RIGHT} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 38) & 4294967295) ^ 2147483648) - 2147483648), "Right Button");
+        $self->{DOWN} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 39) & 4294967295) ^ 2147483648) - 2147483648), "Down Button");
+        $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 40) & 4294967295) ^ 2147483648) - 2147483648), "No Button");
     return $self;
 }
 
@@ -106,7 +106,7 @@ sub updateAllFromList {
     my ($self, $list, $inputToGameKeyMapping) = @_;
         $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->appendint($list->size())), $self, "updateAll");
         my $touchButtonInput = undef;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $touchButtonInput = $list->{objectArray}->[$index];
             $touchButtonInput->update($inputToGameKeyMapping);
         }

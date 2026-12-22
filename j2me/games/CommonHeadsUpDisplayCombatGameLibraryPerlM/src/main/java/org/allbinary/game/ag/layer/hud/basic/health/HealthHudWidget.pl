@@ -43,9 +43,9 @@ sub new {
         $self->{animationInterface} = $animationInterface;
         $self->{healthInterface} = $healthInterface;
         $self->{healthInterface}->addListener($self);
-        $self->{healthScale} = ($self->{healthInterface}->getMaxHealth() / 6) + 1;
+        $self->{healthScale} = (((((int($self->{healthInterface}->getMaxHealth() / 6)) + 1) & 4294967295) ^ 2147483648) - 2147483648);
         $self->onHealthChange();
-        $self->{updateMaxWidth} = $healthInterface->getMaxHealth() * 16;
+        $self->{updateMaxWidth} = (((($healthInterface->getMaxHealth() * 16) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{updateMaxHeight} = 16;
         $self->{xArray} = [(0) x (30)];
         $self->update();
@@ -58,7 +58,7 @@ sub update {
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         if (defined($self->{xArray})) {
             for (my $index = 0; $index < scalar(@{$self->{xArray}}); $index++) {
-                $self->{xArray}->[$index] = $self->getX() + ($index * 16);
+                do { my $ja = $self->{xArray}; my $ji = $index; $ja->[$ji] = (((($self->getX() + ((((($index * 16) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648) };
             }
         }
 }
@@ -75,13 +75,13 @@ sub setX {
 sub onHealthChange {
     my ($self) = @_;
     return $self->SUPER::onHealthChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onHealthChange');
-        $self->{max} = ($self->{healthInterface}->getHealth() / $self->{healthScale});
+        $self->{max} = (((((int($self->{healthInterface}->getHealth() / $self->{healthScale})) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{timeDelayHelper} = ($org::allbinary::time::NoTimeDelayHelper::SINGLETON // java::lang::Object::jstatic('org::allbinary::time::NoTimeDelayHelper', 'SINGLETON'));
         if ($self->{max} <= 1 && $self->{healthInterface}->isAlive()) {
             $self->{max} = 1;
-            if ($self->{healthScale} - $self->{healthInterface}->getHealth() > int(($self->{healthScale} * 2) / 3)) {
+            if ((((((0 + $self->{healthScale}) - $self->{healthInterface}->getHealth()) & 4294967295) ^ 2147483648) - 2147483648) > int(((((($self->{healthScale} * 2) & 4294967295) ^ 2147483648) - 2147483648)) / 3)) {
                 $self->{timeDelayHelper} = $self->{slowBeatTimeDelayHelper};
-            } elsif ($self->{healthScale} - $self->{healthInterface}->getHealth() > int($self->{healthScale} / 3)) {
+            } elsif ((((((0 + $self->{healthScale}) - $self->{healthInterface}->getHealth()) & 4294967295) ^ 2147483648) - 2147483648) > int($self->{healthScale} / 3)) {
                 $self->{timeDelayHelper} = $self->{mediumBeatTimeDelayHelper};
             } else {
                 $self->{timeDelayHelper} = $self->{fastBeatTimeDelayHelper};

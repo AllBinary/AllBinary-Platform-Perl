@@ -36,7 +36,7 @@ sub new {
     my ($class, $gameCanvas) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        die ("No Longer Used");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No Longer Used");
     return $self;
 }
 

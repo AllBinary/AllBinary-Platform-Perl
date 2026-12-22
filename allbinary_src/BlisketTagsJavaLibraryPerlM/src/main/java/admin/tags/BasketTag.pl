@@ -22,7 +22,7 @@ use parent -norequire,'tags::CustomTagSupport';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{command} = undef unless exists $self->{command};
     $self->{storeName} = undef unless exists $self->{storeName};
     $self->{propertiesHashMap} = undef unless exists $self->{propertiesHashMap};
@@ -60,9 +60,17 @@ sub isBasketEmpty {
             my $method = ref($anyType)->getMethod("isBasketEmpty", undef);
             my $emptyBoolean = $method->invoke($anyType, undef);
             return $emptyBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "isBasketEmpty()", $e);
+            }
+            return 1;
+            } else { die $jexception; }}
 }
 
 
@@ -75,9 +83,18 @@ sub addItemToBasket {
             my $method = ref($anyType)->getMethod("addItemToBasket", undef);
             my $emptyBoolean = $method->invoke($anyType, undef);
             return $emptyBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $error = "Failed to add item from Basket";
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "addItemToBasket()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -90,9 +107,18 @@ sub removeItemFromBasket {
             my $method = ref($anyType)->getMethod("removeItemFromBasket", undef);
             my $emptyBoolean = $method->invoke($anyType, undef);
             return $emptyBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $error = "Failed to remove item from Basket";
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "removeItemFromBasket()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -105,9 +131,18 @@ sub adjustBasket {
             my $method = ref($anyType)->getMethod("adjustBasket", undef);
             my $emptyBoolean = $method->invoke($anyType, undef);
             return $emptyBoolean;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $error = "Failed to Adjust Basket";
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
+                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "adjustBasket()", $e);
+            }
+            return 0;
+            } else { die $jexception; }}
 }
 
 
@@ -117,8 +152,8 @@ sub doStartTag {
     return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->{command})) {
-                $self->{propertiesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-                $self->{propertiesHashMap}->put('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $self->{storeName});
+                $self->{propertiesHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+                $self->{propertiesHashMap}->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}, $self->{storeName});
                 if (($self->{command} cmp ($org::allbinary::business::user::commerce::inventory::basket::BasketData::INSERT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'INSERT'))) == 0) {
                     if (!($self->addItemToBasket())) {
                         $self->{pageContext}->getOut()->println("Item is not currently being sold.<p/>");
@@ -129,17 +164,23 @@ sub doStartTag {
                     $self->adjustBasket();
                 } elsif (($self->{command} cmp ($org::allbinary::business::user::commerce::inventory::basket::BasketData::ISEMPTY // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'ISEMPTY'))) == 0) {
                     if ($self->isBasketEmpty()) {
-                        return unpack('l', pack('L', ($self->{EVAL_BODY_INCLUDE}) & 0xffffffff));
+                        return (((($self->{EVAL_BODY_INCLUDE}) & 4294967295) ^ 2147483648) - 2147483648);
                     } else {
-                        return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 0xffffffff));
+                        return ((((java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
                     }
                 }
             }
-            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 0xffffffff));
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return unpack('l', pack('L', (java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 0xffffffff));
-        }
+            return ((((java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagLicensingRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagRedirect($self->{pageContext}, $e);
+            return ((((java::lang::Object::jstatic('admin::tags::BasketTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -148,14 +189,14 @@ use java::util::HashMap ();
 # use javax::servlet::jsp::JspTagException ();
 use admin::taghelpers::BasketHelperFactory ();
 use admin::taghelpers::BasketRequestHelperFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
 use org::allbinary::business::user::commerce::inventory::basket::BasketData ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::http::request::AbResponseHandler ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 use tags::CustomTagSupport ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

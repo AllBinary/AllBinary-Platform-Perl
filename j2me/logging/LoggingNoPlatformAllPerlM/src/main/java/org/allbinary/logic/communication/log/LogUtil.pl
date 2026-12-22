@@ -41,25 +41,25 @@ sub putL {
         my $anyType = $log->getObject();
         my $functionName = $log->getFunctionName();
         my $exception = $log->getThrowable();
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub putF {
     my ($self, $specialMessage, $anyType, $functionName) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub putFS {
     my ($self, $specialMessage, $className, $functionName) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

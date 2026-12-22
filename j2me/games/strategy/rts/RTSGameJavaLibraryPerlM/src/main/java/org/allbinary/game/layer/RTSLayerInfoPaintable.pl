@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::graphics::paint::InitUpdatePaintable';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{initUpdatePaintable} = 'org::allbinary::graphics::paint::NullInitUpdatePaintable'->getInstance();
+    $self->{initUpdatePaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullInitUpdatePaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullInitUpdatePaintable'))->getInstance();
 }
 
 
@@ -63,9 +63,9 @@ sub updateRTSLayerInfoSelection {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::graphics::paint::InitUpdatePaintable ();
-use org::allbinary::graphics::paint::NullInitUpdatePaintable ();
+# lazy: use org::allbinary::graphics::paint::NullInitUpdatePaintable ();
 
 1;
 

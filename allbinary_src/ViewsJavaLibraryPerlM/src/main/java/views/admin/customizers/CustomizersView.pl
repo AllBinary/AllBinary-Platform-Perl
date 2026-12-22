@@ -22,8 +22,8 @@ use parent -norequire,'views::business::context::modules::storefront::HttpStoreC
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{customizersVector} = undef unless exists $self->{customizersVector};
 }
 
@@ -33,7 +33,7 @@ sub new {
     my $self = $class->SUPER::new($transformInfoInterface);
     _init_fields($self);
         # super(...) made $self above
-        $self->{customizersVector} = 'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'->getInstance()->getNames($self->getWeblisketSession()->getStoreName());
+        $self->{customizersVector} = ($java::lang::Object::jloaded{'org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'} // java::lang::Object::jload('org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder'))->getInstance()->getNames($self->getWeblisketSession()->getStoreName());
     return $self;
 }
 
@@ -43,28 +43,30 @@ sub toXmlNode {
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         try {
             my $node = $document->createElement(($org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizersData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizersData', 'NAME')));
-            my $unsortedCustomizerViewVector = 'org::allbinary::util::BasicArrayListD'->new();
+            my $unsortedCustomizerViewVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $size = $self->{customizersVector}->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $viewName = $self->{customizersVector}->get($index);
-                if (index($viewName, ($org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData', 'NAME'))) > 0 && index($viewName, ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) > 0 && index($viewName, 'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'->getInstance()->{VIEWNAMEKEY}) > 0 && index($viewName, 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{VIEWNAMEKEY}) > 0) {
+                if (index($viewName, ($org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData', 'NAME'))) > 0 && index($viewName, ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) > 0 && index($viewName, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'))->getInstance()->{VIEWNAMEKEY}) > 0 && index($viewName, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{VIEWNAMEKEY}) > 0) {
                     $unsortedCustomizerViewVector->add($viewName);
                 }
             }
             my $objectArray = $unsortedCustomizerViewVector->toArray();
-            'java::util::Arrays'->sort($objectArray, 'org::allbinary::logic::control::sort::StringComparator'->new());
+            'java::util::Arrays'->sort($objectArray, ($java::lang::Object::jloaded{'org::allbinary::logic::control::sort::StringComparator'} // java::lang::Object::jload('org::allbinary::logic::control::sort::StringComparator'))->new());
             for (my $index = 0; $index < scalar(@{$objectArray}); $index++) {
                 my $viewName = $objectArray->[$index];
-                my $viewNameNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData', 'NAME')), $viewName, 'org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil'->getInstance()->getPageNameHack($viewName, $self->getWeblisketSession()->getStoreName()));
+                my $viewNameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData', 'NAME')), $viewName, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil'))->getInstance()->getPageNameHack($viewName, $self->getWeblisketSession()->getStoreName()));
                 $node->appendChild($viewNameNode);
             }
             return $node;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGINGERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{XSLLOGGINGERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{FAILURE}, $self, "toXmlNode", $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -82,37 +84,39 @@ sub view {
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPERERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPERERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 # use java::util::Arrays ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::data::tables::transform::info::TransformInfoEntityBuilder ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
 use org::allbinary::globals::GLOBALS2 ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::sort::StringComparator ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::sort::StringComparator ();
 use org::allbinary::logic::visual::transform::info::CustomizerTransformInfoData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
 use org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizerData ();
 use org::allbinary::logic::visual::transform::template::customizer::TransformTemplateCustomizersData ();
-use org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-use org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
+# lazy: use org::allbinary::logic::visual::transform::template::util::TransformTemplateCustomizerUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::business::context::modules::storefront::HttpStoreComponentView ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

@@ -62,10 +62,10 @@ sub insert {
     die "No method insert takes " . scalar(@arguments) . " arguments";
 }
 
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::basket::BasketReview ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::commerce::inventory::basket::BasketReview ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
 use org::allbinary::data::tables::BasicDataTableInterface ();
 
 1;

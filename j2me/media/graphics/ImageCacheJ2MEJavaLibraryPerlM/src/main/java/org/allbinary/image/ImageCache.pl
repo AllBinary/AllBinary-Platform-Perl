@@ -52,11 +52,11 @@ sub getIndex {
         for (my $index = 0; $index < $size; $index++) {
             if (java::lang::Object::jsame($resourceStringArray->[$index], $key)
             ) {
-                return unpack('l', pack('L', ($index) & 0xffffffff));
+                return $index;
             }
         }
         $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("unable to find key: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($key))), $self, $self->{commonStrings}->{RUN});
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -68,19 +68,19 @@ sub get {
         my $image = $self->getFromAvailable($foundIndex, $width, $height);
         if (java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
             ) {
-            $self->{volume} += $width * $height;
+            $self->{volume} = (((($self->{volume} + ((((($width * $height) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
             if ($self->{volume} > 32000) {
                 $self->{tsUtil}->gc();
                 $self->{volume} = 0;
             }
             $image = $self->createImage($caller, $width, $height);
             my $widths = $self->{widths};
-            if ($self->{nextIndex} > scalar(@{$widths}) - 1) {
+            if ($self->{nextIndex} > ((((scalar(@{$widths}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                 if ($foundIndex == -1) {
                     $foundIndex = $self->{nextIndex};
                     $widths->[$self->{nextIndex}] = $width;
                     $self->{heights}->[$self->{nextIndex}] = $height;
-                    $self->{nextIndex}++;
+                    (++$self->{nextIndex} > 2147483647 && ($self->{nextIndex} = -2147483648));
                 }
                 $self->{listOfList}->[$foundIndex]->add($image);
             }
@@ -99,11 +99,13 @@ sub getWithKey {
             my $resourceUtil = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance();
             my $resourceInputStream = $resourceUtil->getResourceAsStream($key);
             if (!defined($resourceInputStream)) {
-                die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Image resource is not available for key: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($key))));
+                die java::lang::Throwable::jnew('java::lang::RuntimeException', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Image resource is not available for key: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($key))));
             }
             try {
                 $image = $self->createImageFromInputStream($key, $resourceInputStream);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put("Exception: Trying Again After GC", $self, $self->{commonStrings}->{GET}, $e);
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("InputStream: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($resourceInputStream))), $self, $self->{commonStrings}->{GET});
                 $self->{tsUtil}->gc();
@@ -111,7 +113,8 @@ sub getWithKey {
                 $self->{logUtil}->putF(($java::lang::Object::jloaded{'org::allbinary::system::Memory'} // java::lang::Object::jload('org::allbinary::system::Memory'))->getInfo(), $self, $self->{commonStrings}->{GET});
                 'java::lang::Thread'->sleep(100);
                 $image = $self->createImageFromInputStream($key, $resourceInputStream);
-            }
+                } else { die $jexception; }
+        }
             if (($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML()) {
             } else {
                 $resourceInputStream->close();

@@ -20,7 +20,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $IMAGE_CACHE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLImageCache'->new() };
+tie our $IMAGE_CACHE, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLImageCache'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLImageCache'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -41,8 +41,8 @@ sub init {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::image::opengles::OpenGLImageCache ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::image::opengles::OpenGLImageCache ();
 
 1;
 

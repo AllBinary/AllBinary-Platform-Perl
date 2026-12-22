@@ -40,7 +40,7 @@ sub process {
     my ($self) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         $self->{scrollCurrentSelectionForm}->processVerticalForm();
-        $self->{scrollCurrentSelectionForm}->{processor} = 'org::allbinary::canvas::Processor'->getInstance();
+        do { my $jo = $self->{scrollCurrentSelectionForm}; $jo->{processor} = 'org::allbinary::canvas::Processor'->getInstance() };
 }
 
 use java::lang::Object ();

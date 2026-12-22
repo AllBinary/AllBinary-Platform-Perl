@@ -40,10 +40,10 @@ sub getEventListener {
 }
 
 use java::util::HashMap ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::business::user::UserInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 
 1;
 

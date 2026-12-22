@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::control::validate::Validation','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{title} = undef unless exists $self->{title};
     $self->{logo} = undef unless exists $self->{logo};
 }
@@ -46,8 +46,8 @@ sub _new0 {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{title} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'->new();
-        $self->{logo} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'->new();
+        $self->{title} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'))->new();
+        $self->{logo} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'))->new();
     return $self;
 }
 
@@ -57,10 +57,10 @@ sub _new1_1 {
     my $self = $class->SUPER::new();
     _init_fields($self);
         my $headingNodeList = $document->getElementsByTagName(($org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingData', 'NAME')));
-        my $titleNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'->getInstance()->{NAME}, $headingNodeList->item(0)->getChildNodes());
-        my $logoNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{NAME}, $headingNodeList->item(0)->getChildNodes());
-        $self->{title} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'->new($titleNode);
-        $self->{logo} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'->new($logoNode);
+        my $titleNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{NAME}, $headingNodeList->item(0)->getChildNodes());
+        my $logoNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{NAME}, $headingNodeList->item(0)->getChildNodes());
+        $self->{title} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'))->new($titleNode);
+        $self->{logo} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'))->new($logoNode);
     return $self;
 }
 
@@ -78,8 +78,8 @@ sub _new1_2 {
 sub getFormData {
     my ($self, $hashMap) = @_;
     return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getFormData');
-        $self->{title} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'->new($hashMap);
-        $self->{logo} = 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'->new($hashMap);
+        $self->{title} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'))->new($hashMap);
+        $self->{logo} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation'))->new($hashMap);
 }
 
 
@@ -90,7 +90,7 @@ sub isValid {
             my $valid = 1;
             my $titleValid = 1;
             my $logoValid = 1;
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{IS_VALID});
             }
             if (!($self->{title}->isValid())) {
@@ -104,16 +104,18 @@ sub isValid {
             if (!($titleValid) && !($logoValid)) {
                 $valid = 0;
             }
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("HeadingValidation: " . $valid, $self, $self->{commonStrings}->{IS_VALID});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                $self->{logUtil}->putF("HeadingValidation: " . ($valid // 'null'), $self, $self->{commonStrings}->{IS_VALID});
             }
             return $valid;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -124,7 +126,7 @@ sub validationInfo {
             my $valid = 1;
             my $titleValid = 1;
             my $logoValid = 1;
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             if (!($self->{title}->isValid())) {
                 $titleValid = 0;
             }
@@ -138,12 +140,14 @@ sub validationInfo {
                 $stringBuffer->append("Include a title and/or logo for the header.");
             }
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -174,18 +178,18 @@ sub toXmlNode {
 use java::lang::Object ();
 use java::util::HashMap ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoValidation ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::visual::transform::template::customizer::hedges::heading::HeadingData ();
 

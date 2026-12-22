@@ -46,7 +46,7 @@ sub new {
 # throws Exception
 sub set {
     my ($self, $gl) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -68,7 +68,7 @@ sub draw {
 
 sub getType {
     my ($self) = @_;
-        return unpack('l', pack('L', ($org::allbinary::image::opengles::OpenGLESImage::TYPE) & 0xffffffff));
+        return (((($org::allbinary::image::opengles::OpenGLESImage::TYPE) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

@@ -39,15 +39,17 @@ sub get {
     my ($self) = @_;
     return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
         try {
-            if ($self->{index} >= $self->{list}->size()) {
+            if ((0 + $self->{index}) >= $self->{list}->size()) {
                 $self->addDefault();
             }
-            my $list = $self->getAt($self->{index}++);
+            my $list = $self->getAt(($self->{index}++ + 0 * ($self->{index} > 2147483647 && ($self->{index} = -2147483648))));
             return $list;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{GET}, $e);
             return $self->{basicArrayListUtil}->getImmutableInstance();
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -56,7 +58,7 @@ sub clear {
     return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
         $self->SUPER::clear();
         my $basicArrayList = undef;
-        for (my $index = $self->{list}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{list}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $basicArrayList = ($self->{list}->{objectArray}->[$index]);
             $basicArrayList->clear();
         }
@@ -71,7 +73,7 @@ sub log {
         $stringBuffer->appendint($self->{list}->size());
         my $S_LABEL = " s: ";
         my $basicArrayList = undef;
-        for (my $index = $self->{list}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{list}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $stringBuffer->append($S_LABEL);
             $basicArrayList = ($self->{list}->{objectArray}->[$index]);
             $stringBuffer->appendint($basicArrayList->size());

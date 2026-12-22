@@ -75,8 +75,8 @@ sub loadAll {
                         $inputStream->readUTF();
                         $value = java::lang::Object::jparse_int($inputStream->readUTF());
                         $inputId = $value;
-                        $gameActionInput = $gameKeyFactory->getGameKey($gameActionInputId);
-                        $input = $inputFactory->getInstanceById($inputId);
+                        $gameActionInput = $gameKeyFactory->getGameKey((((($gameActionInputId) & 4294967295) ^ 2147483648) - 2147483648));
+                        $input = $inputFactory->getInstanceById((((($inputId) & 4294967295) ^ 2147483648) - 2147483648));
                         if (java::lang::Object::jsame($input, $inputFactory->{NO_INPUT})
              || !defined($gameActionInput)) {
                             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
@@ -105,9 +105,11 @@ sub loadAll {
                 } else {
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        } finally {
+            } else { die $jexception; }} finally {
             if (defined($recordStore)) {
                 ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{persistanceStrings}->{CLOSING_RECORDSTORE}, $self, $self->{persistanceStrings}->{LOAD_ALL});
                 $recordStore->closeRecordStore();
@@ -149,9 +151,11 @@ sub save {
             }
             $savedGameBytes = $byteArrayOutputStream->toByteArray();
             $recordStore->addRecord($savedGameBytes, 0, scalar(@{$savedGameBytes}));
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        } finally {
+            } else { die $jexception; }} finally {
             if (defined($recordStore)) {
                 ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{persistanceStrings}->{CLOSING_RECORDSTORE}, $self, $self->{commonStrings}->{SAVE});
                 $recordStore->closeRecordStore();

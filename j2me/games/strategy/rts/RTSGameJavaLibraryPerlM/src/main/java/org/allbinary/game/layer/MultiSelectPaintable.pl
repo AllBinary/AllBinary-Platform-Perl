@@ -22,11 +22,11 @@ use parent -norequire,'org::allbinary::game::layer::SelectionHudPaintable';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{rootNameList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{totalCharArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_CHAR_ARRAY};
-    $self->{rootNamesString} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{rootNameList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{totalCharArray} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_CHAR_ARRAY};
+    $self->{rootNamesString} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{TOTAL} = "Total Selected: ";
-    $self->{backgroundColor} = int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREY});
+    $self->{backgroundColor} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY});
     $self->{totalWidth} = 0 unless exists $self->{totalWidth};
     $self->{textLine2Y} = 0 unless exists $self->{textLine2Y};
 }
@@ -46,7 +46,7 @@ sub updateMeasurement {
         $self->SUPER::updateMeasurement($graphics);
         my $font = $graphics->getFont();
         $self->{totalWidth} = $font->stringWidth($self->{TOTAL});
-        $self->{textLine2Y} = ($self->{y} + $font->getHeight());
+        $self->{textLine2Y} = ((((((0 + $self->{y}) + $font->getHeight()) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -56,15 +56,15 @@ sub update {
         $self->clear();
         my $size = $list->size();
         $self->{totalCharArray} = $self->getPrimitiveLongUtil()->getCharArray($size);
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $rtsLayer = $list->get($index);
             if (!($self->{rootNameList}->contains($rtsLayer->getRootName()))) {
                 $self->{rootNameList}->add($rtsLayer->getRootName());
             }
         }
-        my $COMMA_SEP = 'org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP};
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        for (my $index = $self->{rootNameList}->size() - 1; $index >= 0; $index--) {
+        my $COMMA_SEP = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COMMA_SEP};
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        for (my $index = (((($self->{rootNameList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $rootName = $self->{rootNameList}->get($index);
             $stringBuffer->append($rootName);
             if ($index != 0) {
@@ -89,20 +89,20 @@ sub paint {
         $graphics->drawRect($self->getX(), $self->{y}, $self->getWidth(), $self->getHeight());
         $graphics->setColor($self->getColor());
         $graphics->drawString($self->{TOTAL}, $self->{textX}, $self->{y}, 0);
-        $graphics->drawChars($self->{totalCharArray}, 0, $self->getPrimitiveLongUtil()->getCurrentTotalDigits(), $self->{textX} + $self->{totalWidth}, $self->{y}, 0);
+        $graphics->drawChars($self->{totalCharArray}, 0, $self->getPrimitiveLongUtil()->getCurrentTotalDigits(), (((($self->{textX} + $self->{totalWidth}) & 4294967295) ^ 2147483648) - 2147483648), $self->{y}, 0);
         $graphics->drawString($self->{rootNamesString}, $self->{textX}, $self->{textLine2Y}, 0);
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
 use org::allbinary::game::layer::SelectionHudPaintable ();
 
 1;

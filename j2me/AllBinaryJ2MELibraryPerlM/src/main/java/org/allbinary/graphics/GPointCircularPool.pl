@@ -26,8 +26,8 @@ sub new {
     my $self = $class->SUPER::new();
         $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance($size);
         $self->{OBJECT_ARRAY} = [(undef) x ($size)];
-        for (my $index = $size - 1; $index >= 0; $index--) {
-            $self->{OBJECT_ARRAY}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::graphics::CustomGPoint'} // java::lang::Object::jload('org::allbinary::graphics::CustomGPoint'))->getInstance3(0, 0);
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            do { my $ja = $self->{OBJECT_ARRAY}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::graphics::CustomGPoint'} // java::lang::Object::jload('org::allbinary::graphics::CustomGPoint'))->getInstance3(0, 0) };
         }
     return $self;
 }

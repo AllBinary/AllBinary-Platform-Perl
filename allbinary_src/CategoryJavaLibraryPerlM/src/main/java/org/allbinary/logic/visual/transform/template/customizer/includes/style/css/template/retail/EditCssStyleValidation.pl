@@ -90,10 +90,10 @@ sub toValidationInfoNode {
 sub toXmlNode {
     my ($self, $document) = @_;
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
-        my $node = $document->createElement('org::allbinary::logic::visual::dhtml::style::StylesData'->getInstance()->{NAME});
-        my $styleNode = $document->createElement('org::allbinary::logic::visual::dhtml::style::StyleData'->getInstance()->{NAME});
+        my $node = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::StylesData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::StylesData'))->getInstance()->{NAME});
+        my $styleNode = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::StyleData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::StyleData'))->getInstance()->{NAME});
         $node->appendChild($styleNode);
-        $styleNode->appendChild('org::allbinary::logic::visual::dhtml::style::color::ColorsView'->new()->toXmlNode($document));
+        $styleNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::color::ColorsView'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::color::ColorsView'))->new()->toXmlNode($document));
         my $size = $self->{cssStyleElementVector}->size();
         for (my $i = 0; $i < $size; $i++) {
             my $styleDomNodeInterface = $self->{cssStyleElementVector}->get($i);
@@ -106,11 +106,11 @@ use java::lang::Object ();
 use java::util::HashMap ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
 use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::allbinary::logic::visual::dhtml::style::StyleData ();
-use org::allbinary::logic::visual::dhtml::style::StylesData ();
-use org::allbinary::logic::visual::dhtml::style::color::ColorsView ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::StyleData ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::StylesData ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::color::ColorsView ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::logic::visual::transform::template::customizer::includes::style::css::template::retail::CssStyleValidation ();
 
 1;

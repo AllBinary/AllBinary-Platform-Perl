@@ -50,7 +50,7 @@ sub setTime {
 }
 
 use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
 
 1;
 

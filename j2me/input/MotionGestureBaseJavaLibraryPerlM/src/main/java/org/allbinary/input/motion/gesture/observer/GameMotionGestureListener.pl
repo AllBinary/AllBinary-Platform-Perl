@@ -106,12 +106,14 @@ sub released {
             $self->{touchGestureCollection}->add($ev->getMotionGesture());
             $self->{signed}->onMotionGestureCompleted($self->{touchGestureCollection});
             $self->{touchGestureCollection}->clear();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->{commonStrings}->{EXCEPTION_LABEL});
             $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($ev->getMotionGesture()));
             $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "release", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -136,12 +138,14 @@ sub onMotionGestureEvent {
                 $self->{motionGestureCollection}->clear();
                 $self->{touchGestureCollection}->clear();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->{commonStrings}->{EXCEPTION_LABEL});
             $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($ev->getMotionGesture()));
             $self->{logUtil}->put(java::lang::Object::jstring($stringBuffer), $self, "onMotionGestureEvent", $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

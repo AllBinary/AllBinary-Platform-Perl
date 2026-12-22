@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::pathfinding::PathFindingInfoInterface';
 
-tie our $NULL_PATH_FINDING_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new(($org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase::NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase', 'NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE')), 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance(), 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance()) };
+tie our $NULL_PATH_FINDING_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new(($org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase::NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase', 'NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE')), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance(), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance()) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -84,8 +84,8 @@ sub getPathFindingNodeCostInfoFactoryInterface {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfoInterface ();
 use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase ();
 use org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase ();

@@ -50,7 +50,7 @@ sub getInstance {
 
 sub getSize {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{list}->size()) & 0xffffffff));
+        return $self->{list}->size();
 }
 
 

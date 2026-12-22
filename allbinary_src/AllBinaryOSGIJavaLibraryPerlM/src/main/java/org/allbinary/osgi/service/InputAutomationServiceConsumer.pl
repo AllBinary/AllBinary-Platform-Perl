@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{osgiServiceUtil} = 'org::allbinary::osgi::service::OSGIServiceUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{osgiServiceUtil} = ($java::lang::Object::jloaded{'org::allbinary::osgi::service::OSGIServiceUtil'} // java::lang::Object::jload('org::allbinary::osgi::service::OSGIServiceUtil'))->getInstance();
     $self->{registryName} = undef unless exists $self->{registryName};
     $self->{bundleContext} = undef unless exists $self->{bundleContext};
     $self->{osgiServiceVisitorInterface} = undef unless exists $self->{osgiServiceVisitorInterface};
@@ -53,7 +53,7 @@ sub process {
         for (my $index = 0; $index < $size; $index++) {
             $osgiServiceInterface = $vector->get($index);
             if (!($self->getOsgiServiceVisitorInterface()->visit($osgiServiceInterface))) {
-                die ("Unable to process service: " . $osgiServiceInterface);
+                die java::lang::Throwable::jnew('java::lang::Exception', "Unable to process service: " . ($osgiServiceInterface // 'null'));
             }
         }
 }
@@ -102,15 +102,15 @@ sub setOsgiServiceVisitorInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceReference ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIServiceInterface ();
-use org::allbinary::osgi::OSGIServiceVisitorInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::osgi::service::OSGIServiceUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::ServiceReference ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::osgi::OSGIServiceInterface ();
+# lazy: use org::allbinary::osgi::OSGIServiceVisitorInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::osgi::service::OSGIServiceUtil ();
 
 1;
 

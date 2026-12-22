@@ -23,13 +23,13 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
-    $self->{imageBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{scaledImageBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{scaleXBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{scaleYBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{imageBasicArrayList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{scaledImageBasicArrayList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{scaleXBasicArrayList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{scaleYBasicArrayList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -57,8 +57,8 @@ sub createImage2 {
 # throws Exception
 sub createImage3 {
     my ($self, $imageCache, $originalImage, $scaleNominatorX, $scaleDenominatorX, $scaleNominatorY, $scaleDenominatorY, $cached, $mutable) = @_;
-        my $scaleX = $scaleNominatorX / $scaleDenominatorX;
-        my $scaleY = $scaleNominatorY / $scaleDenominatorY;
+        my $scaleX = do { my $jl = $scaleNominatorX; my $jr = $scaleDenominatorX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $scaleY = do { my $jl = $scaleNominatorY; my $jr = $scaleDenominatorY; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
         return $self->createImage($imageCache, $originalImage, $scaleX, $scaleY, $cached);
 }
 
@@ -109,7 +109,7 @@ sub getScaledImage {
             $image->getGraphics()->drawImage($originalImage, 0, 0, $self->{anchor});
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
@@ -126,15 +126,15 @@ use java::lang::LazyStatic ();
 # use android::graphics::Bitmap ();
 # use android::graphics::Canvas ();
 # use android::graphics::Matrix ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::microemu::android::device::AndroidImageInterface ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::microemu::android::device::AndroidImageInterface ();
 
 1;
 

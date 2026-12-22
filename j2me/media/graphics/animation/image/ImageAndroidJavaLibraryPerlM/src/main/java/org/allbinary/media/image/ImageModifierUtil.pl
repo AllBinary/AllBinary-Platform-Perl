@@ -78,8 +78,8 @@ use java::lang::Object ();
 # use android::graphics::Paint ();
 # use android::graphics::PorterDuff ();
 # use android::graphics::PorterDuffColorFilter ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 
 1;
 

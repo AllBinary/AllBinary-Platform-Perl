@@ -12,7 +12,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -34,27 +34,27 @@ sub new {
 sub saveImageFile {
     my ($self, $originalImageFile, $newImageFileName, $category, $mediaData, $newWidth, $newHeight) = @_;
         if (!defined($originalImageFile) || !($originalImageFile->isFile())) {
-            die ("Original Image File Does Not Exist.");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Original Image File Does Not Exist.");
         }
-        my $bufferedImage = 'org::allbinary::logic::visual::media::ImageIOUtil'->read($originalImageFile);
+        my $bufferedImage = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::ImageIOUtil'} // java::lang::Object::jload('org::allbinary::logic::visual::media::ImageIOUtil'))->read($originalImageFile);
         if (!defined($bufferedImage)) {
-            die ("Unable to find ImageReader for this file.");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Unable to find ImageReader for this file.");
         }
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
             my $hashMap = $self->getImageBufferPropertyHashMap($bufferedImage);
-            $self->{logUtil}->putF("Image Properties: " . java::lang::Object::jstring($hashMap), $self, "saveImageFile()");
+            $self->{logUtil}->putF("Image Properties: " . (java::lang::Object::jstring($hashMap) // 'null'), $self, "saveImageFile()");
         }
-        my $imageFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($category . $newImageFileName);
+        my $imageFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(($category // 'null') . ($newImageFileName // 'null'));
         $imageFile->createNewFile();
-        my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
+        my $imageUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
         my $newBufferedImage = $imageUtil->createBufferedImageForSave($bufferedImage, $newWidth, $newHeight);
-        my $isWritten = 'org::allbinary::logic::visual::media::ImageIOUtil'->write($newBufferedImage, $mediaData->getName(), $imageFile);
+        my $isWritten = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::ImageIOUtil'} // java::lang::Object::jload('org::allbinary::logic::visual::media::ImageIOUtil'))->write($newBufferedImage, $mediaData->getName(), $imageFile);
         if (!($isWritten)) {
-            die ("Unable to write.");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Unable to write.");
         }
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Get Path: ");
             $stringBuffer->append($originalImageFile->getPath());
             $stringBuffer->append("\nNewImageFileName: ");
@@ -78,7 +78,7 @@ sub saveImageFile {
 
 sub getImageBufferPropertyHashMap {
     my ($class, $bufferedImage) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $propertyStringArray = $bufferedImage->getPropertyNames();
         if (defined($propertyStringArray)) {
             for (my $index = 0; $index < scalar(@{$propertyStringArray}); $index++) {
@@ -94,15 +94,15 @@ use java::lang::LazyStatic ();
 # use java::awt::image::BufferedImage ();
 # use java::awt::image::RenderedImage ();
 use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::logic::visual::media::ImageIOUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::visual::media::ImageIOUtil ();
 
 1;
 

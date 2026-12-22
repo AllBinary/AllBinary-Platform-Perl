@@ -31,7 +31,7 @@ sub processTick {
     return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
         if ($self->{timeDelayHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime})) {
             $self->getCollidableInferface()->collide($self, $self);
-            $self->{totalDamage} = $self->getInitDamage() + 1;
+            $self->{totalDamage} = (((($self->getInitDamage() + 1) & 4294967295) ^ 2147483648) - 2147483648);
         }
         $self->SUPER::processTick($allBinaryLayerManager);
 }

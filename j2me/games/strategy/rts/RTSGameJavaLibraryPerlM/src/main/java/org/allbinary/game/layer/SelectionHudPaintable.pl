@@ -22,20 +22,20 @@ use parent -norequire,'org::allbinary::graphics::paint::InitUpdatePaintable','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{y} = 'org::allbinary::input::motion::button::CommonButtons'->getInstance()->{STANDARD_BUTTON_SIZE} + 17;
+    $self->{y} = ((((($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance()->{STANDARD_BUTTON_SIZE} + 17) & 4294967295) ^ 2147483648) - 2147483648);
     $self->{primitiveLongUtil} = undef unless exists $self->{primitiveLongUtil};
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{updateMyFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{myFontProcessor} = $self->{updateMyFontProcessor};
     $self->{x} = 0 unless exists $self->{x};
     $self->{textX} = 0 unless exists $self->{textX};
     $self->{imageX} = 0 unless exists $self->{imageX};
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
+    $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{BLACK};
     $self->{color} = 0 unless exists $self->{color};
     $self->{width} = 0 unless exists $self->{width};
     $self->{height} = 0 unless exists $self->{height};
-    $self->{name} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{animationInterface} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-    $self->{backgroundColor} = int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREY});
+    $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{animationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
+    $self->{backgroundColor} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY});
 }
 
 
@@ -44,7 +44,7 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->update();
-        $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen(10000);
+        $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen(10000);
     return $self;
 }
 
@@ -52,23 +52,23 @@ sub new {
 sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
-        my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
+        my $commonButtons = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance();
         my $font = $graphics->getFont();
-        $self->setHeight($commonButtons->{STANDARD_BUTTON_SIZE} + $font->getHeight());
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->setHeight((((($commonButtons->{STANDARD_BUTTON_SIZE} + $font->getHeight()) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
 sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
-        my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
-        my $touchButtonLocationHelper = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
-        my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $self->{x} = $commonButtons->{STANDARD_BUTTON_SIZE} + $touchButtonLocationHelper->getColumnsRemainderHalf();
-        $self->{textX} = $self->getX() + 4;
-        $self->{width} = $displayInfoSingleton->getLastWidth() - $self->getX() * 2;
-        $self->{imageX} = $self->getWidth() + $touchButtonLocationHelper->getColumnsRemainderHalf() - 10;
+        my $commonButtons = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance();
+        my $touchButtonLocationHelper = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonLocationHelper'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonLocationHelper'))->new();
+        my $displayInfoSingleton = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        $self->{x} = (((($commonButtons->{STANDARD_BUTTON_SIZE} + $touchButtonLocationHelper->getColumnsRemainderHalf()) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{textX} = (((($self->getX() + 4) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{width} = (((($displayInfoSingleton->getLastWidth() - (((($self->getX() * 2) & 4294967295) ^ 2147483648) - 2147483648)) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{imageX} = (((($self->getWidth() + $touchButtonLocationHelper->getColumnsRemainderHalf() - 10) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
 
@@ -145,14 +145,14 @@ sub setColor {
 sub getColor {
     my ($self) = @_;
     return $self->SUPER::getColor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColor');
-        return unpack('l', pack('L', ($self->{color}) & 0xffffffff));
+        return $self->{color};
 }
 
 
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
+        return $self->{width};
 }
 
 
@@ -166,14 +166,14 @@ sub setHeight {
 sub getHeight {
     my ($self) = @_;
     return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
-        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
+        return $self->{height};
 }
 
 
 sub getX {
     my ($self) = @_;
     return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
-        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
+        return $self->{x};
 }
 
 
@@ -188,21 +188,21 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
 use org::allbinary::graphics::paint::InitUpdatePaintable ();
-use org::allbinary::input::motion::button::CommonButtons ();
-use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
+# lazy: use org::allbinary::input::motion::button::CommonButtons ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongUtil ();
 
 1;
 

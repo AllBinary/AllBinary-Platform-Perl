@@ -81,7 +81,7 @@ sub init {
 sub setDemo {
     my ($self) = @_;
     return $self->SUPER::setDemo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setDemo');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -89,7 +89,7 @@ sub setDemo {
 sub createGame {
     my ($self) = @_;
     return $self->SUPER::createGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createGame');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -97,7 +97,7 @@ sub createGame {
 sub mediaShutdown {
     my ($self) = @_;
     return $self->SUPER::mediaShutdown(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::mediaShutdown');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -186,9 +186,11 @@ sub destroyApp {
             }
             $self->SUPER::destroyApp(1);
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{commonStrings}->{END}, $self, $METHOD_NAME);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $METHOD_NAME, $e);
-        }
+            } else { die $jexception; }}
         $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $METHOD_NAME);
 }
 
@@ -216,11 +218,13 @@ sub startApp {
                     $self->{logUtil}->putF("GameCanvasRunnableInterface is not current displayable", $self, $START_APP);
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "startApp", $e);
             $self->destroyApp(0);
             $self->notifyDestroyed();
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -243,8 +247,7 @@ sub commandAction {
             if (java::lang::Object::jsame($command, $gameCommandsFactory->{SHOW_GAME_CANVAS})
             ) {
                 if (!java::lang::Object::jsame($self->getDisplay()->getCurrent(), $gameCanvasRunnableInterface)
-             && !java::lang::Object::jsame($allbinaryGameCanvasRunnableInterface->getType(), ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))->getType())
-            ) {
+             && $allbinaryGameCanvasRunnableInterface->getType() != ($org::allbinary::game::displayable::canvas::NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvasRunnable', 'NULL_GAME_CANVAS_RUNNABLE'))->getType()) {
                     $self->setDisplay($gameCanvasRunnableInterface);
                 }
                 $self->unPauseAppBackground(0);
@@ -489,13 +492,15 @@ sub commandAction {
                 }
                 $self->updateFullScreen();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append($command->getLabel())), $self, $self->{midletStrings}->{COMMAND_ACTION}, $e);
             if (!java::lang::Object::jsame($command, ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance()->{EXIT_COMMAND})
             ) {
                 $self->exitProgress(0);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -547,7 +552,7 @@ sub getAboutCanvas {
 sub getHelpPaintable {
     my ($self) = @_;
     return $self->SUPER::getHelpPaintable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHelpPaintable');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -555,7 +560,7 @@ sub getHelpPaintable {
 sub createHighScoresCanvas {
     my ($self) = @_;
     return $self->SUPER::createHighScoresCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::createHighScoresCanvas');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 

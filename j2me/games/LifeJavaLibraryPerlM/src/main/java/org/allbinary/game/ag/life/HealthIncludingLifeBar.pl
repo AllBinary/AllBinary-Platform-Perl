@@ -53,7 +53,7 @@ sub new {
 sub onHealthChange {
     my ($self) = @_;
     return $self->SUPER::onHealthChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::onHealthChange');
-        $self->{animationInterface}->onHealthChange((($self->{healthInterface}->getHealth() + ($self->{healthInterface}->getMaxHealth() * $self->{life}->get())) * $self->{allbinaryLayer}->getWidth()) / ($self->{healthInterface}->getMaxHealth() + ($self->{healthInterface}->getMaxHealth() * $self->{life}->getStartLives())));
+        $self->{animationInterface}->onHealthChange(((((int((((((((((($self->{healthInterface}->getHealth() + ((((($self->{healthInterface}->getMaxHealth() * $self->{life}->get()) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{allbinaryLayer}->getWidth()) & 4294967295) ^ 2147483648) - 2147483648)) / ((((($self->{healthInterface}->getMaxHealth() + ((((($self->{healthInterface}->getMaxHealth() * $self->{life}->getStartLives()) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 

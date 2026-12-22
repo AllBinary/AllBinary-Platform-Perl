@@ -38,7 +38,7 @@ sub _new0 {
     my $self = $class->SUPER::new();
     _init_fields($self);
         # super(...) made $self above
-        $self->{subscription} = 'org::allbinary::business::user::subscription::Subscription'->new();
+        $self->{subscription} = ($java::lang::Object::jloaded{'org::allbinary::business::user::subscription::Subscription'} // java::lang::Object::jload('org::allbinary::business::user::subscription::Subscription'))->new();
     return $self;
 }
 
@@ -48,7 +48,7 @@ sub _new1 {
     my $self = $class->SUPER::new($userHashMap);
     _init_fields($self);
         # super(...) made $self above
-        $self->{subscription} = 'org::allbinary::business::user::subscription::Subscription'->new();
+        $self->{subscription} = ($java::lang::Object::jloaded{'org::allbinary::business::user::subscription::Subscription'} // java::lang::Object::jload('org::allbinary::business::user::subscription::Subscription'))->new();
     return $self;
 }
 
@@ -77,8 +77,8 @@ sub isSessionValid {
 use java::lang::Object ();
 use java::util::HashMap ();
 use org::allbinary::business::user::modules::User ();
-use org::allbinary::business::user::subscription::Subscription ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
+# lazy: use org::allbinary::business::user::subscription::Subscription ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
 
 1;
 

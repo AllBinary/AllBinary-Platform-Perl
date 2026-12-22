@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::f
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{directory} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance();
+    $self->{directory} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::Directory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::Directory'))->getInstance();
 }
 
 
@@ -81,8 +81,8 @@ sub search_j2 {
 
 sub toString {
     my ($class, $files) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $NEW_LINE = 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE};
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $NEW_LINE = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE};
         my $size = $files->size();
         for (my $index = 0; $index < $size; $index++) {
             my $file = $files->get($index);
@@ -95,11 +95,11 @@ sub toString {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::FileFilter ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::io::file::directory::Directory ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::io::file::directory::Directory ();
 
 1;
 

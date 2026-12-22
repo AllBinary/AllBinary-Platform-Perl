@@ -28,8 +28,8 @@ sub _init_fields {
     $self->{cellHeight} = 0;
     $self->{miniCellWidth} = 0;
     $self->{miniCellHeight} = 0;
-    $self->{mapArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY};
-    $self->{cellTypeIdToGeographicMapCellTypeArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
+    $self->{mapArray} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY};
+    $self->{cellTypeIdToGeographicMapCellTypeArray} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY};
     $self->{NO_OVER_PASSES_ARRAY} = [(undef) x (0)];
     $self->{overPassGeographicMapCellPositionArray} = $self->{NO_OVER_PASSES_ARRAY};
     $self->{id} = undef unless exists $self->{id};
@@ -83,7 +83,7 @@ sub setCellWidth {
 
 sub getCellWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{cellWidth}) & 0xffffffff));
+        return $self->{cellWidth};
 }
 
 
@@ -95,7 +95,7 @@ sub setCellHeight {
 
 sub getCellHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{cellHeight}) & 0xffffffff));
+        return $self->{cellHeight};
 }
 
 
@@ -137,7 +137,7 @@ sub setMiniTileSetImage {
 
 sub getMiniCellWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{miniCellWidth}) & 0xffffffff));
+        return $self->{miniCellWidth};
 }
 
 
@@ -149,7 +149,7 @@ sub setMiniCellWidth {
 
 sub getMiniCellHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{miniCellHeight}) & 0xffffffff));
+        return $self->{miniCellHeight};
 }
 
 
@@ -171,10 +171,10 @@ sub getId {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::graphics::CellPosition ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

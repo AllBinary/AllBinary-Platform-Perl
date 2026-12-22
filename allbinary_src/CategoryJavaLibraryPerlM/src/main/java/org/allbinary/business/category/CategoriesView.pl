@@ -38,7 +38,7 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::business::category::CategoryView'->new($self->{categoryInterface})->toXmlNode($document);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryView'} // java::lang::Object::jload('org::allbinary::business::category::CategoryView'))->new($self->{categoryInterface})->toXmlNode($document);
         my $childArray = $self->{categoryInterface}->getChildNodes()->toArray();
         my $size = scalar(@{$childArray});
         for (my $i = 0; $i < $size; $i++) {
@@ -51,9 +51,9 @@ sub toXmlNode {
 
 use java::lang::Object ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::CategoryView ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::business::category::CategoryView ();
 
 1;
 

@@ -31,21 +31,21 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put(($org::allbinary::globals::UrlGlobalsData::WEBAPPPATH // java::lang::Object::jstatic('org::allbinary::globals::UrlGlobalsData', 'WEBAPPPATH')), 'org::allbinary::globals::URLGLOBALS'->getWebappPath());
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::globals::UrlGlobalsData::NAME // java::lang::Object::jstatic('org::allbinary::globals::UrlGlobalsData', 'NAME')), $hashMap);
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $hashMap->put(($org::allbinary::globals::UrlGlobalsData::WEBAPPPATH // java::lang::Object::jstatic('org::allbinary::globals::UrlGlobalsData', 'WEBAPPPATH')), ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath());
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::globals::UrlGlobalsData::NAME // java::lang::Object::jstatic('org::allbinary::globals::UrlGlobalsData', 'NAME')), $hashMap);
         return $node;
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::globals::UrlGlobalsData ();
-use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
 
 1;
 

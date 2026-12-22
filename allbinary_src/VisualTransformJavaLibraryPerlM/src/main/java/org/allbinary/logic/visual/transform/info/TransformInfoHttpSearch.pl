@@ -28,7 +28,7 @@ sub new {
         if (defined($searchRequest->getStoreFront()->getName())) {
             $self->setStoreName($searchRequest->getStoreFront()->getName());
         } else {
-            $self->setStoreName('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $self->setStoreName(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         }
         my $dataFileName = $searchRequest->getXslFile();
         $self->setTemplateFile($dataFileName);
@@ -40,11 +40,11 @@ sub new {
 sub getPath {
     my ($self) = @_;
     return $self->SUPER::getPath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPath');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath());
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'))->getInstance()->{XSLPATH});
         $stringBuffer->append($self->getStoreName());
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         return java::lang::Object::jstring($stringBuffer);
 }
 
@@ -53,7 +53,7 @@ sub getPath {
 sub getTemplateFilePath {
     my ($self) = @_;
     return $self->SUPER::getTemplateFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTemplateFilePath');
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getTemplateFile());
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($self->getPath(), $self->getTemplateFile());
 }
 
 
@@ -61,7 +61,7 @@ sub getTemplateFilePath {
 sub getObjectConfigFilePath {
     my ($self) = @_;
     return $self->SUPER::getObjectConfigFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getObjectConfigFilePath');
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getObjectConfigFile());
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($self->getPath(), $self->getObjectConfigFile());
 }
 
 
@@ -69,17 +69,17 @@ sub getObjectConfigFilePath {
 sub getDataFilePath {
     my ($self) = @_;
     return $self->SUPER::getDataFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDataFilePath');
-        return 'org::allbinary::logic::io::path::AbPath'->new($self->getPath(), $self->getDataFile());
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($self->getPath(), $self->getDataFile());
 }
 
 use java::lang::Object ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::control::search::SearchRequest ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::visual::transform::info::TransformInfoHttp ();
 
 1;

@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -40,21 +40,23 @@ sub processRequest {
     return $self->SUPER::processRequest(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::processRequest');
         my $inputStream = undef;
         try {
-            'org::allbinary::servlet::BlisketServletUtil'->getInstance()->init($request);
+            ($java::lang::Object::jloaded{'org::allbinary::servlet::BlisketServletUtil'} // java::lang::Object::jload('org::allbinary::servlet::BlisketServletUtil'))->getInstance()->init($request);
             my $requestURI = $request->getRequestURI();
-            my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::globals::URLGLOBALS'->getWebappPath() . $requestURI);
-            $inputStream = 'org::allbinary::logic::io::CloudStreamUtil'->getInstance()->getFile($file);
+            my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile((($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath() // 'null') . ($requestURI // 'null'));
+            $inputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::CloudStreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::CloudStreamUtil'))->getInstance()->getFile($file);
             my $outputStream = 'java::io::ByteArrayOutputStream'->new(8000);
-            my $byteArray = 'org::allbinary::logic::io::StreamUtil'->getInstance()->getByteArray($inputStream, $outputStream, [(0) x (16384)]);
+            my $byteArray = ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->getByteArray($inputStream, $outputStream, [(0) x (16384)]);
             $response->setContentType("image/jpeg;charset=utf-8");
             $response->getOutputStream()->write($byteArray);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processRequest()", $e);
             }
-        } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($response->getOutputStream());
-            if (!('org::allbinary::logic::io::StreamUtil'->getInstance()->close($inputStream))) {
+            } else { die $jexception; }} finally {
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($response->getOutputStream());
+            if (!(($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($inputStream))) {
                 $response->sendError(($javax::servlet::http::HttpServletResponse::SC_NOT_FOUND // java::lang::Object::jstatic('javax::servlet::http::HttpServletResponse', 'SC_NOT_FOUND')));
             }
         }
@@ -91,15 +93,15 @@ use java::io::InputStream ();
 # use javax::servlet::http::HttpServlet ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::http::HttpServletResponse ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::CloudStreamUtil ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::CloudStreamUtil ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::servlet::BlisketServletUtil ();
+# lazy: use org::allbinary::servlet::BlisketServletUtil ();
 
 1;
 

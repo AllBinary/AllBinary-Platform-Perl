@@ -63,7 +63,7 @@ sub createPlayerFromInputStream {
 
 sub appendItem {
     my ($self, $form, $item) = @_;
-        return unpack('l', pack('L', ($form->append($item)) & 0xffffffff));
+        return $form->append($item);
 }
 
 use java::lang::Object ();

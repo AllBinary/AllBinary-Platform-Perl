@@ -38,7 +38,7 @@ sub _new0 {
     my $self = $class->SUPER::new();
     _init_fields($self);
         # super(...) made $self above
-        $self->{affiliateSales} = 'org::allbinary::business::advertisement::affiliate::sales::AffiliateSales'->new();
+        $self->{affiliateSales} = ($java::lang::Object::jloaded{'org::allbinary::business::advertisement::affiliate::sales::AffiliateSales'} // java::lang::Object::jload('org::allbinary::business::advertisement::affiliate::sales::AffiliateSales'))->new();
     return $self;
 }
 
@@ -48,7 +48,7 @@ sub _new1 {
     my $self = $class->SUPER::new($userHashMap);
     _init_fields($self);
         # super(...) made $self above
-        $self->{affiliateSales} = 'org::allbinary::business::advertisement::affiliate::sales::AffiliateSales'->new();
+        $self->{affiliateSales} = ($java::lang::Object::jloaded{'org::allbinary::business::advertisement::affiliate::sales::AffiliateSales'} // java::lang::Object::jload('org::allbinary::business::advertisement::affiliate::sales::AffiliateSales'))->new();
     return $self;
 }
 
@@ -76,9 +76,9 @@ sub isSessionValid {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::advertisement::affiliate::sales::AffiliateSales ();
+# lazy: use org::allbinary::business::advertisement::affiliate::sales::AffiliateSales ();
 use org::allbinary::business::user::modules::User ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
 
 1;
 

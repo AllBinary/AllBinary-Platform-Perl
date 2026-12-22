@@ -31,19 +31,19 @@ sub getInstance {
 sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{EMPTY_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new($commonStrings->{EMPTY}, 0, 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'->getInstance()->{MAX_NODE_COST}, 1);
-        $self->{EASY_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Easy", 19, 1, 0);
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        $self->{EMPTY_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new($commonStrings->{EMPTY}, 0, ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'))->getInstance()->{MAX_NODE_COST}, 1);
+        $self->{EASY_CELL_TYPE} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new("Easy", 19, 1, 0);
         $self->{FINISH_LINE_ROAD_CELL_TYPE} = $self->{DEFAULT_FINISH_LINE_ROAD_CELL_TYPE};
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData ();
 use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
 
 1;
 

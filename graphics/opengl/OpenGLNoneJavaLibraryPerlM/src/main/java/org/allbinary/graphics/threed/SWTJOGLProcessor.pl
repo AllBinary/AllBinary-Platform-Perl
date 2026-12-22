@@ -120,25 +120,25 @@ sub isPortraitRatioProcessor {
 
 sub charWidth {
     my ($self, $font, $ch) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub charsWidth {
     my ($self, $font, $ch, $offset, $length) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub stringWidth {
     my ($self, $font, $str) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub substringWidth {
     my ($self, $font, $str, $offset, $len) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

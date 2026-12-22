@@ -30,18 +30,18 @@ sub new {
 sub getInstance {
     my ($self, $raceTrackData) = @_;
         my $mapArray = $raceTrackData->getMapArray();
-        return 'javax::microedition::lcdui::game::TiledLayer'->new(scalar(@{$mapArray->[0]}), scalar(@{$mapArray}), $raceTrackData->getTileSetImage(), $raceTrackData->getCellWidth(), $raceTrackData->getCellHeight());
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::game::TiledLayer'} // java::lang::Object::jload('javax::microedition::lcdui::game::TiledLayer'))->new(scalar(@{$mapArray->[0]}), scalar(@{$mapArray}), $raceTrackData->getTileSetImage(), $raceTrackData->getCellWidth(), $raceTrackData->getCellHeight());
 }
 
 
 sub getMiniInstance {
     my ($self, $raceTrackData) = @_;
         my $mapArray = $raceTrackData->getMapArray();
-        return 'javax::microedition::lcdui::game::TiledLayer'->new(scalar(@{$mapArray->[0]}), scalar(@{$mapArray}), $raceTrackData->getMiniTileSetImage(), $raceTrackData->getMiniCellWidth(), $raceTrackData->getMiniCellHeight());
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::game::TiledLayer'} // java::lang::Object::jload('javax::microedition::lcdui::game::TiledLayer'))->new(scalar(@{$mapArray->[0]}), scalar(@{$mapArray}), $raceTrackData->getMiniTileSetImage(), $raceTrackData->getMiniCellWidth(), $raceTrackData->getMiniCellHeight());
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::game::TiledLayer ();
+# lazy: use javax::microedition::lcdui::game::TiledLayer ();
 
 1;
 

@@ -63,7 +63,7 @@ sub getGlP {
 
 sub setFontDebug {
     my ($self, $font, $fontDebug) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

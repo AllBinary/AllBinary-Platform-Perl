@@ -22,11 +22,11 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{sqlTypeStrings} = 'org::allbinary::logic::communication::sql::SqlTypeStrings'->getInstance();
-    $self->{sqlStrings} = 'org::allbinary::logic::communication::sql::SqlStrings'->getInstance();
-    $self->{stdUtil} = 'org::allbinary::logic::StdUtil'->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{sqlTypeStrings} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlTypeStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlTypeStrings'))->getInstance();
+    $self->{sqlStrings} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance();
+    $self->{stdUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance();
     $self->{INSERT} = "insert";
     $self->{UPDATE} = "update";
     $self->{databaseConnectionInfoInterface} = undef unless exists $self->{databaseConnectionInfoInterface};
@@ -38,7 +38,7 @@ sub _init_fields {
     $self->{SUCCESS_SQL_STATEMENT} = "Success\nSQL Statement: ";
     $self->{FAILED_SQL_STATEMENT} = "Failed\nSQL Statement: ";
     $self->{INIT_SQL} = "InitSql";
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{EQUAL_QUOTE} = "=\"";
     $self->{METHOD_GET_ROW} = "getRow()";
     $self->{METHOD_UPDATE_WHERE} = "updateWhere()";
@@ -72,39 +72,43 @@ sub setDatabaseConnectionInfoInterface {
 sub createTable {
     my ($self, $tableData) = @_;
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Creating Table: ");
             $stringBuffer->append($tableData);
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring($stringBuffer), $self->{INIT_SQL}, "createTable()");
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring($stringBuffer), $self->{INIT_SQL}, "createTable()");
             $self->executeSQLStatement($tableData);
             return 1;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "createTable()", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "createTable()", $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub dropTable {
     my ($self) = @_;
-        my $sqlStatement = $self->{sqlStrings}->{DROP_TABLE} . $self->{tableName};
+        my $sqlStatement = ($self->{sqlStrings}->{DROP_TABLE} // 'null') . ($self->{tableName} // 'null');
         try {
             $self->executeSQLStatement($sqlStatement);
             return 1;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "dropTables()", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "dropTables()", $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getRow {
     my ($self, $keysAndValues) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{SELECT_ALL_FROM});
         $stringBuffer->append($self->{tableName});
         $stringBuffer->append($self->{sqlStrings}->{WHERE});
@@ -120,13 +124,13 @@ sub getRow {
                 $stringBuffer->append($self->{sqlStrings}->{EQUAL_QUOTE});
                 $stringBuffer->append($self->getValue($value));
                 $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                if ($i < $size - 1) {
+                if ($i < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append($self->{sqlStrings}->{AND});
                 }
             }
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{sqlStrings}->{SQL_STATEMENT_LABEL} . $sqlStatement, $self->{INIT_SQL}, $self->{METHOD_GET_ROW});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(($self->{sqlStrings}->{SQL_STATEMENT_LABEL} // 'null') . ($sqlStatement // 'null'), $self->{INIT_SQL}, $self->{METHOD_GET_ROW});
             }
             my $rset = $self->executeSQLStatement($sqlStatement);
             my $resultSetMetaData = $rset->getMetaData();
@@ -138,27 +142,29 @@ sub getRow {
                     my $field = $rset->getString($columnName);
                     $result->put($columnName, $field);
                 }
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{ROW_VALUE_LABEL} . java::lang::Object::jstring($result), $self->{INIT_SQL}, $self->{METHOD_GET_ROW});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(($self->{ROW_VALUE_LABEL} // 'null') . (java::lang::Object::jstring($result) // 'null'), $self->{INIT_SQL}, $self->{METHOD_GET_ROW});
                 }
                 return $result;
             }
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{NO_RESULTS_IN_RESULT_SET}, $self->{INIT_SQL}, $self->{METHOD_GET_ROW});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{NO_RESULTS_IN_RESULT_SET}, $self->{INIT_SQL}, $self->{METHOD_GET_ROW});
             }
             return undef;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{FAILED_SQL_STATEMENT} . $stringBuffer, $self->{INIT_SQL}, $self->{METHOD_GET_ROW}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self->{INIT_SQL}, $self->{METHOD_GET_ROW}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub updateWhere {
     my ($self, $key, $value, $updatedKeyValuePairs) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{UPDATE});
         $stringBuffer->append($self->{tableName});
         $stringBuffer->append($self->{sqlStrings}->{SET});
@@ -177,7 +183,7 @@ sub updateWhere {
                 }
                 $stringBuffer->append($self->getValue($columnValue));
                 $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
-                if ($i < $size - 1) {
+                if ($i < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append($self->{commonSeps}->{COMMA});
                 }
             }
@@ -188,49 +194,53 @@ sub updateWhere {
             $stringBuffer->append($self->{sqlStrings}->{CLOSE_QUOTE});
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             $self->executeSQLStatement($sqlStatement);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{SUCCESS_SQL_STATEMENT} . $sqlStatement, $self->{INIT_SQL}, $self->{METHOD_UPDATE_WHERE});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(($self->{SUCCESS_SQL_STATEMENT} // 'null') . ($sqlStatement // 'null'), $self->{INIT_SQL}, $self->{METHOD_UPDATE_WHERE});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{FAILED_SQL_STATEMENT} . $stringBuffer, $self->{INIT_SQL}, $self->{METHOD_UPDATE_WHERE}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(($self->{FAILED_SQL_STATEMENT} // 'null') . ($stringBuffer // 'null'), $self->{INIT_SQL}, $self->{METHOD_UPDATE_WHERE}, $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
 sub insert {
     my ($self, $values) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{sqlStrings}->{INSERT_INTO});
         $stringBuffer->append($self->{tableName});
         $stringBuffer->append($self->{sqlStrings}->{VALUES});
         try {
             my $size = $values->size();
-            for (my $i = 0; $i < $size - 1; $i++) {
+            for (my $i = 0; $i < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $i++) {
                 my $value = $self->getValue($values->get($i));
                 $stringBuffer->append($value);
                 $stringBuffer->append($self->{sqlStrings}->{SINGLE_QUOTE_COMMA_SEP});
             }
-            my $value = $self->getValue($values->get($values->size() - 1));
+            my $value = $self->getValue($values->get((((($values->size() - 1) & 4294967295) ^ 2147483648) - 2147483648)));
             $stringBuffer->append($value);
             $stringBuffer->append($self->{INSERT_END});
             my $sqlStatement = java::lang::Object::jstring($stringBuffer);
             $self->executeSQLStatement($sqlStatement);
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGING})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{SUCCESS_SQL_STATEMENT} . $sqlStatement, $self->{INIT_SQL}, $self->{INSERT});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(($self->{SUCCESS_SQL_STATEMENT} // 'null') . ($sqlStatement // 'null'), $self->{INIT_SQL}, $self->{INSERT});
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{FAILED_SQL_STATEMENT} . java::lang::Object::jstring($stringBuffer), $self->{INIT_SQL}, $self->{INSERT}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(($self->{FAILED_SQL_STATEMENT} // 'null') . (java::lang::Object::jstring($stringBuffer) // 'null'), $self->{INIT_SQL}, $self->{INSERT}, $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getValue {
     my ($self, $value) = @_;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($value)) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($value)) {
             return $self->{stringUtil}->{EMPTY_STRING};
         } else {
             return $value;
@@ -250,12 +260,20 @@ sub executeSQLStatement {
             my $rset = $stmt->getResultSet();
             $stmt->close();
             return $rset;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "executeSQLStatement()", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::sql::SQLException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "executeSQLStatement()", $e);
             }
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "executeSQLStatement()", $e);
+            }
+            die $e;
+            } else { die $jexception; }}
 }
 
 
@@ -268,10 +286,12 @@ sub createConnection {
             } else {
                 $self->{conn} = 'java::sql::DriverManager'->getConnection($self->{databaseConnectionInfoInterface}->getUrl());
             }
-        } catch ($se) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "createConnection()", $se);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::sql::SQLException')) { my $se = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "createConnection()", $se);
             die $se;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -281,24 +301,29 @@ sub initialize {
         try {
             try {
                 my $jdbcDriver = $self->{databaseConnectionInfoInterface}->getJdbcDriver();
-                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Loading DbConnnectionInfo: ")->append(ref($self->{databaseConnectionInfoInterface}))->append(" Driver: ")->append($jdbcDriver)), $self->{INIT_SQL}, "initialize()");
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Loading DbConnnectionInfo: ")->append(ref($self->{databaseConnectionInfoInterface}))->append(" Driver: ")->append($jdbcDriver)), $self->{INIT_SQL}, "initialize()");
                 do { my $jclass = ($jdbcDriver) =~ s/\./::/gr; eval "require $jclass; 1" or die "ClassNotFoundException: $jclass\n"; $jclass }->newInstance();
-            } catch ($e) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->putOE("LoadDriver Failed: " . $self->{databaseConnectionInfoInterface}->getJdbcDriver(), $self->{INIT_SQL}, "initialize()", $e);
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("LoadDriver Failed: " . ($self->{databaseConnectionInfoInterface}->getJdbcDriver() // 'null'), $self->{INIT_SQL}, "initialize()", $e);
                 }
                 die $e;
-            }
+                } else { die $jexception; }
+        }
             if (!defined($self->{userid}) && !defined($self->{password})) {
                 $self->{useridAndPassword} = 1;
             }
             $self->createConnection();
-        } catch ($se) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLLOGGINGERROR})) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "initialize()", $se);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $se = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGINGERROR})) {
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($self->{commonStrings}->{EXCEPTION}, $self->{INIT_SQL}, "initialize()", $se);
             }
             die $se;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -316,21 +341,21 @@ use java::lang::Object ();
 # use java::sql::Statement ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
+# lazy: use org::allbinary::business::init::db::DbConnectionInfo ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::communication::sql::SqlStrings ();
-use org::allbinary::logic::communication::sql::SqlTypeStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::sql::SqlStrings ();
+# lazy: use org::allbinary::logic::communication::sql::SqlTypeStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

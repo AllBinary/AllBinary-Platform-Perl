@@ -39,7 +39,7 @@ sub new {
 
 sub getTotalMapped {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{hashtable}->size()) & 0xffffffff));
+        return $self->{hashtable}->size();
 }
 
 
@@ -95,7 +95,7 @@ sub remove {
 # throws Exception
 sub addMapping {
     my ($self, $inputToGameKeyMapping) = @_;
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 

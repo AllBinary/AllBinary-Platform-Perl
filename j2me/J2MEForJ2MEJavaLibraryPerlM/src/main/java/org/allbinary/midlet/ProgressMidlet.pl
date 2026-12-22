@@ -51,14 +51,19 @@ sub exitProgress {
             my $primaryThreadPool = ($java::lang::Object::jloaded{'org::allbinary::thread::PrimaryThreadPool'} // java::lang::Object::jload('org::allbinary::thread::PrimaryThreadPool'))->getInstance();
             my $runnable = ($java::lang::Object::jloaded{'org::allbinary::midlet::ExitRunnable'} // java::lang::Object::jload('org::allbinary::midlet::ExitRunnable'))->new($self, $processor, $isProgress);
             $primaryThreadPool->runTask($runnable);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "exit", $e);
             try {
                 $processor->process();
-            } catch ($e2) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e2 = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "exit", $e);
-            }
+                } else { die $jexception; }
         }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

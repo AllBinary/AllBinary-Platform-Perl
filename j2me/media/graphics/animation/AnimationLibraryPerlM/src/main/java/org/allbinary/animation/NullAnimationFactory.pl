@@ -32,7 +32,7 @@ sub _init_fields {
             my ($self, $graphics, $x, $y) = @_;
         }
         }
-        my $anonymous = 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'->can('new') ? 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'->new() : bless({}, 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'); $anonymous->{jouter} = $self; $anonymous
+        my $anonymous = 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'->can('new') ? 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'->new() : bless({}, 'org::allbinary::animation::NullAnimationFactory::AnonymousN65758'); $anonymous
     };
     $self->{EMPTY_ARRAY} = [(undef) x (0)];
 }

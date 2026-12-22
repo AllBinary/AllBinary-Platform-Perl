@@ -37,7 +37,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::PlatformFormInputMappingFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::input::PlatformFormInputMappingFactory::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::PlatformFormInputMappingFactory::instance = 'org::allbinary::game::input::PlatformFormInputMappingFactory'->new();
         }
@@ -48,7 +48,7 @@ sub getInstance {
 sub getOrCreate {
     my ($self) = @_;
         try {
-            if (java::lang::Object::jsame($self->{inputToGameKeyMapping}, ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->getNullInstance())
+            if (java::lang::Object::jsame(do { my $jc = $self->{inputToGameKeyMapping}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->getNullInstance())
             ) {
                 my $pcKeyFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::PCKeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::PCKeyFactory'))->getInstance();
                 my $inputToGameKeyMapping = ($java::lang::Object::jloaded{'org::allbinary::game::input::mapping::InputToGameKeyMapping'} // java::lang::Object::jload('org::allbinary::game::input::mapping::InputToGameKeyMapping'))->new();
@@ -60,10 +60,12 @@ sub getOrCreate {
                 $inputToGameKeyMapping->add($gameKeyFactory->{KEY_NUM1}, $pcKeyFactory->{ENTER});
                 $self->{inputToGameKeyMapping} = $inputToGameKeyMapping;
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-        }
+            } else { die $jexception; }}
         return $self->{inputToGameKeyMapping};
 }
 

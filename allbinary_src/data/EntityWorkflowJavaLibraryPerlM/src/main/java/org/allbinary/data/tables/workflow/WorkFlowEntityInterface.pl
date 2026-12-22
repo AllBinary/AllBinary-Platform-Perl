@@ -64,11 +64,11 @@ sub update {
 }
 
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::data::tables::BasicDataTableInterface ();
-use org::allbinary::logic::control::workflow::WorkFlowInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::control::workflow::WorkFlowInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 
 1;
 

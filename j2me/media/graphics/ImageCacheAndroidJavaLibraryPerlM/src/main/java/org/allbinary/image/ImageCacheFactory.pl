@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $IMAGE_CACHE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::ImageCache'->new() };
+tie our $IMAGE_CACHE, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::image::ImageCache'} // java::lang::Object::jload('org::allbinary::image::ImageCache'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -40,7 +40,7 @@ sub init {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::image::ImageCache ();
 
 1;
 

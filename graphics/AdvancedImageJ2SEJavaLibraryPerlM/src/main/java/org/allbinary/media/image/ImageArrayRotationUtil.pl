@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{TOTAL_ANGLE} = "totalAngle: ";
 }
 
@@ -56,8 +56,8 @@ sub process {
         my $generatedBufferedImage = undef;
         my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
         for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            $self->{logUtil}->putF($self->{TOTAL_ANGLE} . $totalAngle, $self, $self->{commonStrings}->{RUN});
-            $generatedBufferedImage = 'org::allbinary::media::image::ImageJ2SERotationUtil'->getInstance()->getRotatedImage($bufferedImageArray->[$index], int($totalAngle));
+            $self->{logUtil}->putF(($self->{TOTAL_ANGLE} // 'null') . ($totalAngle // 'null'), $self, $self->{commonStrings}->{RUN});
+            $generatedBufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageJ2SERotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageJ2SERotationUtil'))->getInstance()->getRotatedImage($bufferedImageArray->[$index], int($totalAngle));
             $visitor->visit($generatedBufferedImage, $input, $index);
         }
 }
@@ -66,9 +66,9 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::awt::image::BufferedImage ();
 # use java::io::IOException ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::ImageJ2SERotationUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::image::ImageJ2SERotationUtil ();
 
 1;
 

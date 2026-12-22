@@ -47,10 +47,9 @@ sub processAI {
 sub next {
     my ($self) = @_;
     return $self->SUPER::next(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::next');
-        $self->{index}++;
+        (++$self->{index} > 2147483647 && ($self->{index} = -2147483648));
         my $artificialIntelligenceInterface = $self->getSelectedArtificialIntelligenceInterface();
-        if (java::lang::Object::jsame($artificialIntelligenceInterface->getId(), ($org::allbinary::ai::ArtificialIntelligence::AI_ID // java::lang::Object::jstatic('org::allbinary::ai::ArtificialIntelligence', 'AI_ID')))
-            ) {
+        if ($artificialIntelligenceInterface->getId() == ($org::allbinary::ai::ArtificialIntelligence::AI_ID // java::lang::Object::jstatic('org::allbinary::ai::ArtificialIntelligence', 'AI_ID'))) {
             my $artificialIntelligenceTransitionInterface = $artificialIntelligenceInterface;
             $artificialIntelligenceTransitionInterface->transition();
         }
@@ -60,7 +59,7 @@ sub next {
 sub getIndex {
     my ($self) = @_;
     return $self->SUPER::getIndex(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getIndex');
-        return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
+        return $self->{index};
 }
 
 

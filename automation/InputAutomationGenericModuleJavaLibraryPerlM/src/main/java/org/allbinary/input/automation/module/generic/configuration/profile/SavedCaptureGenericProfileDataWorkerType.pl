@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType';
 
-tie our $SAVED_CAPTURE, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType'->new("Saved " . ($org::allbinary::input::media::image::InputImageType::CAPTURE // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'CAPTURE'))->getName(), "c:\\share\\captures\\2\\", 100) };
+tie our $SAVED_CAPTURE, 'java::lang::LazyStatic', sub { 'org::allbinary::input::automation::module::generic::configuration::profile::SavedCaptureGenericProfileDataWorkerType'->new("Saved " . (($org::allbinary::input::media::image::InputImageType::CAPTURE // java::lang::Object::jstatic('org::allbinary::input::media::image::InputImageType', 'CAPTURE'))->getName() // 'null'), "c:\\share\\captures\\2\\", 100) };
 
 sub _init_fields {
     my ($self) = @_;
@@ -56,7 +56,7 @@ sub setPath {
 sub getLastFrame {
     my ($self) = @_;
     return $self->SUPER::getLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLastFrame');
-        return unpack('l', pack('L', ($self->{lastFrame}) & 0xffffffff));
+        return $self->{lastFrame};
 }
 
 

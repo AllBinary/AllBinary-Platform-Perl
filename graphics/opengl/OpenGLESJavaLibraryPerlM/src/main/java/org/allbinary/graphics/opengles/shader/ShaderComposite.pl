@@ -30,20 +30,20 @@ sub _init_fields {
     $self->{modelViewProjection} = undef unless exists $self->{modelViewProjection};
     $self->{colorOpenGLProcessor} = undef unless exists $self->{colorOpenGLProcessor};
     $self->{vertexOpenGLProcessor} = undef unless exists $self->{vertexOpenGLProcessor};
-    $self->{useProgramShaderOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{shaderMatrixOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{colorEnableVertexAttribArrayOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{normalEnableVertexAttribArrayOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{vertexEnableVertexAttribArrayOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{textureEnableVertexAttribArrayOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{colorDisableVertexAttribArrayOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{normalDisableVertexAttribArrayOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{vertexDisableVertexAttribArrayOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{textureDisableVertexAttribArrayOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    $self->{uniformLightPositionOpenGLProcessor} = 'org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'->getInstance();
-    $self->{uniformLightColorOpenGLProcessor} = 'org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'->getInstance();
-    $self->{uniformCameraPositionOpenGLProcessor} = 'org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'->getInstance();
-    $self->{uniformTextureUnitOpenGLProcessor} = 'org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'->getInstance();
+    $self->{useProgramShaderOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{shaderMatrixOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{colorEnableVertexAttribArrayOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{normalEnableVertexAttribArrayOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{vertexEnableVertexAttribArrayOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{textureEnableVertexAttribArrayOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{colorDisableVertexAttribArrayOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{normalDisableVertexAttribArrayOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{vertexDisableVertexAttribArrayOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{textureDisableVertexAttribArrayOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'))->getInstance();
+    $self->{uniformLightPositionOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'))->getInstance();
+    $self->{uniformLightColorOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'))->getInstance();
+    $self->{uniformCameraPositionOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'))->getInstance();
+    $self->{uniformTextureUnitOpenGLProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor'))->getInstance();
     $self->{programHandle} = 0 unless exists $self->{programHandle};
 }
 
@@ -70,10 +70,10 @@ sub init {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::graphics::opengles::OpenGLProcessor ();
-use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
-use org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLProcessor ();
+# lazy: use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
+# lazy: use org::allbinary::graphics::opengles::shader::NullOpenGLTextureProcessor ();
 
 1;
 

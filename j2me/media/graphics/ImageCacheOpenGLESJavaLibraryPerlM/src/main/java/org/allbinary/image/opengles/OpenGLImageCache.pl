@@ -23,12 +23,12 @@ use parent -norequire,'org::allbinary::image::ImageCache';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageCache} = 'org::allbinary::image::ImageCacheFactory'->getInstance();
-    $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
+    $self->{imageCache} = ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance();
+    $self->{preResourceImageUtil} = ($java::lang::Object::jloaded{'org::allbinary::image::PreResourceImageUtil'} // java::lang::Object::jload('org::allbinary::image::PreResourceImageUtil'))->getInstance();
     $self->{gl} = ($org::allbinary::device::NullGL10::NULL_GL10 // java::lang::Object::jstatic('org::allbinary::device::NullGL10', 'NULL_GL10'));
-    $self->{lock} = 'org::allbinary::thread::SynchObject'->new();
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{renderer} = 'org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3'->new();
+    $self->{lock} = ($java::lang::Object::jloaded{'org::allbinary::thread::SynchObject'} // java::lang::Object::jload('org::allbinary::thread::SynchObject'))->new();
+    $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{renderer} = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3'} // java::lang::Object::jload('org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3'))->new();
 }
 
 
@@ -53,7 +53,7 @@ sub update {
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->{gl} = $gl;
         {; # synchronized ($self->{lock})
-            for (my $index = $self->{list}->size() - 1; $index >= 0; $index--) {
+            for (my $index = (((($self->{list}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
                 my $openGLESImage = ($self->{list}->{objectArray}->[$index]);
                 if (!java::lang::Object::jsame($openGLESImage, ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE')))
             ) {
@@ -72,8 +72,8 @@ sub createImage {
         if ($height > $width) {
             $textureSize = $height;
         }
-        while (($textureSize % 4) != 0) {
-            $textureSize++;
+        while ((do { use integer; $textureSize % 4 }) != 0) {
+            (++$textureSize > 2147483647 && ($textureSize = -2147483648));
         }
         $width = $textureSize;
         $height = $textureSize;
@@ -118,29 +118,31 @@ sub init {
         try {
             {; # synchronized ($self->{lock})
                 if ($self->{list}->contains($image)) {
-                    die ("RuntimeException");
+                    die java::lang::Throwable::jnew('java::lang::RuntimeException');
                 }
                 $self->{list}->add($image);
             }
             $self->{renderer}->add($image);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::io::InputStream ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
 use org::allbinary::device::NullGL10 ();
-use org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3 ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3 ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::image::ImageCache ();
-use org::allbinary::image::ImageCacheFactory ();
-use org::allbinary::image::PreResourceImageUtil ();
-use org::allbinary::thread::SynchObject ();
+# lazy: use org::allbinary::image::ImageCacheFactory ();
+# lazy: use org::allbinary::image::PreResourceImageUtil ();
+# lazy: use org::allbinary::thread::SynchObject ();
 use org::allbinary::image::opengles::OpenGLESImage ();
 
 1;

@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::animation::image::ImageBaseRotationAnimat
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageRotationUtil} = 'org::allbinary::media::image::ImageRotationUtil'->getInstance();
-    $self->{imageModifierUtil} = 'org::allbinary::media::image::ImageModifierUtil'->getInstanceOrCreate();
+    $self->{imageRotationUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageRotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageRotationUtil'))->getInstance();
+    $self->{imageModifierUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageModifierUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageModifierUtil'))->getInstanceOrCreate();
     $self->{realOriginalImage} = undef unless exists $self->{realOriginalImage};
     $self->{originalImageArray} = [(undef) x (1)];
     $self->{twoImages} = [(undef) x (2)];
@@ -35,10 +35,10 @@ sub _init_fields {
     $self->{scaleY} = 1.0;
     $self->{maxScaleX} = 0.0 unless exists $self->{maxScaleX};
     $self->{maxScaleY} = 0.0 unless exists $self->{maxScaleY};
-    $self->{alphaProcessor} = 'org::allbinary::animation::image::ModifierBaseProcessor'->getInstance();
-    $self->{setColorProcessor} = 'org::allbinary::animation::image::ModifierBaseProcessor'->getInstance();
-    $self->{changeColorProcessor} = 'org::allbinary::animation::image::ModifierBaseProcessor'->getInstance();
-    $self->{scaleProcessor} = 'org::allbinary::animation::image::ScaleProcessor'->getInstance();
+    $self->{alphaProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::ModifierBaseProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::ModifierBaseProcessor'))->getInstance();
+    $self->{setColorProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::ModifierBaseProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::ModifierBaseProcessor'))->getInstance();
+    $self->{changeColorProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::ModifierBaseProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::ModifierBaseProcessor'))->getInstance();
+    $self->{scaleProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::ScaleProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::ScaleProcessor'))->getInstance();
 }
 
 
@@ -51,7 +51,7 @@ sub new {
         $self->{originalImageArray}->[0] = $originalImage;
         $self->{imageToShow} = $image;
         $self->{twoImages}->[0] = $image;
-        $self->{twoImages}->[1] = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImageForRotation($image);
+        do { my $ja = $self->{twoImages}; my $ji = 1; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCopyUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCopyUtil'))->getInstance()->createImageForRotation($image) };
     return $self;
 }
 
@@ -60,13 +60,12 @@ sub setBasicColorP {
     my ($self, $basicColor) = @_;
     return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
-            ) {
+        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
             $changed = 1;
         }
         $self->SUPER::setBasicColorP($basicColor);
         if ($changed) {
-            $self->{setColorProcessor} = 'org::allbinary::animation::image::SetColorProcessor'->getInstance();
+            $self->{setColorProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::SetColorProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::SetColorProcessor'))->getInstance();
             $self->updateImage();
         }
 }
@@ -76,13 +75,12 @@ sub changeBasicColor {
     my ($self, $basicColor) = @_;
     return $self->SUPER::changeBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::changeBasicColor');
         my $changed = 0;
-        if (!defined($self->getChangeBasicColor()) || !java::lang::Object::jsame(int($self->getChangeBasicColor()), int($basicColor))
-            ) {
+        if (!defined($self->getChangeBasicColor()) || int($self->getChangeBasicColor()) != int($basicColor)) {
             $changed = 1;
         }
         $self->SUPER::changeBasicColor($basicColor);
         if ($changed) {
-            $self->{changeColorProcessor} = 'org::allbinary::animation::image::ChangeColorProcessor'->getInstance();
+            $self->{changeColorProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::ChangeColorProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::ChangeColorProcessor'))->getInstance();
             $self->updateImage();
         }
 }
@@ -97,7 +95,7 @@ sub setAlpha {
         }
         $self->SUPER::setAlpha($alpha);
         if ($changed) {
-            $self->{alphaProcessor} = 'org::allbinary::animation::image::AlphaProcessor'->getInstance();
+            $self->{alphaProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::AlphaProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::AlphaProcessor'))->getInstance();
             $self->updateImage();
         }
 }
@@ -146,7 +144,7 @@ sub previousRotation {
 sub updateImage {
     my ($self) = @_;
     return $self->SUPER::updateImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateImage');
-        $self->{imageRotationUtil}->rotateImage($self->{originalImageArray}->[0], $self->{twoImages}->[$self->{bufferedImageIndex}], $self->{angleInfo}->getAngle() + 90);
+        $self->{imageRotationUtil}->rotateImage($self->{originalImageArray}->[0], $self->{twoImages}->[$self->{bufferedImageIndex}], (((($self->{angleInfo}->getAngle() + 90) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{alphaProcessor}->updateAlpha($self->{imageModifierUtil}, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')), $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{alphaP});
         $self->{setColorProcessor}->updateColor($self->{imageModifierUtil}, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')), $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{basicColor});
         $self->{changeColorProcessor}->updateColor($self->{imageModifierUtil}, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')), $self->{twoImages}->[$self->{bufferedImageIndex}], 0, $self->{changeBasicColorP});
@@ -186,7 +184,7 @@ sub close {
     my ($self) = @_;
     return $self->SUPER::close(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::close');
         $self->SUPER::close();
-        my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
+        my $disposalUtil = ($java::lang::Object::jloaded{'org::allbinary::DisposalUtil'} // java::lang::Object::jload('org::allbinary::DisposalUtil'))->getInstance();
         my $size2 = scalar(@{$self->{twoImages}});
         for (my $index = 0; $index < $size2; $index++) {
             $disposalUtil->disposeImage($self->{twoImages}->[$index]);
@@ -205,7 +203,7 @@ sub finalize {
     my ($self) = @_;
     return $self->SUPER::finalize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::finalize');
         $self->SUPER::finalize();
-        my $disposalUtil = 'org::allbinary::DisposalUtil'->getInstance();
+        my $disposalUtil = ($java::lang::Object::jloaded{'org::allbinary::DisposalUtil'} // java::lang::Object::jload('org::allbinary::DisposalUtil'))->getInstance();
         my $size2 = scalar(@{$self->{twoImages}});
         for (my $index = 0; $index < $size2; $index++) {
             $disposalUtil->disposeImage($self->{twoImages}->[$index]);
@@ -219,22 +217,22 @@ sub finalize {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::DisposalUtil ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::media::image::ImageModifierUtil ();
-use org::allbinary::media::image::ImageRotationUtil ();
+# lazy: use org::allbinary::DisposalUtil ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::media::image::ImageCopyUtil ();
+# lazy: use org::allbinary::media::image::ImageModifierUtil ();
+# lazy: use org::allbinary::media::image::ImageRotationUtil ();
 use org::allbinary::animation::image::ImageBaseRotationAnimation ();
-use org::allbinary::animation::image::ModifierBaseProcessor ();
-use org::allbinary::animation::image::ScaleProcessor ();
-use org::allbinary::animation::image::SetColorProcessor ();
-use org::allbinary::animation::image::ChangeColorProcessor ();
-use org::allbinary::animation::image::AlphaProcessor ();
+# lazy: use org::allbinary::animation::image::ModifierBaseProcessor ();
+# lazy: use org::allbinary::animation::image::ScaleProcessor ();
+# lazy: use org::allbinary::animation::image::SetColorProcessor ();
+# lazy: use org::allbinary::animation::image::ChangeColorProcessor ();
+# lazy: use org::allbinary::animation::image::AlphaProcessor ();
 
 1;
 

@@ -62,9 +62,11 @@ sub onGameInitialized {
             } else {
                 $self->{swtJOGLProcessor}->onSurfaceChanged();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $ON_GAME_INITIALIZED, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

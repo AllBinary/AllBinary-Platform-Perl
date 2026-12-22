@@ -68,7 +68,7 @@ sub processScrolledMotionEvent {
 
 sub getId {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
+        return $self->{id};
 }
 
 use java::lang::Object ();

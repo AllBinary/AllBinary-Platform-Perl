@@ -87,9 +87,11 @@ sub prefetch {
     my ($self) = @_;
         try {
             $self->{player}->prefetch();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "prefetch", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -97,15 +99,17 @@ sub realize {
     my ($self) = @_;
         try {
             $self->{player}->realize();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "realize", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getState {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{player}->getState()) & 0xffffffff));
+        return $self->{player}->getState();
 }
 
 
@@ -119,10 +123,12 @@ sub setMediaTime {
     my ($self, $now) = @_;
         try {
             return $self->{player}->setMediaTime($now);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setMediaTime", $e);
             return -1;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -132,9 +138,11 @@ sub start {
             if ($self->{timeElapsedHelper}->isTime($self->{gameTickTimeDelayHelper}->{startTime})) {
                 $self->{player}->start();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{START_METHOD_NAME}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -142,9 +150,11 @@ sub stop {
     my ($self) = @_;
         try {
             $self->{player}->stop();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "stop", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -156,7 +166,7 @@ sub getControl {
 
 sub getControls {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 

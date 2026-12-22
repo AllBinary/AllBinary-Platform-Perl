@@ -64,9 +64,12 @@ sub isValid {
         if ($textLength > 0 && $textLength < $self->{maxChars}) {
             try {
                 java::lang::Object::jparse_int($self->{textFieldItem}->getString());
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::NumberFormatException')) { my $e = $jexception;
                 $result = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
-            }
+                } else { die $jexception; }
+        }
         } else {
             if ($textLength < 1) {
                 $result = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
@@ -85,7 +88,7 @@ sub toList {
         my $string = $self->{textFieldItem}->getString();
         my $textLength = length($string);
         my $label = $self->{textFieldItem}->getLabel();
-        my $name = substr($label, 0, (length($label) - 2) - (0));
+        my $name = ((length($label) - 2) <= length($label) && (length($label) - 2) >= 0 ? substr($label, 0, (length($label) - 2)) : java::lang::Object::jsubstring($label, 0, (length($label) - 2)));
         my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
         my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if ($textLength > 0 && $textLength < $self->{maxChars}) {
@@ -98,10 +101,13 @@ sub toList {
                     $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                     $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is to large")));
                 }
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::NumberFormatException')) { my $e = $jexception;
                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                 $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is not a number")));
-            }
+                } else { die $jexception; }
+        }
         } else {
             if ($textLength < 1) {
                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));

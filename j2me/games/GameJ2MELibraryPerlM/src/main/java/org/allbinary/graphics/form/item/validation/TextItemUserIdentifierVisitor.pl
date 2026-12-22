@@ -39,7 +39,7 @@ sub visit {
     return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         my $value = $anyType;
         if (length($value) < 2) {
-            my $charValue = substr($value, 0, 1);
+            my $charValue = (0 < length($value) ? substr($value, 0, 1) : java::lang::Object::jsioobe(0, $value));
             my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
             if ($stringValidationUtil->isNumber($value)) {
                 return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE};
@@ -48,10 +48,13 @@ sub visit {
             } else {
                 try {
                     ($java::lang::Object::jloaded{'org::allbinary::game::input::TextNotificationUtil'} // java::lang::Object::jload('org::allbinary::game::input::TextNotificationUtil'))->getInstance()->fireError("Only Letters & Numbers Allowed");
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                     $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{VISIT}, $e);
-                }
+                    } else { die $jexception; }
+            }
                 return ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE};
             }
         } else {

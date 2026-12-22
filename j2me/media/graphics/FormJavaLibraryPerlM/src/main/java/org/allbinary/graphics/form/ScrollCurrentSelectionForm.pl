@@ -81,7 +81,7 @@ sub updateMeasurement {
 sub processTempHorizontalForm {
     my ($self) = @_;
     return $self->SUPER::processTempHorizontalForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processTempHorizontalForm');
-        $self->{dx} = $self->{x} - 30 + (POSIX::floor(($self->{rectangle}->getWidth()) / (2 ** (1))));
+        $self->{dx} = (((($self->{x} - 30 + (do { use integer; $self->{rectangle}->getWidth() >> 1 })) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{dy} = $self->{y};
 }
 
@@ -94,10 +94,10 @@ sub processHorizontalForm {
         my $item = undef;
         for (my $index = 0; $index < $size; $index++) {
             $item = $self->get($index);
-            $totalWidth += $item->getMinimumWidth() + $self->{border};
+            $totalWidth = (((($totalWidth + ((((($item->getMinimumWidth() + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         }
-        $self->{dx} = $self->{x} + (POSIX::floor(($self->{rectangle}->getWidth()) / (2 ** (1)))) - (POSIX::floor(($totalWidth) / (2 ** (1))));
-        $self->{dy} = $self->{y} + (POSIX::floor(($self->{rectangle}->getHeight()) / (2 ** (1))));
+        $self->{dx} = (((((0 + $self->{x}) + (do { use integer; $self->{rectangle}->getWidth() >> 1 }) - (do { use integer; $totalWidth >> 1 })) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{dy} = (((((0 + $self->{y}) + (do { use integer; $self->{rectangle}->getHeight() >> 1 })) & 4294967295) ^ 2147483648) - 2147483648);
         if ($self->{moveForSmallScreen}) {
             my $maxTitleHeight = 175;
             if ($self->{dy} < $maxTitleHeight) {
@@ -115,14 +115,14 @@ sub processVerticalForm {
         my $item2 = undef;
         for (my $index = 0; $index < $size; $index++) {
             $item2 = $self->get($index);
-            if ($self->{maxWidth} < $item2->getMinimumWidth()) {
+            if ((0 + $self->{maxWidth}) < $item2->getMinimumWidth()) {
                 $self->{maxWidth} = $item2->getMinimumWidth();
             }
-            $totalHeight += $item2->getMinimumHeight() + $self->{border};
+            $totalHeight = (((($totalHeight + ((((($item2->getMinimumHeight() + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         }
-        $self->{dx} = (($self->{rectangle}->getWidth() - $self->{maxWidth}) / 2);
+        $self->{dx} = (int(((((($self->{rectangle}->getWidth() - $self->{maxWidth}) & 4294967295) ^ 2147483648) - 2147483648)) / 2));
         if ($self->size() > 0) {
-            $self->{dy} = $self->{y} + (($self->{rectangle}->getHeight() - $totalHeight) / 2);
+            $self->{dy} = (((((0 + $self->{y}) + (int(((((($self->{rectangle}->getHeight() - $totalHeight) & 4294967295) ^ 2147483648) - 2147483648)) / 2))) & 4294967295) ^ 2147483648) - 2147483648);
             if ($self->{moveForSmallScreen}) {
                 my $maxTitleHeight = 175;
                 if ($self->{dy} < $maxTitleHeight) {
@@ -138,7 +138,7 @@ sub processVerticalForm {
 sub getXTempHorizontalForm {
     my ($self, $index, $item, $dx, $dy) = @_;
     return $self->SUPER::getXTempHorizontalForm(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getXTempHorizontalForm');
-        return unpack('l', pack('L', ($self->getDiffX($item)) & 0xffffffff));
+        return $self->getDiffX($item);
 }
 
 
@@ -152,28 +152,28 @@ sub getXHorizontalForm {
 sub getXVerticalForm {
     my ($self, $index, $item, $dx, $dy) = @_;
     return $self->SUPER::getXVerticalForm(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getXVerticalForm');
-        return unpack('l', pack('L', ($self->getDiffX($item) + $self->{halfBorder}) & 0xffffffff));
+        return (((($self->getDiffX($item) + $self->{halfBorder}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getDiffX {
     my ($self, $item) = @_;
     return $self->SUPER::getDiffX(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getDiffX');
-        return unpack('l', pack('L', ((POSIX::floor((($self->{maxWidth} - $item->getMinimumWidth())) / (2 ** (1))))) & 0xffffffff));
+        return (do { use integer; ((((((0 + $self->{maxWidth}) - $item->getMinimumWidth()) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 });
 }
 
 
 sub getDx {
     my ($self) = @_;
     return $self->SUPER::getDx(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDx');
-        return unpack('l', pack('L', ($self->{dx}) & 0xffffffff));
+        return $self->{dx};
 }
 
 
 sub getDy {
     my ($self) = @_;
     return $self->SUPER::getDy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDy');
-        return unpack('l', pack('L', ($self->{dy}) & 0xffffffff));
+        return $self->{dy};
 }
 
 
@@ -192,11 +192,11 @@ sub paint {
                 $item = $self->get($index);
                 my $diffX = $self->{preItemIndexDx}->getDx($index, $item, $self->{dx}, $self->{dy});
                 if ($index == $self->getSelectedIndex()) {
-                    $delta = $self->paintItem($graphics, $index, $item, $deltaX + $diffX, $deltaY);
-                    $self->{paintable}->paint($graphics, $index, $deltaX + $diffX, $deltaY);
+                    $delta = $self->paintItem($graphics, $index, $item, (((($deltaX + $diffX) & 4294967295) ^ 2147483648) - 2147483648), $deltaY);
+                    $self->{paintable}->paint($graphics, $index, (((($deltaX + $diffX) & 4294967295) ^ 2147483648) - 2147483648), $deltaY);
                 } else {
-                    $delta = $self->paintUnselectedItem($graphics, $index, $item, $deltaX + $diffX, $deltaY);
-                    $self->{paintable}->paint($graphics, $index, $deltaX + $diffX, $deltaY);
+                    $delta = $self->paintUnselectedItem($graphics, $index, $item, (((($deltaX + $diffX) & 4294967295) ^ 2147483648) - 2147483648), $deltaY);
+                    $self->{paintable}->paint($graphics, $index, (((($deltaX + $diffX) & 4294967295) ^ 2147483648) - 2147483648), $deltaY);
                 }
                 if (java::lang::Object::jsame($self->{formType}, $formTypeFactory->{TEMP_HORIZONTAL_FORM})
             ) {
@@ -207,12 +207,14 @@ sub paint {
             ) {
                     $deltaY = $delta;
                 } else {
-                    die ($formTypeFactory->{UNK});
+                    die java::lang::Throwable::jnew('java::lang::Exception', $formTypeFactory->{UNK});
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{canvasStrings}->{PAINT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

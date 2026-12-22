@@ -23,8 +23,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::input::automation::a
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{defaultMutableTreeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new("Root");
     $self->{genericProfileActionScript} = undef unless exists $self->{genericProfileActionScript};
     $self->{actionScriptJTree} = undef unless exists $self->{actionScriptJTree};
@@ -140,9 +140,9 @@ use java::lang::Object ();
 # use javax::swing::tree::DefaultTreeModel ();
 # use javax::swing::tree::TreePath ();
 use org::allbinary::input::automation::actions::script::JTreeInterface ();
-use org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::CustomTreeNodeInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::GridLayout ();
 # use java::awt::event::MouseAdapter ();

@@ -23,8 +23,8 @@ our $imageProcessorInputCompositeInterface = undef;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{fileJDialog} = undef unless exists $self->{fileJDialog};
     $self->{imageProcessorInput} = undef unless exists $self->{imageProcessorInput};
     $self->{analysisActionJDialog} = undef unless exists $self->{analysisActionJDialog};
@@ -65,7 +65,7 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->initComponents();
-        my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
+        my $commonPhoneStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance();
         $self->setSize(640, 480);
         $self->getMaxRedJTextField()->setText("255");
         $self->getMaxGreenJTextField()->setText("255");
@@ -73,7 +73,7 @@ sub new {
         $self->getMinRedJTextField()->setText($commonPhoneStrings->{ZERO});
         $self->getMinGreenJTextField()->setText($commonPhoneStrings->{ZERO});
         $self->getMinBlueJTextField()->setText($commonPhoneStrings->{ZERO});
-        $self->{fileJDialog} = 'org::allbinary::gui::dialog::FileJDialog'->new();
+        $self->{fileJDialog} = ($java::lang::Object::jloaded{'org::allbinary::gui::dialog::FileJDialog'} // java::lang::Object::jload('org::allbinary::gui::dialog::FileJDialog'))->new();
         $self->{fileJDialog}->addFinishedListener($self);
     return $self;
 }
@@ -122,7 +122,7 @@ sub initComponents {
         $self->{blueJLabel}->setText("Blue:");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN68221 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN68271 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -130,19 +130,19 @@ sub initComponents {
                 $self->{jouter}->okJButtonActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN68221'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN68221'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN68221'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN68271'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN68271'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN68271'); $anonymous->{jouter} = $self; $anonymous
         });
         my $analysisActionJDialogLayout = 'org::jdesktop::layout::GroupLayout'->new($self->{analysisActionJDialog}->getContentPane());
         $self->{analysisActionJDialog}->getContentPane()->setLayout($analysisActionJDialogLayout);
-        $analysisActionJDialogLayout->setHorizontalGroup($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($analysisActionJDialogLayout->createSequentialGroup()->addContainerGap()->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($analysisActionJDialogLayout->createSequentialGroup()->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($self->{blueJLabel})->add($self->{greenJLabel})->add($self->{redJLabel})->add($self->{colorRangeJLabel}))->add(29, 29, 29)->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }), $self->{minJLabel}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 58, 32767)->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }), 0)->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }), $self->{minBlueJTextField})->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }), $self->{minGreenJTextField})->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }), $self->{minRedJTextField}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 42, 32767)->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }), $self->{okJButton})))->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }))->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }), $analysisActionJDialogLayout->createSequentialGroup()->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }), 0)->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }), $self->{maxRedJTextField})->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }), $analysisActionJDialogLayout->createSequentialGroup()->add(1, 1, 1)->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($self->{maxBlueJTextField})->add($self->{maxGreenJTextField}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), 43, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') })))))->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }), 17, 32767))->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }), $self->{maxJLabel}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 61, 32767))->addContainerGap())->add((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }), $analysisActionJDialogLayout->createSequentialGroup()->add($self->{titleJLabel})->add(25, 25, 25)))));
-        $analysisActionJDialogLayout->setVerticalGroup($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING') }))->add($analysisActionJDialogLayout->createSequentialGroup()->add($self->{titleJLabel})->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE') }))->add($self->{minJLabel})->add($self->{colorRangeJLabel})->add($self->{maxJLabel}))->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }))->add($self->{redJLabel})->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE') }))->add($self->{minRedJTextField}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))->add($self->{maxRedJTextField}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))))->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }))->add($self->{greenJLabel})->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE') }))->add($self->{minGreenJTextField}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))->add($self->{maxGreenJTextField}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))))->addPreferredGap((do { require org::jdesktop::layout::LayoutStyle; java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED') }))->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING') }))->add($self->{blueJLabel})->add($analysisActionJDialogLayout->createParallelGroup((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE') }))->add($self->{minBlueJTextField}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))->add($self->{maxBlueJTextField}, (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), (do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE') }))))->add(16, 16, 16)->add($self->{okJButton})->addContainerGap((do { require org::jdesktop::layout::GroupLayout; java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE') }), 32767)));
+        $analysisActionJDialogLayout->setHorizontalGroup($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')))->add($analysisActionJDialogLayout->createSequentialGroup()->addContainerGap()->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')))->add($analysisActionJDialogLayout->createSequentialGroup()->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')))->add($self->{blueJLabel})->add($self->{greenJLabel})->add($self->{redJLabel})->add($self->{colorRangeJLabel}))->add(29, 29, 29)->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')))->add(($org::jdesktop::layout::GroupLayout::TRAILING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING')), $self->{minJLabel}, ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), 58, 32767)->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::TRAILING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING')), 0)->add(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')), $self->{minBlueJTextField})->add(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')), $self->{minGreenJTextField})->add(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')), $self->{minRedJTextField}, ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), 42, 32767)->add(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')), $self->{okJButton})))->addPreferredGap(($org::jdesktop::layout::LayoutStyle::RELATED // java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED')))->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::TRAILING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING')))->add(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')), $analysisActionJDialogLayout->createSequentialGroup()->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::TRAILING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING')), 0)->add(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')), $self->{maxRedJTextField})->add(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')), $analysisActionJDialogLayout->createSequentialGroup()->add(1, 1, 1)->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')))->add($self->{maxBlueJTextField})->add($self->{maxGreenJTextField}, ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')), 43, ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE'))))))->addPreferredGap(($org::jdesktop::layout::LayoutStyle::RELATED // java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED')), 17, 32767))->add(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')), $self->{maxJLabel}, ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), 61, 32767))->addContainerGap())->add(($org::jdesktop::layout::GroupLayout::TRAILING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING')), $analysisActionJDialogLayout->createSequentialGroup()->add($self->{titleJLabel})->add(25, 25, 25)))));
+        $analysisActionJDialogLayout->setVerticalGroup($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')))->add($analysisActionJDialogLayout->createSequentialGroup()->add($self->{titleJLabel})->addPreferredGap(($org::jdesktop::layout::LayoutStyle::RELATED // java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED')))->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::BASELINE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE')))->add($self->{minJLabel})->add($self->{colorRangeJLabel})->add($self->{maxJLabel}))->addPreferredGap(($org::jdesktop::layout::LayoutStyle::RELATED // java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED')))->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::TRAILING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING')))->add($self->{redJLabel})->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::BASELINE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE')))->add($self->{minRedJTextField}, ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')), ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')))->add($self->{maxRedJTextField}, ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')), ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')))))->addPreferredGap(($org::jdesktop::layout::LayoutStyle::RELATED // java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED')))->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::TRAILING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING')))->add($self->{greenJLabel})->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::BASELINE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE')))->add($self->{minGreenJTextField}, ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')), ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')))->add($self->{maxGreenJTextField}, ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')), ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')))))->addPreferredGap(($org::jdesktop::layout::LayoutStyle::RELATED // java::lang::Object::jstatic('org::jdesktop::layout::LayoutStyle', 'RELATED')))->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::TRAILING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'TRAILING')))->add($self->{blueJLabel})->add($analysisActionJDialogLayout->createParallelGroup(($org::jdesktop::layout::GroupLayout::BASELINE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'BASELINE')))->add($self->{minBlueJTextField}, ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')), ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')))->add($self->{maxBlueJTextField}, ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')), ($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), ($org::jdesktop::layout::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'PREFERRED_SIZE')))))->add(16, 16, 16)->add($self->{okJButton})->addContainerGap(($org::jdesktop::layout::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'DEFAULT_SIZE')), 32767)));
         $self->setDefaultCloseOperation(($javax::swing::WindowConstants::EXIT_ON_CLOSE // java::lang::Object::jstatic('javax::swing::WindowConstants', 'EXIT_ON_CLOSE')));
         $self->getContentPane()->setLayout('java::awt::GridLayout'->new(1, 0));
         $self->{jPanel1}->setLayout('java::awt::GridLayout'->new(1, 0));
         $self->getContentPane()->add($self->{jPanel1});
         $self->{fileJMenu}->setText("File");
         $self->{fileJMenu}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72402 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71060 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -150,11 +150,11 @@ sub initComponents {
                 $self->{jouter}->fileJMenuActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72402'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72402'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72402'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71060'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71060'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71060'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{openImageJMenuItem}->setText("Open");
         $self->{openImageJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72541 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71199 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -162,13 +162,13 @@ sub initComponents {
                 $self->{jouter}->openImageJMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72541'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72541'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72541'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71199'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71199'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71199'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{fileJMenu}->add($self->{openImageJMenuItem});
         $self->{mainJMenuBar}->add($self->{fileJMenu});
         $self->{processingJMenu}->setText("Processing");
         $self->{processingJMenu}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72754 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71412 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -176,11 +176,11 @@ sub initComponents {
                 $self->{jouter}->processingJMenuActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72754'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72754'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72754'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71412'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71412'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71412'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{analyzeJMenuItem}->setText("Image Analyze");
         $self->{analyzeJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72893 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71551 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -188,12 +188,12 @@ sub initComponents {
                 $self->{jouter}->analyzeJMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72893'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72893'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72893'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71551'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71551'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71551'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{analyzeJMenuItem});
         $self->{generateMirrorSpriteMenuItem}->setText("Mirror Sprite Generator");
         $self->{generateMirrorSpriteMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73069 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71727 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -201,12 +201,12 @@ sub initComponents {
                 $self->{jouter}->generateMirrorSpriteMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73069'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73069'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73069'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71727'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71727'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71727'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{generateMirrorSpriteMenuItem});
         $self->{generateRotationSpriteJMenuItem}->setText("Rotation Sprite Generator");
         $self->{generateRotationSpriteJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73245 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71903 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -214,12 +214,12 @@ sub initComponents {
                 $self->{jouter}->generateRotationSpriteJMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73245'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73245'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73245'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71903'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71903'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN71903'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{generateRotationSpriteJMenuItem});
         $self->{generateSpriteSplitterMenuItem}->setText("Sprite Splitter Generator");
         $self->{generateSpriteSplitterMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73421 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72079 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -227,12 +227,12 @@ sub initComponents {
                 $self->{jouter}->generateSpriteSplitterMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73421'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73421'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73421'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72079'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72079'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72079'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{generateSpriteSplitterMenuItem});
         $self->{generateRotationMenuItem}->setText("Rotate Image Generator");
         $self->{generateRotationMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73597 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72255 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -240,12 +240,12 @@ sub initComponents {
                 $self->{jouter}->generateRotationMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73597'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73597'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73597'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72255'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72255'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72255'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{generateRotationMenuItem});
         $self->{createStripImageJMenuItem}->setText("Multi Image Unifier");
         $self->{createStripImageJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73773 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72431 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -253,12 +253,12 @@ sub initComponents {
                 $self->{jouter}->createStripImageJMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73773'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73773'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73773'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72431'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72431'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72431'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{createStripImageJMenuItem});
         $self->{mirrorJMenuItem}->setText("Mirror Image(s)");
         $self->{mirrorJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73949 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72607 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -266,12 +266,12 @@ sub initComponents {
                 $self->{jouter}->mirrorJMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73949'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73949'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73949'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72607'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72607'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72607'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{mirrorJMenuItem});
         $self->{scaleImagesJMenuItem}->setText("Scale Image(s)");
         $self->{scaleImagesJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN74125 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72783 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -279,12 +279,12 @@ sub initComponents {
                 $self->{jouter}->scaleImagesJMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74125'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74125'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74125'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72783'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72783'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72783'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{scaleImagesJMenuItem});
         $self->{canvasImagesJMenuItem}->setText("Canvas Image(s)");
         $self->{canvasImagesJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN74301 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72959 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -292,12 +292,12 @@ sub initComponents {
                 $self->{jouter}->canvasImagesJMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74301'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74301'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74301'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72959'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72959'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN72959'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{canvasImagesJMenuItem});
         $self->{createIconImagesJMenuItem}->setText("Create Icon Image(s)");
         $self->{createIconImagesJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN74477 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73135 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
 
             sub actionPerformed {
@@ -305,7 +305,7 @@ sub initComponents {
                 $self->{jouter}->createIconsJMenuItemActionPerformed($evt);
             }
             }
-            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74477'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74477'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74477'); $anonymous->{jouter} = $self; $anonymous
+            my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73135'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73135'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN73135'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{processingJMenu}->add($self->{createIconImagesJMenuItem});
         $self->{mainJMenuBar}->add($self->{processingJMenu});
@@ -318,14 +318,16 @@ sub createStripImageJMenuItemActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::createStripImageJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createStripImageJMenuItemActionPerformed');
         try {
-            my $imageUnifierJPanel = 'org::allbinary::image::gui::ImageUnifierJPanel'->new($self->{imageProcessorInput});
+            my $imageUnifierJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::ImageUnifierJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::ImageUnifierJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($imageUnifierJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $imageUnifierJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "createStripImageJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -334,15 +336,17 @@ sub okJButtonActionPerformed {
     return $self->SUPER::okJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::okJButtonActionPerformed');
         try {
             $self->{logUtil}->putF("Starting", $self, "okJButtonActionPerformed");
-            my $imageAnalysisResultsArray = 'org::allbinary::media::image::analysis::ImageAnalysis'->getInstance()->process($self->{imageProcessorInput}->getBufferedImageArray(), $self->getColorRangeInterface());
+            my $imageAnalysisResultsArray = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ImageAnalysis'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ImageAnalysis'))->getInstance()->process($self->{imageProcessorInput}->getBufferedImageArray(), $self->getColorRangeInterface());
             $self->{jPanel1}->removeAll();
-            $self->{jPanel1}->add('org::allbinary::image::gui::ImageAnalysisResultsJPanel'->new($imageAnalysisResultsArray));
+            $self->{jPanel1}->add(($java::lang::Object::jloaded{'org::allbinary::image::gui::ImageAnalysisResultsJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::ImageAnalysisResultsJPanel'))->new($imageAnalysisResultsArray));
             $self->{jPanel1}->updateUI();
             $self->{analysisActionJDialog}->setVisible(0);
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = undef;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "okJButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -358,9 +362,11 @@ sub openImageJMenuItemActionPerformed {
         try {
             $self->{logUtil}->putF("Starting", $self, "openImageJMenuItemActionPerformed");
             $self->{fileJDialog}->setVisible(1);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "openImageJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -369,15 +375,15 @@ sub onFiles {
     return $self->SUPER::onFiles(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onFiles');
         try {
             $self->{logUtil}->putF("Reading " . scalar(@{$files}) . " files.", $self, "onFiles");
-            'java::util::Arrays'->sort($files, do {
-                package org::allbinary::image::gui::ImageToolJFrame::AnonymousN75892 { our @ISA = ('java::util::Comparator', 'java::lang::Object');
+            'java::util::Arrays'->sort(do { my $jc = $files; $jc }, do {
+                package org::allbinary::image::gui::ImageToolJFrame::AnonymousN74550 { our @ISA = ('java::util::Comparator', 'java::lang::Object');
                 
 
                 sub compare {
                     my ($self, $file1, $file2) = @_;
                     my $fileNameIndexValue1 = $self->extractIndexNumberIfAnyFromFileName($file1->getName());
                     my $fileNameIndexValue2 = $self->extractIndexNumberIfAnyFromFileName($file2->getName());
-                    return unpack('l', pack('L', ($fileNameIndexValue1 - $fileNameIndexValue2) & 0xffffffff));
+                    return (((($fileNameIndexValue1 - $fileNameIndexValue2) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 
 
@@ -387,31 +393,36 @@ sub onFiles {
                     try {
                         my $start = rindex($name, "_") + 1;
                         my $end = rindex($name, ".");
-                        my $number = substr($name, $start, ($end) - ($start));
+                        my $number = (($start) >= 0 && ($end) <= length($name) && ($start) <= ($end) ? substr($name, ($start), ($end) - ($start)) : java::lang::Object::jsubstring($name, ($start), ($end)));
                         $i = java::lang::Object::jparse_int($number);
-                    } catch ($e) {
+                    } catch ($jexception) {
+                        $jexception = java::lang::Throwable::jwrap($jexception);
+                        if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                         $i = 0;
-                    }
-                    return unpack('l', pack('L', ($i) & 0xffffffff));
+                        } else { die $jexception; }
+            }
+                    return $i;
                 }
                 }
-                my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN75892'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN75892'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN75892'); $anonymous->{jouter} = $self; $anonymous
+                my $anonymous = 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74550'->can('new') ? 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74550'->new() : bless({}, 'org::allbinary::image::gui::ImageToolJFrame::AnonymousN74550'); $anonymous
             });
             my $bufferedImageArray = [(undef) x (scalar(@{$files}))];
             for (my $index = 0; $index < scalar(@{$files}); $index++) {
                 $bufferedImageArray->[$index] = 'javax::imageio::ImageIO'->read($files->[$index]);
                 if (!defined($bufferedImageArray->[$index])) {
-                    die ("Unable to read file: " . $files->[$index]->getPath());
+                    die java::lang::Throwable::jnew('java::lang::Exception', "Unable to read file: " . ($files->[$index]->getPath() // 'null'));
                 }
             }
-            $self->{imageProcessorInput} = 'org::allbinary::media::image::ImageProcessorInput'->new($files, $bufferedImageArray);
+            $self->{imageProcessorInput} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageProcessorInput'} // java::lang::Object::jload('org::allbinary::media::image::ImageProcessorInput'))->new($files, $bufferedImageArray);
             $self->{fileJDialog}->setVisible(0);
             if (defined($org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface)) {
                 $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface->setImageProcessorInput($self->{imageProcessorInput});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onFiles", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -427,9 +438,11 @@ sub analyzeJMenuItemActionPerformed {
         try {
             $self->{logUtil}->putF("Starting", $self, "analyzeJMenuItemActionPerformed");
             $self->{analysisActionJDialog}->setVisible(1);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "analyzeJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -438,14 +451,16 @@ sub generateRotationSpriteJMenuItemActionPerformed {
     return $self->SUPER::generateRotationSpriteJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::generateRotationSpriteJMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF("Starting", $self, "generateRotationSpriteJMenuItemActionPerformed");
-            my $spriteImageJPanel = 'org::allbinary::image::gui::RotationSpriteImageJPanel'->new($self->{imageProcessorInput});
+            my $spriteImageJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::RotationSpriteImageJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::RotationSpriteImageJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($spriteImageJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $spriteImageJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateRotationSpriteJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -454,14 +469,16 @@ sub generateSpriteSplitterMenuItemActionPerformed {
     return $self->SUPER::generateSpriteSplitterMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::generateSpriteSplitterMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF("Starting", $self, "generateRotationSpriteJMenuItemActionPerformed");
-            my $imageJPanel = 'org::allbinary::image::gui::SpriteSplitterImageJPanel'->new($self->{imageProcessorInput});
+            my $imageJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::SpriteSplitterImageJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::SpriteSplitterImageJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($imageJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $imageJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateRotationMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -470,14 +487,16 @@ sub generateRotationMenuItemActionPerformed {
     return $self->SUPER::generateRotationMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::generateRotationMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF("Starting", $self, "generateRotationSpriteJMenuItemActionPerformed");
-            my $rotationImageJPanel = 'org::allbinary::image::gui::RotationImageJPanel'->new($self->{imageProcessorInput});
+            my $rotationImageJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::RotationImageJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::RotationImageJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($rotationImageJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $rotationImageJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateRotationMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -486,14 +505,16 @@ sub scaleImagesJMenuItemActionPerformed {
     return $self->SUPER::scaleImagesJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::scaleImagesJMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "scaleImagesJMenuItemActionPerformed");
-            my $resizeImageJPanel = 'org::allbinary::image::gui::ResizeImageJPanel'->new($self->{imageProcessorInput});
+            my $resizeImageJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::ResizeImageJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::ResizeImageJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($resizeImageJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $resizeImageJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "scaleImagesJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -502,14 +523,16 @@ sub createIconsJMenuItemActionPerformed {
     return $self->SUPER::createIconsJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createIconsJMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "createIconsJMenuItemActionPerformed");
-            my $createIconImagesJPanel = 'org::allbinary::image::gui::CreateIconImagesJPanel'->new($self->{imageProcessorInput});
+            my $createIconImagesJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::CreateIconImagesJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::CreateIconImagesJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($createIconImagesJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $createIconImagesJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "scaleImagesJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -518,14 +541,16 @@ sub canvasImagesJMenuItemActionPerformed {
     return $self->SUPER::canvasImagesJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::canvasImagesJMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "canvasImagesJMenuItemActionPerformed");
-            my $resizeImageJPanel = 'org::allbinary::image::gui::CanvasImageJPanel'->new($self->{imageProcessorInput});
+            my $resizeImageJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::CanvasImageJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::CanvasImageJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($resizeImageJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $resizeImageJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "scaleImagesJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -534,14 +559,16 @@ sub generateMirrorSpriteMenuItemActionPerformed {
     return $self->SUPER::generateMirrorSpriteMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::generateMirrorSpriteMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF("Starting", $self, "generateMirrorSpriteJMenuItemActionPerformed");
-            my $spriteImageJPanel = 'org::allbinary::image::gui::MirrorSpriteImageJPanel'->new($self->{imageProcessorInput});
+            my $spriteImageJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::MirrorSpriteImageJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::MirrorSpriteImageJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($spriteImageJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $spriteImageJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateMirrorSpriteJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -550,21 +577,23 @@ sub mirrorJMenuItemActionPerformed {
     return $self->SUPER::mirrorJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mirrorJMenuItemActionPerformed');
         try {
             $self->{logUtil}->putF("Starting", $self, "generateMirrorJMenuItemActionPerformed");
-            my $mirrorImageJPanel = 'org::allbinary::image::gui::MirrorImageJPanel'->new($self->{imageProcessorInput});
+            my $mirrorImageJPanel = ($java::lang::Object::jloaded{'org::allbinary::image::gui::MirrorImageJPanel'} // java::lang::Object::jload('org::allbinary::image::gui::MirrorImageJPanel'))->new($self->{imageProcessorInput});
             $self->{jPanel1}->removeAll();
             $self->{jPanel1}->add($mirrorImageJPanel);
             $self->{jPanel1}->updateUI();
             $org::allbinary::image::gui::ImageToolJFrame::imageProcessorInputCompositeInterface = $mirrorImageJPanel;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "generateMirrorJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getColorRangeInterface {
     my ($self) = @_;
     return $self->SUPER::getColorRangeInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColorRangeInterface');
-        my $colorRangeInterface = 'org::allbinary::media::image::analysis::ColorRange'->new();
+        my $colorRangeInterface = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ColorRange'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ColorRange'))->new();
         $colorRangeInterface->setMinRed(int($self->getMinRedJTextField()->getText()));
         $colorRangeInterface->setMaxRed(int($self->getMaxRedJTextField()->getText()));
         $colorRangeInterface->setMinGreen(int($self->getMinGreenJTextField()->getText()));
@@ -664,17 +693,17 @@ use java::io::File ();
 # use java::util::Arrays ();
 # use java::util::Comparator ();
 # use javax::imageio::ImageIO ();
-use org::allbinary::gui::dialog::FileJDialog ();
+# lazy: use org::allbinary::gui::dialog::FileJDialog ();
 use org::allbinary::gui::dialog::FileJDialogListenerInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::ImageProcessorInput ();
-use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
-use org::allbinary::media::image::analysis::ColorRange ();
-use org::allbinary::media::image::analysis::ColorRangeInterface ();
-use org::allbinary::media::image::analysis::ImageAnalysis ();
-use org::allbinary::media::image::analysis::ImageAnalysisResults ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::image::ImageProcessorInput ();
+# lazy: use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
+# lazy: use org::allbinary::media::image::analysis::ColorRange ();
+# lazy: use org::allbinary::media::image::analysis::ColorRangeInterface ();
+# lazy: use org::allbinary::media::image::analysis::ImageAnalysis ();
+# lazy: use org::allbinary::media::image::analysis::ImageAnalysisResults ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::GridLayout ();
 # use java::awt::event::ActionEvent ();
@@ -689,16 +718,18 @@ use org::allbinary::string::CommonStrings ();
 # use javax::swing::JPanel ();
 # use javax::swing::JTextField ();
 # use javax::swing::WindowConstants ();
-use org::allbinary::image::gui::ImageUnifierJPanel ();
-use org::allbinary::image::gui::ImageAnalysisResultsJPanel ();
-use org::allbinary::image::gui::RotationSpriteImageJPanel ();
-use org::allbinary::image::gui::SpriteSplitterImageJPanel ();
-use org::allbinary::image::gui::RotationImageJPanel ();
-use org::allbinary::image::gui::ResizeImageJPanel ();
-use org::allbinary::image::gui::CreateIconImagesJPanel ();
-use org::allbinary::image::gui::CanvasImageJPanel ();
-use org::allbinary::image::gui::MirrorSpriteImageJPanel ();
-use org::allbinary::image::gui::MirrorImageJPanel ();
+use org::jdesktop::layout::GroupLayout ();
+use org::jdesktop::layout::LayoutStyle ();
+# lazy: use org::allbinary::image::gui::ImageUnifierJPanel ();
+# lazy: use org::allbinary::image::gui::ImageAnalysisResultsJPanel ();
+# lazy: use org::allbinary::image::gui::RotationSpriteImageJPanel ();
+# lazy: use org::allbinary::image::gui::SpriteSplitterImageJPanel ();
+# lazy: use org::allbinary::image::gui::RotationImageJPanel ();
+# lazy: use org::allbinary::image::gui::ResizeImageJPanel ();
+# lazy: use org::allbinary::image::gui::CreateIconImagesJPanel ();
+# lazy: use org::allbinary::image::gui::CanvasImageJPanel ();
+# lazy: use org::allbinary::image::gui::MirrorSpriteImageJPanel ();
+# lazy: use org::allbinary::image::gui::MirrorImageJPanel ();
 
 1;
 

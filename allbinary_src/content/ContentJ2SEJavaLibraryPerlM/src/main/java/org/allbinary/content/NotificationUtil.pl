@@ -24,7 +24,7 @@ tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::content::No
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{notificationManager} = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getSystemService(java::lang::Object::jstatic('org::allbinary::content::NotificationUtil', 'Context')->{NOTIFICATION_SERVICE});
+    $self->{notificationManager} = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getContext()->getSystemService(java::lang::Object::jstatic('org::allbinary::content::NotificationUtil', 'Context')->{NOTIFICATION_SERVICE});
 }
 
 sub new {
@@ -43,21 +43,21 @@ sub getInstance {
 
 sub notify {
     my ($self, $command, $resource, $message) = @_;
-        my $context = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext();
-        my $intent = 'org::allbinary::content::CommandUriAction'->getInstance()->getIntent($command);
-        my $integer = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceId($resource);
-        my $notification = 'org::allbinary::content::Notification'->new(int($integer), $message, int(Time::HiRes::time() * 1000));
+        my $context = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getContext();
+        my $intent = ($java::lang::Object::jloaded{'org::allbinary::content::CommandUriAction'} // java::lang::Object::jload('org::allbinary::content::CommandUriAction'))->getInstance()->getIntent($command);
+        my $integer = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getResourceId($resource);
+        my $notification = ($java::lang::Object::jloaded{'org::allbinary::content::Notification'} // java::lang::Object::jload('org::allbinary::content::Notification'))->new(int($integer), $message, int(Time::HiRes::time() * 1000));
         my $pendingIntent = java::lang::Object::jstatic('org::allbinary::content::NotificationUtil', 'PendingIntent')->getActivity($context, 0, $intent, 0);
         $notification->setLatestEventInfo($context, $command->getLabel(), $message, $pendingIntent);
-        java::lang::Object::notify($self->{notificationManager}, 'org::allbinary::TsUtil'->getInstance()->hashCode($command), $notification);
+        java::lang::Object::notify($self->{notificationManager}, ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($command), $notification);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Command ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::TsUtil ();
-use org::allbinary::content::CommandUriAction ();
+# lazy: use javax::microedition::lcdui::Command ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::TsUtil ();
+# lazy: use org::allbinary::content::CommandUriAction ();
 use java::lang::System ();
 
 1;

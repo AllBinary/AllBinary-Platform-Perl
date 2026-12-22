@@ -69,84 +69,84 @@ sub set {
 
 sub addint {
     my ($self, $value) = @_;
-        $self->{units} = $self->{units} + $value;
+        $self->{units} = do { use integer; $self->{units} + $value };
         $self->updateScaled();
 }
 
 
 sub addlong {
     my ($self, $value) = @_;
-        $self->{units} = $self->{units} + $value;
+        $self->{units} = do { use integer; $self->{units} + $value };
         $self->updateScaled();
 }
 
 
 sub add {
     my ($self, $bigDecimal) = @_;
-        $self->{units} = $self->{units} + $bigDecimal->getUnscaled();
+        $self->{units} = do { use integer; (0 + $self->{units}) + $bigDecimal->getUnscaled() };
         $self->updateScaled();
 }
 
 
 sub subtractint {
     my ($self, $value) = @_;
-        $self->{units} = $self->{units} - $value;
+        $self->{units} = do { use integer; $self->{units} - $value };
         $self->updateScaled();
 }
 
 
 sub subtractlong {
     my ($self, $value) = @_;
-        $self->{units} = $self->{units} - $value;
+        $self->{units} = do { use integer; $self->{units} - $value };
         $self->updateScaled();
 }
 
 
 sub subtract {
     my ($self, $bigDecimal) = @_;
-        $self->{units} = $self->{units} - $bigDecimal->getUnscaled();
+        $self->{units} = do { use integer; (0 + $self->{units}) - $bigDecimal->getUnscaled() };
         $self->updateScaled();
 }
 
 
 sub multiplyint {
     my ($self, $value) = @_;
-        $self->{units} = $self->{units} * $value;
+        $self->{units} = do { use integer; $self->{units} * $value };
         $self->updateScaled();
 }
 
 
 sub multiplylong {
     my ($self, $value) = @_;
-        $self->{units} = $self->{units} * $value;
+        $self->{units} = do { use integer; $self->{units} * $value };
         $self->updateScaled();
 }
 
 
 sub multiply {
     my ($self, $bigDecimal) = @_;
-        $self->{units} = $self->{units} * $bigDecimal->getUnscaled();
+        $self->{units} = do { use integer; (0 + $self->{units}) * $bigDecimal->getUnscaled() };
         $self->updateScaled();
 }
 
 
 sub divideint {
     my ($self, $value) = @_;
-        $self->{units} = int($self->{units} / $value);
+        $self->{units} = do { use integer; $self->{units} / $value };
         $self->updateScaled();
 }
 
 
 sub dividelong {
     my ($self, $value) = @_;
-        $self->{units} = int($self->{units} / $value);
+        $self->{units} = do { use integer; $self->{units} / $value };
         $self->updateScaled();
 }
 
 
 sub divide {
     my ($self, $bigDecimal) = @_;
-        $self->{units} = $self->{units} / $bigDecimal->getUnscaled();
+        $self->{units} = do { use integer; (0 + $self->{units}) / $bigDecimal->getUnscaled() };
         $self->updateScaled();
 }
 
@@ -159,13 +159,13 @@ sub getUnscaled {
 
 sub updateScaled {
     my ($self) = @_;
-        $self->{scaled} = (int($self->{units} / $self->{factorValue}));
+        $self->{scaled} = (((((do { use integer; $self->{units} / $self->{factorValue} })) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getScaled {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{scaled}) & 0xffffffff));
+        return $self->{scaled};
 }
 
 
@@ -177,13 +177,13 @@ sub toString {
 
 sub getScaledFactor {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{factor}) & 0xffffffff));
+        return $self->{factor};
 }
 
 
 sub getScaledFactorValue {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{factorValue}) & 0xffffffff));
+        return $self->{factorValue};
 }
 
 use java::lang::Object ();

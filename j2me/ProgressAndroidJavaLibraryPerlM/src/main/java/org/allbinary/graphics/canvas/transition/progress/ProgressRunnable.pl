@@ -45,8 +45,8 @@ sub run {
 
 use java::lang::Object ();
 # use android::app::Activity ();
-use org::allbinary::android::activity::MidletActivityBase ();
-use org::allbinary::android::activity::SimpleProgressActivityInterface ();
+# lazy: use org::allbinary::android::activity::MidletActivityBase ();
+# lazy: use org::allbinary::android::activity::SimpleProgressActivityInterface ();
 use org::allbinary::thread::ARunnable ();
 
 1;

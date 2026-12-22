@@ -45,21 +45,21 @@ sub new {
 sub getAsTextureSize {
     my ($self, $textureSize) = @_;
     return $self->SUPER::getAsTextureSize(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getAsTextureSize');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getCellSize {
     my ($self, $cellSize) = @_;
     return $self->SUPER::getCellSize(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getCellSize');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getFontBitmap {
     my ($self, $filename, $fontSize, $cellSize, $basicColor) = @_;
     return $self->SUPER::getFontBitmap(@_[1..$#_]) if (@_ != 5 || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::getFontBitmap');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -72,14 +72,14 @@ sub saveFontAtlasAsFile {
 sub getFontBitmapGL {
     my ($self, $gl, $filename, $cellSize, $basicColor) = @_;
     return $self->SUPER::getFontBitmapGL(@_[1..$#_]) if (@_ != 5 || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::getFontBitmapGL');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getFontWidths {
     my ($self, $filename, $fontSize) = @_;
     return $self->SUPER::getFontWidths(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getFontWidths');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

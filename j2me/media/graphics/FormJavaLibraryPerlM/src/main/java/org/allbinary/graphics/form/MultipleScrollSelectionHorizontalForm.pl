@@ -64,7 +64,7 @@ sub init {
         } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{NULL_FORM_TYPE})
             ) {
         } else {
-            die ($formTypeFactory->{UNK});
+            die java::lang::Throwable::jnew('java::lang::Exception', $formTypeFactory->{UNK});
         }
 }
 
@@ -82,10 +82,10 @@ sub updateMeasurement {
 sub paintHorizontal {
     my ($self, $graphics, $index, $item, $dx, $dy) = @_;
     return $self->SUPER::paintHorizontal(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintHorizontal');
-        my $dx2 = $self->paintItem($graphics, $index, $item, $dx, $dy) + $self->{border};
+        my $dx2 = (((($self->paintItem($graphics, $index, $item, $dx, $dy) + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{paintable}->paint($graphics, $index, $dx, $dy);
         $dx = $dx2;
-        return unpack('l', pack('L', ($dx) & 0xffffffff));
+        return $dx;
 }
 
 
@@ -95,14 +95,14 @@ sub paintVertical {
     return $self->SUPER::paintVertical(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintVertical');
         $self->paintItem($graphics, $index, $item, $dx, $dy);
         $self->{paintable}->paint($graphics, $index, $dx, $dy);
-        return unpack('l', pack('L', ($dx) & 0xffffffff));
+        return $dx;
 }
 
 
 sub getStartIndex {
     my ($self) = @_;
     return $self->SUPER::getStartIndex(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartIndex');
-        return unpack('l', pack('L', ($self->getSelectedIndex()) & 0xffffffff));
+        return $self->getSelectedIndex();
 }
 
 
@@ -116,7 +116,7 @@ sub paint {
             my $dx = $self->{x};
             my $dy = $self->{y};
             $self->{rectPaintable}->paint($graphics);
-            $graphics->drawString($self->getTitle(), $self->{x}, $self->{y} - $self->{fontHeight}, 0);
+            $graphics->drawString($self->getTitle(), $self->{x}, (((($self->{y} - $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648), 0);
             my $item = undef;
             for (my $index = $start; $index < $size; $index++) {
                 $item = $self->get($index);
@@ -124,14 +124,16 @@ sub paint {
                     if ($self->{logged}) {
                     } else {
                         $self->{logged} = 1;
-                        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("painting beyond maxx: ")->appendint(int($self->{rectangle}->getMaxX()))), $self, $self->{canvasStrings}->{PAINT});
+                        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("painting beyond maxx: ")->appendint($self->{rectangle}->getMaxX())), $self, $self->{canvasStrings}->{PAINT});
                     }
                 }
                 $dx = $self->{multipleScrollSelectionHorizontalFormTypeItemIndexPaintable}->paint($graphics, $index, $item, $dx, $dy);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{canvasStrings}->{PAINT});
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

@@ -32,14 +32,14 @@ sub new {
     my $self = $class->SUPER::new($before, $type, $name, $after);
     _init_fields($self);
         # super(...) made $self above
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $self->{value} = $stringUtil->{EMPTY_STRING};
         $self->addAttribute($self->{VALUE}, $value);
     return $self;
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::visual::dhtml::html::input::HtmlInput ();
 
 1;

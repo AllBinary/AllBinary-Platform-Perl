@@ -26,7 +26,7 @@ sub new {
     my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT_ARRAY});
         # super(...) made $self above
         if ($size < 0) {
-            die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Init Size Exception: ")->appendint($size)));
+            die java::lang::Throwable::jnew('java::lang::IllegalArgumentException', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Init Size Exception: ")->appendint($size)));
         }
         $self->{objectArray} = [(undef) x ($size)];
     return $self;

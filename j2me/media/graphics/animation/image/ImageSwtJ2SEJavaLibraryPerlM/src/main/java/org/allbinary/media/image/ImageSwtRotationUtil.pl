@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
-    $self->{gameFeatureFactory} = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
-    $self->{features} = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{imageUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
+    $self->{gameFeatureFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance();
+    $self->{features} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
     $self->{NO_COPY} = "SWT should not copy images after initial loading as the alpha is not honored";
 }
 
@@ -84,7 +84,7 @@ sub getRotatedImages {
         my $angle = 0;
         my $size = scalar(@{$bufferedImageArray});
         for (my $index = 0; $index < $size; $index++) {
-            $angle = (int($totalAngle / $size)) * $index;
+            $angle = (((((((((int($totalAngle / $size)) & 4294967295) ^ 2147483648) - 2147483648)) * $index) & 4294967295) ^ 2147483648) - 2147483648);
             $bufferedImageArray->[$index] = $self->getRotatedImage($bufferedImage, $angle);
         }
         return $bufferedImageArray;
@@ -99,28 +99,28 @@ sub createSpriteImage {
         if ($size < $columns) {
             $columns = $size;
         }
-        $rows = (int($size / $columns));
-        if ($size % $columns != 0) {
-            $rows++;
+        $rows = (((((int($size / $columns)) & 4294967295) ^ 2147483648) - 2147483648));
+        if (do { use integer; $size % $columns } != 0) {
+            (++$rows > 2147483647 && ($rows = -2147483648));
         }
         my $firstBufferedImage = $bufferedImageArray->[0];
         my $imageData = $firstBufferedImage->getImageData();
-        my $bufferedImage = $self->{imageUtil}->create($imageData->{width} * $columns, $imageData->{height} * $rows);
-        my $gc = 'org::eclipse::swt::graphics::GC'->new($bufferedImage);
+        my $bufferedImage = $self->{imageUtil}->create((((($imageData->{width} * $columns) & 4294967295) ^ 2147483648) - 2147483648), (((($imageData->{height} * $rows) & 4294967295) ^ 2147483648) - 2147483648));
+        my $gc = ($java::lang::Object::jloaded{'org::eclipse::swt::graphics::GC'} // java::lang::Object::jload('org::eclipse::swt::graphics::GC'))->new($bufferedImage);
         $gc->setAntialias(($org::eclipse::swt::SWT::ON // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'ON')));
         $gc->setInterpolation(($org::eclipse::swt::SWT::HIGH // java::lang::Object::jstatic('org::eclipse::swt::SWT', 'HIGH')));
         my $columnIndex = 0;
         my $rowIndex = 0;
         my $nextBufferedImage = undef;
         for (my $index = 0; $index < $size; $index++) {
-            if (int($index / 9) != 0 && $index % 9 == 0) {
-                $rowIndex++;
+            if (int($index / 9) != 0 && do { use integer; $index % 9 } == 0) {
+                (++$rowIndex > 2147483647 && ($rowIndex = -2147483648));
                 $columnIndex = 0;
             }
             $nextBufferedImage = $bufferedImageArray->[$index];
             $imageData = $nextBufferedImage->getImageData();
-            $gc->drawImage($bufferedImage, 0, 0, $bufferedImage->getBounds()->{width}, $bufferedImage->getBounds()->{height}, $imageData->{width} * $columnIndex, $imageData->{height} * $rowIndex, $imageData->{width}, $imageData->{height});
-            $columnIndex++;
+            $gc->drawImage($bufferedImage, 0, 0, $bufferedImage->getBounds()->{width}, $bufferedImage->getBounds()->{height}, (((($imageData->{width} * $columnIndex) & 4294967295) ^ 2147483648) - 2147483648), (((($imageData->{height} * $rowIndex) & 4294967295) ^ 2147483648) - 2147483648), $imageData->{width}, $imageData->{height});
+            (++$columnIndex > 2147483647 && ($columnIndex = -2147483648));
         }
         $gc->dispose();
         return $bufferedImage;
@@ -128,15 +128,15 @@ sub createSpriteImage {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 BEGIN { require org::eclipse::swt::SWT if grep { !ref($_) && -f "$_/org/eclipse/swt/SWT.pm" } @INC; }
-BEGIN { require org::eclipse::swt::graphics::GC if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/GC.pm" } @INC; }
-BEGIN { require org::eclipse::swt::graphics::ImageData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageData.pm" } @INC; }
-BEGIN { require org::eclipse::swt::graphics::Image if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Image.pm" } @INC; }
-use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::eclipse::swt::graphics::GC ();
+# lazy: use org::eclipse::swt::graphics::ImageData ();
+# lazy: use org::eclipse::swt::graphics::Image ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
 
 1;
 

@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -42,14 +42,17 @@ sub main {
 
             sub run {
                 my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 try {
                     $logUtil->putF($commonStrings->{START}, $self, $commonStrings->{RUN});
-                    'org::allbinary::image::gui::ImageToolJFrame'->new()->setVisible(1);
-                } catch ($e) {
+                    ($java::lang::Object::jloaded{'org::allbinary::image::gui::ImageToolJFrame'} // java::lang::Object::jload('org::allbinary::image::gui::ImageToolJFrame'))->new()->setVisible(1);
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-                }
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::image::ImageTool::AnonymousN65809'->can('new') ? 'org::allbinary::image::ImageTool::AnonymousN65809'->new() : bless({}, 'org::allbinary::image::ImageTool::AnonymousN65809'); $anonymous
@@ -58,9 +61,9 @@ sub main {
 
 use java::lang::Object ();
 use org::allbinary::thread::ARunnable ();
-use org::allbinary::image::gui::ImageToolJFrame ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::image::gui::ImageToolJFrame ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::EventQueue ();
 
 1;

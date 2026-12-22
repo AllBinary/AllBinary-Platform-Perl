@@ -63,7 +63,7 @@ sub getResourceAsStream {
         if (!defined($inputStream)) {
             $inputStream = $self->getResourceAsStreamAtStart($resource, 1);
             if (!defined($inputStream)) {
-                die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Unable to obtain: ")->append($resource)));
+                die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Unable to obtain: ")->append($resource)));
             }
         }
         return $inputStream;

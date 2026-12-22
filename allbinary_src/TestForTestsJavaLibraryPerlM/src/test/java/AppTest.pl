@@ -17,7 +17,7 @@ sub new {
 
 sub testAddition {
     my ($self) = @_;
-        'org::junit::jupiter::api::Assertions'->assertEquals(2, 1 + 1);
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals(2, ((((1 + 1) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -25,20 +25,20 @@ sub testStringEquality {
     my ($self) = @_;
         my $expected = "Hello World!";
         my $actual = "Hello World!";
-        'org::junit::jupiter::api::Assertions'->assertEquals($expected, $actual);
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals($expected, $actual);
 }
 
 
 sub testBooleanAssertions {
     my ($self) = @_;
-        'org::junit::jupiter::api::Assertions'->assertTrue(1);
-        'org::junit::jupiter::api::Assertions'->assertFalse(0);
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertTrue(1);
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertFalse(0);
 }
 
 use java::lang::Object ();
-use org::junit::jupiter::api::Assertions ();
-use org::junit::jupiter::api::DisplayName ();
-use org::junit::jupiter::api::Test ();
+# lazy: use org::junit::jupiter::api::Assertions ();
+# lazy: use org::junit::jupiter::api::DisplayName ();
+# lazy: use org::junit::jupiter::api::Test ();
 
 1;
 

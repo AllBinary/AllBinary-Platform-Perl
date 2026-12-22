@@ -66,9 +66,9 @@ sub reset {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::microemu::device::playn::PlaynMutableImage ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::microemu::device::playn::PlaynMutableImage ();
 use playn::core::CanvasImage ();
 use playn::core::CanvasSurface ();
 

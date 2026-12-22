@@ -32,7 +32,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{keyvalueDrawString} = 'org::allbinary::graphics::draw::KeyValueDrawString'->new("Owner: ", $self->{textX});
+        $self->{keyvalueDrawString} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::KeyValueDrawString'} // java::lang::Object::jload('org::allbinary::graphics::draw::KeyValueDrawString'))->new("Owner: ", $self->{textX});
     return $self;
 }
 
@@ -42,7 +42,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->SUPER::updateMeasurement($graphics);
         my $font = $graphics->getFont();
-        $self->{textLine2Y} = ($self->{y} + $font->getHeight());
+        $self->{textLine2Y} = ((((((0 + $self->{y}) + $font->getHeight()) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -79,13 +79,13 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::RTSLayer ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::game::layer::RTSLayer ();
 use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::graphics::draw::KeyValueDrawString ();
+# lazy: use org::allbinary::graphics::draw::KeyValueDrawString ();
 
 1;
 

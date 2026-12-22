@@ -39,36 +39,34 @@ sub visit {
     my ($self, $anyType) = @_;
     return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::visit');
         my $selectedLayer = $anyType;
-        if (!java::lang::Object::jsame($selectedLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
-             && java::lang::Object::jsame($selectedLayer->getType(), 'org::allbinary::game::layer::building::BuildingLayer'->getStaticType())
-            ) {
+        if (!java::lang::Object::jsame($selectedLayer, ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance())
+             && $selectedLayer->getType() == ($java::lang::Object::jloaded{'org::allbinary::game::layer::building::BuildingLayer'} // java::lang::Object::jload('org::allbinary::game::layer::building::BuildingLayer'))->getStaticType()) {
             my $rtsGameLayer = $selectedLayer;
-            my $assignWaypointsUtil = 'org::allbinary::game::input::form::AssignWaypointsUtil'->getInstance();
+            my $assignWaypointsUtil = ($java::lang::Object::jloaded{'org::allbinary::game::input::form::AssignWaypointsUtil'} // java::lang::Object::jload('org::allbinary::game::input::form::AssignWaypointsUtil'))->getInstance();
             my $list = $self->{selectedRTSLayersPlayerGameInput}->getSelectedBasicArrayList();
             my $currentRTSLayer = undef;
             my $unitLayer = undef;
-            for (my $index = $list->size() - 1; $index >= 0; $index--) {
+            for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
                 $currentRTSLayer = $list->get($index);
-                if (java::lang::Object::jsame($currentRTSLayer->getType(), 'org::allbinary::game::layer::unit::UnitLayer'->getStaticType())
-            ) {
+                if ($currentRTSLayer->getType() == ($java::lang::Object::jloaded{'org::allbinary::game::layer::unit::UnitLayer'} // java::lang::Object::jload('org::allbinary::game::layer::unit::UnitLayer'))->getStaticType()) {
                     $unitLayer = $currentRTSLayer;
                     $unitLayer->setParentLayer($rtsGameLayer);
                     $assignWaypointsUtil->set($unitLayer, $rtsGameLayer);
                 }
             }
         }
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::form::AssignWaypointsUtil ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::building::BuildingLayer ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::game::layer::unit::UnitLayer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::game::input::form::AssignWaypointsUtil ();
+# lazy: use org::allbinary::game::layer::AdvancedRTSGameLayer ();
+# lazy: use org::allbinary::game::layer::RTSLayer ();
+# lazy: use org::allbinary::game::layer::building::BuildingLayer ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::game::layer::unit::UnitLayer ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::logic::util::visitor::Visitor ();
 
 1;

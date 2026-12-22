@@ -68,7 +68,7 @@ sub init {
 # throws Exception
 sub runAPriorityTask {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -204,7 +204,7 @@ sub completedTask {
 
 sub createName {
     my ($self) = @_;
-        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{poolName})->append($org::allbinary::thread::ThreadPool::ROOT_NAME)->appendint($self->{threadID}++));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{poolName})->append($org::allbinary::thread::ThreadPool::ROOT_NAME)->appendint(($self->{threadID}++ + 0 * ($self->{threadID} > 2147483647 && ($self->{threadID} = -2147483648)))));
 }
 
 use java::lang::Object ();

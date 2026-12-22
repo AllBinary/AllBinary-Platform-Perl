@@ -90,7 +90,7 @@ sub onEvent {
 sub getPlayerInputId {
     my ($self) = @_;
     return $self->SUPER::getPlayerInputId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPlayerInputId');
-        return unpack('l', pack('L', ($self->{playerInputId}) & 0xffffffff));
+        return $self->{playerInputId};
 }
 
 use java::lang::Object ();

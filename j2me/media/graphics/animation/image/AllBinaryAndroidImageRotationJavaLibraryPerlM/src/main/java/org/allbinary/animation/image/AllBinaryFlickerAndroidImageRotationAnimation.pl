@@ -23,12 +23,12 @@ use parent -norequire,'org::allbinary::animation::image::ImageBaseRotationAnimat
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageModifierUtil} = 'org::allbinary::media::image::ImageModifierUtil'->getInstanceOrCreate();
-    $self->{androidImageUtil} = 'org::allbinary::media::image::AndroidImageUtil'->getInstance();
+    $self->{imageModifierUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageModifierUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageModifierUtil'))->getInstanceOrCreate();
+    $self->{androidImageUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::AndroidImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::AndroidImageUtil'))->getInstance();
     $self->{matrix} = 'android::graphics::Matrix'->new();
-    $self->{halfWidth} = undef unless exists $self->{halfWidth};
-    $self->{halfHeight} = undef unless exists $self->{halfHeight};
-    $self->{increment} = undef unless exists $self->{increment};
+    $self->{halfWidth} = 0 unless exists $self->{halfWidth};
+    $self->{halfHeight} = 0 unless exists $self->{halfHeight};
+    $self->{increment} = 0 unless exists $self->{increment};
     $self->{originalImage} = undef unless exists $self->{originalImage};
 }
 
@@ -39,9 +39,9 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{originalImage} = $originalImage;
-        $self->{halfWidth} = (POSIX::floor(($image->getWidth()) / (2 ** (1))));
-        $self->{halfHeight} = (POSIX::floor(($image->getHeight()) / (2 ** (1))));
-        $self->{increment} = ((int(($self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement())) + 32768) % 65536 - 32768);
+        $self->{halfWidth} = (do { use integer; $image->getWidth() >> 1 });
+        $self->{halfHeight} = (do { use integer; $image->getHeight() >> 1 });
+        $self->{increment} = ($self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement());
     return $self;
 }
 
@@ -50,8 +50,7 @@ sub setBasicColorP {
     my ($self, $basicColor) = @_;
     return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
-            ) {
+        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
             $self->{imageModifierUtil}->setColor($self->{originalImage}, $self->getImage(), 0, $basicColor);
             $changed = 1;
         }
@@ -118,18 +117,18 @@ sub setFrame {
         $self->{circularIndexUtil}->setIndex($index);
         my $newFrame = $self->{circularIndexUtil}->getIndex();
         $self->{angleInfo}->adjustAngle($newFrame);
-        $self->{matrix}->setRotate(($newFrame - $currentFrame) * $self->{increment}, $self->{halfWidth}, $self->{halfHeight});
+        $self->{matrix}->setRotate(((((($newFrame - $currentFrame) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{increment}, $self->{halfWidth}, $self->{halfHeight});
         $self->updateImage();
 }
 
 use java::lang::Object ();
 # use android::graphics::Matrix ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::media::image::AndroidImageUtil ();
-use org::allbinary::media::image::ImageModifierUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::media::image::AndroidImageUtil ();
+# lazy: use org::allbinary::media::image::ImageModifierUtil ();
 use org::allbinary::animation::image::ImageBaseRotationAnimation ();
 
 1;

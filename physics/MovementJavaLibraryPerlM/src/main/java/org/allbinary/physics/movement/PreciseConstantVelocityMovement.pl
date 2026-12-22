@@ -38,10 +38,10 @@ sub process {
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayer'))) && __PACKAGE__->can('SUPER::process');
         my $mathUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
         my $velocityProperties = $self->getVelocityProperties();
-        $self->{accumulatedX} = int(($self->{accumulatedX} + $velocityProperties->getVelocityXBasicDecimalP()->getUnscaled()));
-        $self->{accumulatedY} = int(($self->{accumulatedY} + $velocityProperties->getVelocityYBasicDecimalP()->getUnscaled()));
-        $self->{accumulatedZ} = int(($self->{accumulatedZ} + $velocityProperties->getVelocityZBasicDecimalP()->getUnscaled()));
-        $layer->moveDXYZ(int($self->{accumulatedX} / $self->{factorValue}), int($self->{accumulatedY} / $self->{factorValue}), int($self->{accumulatedZ} / $self->{factorValue}));
+        $self->{accumulatedX} = (((((do { use integer; (0 + $self->{accumulatedX}) + $velocityProperties->getVelocityXBasicDecimalP()->getUnscaled() })) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{accumulatedY} = (((((do { use integer; (0 + $self->{accumulatedY}) + $velocityProperties->getVelocityYBasicDecimalP()->getUnscaled() })) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{accumulatedZ} = (((((do { use integer; (0 + $self->{accumulatedZ}) + $velocityProperties->getVelocityZBasicDecimalP()->getUnscaled() })) & 4294967295) ^ 2147483648) - 2147483648);
+        $layer->moveDXYZ(((((int($self->{accumulatedX} / $self->{factorValue})) & 4294967295) ^ 2147483648) - 2147483648), ((((int($self->{accumulatedY} / $self->{factorValue})) & 4294967295) ^ 2147483648) - 2147483648), ((((int($self->{accumulatedZ} / $self->{factorValue})) & 4294967295) ^ 2147483648) - 2147483648));
         if ($mathUtil->abs($self->{accumulatedX}) > $self->{factorValue}) {
             $self->{accumulatedX} = 0;
         }

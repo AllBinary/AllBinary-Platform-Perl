@@ -34,11 +34,11 @@ sub put {
     my ($class, $specialMessage, $anyType, $functionName) = @_;
         my $className = 'org::allbinary::logic::communication::log::PreLogUtil'->getClassName($anyType);
         if (!defined($className)) {
-            $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+            $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         }
-        $className = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($anyType)));
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->getS($className, $functionName, $specialMessage);
-        'playn::core::PlayN'->getInstance()->log()->debug($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message);
+        $className = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($className)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{FORWARD_SLASH})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($anyType)));
+        my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->getS($className, $functionName, $specialMessage);
+        'playn::core::PlayN'->getInstance()->log()->debug(($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS // 'null') . ($message // 'null'));
 }
 
 
@@ -46,25 +46,25 @@ sub putOE {
     my ($class, $specialMessage, $anyType, $functionName, $exception) = @_;
         my $className = 'org::allbinary::logic::communication::log::PreLogUtil'->getClassName($anyType);
         if (!defined($className)) {
-            $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+            $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
         }
-        $className = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($className)->append('org::allbinary::string::CommonSeps'->getInstance()->{FORWARD_SLASH})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($anyType)));
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        'playn::core::PlayN'->getInstance()->log()->error($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message, $exception);
+        $className = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($className)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{FORWARD_SLASH})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($anyType)));
+        my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->get($className, $functionName, $specialMessage, $exception);
+        'playn::core::PlayN'->getInstance()->log()->error(($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS // 'null') . ($message // 'null'), $exception);
 }
 
 
 sub putS {
     my ($class, $specialMessage, $className, $functionName) = @_;
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->getS($className, $functionName, $specialMessage);
-        'playn::core::PlayN'->getInstance()->log()->debug($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message);
+        my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->getS($className, $functionName, $specialMessage);
+        'playn::core::PlayN'->getInstance()->log()->debug(($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS // 'null') . ($message // 'null'));
 }
 
 
 sub putSE {
     my ($class, $specialMessage, $className, $functionName, $exception) = @_;
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        'playn::core::PlayN'->getInstance()->log()->error($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS . $message, $exception);
+        my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->get($className, $functionName, $specialMessage, $exception);
+        'playn::core::PlayN'->getInstance()->log()->error(($org::allbinary::logic::communication::log::PreLogUtil::LOG_SUCCESS // 'null') . ($message // 'null'), $exception);
 }
 
 
@@ -75,12 +75,12 @@ sub getClassName {
 
 use java::lang::Object ();
 # use jsinterop::annotations::JsType ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use playn::core::PlayN ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
 
 1;
 

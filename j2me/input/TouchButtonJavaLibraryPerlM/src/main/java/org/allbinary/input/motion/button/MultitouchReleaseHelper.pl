@@ -36,7 +36,7 @@ sub release {
         my $cancelTouchButtonInput = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CancelTouchButtonInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::CancelTouchButtonInputFactory'))->getInstance()->getCancel($touchButtonInput);
         my $nextTouchButtonInput = undef;
         my $gameKeyEvent = undef;
-        for (my $index = $self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $nextTouchButtonInput = $self->{touchButtonRecognizer}->{currentlyPressedTouchButtonSingleton}->get($index);
             if (java::lang::Object::jsame($cancelTouchButtonInput, $nextTouchButtonInput)
             ) {

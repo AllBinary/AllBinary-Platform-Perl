@@ -31,14 +31,14 @@ sub new {
 # throws MoneyException
 sub getInstance_j1_1 {
     my ($class, $hashMap) = @_;
-        return 'org::allbinary::business::user::commerce::inventory::item::Item'->new($hashMap);
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::Item'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::Item'))->new($hashMap);
 }
 
 
 # throws Exception, MoneyException
 sub getInstance_j1_2 {
     my ($class, $request) = @_;
-        return 'org::allbinary::business::user::commerce::inventory::item::Item'->new('org::allbinary::logic::communication::http::request::RequestParams'->new($request)->toHashMap());
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::Item'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::Item'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($request)->toHashMap());
 }
 
 sub getInstance {
@@ -56,10 +56,10 @@ sub getInstance_j1 {
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::user::commerce::money::MoneyException ();
-use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::communication::http::request::RequestParams ();
-use org::allbinary::business::user::commerce::inventory::item::Item ();
+# lazy: use org::allbinary::business::user::commerce::money::MoneyException ();
+# lazy: use org::allbinary::data::tables::TableMappingInterface ();
+# lazy: use org::allbinary::logic::communication::http::request::RequestParams ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::Item ();
 
 1;
 

@@ -62,7 +62,7 @@ sub isCollision {
     my ($self, $ownerLayer, $collisionLayer) = @_;
     return $self->SUPER::isCollision(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::layer::CollidableCompositeLayer'))) && __PACKAGE__->can('SUPER::isCollision');
         if ($self->{collisionHelper}->isCollidable($collisionLayer)) {
-            if (!java::lang::Object::jsame($ownerLayer->getGroupInterface()->[0], $collisionLayer->getGroupInterface()->[0])
+            if (!java::lang::Object::jsame(do { my $jc = $ownerLayer->getGroupInterface()->[0]; $jc }, $collisionLayer->getGroupInterface()->[0])
             ) {
                 return $self->SUPER::isCollision($ownerLayer, $collisionLayer);
             }
@@ -85,7 +85,7 @@ sub isCollisionInterface {
     return $self->SUPER::isCollisionInterface(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::CollidableCompositeLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::game::collision::CollidableInterfaceCompositeInterface'))) && __PACKAGE__->can('SUPER::isCollisionInterface');
         if ($self->{collisionHelper}->isCollidable($collidableInterfaceCompositeInterface)) {
             my $layerInterface = $collidableInterfaceCompositeInterface;
-            if (!java::lang::Object::jsame($ownerLayer->getGroupInterface()->[0], $layerInterface->getGroupInterface()->[0])
+            if (!java::lang::Object::jsame(do { my $jc = $ownerLayer->getGroupInterface()->[0]; $jc }, $layerInterface->getGroupInterface()->[0])
             ) {
                 if ($self->{layerCollisionUtil}->isCollision($ownerLayer, $layerInterface)) {
                     return 1;

@@ -58,7 +58,7 @@ sub loop {
 
 sub getTimeFromStart {
     my ($self) = @_;
-        return $self->{startTime} - $self->{lastStartTime};
+        return do { use integer; $self->{startTime} - $self->{lastStartTime} };
 }
 
 use java::lang::Object ();

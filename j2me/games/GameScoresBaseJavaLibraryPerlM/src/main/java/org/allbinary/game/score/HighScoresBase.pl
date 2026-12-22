@@ -36,19 +36,19 @@ sub new {
 
 sub fetchHighScores {
     my ($self, $gameInfo, $highScoresResultsListener) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub fetchHighScoresPreload {
     my ($self, $gameInfo, $highScoresResultsListener, $preload) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub createHighScoresHelper {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

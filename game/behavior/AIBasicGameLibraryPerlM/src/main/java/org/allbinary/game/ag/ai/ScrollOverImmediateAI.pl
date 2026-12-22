@@ -48,10 +48,10 @@ sub processAI {
             $ownerLayerInterface->setPosition($x, 0, $ownerLayerInterface->getZP());
         }
         if ($x < 0) {
-            $ownerLayerInterface->setPosition($displayInfo->getLastWidth() - $width, $y, $ownerLayerInterface->getZP());
+            $ownerLayerInterface->setPosition((((($displayInfo->getLastWidth() - $width) & 4294967295) ^ 2147483648) - 2147483648), $y, $ownerLayerInterface->getZP());
         }
         if ($y < 0) {
-            $ownerLayerInterface->setPosition($x, $displayInfo->getLastHeight() - $height, $ownerLayerInterface->getZP());
+            $ownerLayerInterface->setPosition($x, (((($displayInfo->getLastHeight() - $height) & 4294967295) ^ 2147483648) - 2147483648), $ownerLayerInterface->getZP());
         }
 }
 

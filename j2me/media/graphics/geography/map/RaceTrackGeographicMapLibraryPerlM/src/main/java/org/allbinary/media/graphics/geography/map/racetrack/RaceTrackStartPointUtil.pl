@@ -34,17 +34,17 @@ sub get {
         my $startPathFindingNode = $list->get($index);
         my $geographicMapCellPosition = $startPathFindingNode->{geographicMapCellPosition};
         my $point = $geographicMapCellPosition->getPoint();
-        return 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($point->getX(), $point->getY() + $geographicMapInterface->getAllBinaryTiledLayer()->getHalfCellHeight());
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($point->getX(), (((($point->getY() + $geographicMapInterface->getAllBinaryTiledLayer()->getHalfCellHeight()) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
 
 1;
 

@@ -32,8 +32,8 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{imageColorRangeResults} = 'org::allbinary::media::image::analysis::ImageColorRangeResults'->new();
-        $self->{imageColorResults} = 'org::allbinary::media::image::analysis::ImageColorResults'->new();
+        $self->{imageColorRangeResults} = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ImageColorRangeResults'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ImageColorRangeResults'))->new();
+        $self->{imageColorResults} = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ImageColorResults'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ImageColorResults'))->new();
     return $self;
 }
 
@@ -74,8 +74,8 @@ sub setImageColorResults {
 }
 
 use java::lang::Object ();
-use org::allbinary::media::image::analysis::ImageColorRangeResults ();
-use org::allbinary::media::image::analysis::ImageColorResults ();
+# lazy: use org::allbinary::media::image::analysis::ImageColorRangeResults ();
+# lazy: use org::allbinary::media::image::analysis::ImageColorResults ();
 
 1;
 

@@ -39,9 +39,9 @@ sub _new0 {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{userEmailConfigurationInterface} = 'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'->new();
-        $self->{timeCreated} = 'org::allbinary::business::time::created::TimeCreated'->new(0);
-        $self->{timeLastModified} = 'org::allbinary::business::time::modified::TimeLastModified'->new(0);
+        $self->{userEmailConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'))->new();
+        $self->{timeCreated} = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->new(0);
+        $self->{timeLastModified} = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModified'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModified'))->new(0);
     return $self;
 }
 
@@ -50,9 +50,9 @@ sub _new1 {
     my ($class, $hashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{userEmailConfigurationInterface} = 'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'->new($hashMap);
-        $self->{timeCreated} = 'org::allbinary::business::time::created::TimeCreated'->new($hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED}));
-        $self->{timeLastModified} = 'org::allbinary::business::time::modified::TimeLastModified'->new($hashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}));
+        $self->{userEmailConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'))->new($hashMap);
+        $self->{timeCreated} = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->new($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED}));
+        $self->{timeLastModified} = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModified'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModified'))->new($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}));
     return $self;
 }
 
@@ -94,11 +94,11 @@ sub setTimeLastModified {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::time::created::TimeCreated ();
-use org::allbinary::business::time::modified::TimeLastModified ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration ();
-use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::time::created::TimeCreated ();
+# lazy: use org::allbinary::business::time::modified::TimeLastModified ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationInterface ();
 use org::allbinary::business::user::modules::configuration::UserConfigurationInterface ();
 
 1;

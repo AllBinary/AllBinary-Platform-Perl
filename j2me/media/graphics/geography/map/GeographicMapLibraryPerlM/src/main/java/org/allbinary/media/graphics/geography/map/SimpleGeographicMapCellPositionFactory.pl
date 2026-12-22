@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface';
 
-tie our $NULL_GEOGRAPHIC_MAP_CELL_POSITION, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'->new(-1, -1, -1, -1, -1, -1) };
+tie our $NULL_GEOGRAPHIC_MAP_CELL_POSITION, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))->new(-1, -1, -1, -1, -1, -1) };
 
 sub new {
     my ($class) = @_;
@@ -30,13 +30,13 @@ sub new {
 
 sub getInstance {
     my ($self, $geographicMapInterface, $i_column, $i_row, $columns, $rows, $width, $height) = @_;
-        return 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'->new($i_column, $i_row, $columns, $rows, $width, $height);
+        return ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))->new($i_column, $i_row, $columns, $rows, $width, $height);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 
 1;
 

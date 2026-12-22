@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 
@@ -32,16 +32,16 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($tagName, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $acceptableResponseUtil = 'org::allbinary::logic::communication::http::AcceptableResponseUtil'->getInstance();
+        my $acceptableResponseUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::AcceptableResponseUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::AcceptableResponseUtil'))->getInstance();
         $acceptableResponseUtil->{candidateVector}->addAt($index, $candidate);
         $acceptableResponseUtil->{tagNameVector}->addAt($index, $tagName);
     return $self;
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::http::AcceptableResponseUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::http::AcceptableResponseUtil ();
 
 1;
 

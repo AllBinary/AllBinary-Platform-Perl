@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::game::layer::WaypointPathRunnableBase';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -43,16 +43,18 @@ sub run {
             my $waypointBehavior = $self->{pathFindingLayer}->getWaypointBehavior();
             my $geographicMapCellPosition = $self->{pathFindingLayer}->getCurrentGeographicMapCellPosition();
             if (!defined($geographicMapCellPosition)) {
-                die ("Should never be running here");
+                die java::lang::Throwable::jnew('java::lang::Exception', "Should never be running here");
             }
             $waypointBehavior->setWaypointPathsList($self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsListRunnable($geographicMapCellPosition));
             $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->end($self->{pathFindingLayer});
-            'java::lang::Thread'->sleep(15 + ($self->{priorityP} * 2));
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            'java::lang::Thread'->sleep(do { use integer; 15 + ((((($self->{priorityP} * 2) & 4294967295) ^ 2147483648) - 2147483648)) });
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
             $self->setRunning(0);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -63,9 +65,9 @@ sub isDone {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 use org::allbinary::game::layer::WaypointPathRunnableBase ();
 use java::lang::Thread ();
 

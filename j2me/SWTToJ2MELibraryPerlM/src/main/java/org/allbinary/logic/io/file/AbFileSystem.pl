@@ -24,8 +24,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::f
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -61,7 +61,7 @@ sub getFilesAsStringArrayForPath {
         if ($file->exists()) {
             return $file->list();
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getArrayInstance();
         }
 }
 
@@ -75,7 +75,7 @@ sub readAsString_j1 {
 
 sub readAsString_j2 {
     my ($self, $fileName, $bytes) = @_;
-        my $closeable = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        my $closeable = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
         try {
             my $idFile = 'java::io::FileInputStream'->new($fileName);
             $closeable = $idFile;
@@ -83,12 +83,14 @@ sub readAsString_j2 {
             if ($size > 0) {
                 return pack("C*", @{$bytes}[0 .. 0 + ($size) - 1]);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "readAsString", $e);
-        } finally {
+            } else { die $jexception; }} finally {
             $self->close($closeable);
         }
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 sub readAsString {
@@ -107,10 +109,12 @@ sub close {
                 $inputStream->close();
             }
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CLOSE}, $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -118,10 +122,10 @@ use java::lang::LazyStatic ();
 use java::io::File ();
 use java::io::FileInputStream ();
 use java::io::InputStream ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

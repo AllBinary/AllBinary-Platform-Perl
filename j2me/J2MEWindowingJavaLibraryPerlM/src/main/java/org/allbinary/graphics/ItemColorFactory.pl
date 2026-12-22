@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::It
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{INVERT_PAINT} = 0xFF000000;
-    $self->{PAINT} = 0xFFe07718;
+    $self->{INVERT_PAINT} = ((((0xFF000000) & 4294967295) ^ 2147483648) - 2147483648);
+    $self->{PAINT} = ((((0xFFe07718) & 4294967295) ^ 2147483648) - 2147483648);
     $self->{TEXT_FIELD_NO_FOCUS} = 0x7F7F7F;
 }
 

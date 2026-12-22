@@ -33,7 +33,7 @@ sub new {
 sub isValid {
     my ($self) = @_;
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
-        $self->{streetAddress} = 'org::allbinary::business::user::address::StreetAddress'->new($self->getRequest());
+        $self->{streetAddress} = ($java::lang::Object::jloaded{'org::allbinary::business::user::address::StreetAddress'} // java::lang::Object::jload('org::allbinary::business::user::address::StreetAddress'))->new($self->getRequest());
         if (java::lang::Object::jsame($self->{streetAddress}->isValid(), 0)
             ) {
             return 0;
@@ -71,11 +71,11 @@ sub getTransformInfoInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::user::address::StreetAddress ();
+# lazy: use org::allbinary::business::user::address::StreetAddress ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::generic::address::billing::BillingAddressView ();
 
 1;

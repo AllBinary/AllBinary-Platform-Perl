@@ -32,7 +32,7 @@ sub getCellTypeAt {
     my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition) = @_;
         my $size = scalar(@{$geographicMapInterfaceArray});
         my $cellType = ($org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::GeographicMapCellType', 'NULL_GEOGRAPHIC_MAP_CELL_TYPE'));
-        for (my $index = $size; --$index >= 0; ) {
+        for (my $index = $size; (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $cellType = $geographicMapInterfaceArray->[$index]->getCellTypeAt($geographicMapCellPosition);
             $geographicMapCellTypeArray->[$index] = $cellType;
         }

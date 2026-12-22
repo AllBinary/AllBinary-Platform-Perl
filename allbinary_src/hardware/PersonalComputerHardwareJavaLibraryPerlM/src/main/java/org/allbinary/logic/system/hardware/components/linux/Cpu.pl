@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::system::hardw
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{CPUFILE} = "/proc/cpuinfo";
     $self->{cpuHashMap} = undef unless exists $self->{cpuHashMap};
 }
@@ -60,12 +60,14 @@ sub init_j1 {
         my $lineNumberReader = undef;
         try {
             $self->init($lineNumberReader, $filePath);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Cpu Data: ")->append(java::lang::Object::jstring($self))), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{OS})) {
+                $self->{logUtil}->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Cpu Data: ")->append(java::lang::Object::jstring($self))), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -75,11 +77,11 @@ sub init_j2 {
         try {
             my $fileReader = 'java::io::FileReader'->new($filePath);
             $lineNumberReader = 'java::io::LineNumberReader'->new($fileReader);
-            $self->{cpuHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+            $self->{cpuHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
             if (!defined($lineNumberReader)) {
-                my $fileVector = 'org::allbinary::logic::io::file::directory::SubDirectory'->getInstance()->search($filePath, 'org::allbinary::logic::io::file::AbFile'->createAbFile('org::allbinary::logic::io::file::FilePathData'->getInstance()->{PATH_START}));
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{OS})) {
-                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Cpu File BasicArrayList Size: ")->appendint($fileVector->size())), $self, $self->{commonStrings}->{CONSTRUCTOR});
+                my $fileVector = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::SubDirectory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::SubDirectory'))->getInstance()->search($filePath, ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance()->{PATH_START}));
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{OS})) {
+                    $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Cpu File BasicArrayList Size: ")->appendint($fileVector->size())), $self, $self->{commonStrings}->{CONSTRUCTOR});
                 }
                 if (!($fileVector->isEmpty())) {
                     my $file = $fileVector->get(0);
@@ -91,9 +93,9 @@ sub init_j2 {
                 while (defined($nextLine)) {
                     my $index = index($nextLine, ":");
                     if ($index >= 0) {
-                        my $key = substr($nextLine, 0, ($index) - (0));
-                        my $valueIndex = $index + 1;
-                        my $value = substr($nextLine, $valueIndex, (length($nextLine)) - ($valueIndex));
+                        my $key = (($index) <= length($nextLine) && ($index) >= 0 ? substr($nextLine, 0, ($index)) : java::lang::Object::jsubstring($nextLine, 0, ($index)));
+                        my $valueIndex = (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648);
+                        my $value = (($valueIndex) >= 0 && (length($nextLine)) <= length($nextLine) && ($valueIndex) <= (length($nextLine)) ? substr($nextLine, ($valueIndex), (length($nextLine)) - ($valueIndex)) : java::lang::Object::jsubstring($nextLine, ($valueIndex), (length($nextLine))));
                         if (index($key, java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'PROCESSOR')))) >= 0) {
                             $self->{cpuHashMap}->put(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'PROCESSOR')), $value);
                         }
@@ -211,9 +213,9 @@ sub compareTo_j1 {
 
 sub toString {
     my ($self) = @_;
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::PROCESSOR // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'PROCESSOR'))))->append($commonLabels->{COLON_SEP})->append($self->getProcessor());
         $stringMaker->append($commonSeps->{NEW_LINE});
         $stringMaker->append(java::lang::Object::jstring(($org::allbinary::logic::system::hardware::components::linux::CpuInfo::VENDORID // java::lang::Object::jstatic('org::allbinary::logic::system::hardware::components::linux::CpuInfo', 'VENDORID'))))->append($commonLabels->{COLON_SEP})->append($self->getVendorId());
@@ -236,20 +238,20 @@ use java::lang::Object ();
 # use java::io::FileReader ();
 # use java::io::LineNumberReader ();
 use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::file::directory::SubDirectory ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::io::file::directory::SubDirectory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
 use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::logic::system::hardware::components::linux::CpuInfo ();
 
 1;

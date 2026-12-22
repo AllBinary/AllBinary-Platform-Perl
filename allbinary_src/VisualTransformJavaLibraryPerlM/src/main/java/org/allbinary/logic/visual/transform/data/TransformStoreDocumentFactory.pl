@@ -31,14 +31,14 @@ sub new {
 # throws Exception
 sub getInstance_j2 {
     my ($class, $pageContext, $weblisketSession) = @_;
-        return 'org::allbinary::logic::visual::transform::data::TransformStoreDocument'->new($pageContext, $weblisketSession);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::data::TransformStoreDocument'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::data::TransformStoreDocument'))->new($pageContext, $weblisketSession);
 }
 
 
 # throws Exception
 sub getInstance_j1 {
     my ($class, $searchRequest) = @_;
-        return 'org::allbinary::logic::visual::transform::data::TransformStoreDocument'->new($searchRequest);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::data::TransformStoreDocument'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::data::TransformStoreDocument'))->new($searchRequest);
 }
 
 sub getInstance {
@@ -50,9 +50,9 @@ sub getInstance {
 
 use java::lang::Object ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
-use org::allbinary::logic::control::search::SearchRequest ();
-use org::allbinary::logic::visual::transform::data::TransformStoreDocument ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSession ();
+# lazy: use org::allbinary::logic::control::search::SearchRequest ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformStoreDocument ();
 
 1;
 

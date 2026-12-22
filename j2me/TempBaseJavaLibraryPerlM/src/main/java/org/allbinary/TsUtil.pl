@@ -49,7 +49,7 @@ sub intBitsToFloat {
 
 sub hashCode {
     my ($self, $anyType) = @_;
-        return unpack('l', pack('L', (java::lang::Object::jhash($anyType)) & 0xffffffff));
+        return java::lang::Object::jhash($anyType);
 }
 
 
@@ -63,7 +63,7 @@ sub waitFor {
 
 sub compareTo {
     my ($self, $a, $b) = @_;
-        return unpack('l', pack('L', (($a cmp $b)) & 0xffffffff));
+        return ((((($a cmp $b)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

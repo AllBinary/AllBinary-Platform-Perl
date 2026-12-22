@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::java:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{point} = 'java::awt::Point'->new(0, 0);
     $self->{dimension} = 'java::awt::Dimension'->new(640, 480);
     $self->{contextSensitiveHelpActionEvent} = 'java::awt::event::ActionEvent'->new('javax::swing::JLabel'->new(), ($java::awt::event::ActionEvent::ACTION_FIRST // java::lang::Object::jstatic('java::awt::event::ActionEvent', 'ACTION_FIRST')), undef);
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 
@@ -51,10 +51,12 @@ sub getHelpSet_j1_1 {
             my $helpSetURI = 'java::io::File'->new($filePath)->toURI();
             my $helpSetURL = $helpSetURI->toURL();
             return $self->getHelpSet($helpSetURL);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, __PACKAGE__->getInstance(), "set", $e);
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -62,10 +64,12 @@ sub getHelpSet_j1_2 {
     my ($self, $url) = @_;
         try {
             return 'javax::help::HelpSet'->new(undef, $url);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, __PACKAGE__->getInstance(), "set", $e);
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 sub getHelpSet {
@@ -89,9 +93,11 @@ sub show {
             $helpBroker->setSize($self->{dimension});
             'CSH::DisplayHelpFromSource'->new($helpBroker)->actionPerformed($self->{contextSensitiveHelpActionEvent});
             $self->{logUtil}->putF("CSH Action", __PACKAGE__->getInstance(), "show");
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, __PACKAGE__->getInstance(), "show", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -100,8 +106,10 @@ sub main {
         try {
             my $javaHelpUtil = 'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance();
             $javaHelpUtil->show($javaHelpUtil->getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"));
-        } catch ($e) {
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -116,8 +124,8 @@ use java::io::File ();
 # use javax::help::HelpBroker ();
 # use javax::help::HelpSet ();
 # use javax::swing::JLabel ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

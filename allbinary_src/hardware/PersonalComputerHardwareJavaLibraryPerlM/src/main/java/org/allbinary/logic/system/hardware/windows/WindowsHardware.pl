@@ -36,7 +36,7 @@ sub _init_fields {
     $self->{monitorInterfaceVector} = undef unless exists $self->{monitorInterfaceVector};
     $self->{NAME} = "Windows Hardware Profile";
     $self->{MINHARDWARE} = 0;
-    $self->{componentFactory} = 'org::allbinary::logic::system::hardware::components::ComponentFactory'->getInstance();
+    $self->{componentFactory} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::components::ComponentFactory'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::components::ComponentFactory'))->getInstance();
 }
 
 
@@ -45,24 +45,26 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         try {
-            $self->{componentInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{videoInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{hardDriveControllerInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{cpuInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{usbInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{ethernetInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{multimediaInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{fireWireInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{bridgeInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{hardDriveInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{macInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
-            $self->{monitorInterfaceVector} = 'org::allbinary::util::BasicArrayListD'->new();
+            $self->{componentInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{videoInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{hardDriveControllerInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{cpuInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{usbInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{ethernetInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{multimediaInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{fireWireInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{bridgeInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{hardDriveInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{macInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            $self->{monitorInterfaceVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             if ($self->{componentInterfaceVector}->size() < $self->{MINHARDWARE}) {
-                die ("Not Enough Data For A Valid License On Windows");
+                die java::lang::Throwable::jnew('java::lang::Exception', "Not Enough Data For A Valid License On Windows");
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -163,12 +165,12 @@ sub getComponent {
 
 sub toString {
     my ($self) = @_;
-        my $hardwareBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $hardwareBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $size = $self->{componentInterfaceVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $componentInterface = $self->{componentInterfaceVector}->get($index);
             $hardwareBuffer->append(java::lang::Object::jstring($componentInterface));
-            $hardwareBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+            $hardwareBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         }
         return java::lang::Object::jstring($hardwareBuffer);
 }
@@ -182,30 +184,30 @@ sub compareTo {
 
 sub difference {
     my ($self, $hardwareInterface) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->{NULL_TABLE};
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::logic::system::hardware::HardwareInterface ();
-use org::allbinary::logic::system::hardware::components::ComponentFactory ();
-use org::allbinary::logic::system::hardware::components::interfaces::BridgeInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::FireWireInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardDriveInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MediaInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::MonitorInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::UsbInterface ();
-use org::allbinary::logic::system::hardware::components::interfaces::VideoInterface ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::logic::system::hardware::components::ComponentFactory ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::BridgeInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::CpuInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::EthernetInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::FireWireInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardDriveControllerInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardDriveInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MediaInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::MonitorInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::UsbInterface ();
+# lazy: use org::allbinary::logic::system::hardware::components::interfaces::VideoInterface ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

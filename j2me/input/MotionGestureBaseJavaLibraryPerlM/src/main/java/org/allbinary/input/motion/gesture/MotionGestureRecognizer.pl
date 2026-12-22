@@ -49,10 +49,12 @@ sub new {
             $motionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'))->getInstance();
             $movedMotionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MovedMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MovedMotionGesturesHandler'))->getInstance();
             $scrolledMotionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::ScrolledMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::ScrolledMotionGesturesHandler'))->getInstance();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
         $self->{motionGesturesHandler} = $motionGesturesHandler;
         $self->{movedMotionGesturesHandler} = $movedMotionGesturesHandler;
         $self->{scrolledMotionGesturesHandler} = $scrolledMotionGesturesHandler;
@@ -109,31 +111,31 @@ sub processDraggedMotionEvent {
         my $diagonalToleranceHigher = 12.0;
         my $diagonalToleranceLower = 12.0;
         if ($conf->isDiagonalMotionGestureAllowed()) {
-            $diagonalToleranceHigher = (90 - $conf->getDiagonalTolerance());
+            $diagonalToleranceHigher = (((((90 - $conf->getDiagonalTolerance()) & 4294967295) ^ 2147483648) - 2147483648));
             $diagonalToleranceLower = $conf->getDiagonalTolerance();
         }
         if ($absGradient > POSIX::tan((($diagonalToleranceHigher) * 3.14159265358979 / 180))) {
-            if ($self->{line}->getDeltaY() > 0) {
+            if ($self->{line}->getDeltaY() > 0.0) {
                 $newMotionGesture = $touchMotionGestureFactory->{UP};
             } else {
                 $newMotionGesture = $touchMotionGestureFactory->{DOWN};
             }
         } else {
             if ($absGradient < POSIX::tan((($diagonalToleranceLower) * 3.14159265358979 / 180))) {
-                if ($self->{line}->getDeltaX() > 0) {
+                if ($self->{line}->getDeltaX() > 0.0) {
                     $newMotionGesture = $touchMotionGestureFactory->{LEFT};
                 } else {
                     $newMotionGesture = $touchMotionGestureFactory->{RIGHT};
                 }
             } else {
                 if ($gradient > 0.0) {
-                    if ($self->{line}->getDeltaX() > 0) {
+                    if ($self->{line}->getDeltaX() > 0.0) {
                         $newMotionGesture = $touchMotionGestureFactory->{DIAGONAL_UP_LEFT};
                     } else {
                         $newMotionGesture = $touchMotionGestureFactory->{DIAGONAL_DOWN_RIGHT};
                     }
                 } else {
-                    if ($self->{line}->getDeltaX() > 0) {
+                    if ($self->{line}->getDeltaX() > 0.0) {
                         $newMotionGesture = $touchMotionGestureFactory->{DIAGONAL_DOWN_LEFT};
                     } else {
                         $newMotionGesture = $touchMotionGestureFactory->{DIAGONAL_UP_RIGHT};

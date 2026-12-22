@@ -51,7 +51,7 @@ sub log {
 }
 
 # use java::awt::Point ();
-use org::allbinary::media::image::analysis::ColorRangeInterface ();
+# lazy: use org::allbinary::media::image::analysis::ColorRangeInterface ();
 
 1;
 

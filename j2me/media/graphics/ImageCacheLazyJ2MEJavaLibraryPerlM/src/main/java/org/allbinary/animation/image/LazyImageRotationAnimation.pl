@@ -23,9 +23,9 @@ our $SET_REAL_ANIMATION = "setRealAnimation";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{layoutIndex} = undef unless exists $self->{layoutIndex};
-    $self->{instanceId} = undef unless exists $self->{instanceId};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{layoutIndex} = 0 unless exists $self->{layoutIndex};
+    $self->{instanceId} = 0 unless exists $self->{instanceId};
     $self->{animationInterfaceFactoryInterface} = undef unless exists $self->{animationInterfaceFactoryInterface};
     $self->{NULL_INDEX_ANIMATION} = undef unless exists $self->{NULL_INDEX_ANIMATION};
     $self->{animation} = undef unless exists $self->{animation};
@@ -35,16 +35,16 @@ sub _init_fields {
 
 sub new {
     my ($class, $layoutIndex, $instanceId, $scaleProperties, $animationInterfaceFactoryInterface, $animationBehavior) = @_;
-    my $self = $class->SUPER::new('org::allbinary::math::AngleInfo'->getInstance('org::allbinary::math::AngleFactory'->getInstance()->{QUARTER_TOTAL_ANGLE}), 'org::allbinary::util::CircularIndexUtil'->createInstance(4), $animationBehavior);
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{QUARTER_TOTAL_ANGLE}), ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(4), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{layoutIndex} = $layoutIndex;
         $self->{instanceId} = $instanceId;
         $self->{animationInterfaceFactoryInterface} = $animationInterfaceFactoryInterface;
-        my $imageCache = 'org::allbinary::image::ImageCacheFactory'->getInstance();
+        my $imageCache = ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance();
         $imageCache->add($self);
         $self->{scaleProperties} = $scaleProperties;
-        $self->{NULL_INDEX_ANIMATION} = 'org::allbinary::animation::NullRotationAnimationFactory'->getFactoryInstance()->getInstance(0);
+        $self->{NULL_INDEX_ANIMATION} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullRotationAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullRotationAnimationFactory'))->getFactoryInstance()->getInstance(0);
         {
         package org::allbinary::animation::image::ActualRotationAnimation;
         use strict;
@@ -63,7 +63,7 @@ sub new {
 
         sub new {
             my ($class, $lazyImageRotationAnimation) = @_;
-            my $self = $class->SUPER::new('org::allbinary::math::AngleInfo'->getInstance('org::allbinary::math::AngleFactory'->getInstance()->{QUARTER_TOTAL_ANGLE}), 'org::allbinary::util::CircularIndexUtil'->createInstance(4), $self->{animationBehavior});
+            my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{QUARTER_TOTAL_ANGLE}), ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(4), $self->{animationBehavior});
             _init_fields($self);
                 # super(...) made $self above
                 $self->{lazyImageRotationAnimation} = $lazyImageRotationAnimation;
@@ -81,7 +81,7 @@ sub new {
         sub getFrame {
             my ($self) = @_;
             return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-                return unpack('l', pack('L', ($self->{index}) & 0xffffffff));
+                return $self->{index};
         }
         
 
@@ -89,12 +89,15 @@ sub new {
             my ($self, $graphics, $x, $y) = @_;
             return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
                 try {
-                    'org::allbinary::image::ImageCacheFactory'->getInstance()->insertFirst($self);
+                    ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->insertFirst($self);
                     $self->{lazyImageRotationAnimation}->{animation} = $self->{lazyImageRotationAnimation}->{NULL_INDEX_ANIMATION};
-                } catch ($e) {
-                    my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                    my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                     $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-                }
+                    } else { die $jexception; }
+        }
         }
         
 
@@ -102,12 +105,15 @@ sub new {
             my ($self, $graphics, $x, $y, $z) = @_;
             return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
                 try {
-                    'org::allbinary::image::ImageCacheFactory'->getInstance()->insertFirst($self);
+                    ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->insertFirst($self);
                     $self->{lazyImageRotationAnimation}->{animation} = $self->{lazyImageRotationAnimation}->{NULL_INDEX_ANIMATION};
-                } catch ($e) {
-                    my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                    my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                     $logUtil->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-                }
+                    } else { die $jexception; }
+        }
         }
         }
 
@@ -124,9 +130,11 @@ sub setRealAnimation {
             $self->{animationInterfaceFactoryInterface}->setInitialScale($self->{scaleProperties});
             $self->{animation} = $self->{animationInterfaceFactoryInterface}->getInstance($self->{instanceId});
             $self->{animation}->setState($animation);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $org::allbinary::animation::image::LazyImageRotationAnimation::SET_REAL_ANIMATION, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -252,28 +260,28 @@ sub getChangeBasicColor {
 sub getChangeColor {
     my ($self) = @_;
     return $self->SUPER::getChangeColor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getChangeColor');
-        return unpack('l', pack('L', ($self->{animation}->getChangeColor()) & 0xffffffff));
+        return $self->{animation}->getChangeColor();
 }
 
 
 sub getColor {
     my ($self) = @_;
     return $self->SUPER::getColor(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColor');
-        return unpack('l', pack('L', ($self->{animation}->getColor()) & 0xffffffff));
+        return $self->{animation}->getColor();
 }
 
 
 sub getDx {
     my ($self) = @_;
     return $self->SUPER::getDx(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDx');
-        return unpack('l', pack('L', ($self->{animation}->getDx()) & 0xffffffff));
+        return $self->{animation}->getDx();
 }
 
 
 sub getDy {
     my ($self) = @_;
     return $self->SUPER::getDy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDy');
-        return unpack('l', pack('L', ($self->{animation}->getDy()) & 0xffffffff));
+        return $self->{animation}->getDy();
 }
 
 
@@ -309,7 +317,7 @@ sub setFrame {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{animation}->getFrame()) & 0xffffffff));
+        return $self->{animation}->getFrame();
 }
 
 
@@ -317,14 +325,14 @@ sub getFrame {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->{animation}->getAnimationSize()) & 0xffffffff));
+        return $self->{animation}->getAnimationSize();
 }
 
 
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{animation}->getSize()) & 0xffffffff));
+        return $self->{animation}->getSize();
 }
 
 
@@ -359,7 +367,7 @@ sub getSequence {
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', ($self->{animation}->getWidth()) & 0xffffffff));
+        return $self->{animation}->getWidth();
 }
 
 
@@ -368,9 +376,11 @@ sub paintXY {
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         try {
             $self->{animation}->paintXY($graphics, $x, $y);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -379,38 +389,40 @@ sub paintThreedXYZ {
     return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
         try {
             $self->{animation}->paintThreedXYZ($graphics, $x, $y, $z);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         my $image = $self->{animationInterfaceFactoryInterface}->getImage();
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(java::lang::Object::jstring($self))->append($commonSeps->{SPACE})->append($image->getName())->append($commonSeps->{SPACE})->appendint(int($image->getWidth()))->append($commonSeps->{SPACE})->appendint(int($image->getHeight())));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->SUPER::toString())->append($commonSeps->{SPACE})->append($image->getName())->append($commonSeps->{SPACE})->appendint($image->getWidth())->append($commonSeps->{SPACE})->appendint($image->getHeight()));
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::animation::NullRotationAnimationFactory ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::IndexedAnimation ();
+# lazy: use org::allbinary::animation::NullRotationAnimationFactory ();
 use org::allbinary::animation::RotationAnimation ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::image::ImageCacheFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::image::ImageCacheFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use org::allbinary::media::ScaleProperties ();
-use org::allbinary::util::CircularIndexUtil ();
+# lazy: use org::allbinary::util::CircularIndexUtil ();
 
 1;
 

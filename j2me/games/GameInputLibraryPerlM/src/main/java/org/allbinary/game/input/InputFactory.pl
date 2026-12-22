@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::InputFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::input::InputFactory::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::InputFactory::instance = 'org::allbinary::game::input::InputFactory'->new();
         }
@@ -64,7 +64,7 @@ sub add {
 sub getInstanceById {
     my ($self, $id) = @_;
         if ($id < 0) {
-            $id = -$id;
+            $id = ((((-($id)) & 4294967295) ^ 2147483648) - 2147483648);
         }
         if ($id > scalar(@{$self->{inputIntegerArray}})) {
             $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Warning id: ")->appendint($id)), $self, $self->{commonStrings}->{GET_INSTANCE});

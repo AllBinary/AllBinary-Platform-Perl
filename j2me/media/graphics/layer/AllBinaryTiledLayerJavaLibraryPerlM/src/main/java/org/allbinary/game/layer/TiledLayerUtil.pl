@@ -37,56 +37,56 @@ sub getInstance {
 sub keepOnBorderdMapX {
     my ($self, $terrainTiledLayer, $x, $width, $mapBorderBufferWidth) = @_;
         my $newX = $x;
-        my $maxRight = $terrainTiledLayer->getWidth() - $width - $mapBorderBufferWidth;
-        if ($x + $width > $maxRight) {
+        my $maxRight = (((($terrainTiledLayer->getWidth() - $width - $mapBorderBufferWidth) & 4294967295) ^ 2147483648) - 2147483648);
+        if ((((($x + $width) & 4294967295) ^ 2147483648) - 2147483648) > $maxRight) {
             $newX = $maxRight;
         }
         if ($x < $mapBorderBufferWidth) {
             $newX = $mapBorderBufferWidth;
         }
-        return unpack('l', pack('L', ($newX) & 0xffffffff));
+        return $newX;
 }
 
 
 sub keepOnBorderdMapY {
     my ($self, $terrainTiledLayer, $y, $height, $mapBorderBufferHeight) = @_;
         my $newY = $y;
-        my $maxBottom = $terrainTiledLayer->getHeight() - $height - $mapBorderBufferHeight;
-        if ($y + $height > $maxBottom) {
+        my $maxBottom = (((($terrainTiledLayer->getHeight() - $height - $mapBorderBufferHeight) & 4294967295) ^ 2147483648) - 2147483648);
+        if ((((($y + $height) & 4294967295) ^ 2147483648) - 2147483648) > $maxBottom) {
             $newY = $maxBottom;
         }
         if ($y < $mapBorderBufferHeight) {
             $newY = $mapBorderBufferHeight;
         }
-        return unpack('l', pack('L', ($newY) & 0xffffffff));
+        return $newY;
 }
 
 
 sub keepOnMapX {
     my ($self, $terrainTiledLayer, $x, $width) = @_;
         my $newX = $x;
-        my $maxRight = $terrainTiledLayer->getWidth() - $width;
+        my $maxRight = (((($terrainTiledLayer->getWidth() - $width) & 4294967295) ^ 2147483648) - 2147483648);
         if ($x >= $maxRight) {
             $newX = $maxRight;
         }
         if ($x < 0) {
             $newX = 0;
         }
-        return unpack('l', pack('L', ($newX) & 0xffffffff));
+        return $newX;
 }
 
 
 sub keepOnMapY {
     my ($self, $terrainTiledLayer, $y, $height) = @_;
         my $newY = $y;
-        my $maxBottom = $terrainTiledLayer->getHeight() - $height;
+        my $maxBottom = (((($terrainTiledLayer->getHeight() - $height) & 4294967295) ^ 2147483648) - 2147483648);
         if ($y >= $maxBottom) {
             $newY = $maxBottom;
         }
         if ($y < 0) {
             $newY = 0;
         }
-        return unpack('l', pack('L', ($newY) & 0xffffffff));
+        return $newY;
 }
 
 use java::lang::Object ();

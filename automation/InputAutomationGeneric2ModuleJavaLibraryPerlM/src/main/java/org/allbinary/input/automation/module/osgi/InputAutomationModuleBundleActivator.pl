@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::osgi::framework::BundleActivato
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{inputAutomationModuleInterface} = undef unless exists $self->{inputAutomationModuleInterface};
     $self->{serviceFactory} = undef unless exists $self->{serviceFactory};
 }
@@ -41,7 +41,7 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -52,11 +52,11 @@ sub getInputAutomationConfigurationModuleChangeListener {
         if (defined($serviceReference)) {
             my $inputAutomationConfigurationModuleChangeListener = $context->getService($serviceReference);
             if (!defined($inputAutomationConfigurationModuleChangeListener)) {
-                die ("No Service For ServiceReference");
+                die java::lang::Throwable::jnew('java::lang::Exception', "No Service For ServiceReference");
             }
             return $inputAutomationConfigurationModuleChangeListener;
         } else {
-            $self->{logUtil}->putF("No ServiceReference: " . (('bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener') =~ s/::/./gr), $self, "addModules");
+            $self->{logUtil}->putF("No ServiceReference: " . ((('bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener') =~ s/::/./gr) // 'null'), $self, "addModules");
             return undef;
         }
 }
@@ -69,20 +69,22 @@ sub addModules {
             my $inputAutomationConfigurationModuleChangeListener = $self->getInputAutomationConfigurationModuleChangeListener($context);
             if (defined($inputAutomationConfigurationModuleChangeListener)) {
                 for (my $index = 0; $index < scalar(@{$self->getInputAutomationModuleInterface()}); $index++) {
-                    my $inputAutomationConfigurationModuleChangeEvent = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'->getChangeEvent($self->getInputAutomationModuleInterface()->[$index]);
+                    my $inputAutomationConfigurationModuleChangeEvent = ($java::lang::Object::jloaded{'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'} // java::lang::Object::jload('org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'))->getChangeEvent($self->getInputAutomationModuleInterface()->[$index]);
                     $inputAutomationConfigurationModuleChangeListener->onAdd($inputAutomationConfigurationModuleChangeEvent);
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "addModules");
-        }
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub registerAsService {
     my ($self, $bundleContext) = @_;
-        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($bundleContext, $self->getServiceFactory(), (('bundle::input::automation::module::InputAutomationModuleServiceInterface') =~ s/::/./gr));
+        ($java::lang::Object::jloaded{'org::allbinary::osgi::OSGIActivatorUtil'} // java::lang::Object::jload('org::allbinary::osgi::OSGIActivatorUtil'))->registerAsService($bundleContext, $self->getServiceFactory(), (('bundle::input::automation::module::InputAutomationModuleServiceInterface') =~ s/::/./gr));
 }
 
 
@@ -93,13 +95,15 @@ sub removeModules {
             my $inputAutomationConfigurationModuleChangeListener = $self->getInputAutomationConfigurationModuleChangeListener($context);
             if (defined($inputAutomationConfigurationModuleChangeListener)) {
                 for (my $index = 0; $index < scalar(@{$self->getInputAutomationModuleInterface()}); $index++) {
-                    my $inputAutomationConfigurationModuleChangeEvent = 'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'->getChangeEvent($self->getInputAutomationModuleInterface()->[$index]);
+                    my $inputAutomationConfigurationModuleChangeEvent = ($java::lang::Object::jloaded{'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'} // java::lang::Object::jload('org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'))->getChangeEvent($self->getInputAutomationModuleInterface()->[$index]);
                     $inputAutomationConfigurationModuleChangeListener->onRemove($inputAutomationConfigurationModuleChangeEvent);
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "removeModules");
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -145,17 +149,17 @@ sub setServiceFactory {
 
 use java::lang::Object ();
 use org::osgi::framework::BundleActivator ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceReference ();
+# lazy: use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::ServiceFactory ();
+# lazy: use org::osgi::framework::ServiceReference ();
 use bundle::input::automation::module::InputAutomationModuleServiceInterface ();
 use bundle::input::automation::module::configuration::InputAutomationConfigurationModuleChangeListener ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
-use org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIActivatorUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::automation::configuration::InputAutomationConfigurationModuleChangeEvent ();
+# lazy: use org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::osgi::OSGIActivatorUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

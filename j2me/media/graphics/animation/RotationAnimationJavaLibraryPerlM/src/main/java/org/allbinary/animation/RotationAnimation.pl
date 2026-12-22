@@ -112,21 +112,21 @@ sub adjustFrameToAngle {
 sub adjustFrame {
     my ($self, $angle) = @_;
     return $self->SUPER::adjustFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::adjustFrame');
-        $self->setFrame($self->{frameUtil}->getFrameForAngle($angle, int($self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement())));
+        $self->setFrame($self->{frameUtil}->getFrameForAngle($angle, $self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement()));
 }
 
 
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{circularIndexUtil}->getIndex()) & 0xffffffff));
+        return $self->{circularIndexUtil}->getIndex();
 }
 
 
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{circularIndexUtil}->getSize()) & 0xffffffff));
+        return $self->{circularIndexUtil}->getSize();
 }
 
 

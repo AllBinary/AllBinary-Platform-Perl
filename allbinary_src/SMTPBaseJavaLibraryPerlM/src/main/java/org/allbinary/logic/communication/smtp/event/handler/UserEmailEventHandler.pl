@@ -32,7 +32,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{emailVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{emailVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -83,7 +83,7 @@ sub removeListener {
 # throws Exception
 sub fireEmailEvent {
     my ($self) = @_;
-        my $emailEvent = 'org::allbinary::logic::communication::smtp::event::EmailEvent'->new($self, $self->{userEmailEventNameData}, $self->{emailInfo}, 0);
+        my $emailEvent = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::event::EmailEvent'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::event::EmailEvent'))->new($self, $self->{userEmailEventNameData}, $self->{emailInfo}, 0);
         my $size = $self->{emailVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $emailEventListenerInterface = $self->{emailVector}->get($index);
@@ -92,13 +92,13 @@ sub fireEmailEvent {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::smtp::event::EmailEvent ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
-use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::smtp::event::EmailEvent ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventListenerInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::event::UserEmailEventNameData ();
+# lazy: use org::allbinary::logic::communication::smtp::info::EmailInfo ();
 
 1;
 

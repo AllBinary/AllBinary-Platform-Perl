@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::visua
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -45,16 +45,16 @@ sub new {
 sub getInstance_j1 {
     my ($self, $transformInfoInterface) = @_;
         my $type = $transformInfoInterface->getObjectConfigInterface()->getOutputTypeName();
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF("Generating Instance for type: " . $type, $self, $commonStrings->{GET_INSTANCE});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            $self->{logUtil}->putF("Generating Instance for type: " . ($type // 'null'), $self, $commonStrings->{GET_INSTANCE});
         }
-        if (!defined($type) || ($type cmp 'org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{RESPONSE}) == 0 || $transformInfoInterface->isChild()) {
-            return 'org::allbinary::logic::visual::transform::info::objectConfig::generator::BasicGenerator'->new();
-        } elsif (($type cmp 'org::allbinary::logic::io::InputOutputTypeData'->getInstance()->{FILE}) == 0) {
-            return 'org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'->new($transformInfoInterface);
+        if (!defined($type) || ($type cmp ($java::lang::Object::jloaded{'org::allbinary::logic::io::InputOutputTypeData'} // java::lang::Object::jload('org::allbinary::logic::io::InputOutputTypeData'))->getInstance()->{RESPONSE}) == 0 || $transformInfoInterface->isChild()) {
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::generator::BasicGenerator'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::generator::BasicGenerator'))->new();
+        } elsif (($type cmp ($java::lang::Object::jloaded{'org::allbinary::logic::io::InputOutputTypeData'} // java::lang::Object::jload('org::allbinary::logic::io::InputOutputTypeData'))->getInstance()->{FILE}) == 0) {
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator'))->new($transformInfoInterface);
         } else {
-            die ("No Such TransformInfoObjectConfigGenerator Type");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Such TransformInfoObjectConfigGenerator Type");
         }
 }
 
@@ -67,15 +67,15 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::InputOutputTypeData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::InputOutputTypeData ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactoryInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::BasicGenerator ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::generator::StoreFileGenerator ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::generator::BasicGenerator ();
 
 1;
 

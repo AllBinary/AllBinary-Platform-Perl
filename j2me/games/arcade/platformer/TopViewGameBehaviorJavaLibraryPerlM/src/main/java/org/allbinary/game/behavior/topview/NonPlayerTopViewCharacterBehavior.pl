@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::game::behavior::topview::TopViewCharacter
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{geographicMapBehavior} = 'org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior'->new();
-    $self->{CLIFF} = 'org::allbinary::game::terrain::BasicTerrainInfo'->new('org::allbinary::math::AngleFactory'->getInstance()->{DOWN});
+    $self->{geographicMapBehavior} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior'))->new();
+    $self->{CLIFF} = ($java::lang::Object::jloaded{'org::allbinary::game::terrain::BasicTerrainInfo'} // java::lang::Object::jload('org::allbinary::game::terrain::BasicTerrainInfo'))->new(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{DOWN});
 }
 
 sub new {
@@ -42,18 +42,18 @@ sub terrainEvent {
         if ($geographicMapCellPosition->getColumn() > 0 && $geographicMapCellPosition->getColumn() < $maxColumns) {
             my $nextTerrainGeographicMapCellPosition = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
             my $geographicMapCellPositionFactory = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory();
-            if (java::lang::Object::jsame($direction, 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT})
+            if (java::lang::Object::jsame($direction, ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{LEFT})
             ) {
-                $nextTerrainGeographicMapCellPosition = $geographicMapCellPositionFactory->getAt($geographicMapCellPosition->getColumn() - 1, $geographicMapCellPosition->getRow());
-            } elsif (java::lang::Object::jsame($direction, 'org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT})
+                $nextTerrainGeographicMapCellPosition = $geographicMapCellPositionFactory->getAt((((($geographicMapCellPosition->getColumn() - 1) & 4294967295) ^ 2147483648) - 2147483648), $geographicMapCellPosition->getRow());
+            } elsif (java::lang::Object::jsame($direction, ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{RIGHT})
             ) {
-                $nextTerrainGeographicMapCellPosition = $geographicMapCellPositionFactory->getAt($geographicMapCellPosition->getColumn() + 1, $geographicMapCellPosition->getRow());
+                $nextTerrainGeographicMapCellPosition = $geographicMapCellPositionFactory->getAt((((($geographicMapCellPosition->getColumn() + 1) & 4294967295) ^ 2147483648) - 2147483648), $geographicMapCellPosition->getRow());
             }
             $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $nextTerrainGeographicMapCellPosition);
             my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
             if (!($hasSolidBlock)) {
-                my $terrainEvent = 'org::allbinary::game::terrain::TerrainEventCircularStaticPool'->getInstance()->getNext($self->{CLIFF});
-                'org::allbinary::game::terrain::TerrainEventHandler'->getInstance($layer)->fireEvent($terrainEvent);
+                my $terrainEvent = ($java::lang::Object::jloaded{'org::allbinary::game::terrain::TerrainEventCircularStaticPool'} // java::lang::Object::jload('org::allbinary::game::terrain::TerrainEventCircularStaticPool'))->getInstance()->getNext($self->{CLIFF});
+                ($java::lang::Object::jloaded{'org::allbinary::game::terrain::TerrainEventHandler'} // java::lang::Object::jload('org::allbinary::game::terrain::TerrainEventHandler'))->getInstance($layer)->fireEvent($terrainEvent);
             }
         }
 }
@@ -66,19 +66,19 @@ sub terrainMove {
 }
 
 use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::terrain::BasicTerrainInfo ();
-use org::allbinary::game::terrain::TerrainEvent ();
-use org::allbinary::game::terrain::TerrainEventCircularStaticPool ();
-use org::allbinary::game::terrain::TerrainEventHandler ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::game::terrain::BasicTerrainInfo ();
+# lazy: use org::allbinary::game::terrain::TerrainEvent ();
+# lazy: use org::allbinary::game::terrain::TerrainEventCircularStaticPool ();
+# lazy: use org::allbinary::game::terrain::TerrainEventHandler ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
 use org::allbinary::game::behavior::topview::TopViewCharacterBehavior ();
 

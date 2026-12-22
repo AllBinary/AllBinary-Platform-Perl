@@ -119,14 +119,14 @@ sub isOffMap {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::game::physics::velocity::VelocityProperties ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellTypeFactory ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::game::behavior::topview::TopViewGameLayerBehavior ();
 
 1;

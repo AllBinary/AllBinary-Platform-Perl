@@ -38,13 +38,13 @@ sub getInstance {
 # throws Exception
 sub getInstanceTranslate {
     my ($self, $width, $height, $animationInterface) = @_;
-        my $image = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->get(ref($org::allbinary::image::AnimationFrameToImageUtil::instance), (POSIX::floor((($width * 3)) / (2 ** (1)))), (POSIX::floor((($height * 3)) / (2 ** (1)))));
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->get(ref($org::allbinary::image::AnimationFrameToImageUtil::instance), (do { use integer; ((((($width * 3) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 }), (do { use integer; ((((($height * 3) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 }));
         my $graphics = $image->getGraphics();
-        my $tranlateX = (POSIX::floor(($width) / (2 ** (2))));
-        my $tranlateY = (POSIX::floor(($height) / (2 ** (2))));
+        my $tranlateX = (do { use integer; $width >> 2 });
+        my $tranlateY = (do { use integer; $height >> 2 });
         $graphics->translate($tranlateX, $tranlateY);
         $animationInterface->paintXY($graphics, 0, 0);
-        $graphics->translate(-$tranlateX, -$tranlateY);
+        $graphics->translate(((((-($tranlateX)) & 4294967295) ^ 2147483648) - 2147483648), ((((-($tranlateY)) & 4294967295) ^ 2147483648) - 2147483648));
         return $image;
 }
 

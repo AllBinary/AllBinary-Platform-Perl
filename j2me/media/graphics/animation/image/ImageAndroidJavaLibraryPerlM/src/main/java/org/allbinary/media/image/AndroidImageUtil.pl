@@ -70,8 +70,8 @@ use java::lang::LazyStatic ();
 # use android::graphics::Color ();
 # use android::graphics::Matrix ();
 # use android::graphics::Paint ();
-use javax::microedition::lcdui::Image ();
-use org::microemu::android::device::AndroidImageInterface ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::microemu::android::device::AndroidImageInterface ();
 
 1;
 

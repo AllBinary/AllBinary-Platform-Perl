@@ -38,8 +38,8 @@ sub new {
 # throws Exception
 sub toXmlDoc {
     my ($self) = @_;
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
-        my $node = 'org::allbinary::business::context::configuration::ContextConfigurationView'->new($self->{contextConfigurationInterface})->toXmlNode($document);
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create();
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationView'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationView'))->new($self->{contextConfigurationInterface})->toXmlNode($document);
         $document->appendChild($node);
         return $document;
 }
@@ -48,16 +48,16 @@ sub toXmlDoc {
 # throws Exception
 sub toDomDocumentString {
     my ($self) = @_;
-        return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->toXmlDoc());
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($self->toXmlDoc());
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
 use org::allbinary::data::tree::dom::document::mapping::DomDocumentMappingInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::context::configuration::ContextConfigurationView ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationView ();
 
 1;
 

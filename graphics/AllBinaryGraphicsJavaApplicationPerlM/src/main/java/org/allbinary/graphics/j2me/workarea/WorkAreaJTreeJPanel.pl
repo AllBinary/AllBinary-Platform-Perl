@@ -23,8 +23,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{rootTreeNode} = undef unless exists $self->{rootTreeNode};
     $self->{workAreaJTree} = undef unless exists $self->{workAreaJTree};
     $self->{highlightedBasicArrayList} = undef unless exists $self->{highlightedBasicArrayList};
@@ -45,7 +45,7 @@ sub new {
         $self->{rootTreeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new($workAreaName);
         $self->{workAreaPropertiesJPanel}->removeAll();
         $self->updateTree();
-        $self->{highlightedBasicArrayList} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{highlightedBasicArrayList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -79,7 +79,7 @@ sub updateTree {
 
 sub getNode_j1_1 {
     my ($self, $treePathArray) = @_;
-        my $basicArrayList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $basicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         if (defined($treePathArray)) {
             for (my $index = 0; $index < scalar(@{$treePathArray}); $index++) {
                 $basicArrayList->add($self->getNode($treePathArray->[$index]));
@@ -123,7 +123,7 @@ sub deselectAll {
         $self->{logUtil}->putF("size: " . $size, $self, "deselectAll");
         for (my $index = 0; $index < $size; $index++) {
             my $node = $self->{highlightedBasicArrayList}->get($index);
-            'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DESELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DESELECT')), $node)));
+            'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'))->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DESELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DESELECT')), $node)));
         }
         $self->{highlightedBasicArrayList}->clear();
 }
@@ -134,7 +134,7 @@ sub selectGraphicItem {
     my ($self, $node) = @_;
     return $self->SUPER::selectGraphicItem(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::selectGraphicItem');
         $self->{highlightedBasicArrayList}->add($node);
-        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::SELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'SELECT')), $node)));
+        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'))->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::SELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'SELECT')), $node)));
 }
 
 
@@ -142,7 +142,7 @@ sub selectGraphicItem {
 sub removeGraphicItem {
     my ($self, $node) = @_;
     return $self->SUPER::removeGraphicItem(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeGraphicItem');
-        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DELETE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DELETE')), $node)));
+        'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'))->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DELETE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DELETE')), $node)));
 }
 
 
@@ -150,7 +150,7 @@ sub removeGraphicItem {
 sub removeCanvas {
     my ($self, $node) = @_;
     return $self->SUPER::removeCanvas(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::removeCanvas');
-        'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DELETE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'DELETE')), $node)));
+        'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DELETE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'DELETE')), $node)));
 }
 
 
@@ -188,9 +188,9 @@ sub copy_j1 {
         my $node = $self->getNode($treePath);
         if (defined($node)) {
             if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DUPLICATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'DUPLICATE')), $node)));
+                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DUPLICATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'DUPLICATE')), $node)));
             } else {
-                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DUPLICATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DUPLICATE')), $node)));
+                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'))->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DUPLICATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'DUPLICATE')), $node)));
             }
         }
 }
@@ -211,9 +211,9 @@ sub rotate {
         my $node = $self->getNode($treePath);
         if (defined($node)) {
             if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::ROTATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'ROTATE')), $angle, $node)));
+                'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::ROTATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'ROTATE')), $angle, $node)));
             } else {
-                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'->new('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::ROTATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'ROTATE')), $angle, $node)));
+                'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource'))->new(($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::ROTATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService', 'ROTATE')), $angle, $node)));
             }
         }
 }
@@ -344,9 +344,11 @@ sub rotateJMenuItemMousePressed {
             $self->updateTree();
             $self->expand();
             $self->repaint();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "rotateJMenuItemMousePressed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -374,16 +376,18 @@ sub workAreaJTreeMousePressed {
                     for (my $index = 0; $index < scalar(@{$selectedTreePathArray}); $index++) {
                         my $defaultMutableTreeNode = $list->get($index);
                         if ((Scalar::Util::blessed($defaultMutableTreeNode->getUserObject()) && $defaultMutableTreeNode->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
-                            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::SELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'SELECT')), $defaultMutableTreeNode)));
+                            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::SELECT // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'SELECT')), $defaultMutableTreeNode)));
                         } else {
                             $self->selectGraphicItem($defaultMutableTreeNode);
                         }
                     }
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "workAreaJTreeMousePressed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -404,9 +408,11 @@ sub copyJMenuItemMousePressed {
     return $self->SUPER::copyJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::copyJMenuItemMousePressed');
         try {
             $self->copy();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "copyJMenuItemMousePressed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -422,9 +428,11 @@ sub deleteJMenuItemMousePressed {
                 $self->expand();
                 $self->repaint();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "deleteJMenuItemMousePressed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -438,17 +446,17 @@ use java::lang::Object ();
 # use javax::swing::tree::DefaultMutableTreeNode ();
 # use javax::swing::tree::MutableTreeNode ();
 # use javax::swing::tree::TreePath ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent ();
 use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEvent ();
 use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService ();
-use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventSource ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use java::awt::GridLayout ();
 # use java::awt::event::MouseAdapter ();
 # use java::awt::event::MouseEvent ();

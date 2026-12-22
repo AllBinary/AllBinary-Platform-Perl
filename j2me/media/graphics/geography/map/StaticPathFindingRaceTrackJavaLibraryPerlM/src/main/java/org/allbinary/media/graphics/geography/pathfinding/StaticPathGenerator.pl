@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geo
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{basicArrayListUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance();
 }
 
 
@@ -31,7 +31,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Using Static Path Finding", $self, 'org::allbinary::string::CommonStrings'->getInstance()->{CONSTRUCTOR});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Using Static Path Finding", $self, ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{CONSTRUCTOR});
     return $self;
 }
 
@@ -45,7 +45,7 @@ sub init {
 # throws Exception
 sub getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList {
     my ($self, $geographicMapCellPositionFactory, $pathList) = @_;
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $pathList->size();
         my $basicGeographicMapCellPosition = undef;
         my $geographicMapCellPosition = undef;
@@ -61,17 +61,17 @@ sub getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList {
 # throws Exception
 sub createList {
     my ($self, $geographicMapInterface, $geographicMapCellHistory, $pathFindingInfo, $totalPaths) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         try {
-            my $pathCacheFactory = 'org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory'->getInstance();
+            my $pathCacheFactory = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory'))->getInstance();
             my $mapIdInteger = $geographicMapInterface->getAllBinaryTiledLayer()->getDataId();
             my $list = $pathCacheFactory->getOrCreate($mapIdInteger);
             if (java::lang::Object::jsame($list, $self->{basicArrayListUtil}->getImmutableInstance())
             ) {
-                $list = 'org::allbinary::util::BasicArrayListD'->new();
-                my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
+                $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+                my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
                 my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-                my $id = 'org::allbinary::media::graphics::geography::map::PathData'->getInstance()->{OFFSET} + int($mapIdInteger);
+                my $id = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::PathData'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::PathData'))->getInstance()->{OFFSET} + int($mapIdInteger);
                 my $basicList = $pathCacheFactory->getOrCreate($smallIntegerSingletonFactory->getAt($id));
                 my $size = $basicList->size();
                 my $pathList = undef;
@@ -82,32 +82,34 @@ sub createList {
                 $pathCacheFactory->add($mapIdInteger, $list);
                 $pathCacheFactory->remove($smallIntegerSingletonFactory->getAt($id));
             }
-            $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Using Cached Path(s): ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($list))), $self, $commonStrings->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Using Cached Path(s): ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($list))), $self, $commonStrings->{GET_INSTANCE});
             return $list;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-            return 'org::allbinary::util::BasicArrayListD'->new();
-        }
+            return ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::PathData ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::graphics::CellPosition ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::PathData ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::media::graphics::geography::pathfinding::PathGeneratorInterface ();
-use org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory ();
 
 1;
 

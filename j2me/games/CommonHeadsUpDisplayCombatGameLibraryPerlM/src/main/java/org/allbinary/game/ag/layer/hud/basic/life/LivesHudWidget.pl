@@ -34,10 +34,10 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{lifeInterface} = $lifeInterface;
-        my $size = int($self->getLifeInterface()->getMaxlives());
+        my $size = $self->getLifeInterface()->getMaxlives();
         $self->{xArray} = [(0) x ($size)];
         $self->{animationInterface} = $animationInterface;
-        $self->{updateMaxWidth} = $self->{lifeInterface}->getMaxlives() * 16;
+        $self->{updateMaxWidth} = (((($self->{lifeInterface}->getMaxlives() * 16) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{updateMaxHeight} = 16;
     return $self;
 }
@@ -47,9 +47,9 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->SUPER::updateMeasurement($graphics);
-        my $maxLives = int($self->getLifeInterface()->getMaxlives());
+        my $maxLives = $self->getLifeInterface()->getMaxlives();
         for (my $index = 0; $index < $maxLives; $index++) {
-            $self->{xArray}->[$index] = $self->getX() + ($index * 16);
+            do { my $ja = $self->{xArray}; my $ji = $index; $ja->[$ji] = (((($self->getX() + ((((($index * 16) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648) };
         }
 }
 
@@ -74,7 +74,7 @@ sub paint {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
-        for (my $index = int($self->getLifeInterface()->get()); --$index >= 0; ) {
+        for (my $index = $self->getLifeInterface()->get(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterface}->paintXY($graphics, $self->{xArray}->[$index], $self->getY());
         }
 }

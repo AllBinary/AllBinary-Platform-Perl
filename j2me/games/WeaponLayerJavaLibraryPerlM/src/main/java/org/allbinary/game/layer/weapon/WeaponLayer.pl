@@ -110,7 +110,7 @@ sub processTick {
             if ($self->isReadyForExplosion()) {
                 my $indexedAnimationInterface = $self->getAnimationInterface();
                 my $currentFrame = $indexedAnimationInterface->getFrame();
-                if ($currentFrame < $indexedAnimationInterface->getAnimationSize() - 1) {
+                if ($currentFrame < (((($indexedAnimationInterface->getAnimationSize() - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $indexedAnimationInterface->nextFrame();
                 } else {
                     $self->setDestroyed(1);
@@ -127,7 +127,7 @@ sub processTick {
             }
         }
         $self->{movement}->process($self);
-        $self->{totalDamage} += $self->{weaponProperties}->getDissipation();
+        $self->{totalDamage} = (((((0 + $self->{totalDamage}) + ($self->{weaponProperties}->getDissipation())) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -141,21 +141,21 @@ sub isDestroyed {
 sub damage {
     my ($self, $damage, $damageType) = @_;
     return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
-        $self->{totalDamage} += $damage * $damage;
+        $self->{totalDamage} = (((($self->{totalDamage} + ((((($damage * $damage) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub givePoints {
     my ($self, $total) = @_;
     return $self->SUPER::givePoints(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::givePoints');
-        $self->{scoreableInterface}->addPoints(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->getCompetitionValue() * $total);
+        $self->{scoreableInterface}->addPoints(((((($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->getCompetitionValue() * $total) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub isExhausted {
     my ($self) = @_;
     return $self->SUPER::isExhausted(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isExhausted');
-        if ($self->{totalDamage} > $self->getInitDamage() || $self->{totalDamage} < 0) {
+        if ((0 + $self->{totalDamage}) > $self->getInitDamage() || $self->{totalDamage} < 0) {
             return 1;
         } else {
             return 0;
@@ -167,9 +167,9 @@ sub getDamage {
     my ($self, $damageType) = @_;
     return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
         if (!($self->isExhausted())) {
-            my $total = $self->getInitDamage() - $self->{totalDamage};
+            my $total = (((($self->getInitDamage() - $self->{totalDamage}) & 4294967295) ^ 2147483648) - 2147483648);
             $self->givePoints($total);
-            return unpack('l', pack('L', ($total) & 0xffffffff));
+            return $total;
         }
         return 0;
 }
@@ -189,7 +189,7 @@ sub setDestroyed {
 sub getInitDamage {
     my ($self) = @_;
     return $self->SUPER::getInitDamage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInitDamage');
-        return unpack('l', pack('L', ($self->{initDamage}) & 0xffffffff));
+        return $self->{initDamage};
 }
 
 
@@ -246,7 +246,7 @@ sub paint {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         my $viewPosition = $self->getViewPosition();
-        $self->{animationInterface}->paintXY($graphics, $viewPosition->getX() - $self->getHalfWidth(), $viewPosition->getY() - $self->getHalfHeight());
+        $self->{animationInterface}->paintXY($graphics, (((($viewPosition->getX() - $self->getHalfWidth()) & 4294967295) ^ 2147483648) - 2147483648), (((($viewPosition->getY() - $self->getHalfHeight()) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -254,7 +254,7 @@ sub paintThreed {
     my ($self, $graphics) = @_;
     return $self->SUPER::paintThreed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paintThreed');
         my $viewPosition = $self->getViewPosition();
-        $self->{animationInterface}->paintThreedXYZ($graphics, $viewPosition->getX() - $self->getHalfWidth(), $viewPosition->getY() - $self->getHalfHeight(), $viewPosition->getZ() - $self->getHalfDepth());
+        $self->{animationInterface}->paintThreedXYZ($graphics, (((($viewPosition->getX() - $self->getHalfWidth()) & 4294967295) ^ 2147483648) - 2147483648), (((($viewPosition->getY() - $self->getHalfHeight()) & 4294967295) ^ 2147483648) - 2147483648), (((($viewPosition->getZ() - $self->getHalfDepth()) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -275,7 +275,7 @@ sub setMovement {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ('org::allbinary::game::layer::weapon::WeaponLayer'->getStaticType()) & 0xffffffff));
+        return 'org::allbinary::game::layer::weapon::WeaponLayer'->getStaticType();
 }
 
 
@@ -288,7 +288,7 @@ sub getStaticType {
 sub getMultiPlayerType {
     my ($self) = @_;
     return $self->SUPER::getMultiPlayerType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMultiPlayerType');
-        return unpack('l', pack('L', ($self->{multiPlayerType}) & 0xffffffff));
+        return $self->{multiPlayerType};
 }
 
 

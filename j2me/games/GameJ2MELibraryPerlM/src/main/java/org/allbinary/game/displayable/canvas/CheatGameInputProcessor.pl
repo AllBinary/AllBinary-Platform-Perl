@@ -77,9 +77,11 @@ sub update {
                 }
             }
             $list->clear();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

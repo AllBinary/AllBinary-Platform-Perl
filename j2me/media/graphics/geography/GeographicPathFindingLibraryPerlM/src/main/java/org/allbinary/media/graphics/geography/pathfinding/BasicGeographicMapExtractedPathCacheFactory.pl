@@ -35,7 +35,7 @@ sub init {
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         if ($maxConcurrentPaths != $self->{maxConcurrentPaths}) {
             for (my $index = $maxConcurrentPaths; $index >= $self->{maxConcurrentPaths}; $index--) {
-                $self->{list}->add('org::allbinary::util::BasicArrayListS'->new($maxPaths));
+                $self->{list}->add(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($maxPaths));
             }
             $self->{maxConcurrentPaths} = $maxConcurrentPaths;
         }
@@ -49,7 +49,7 @@ sub getPath {
         if ($self->{list}->size() > 0) {
             return $self->{list}->removeAt(0);
         } else {
-            return 'org::allbinary::util::BasicArrayListS'->new($self->{maxPaths});
+            return ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($self->{maxPaths});
         }
 }
 
@@ -64,8 +64,8 @@ sub release {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::logic::util::cache::BaseBasicArrayListCache ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
 
 1;
 

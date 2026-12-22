@@ -63,27 +63,33 @@ sub doStartTag {
         try {
             my $parentTag = $self->getParent();
             'admin::tags::ParentInventoryTagHelper'->getInstance()->isValid($self, $parentTag);
-            my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+            my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
             $hashMap->put(($admin::tags::AbTagData::PARENT // java::lang::Object::jstatic('admin::tags::AbTagData', 'PARENT')), $parentTag);
             my $multipartRequestParamForwardHelper = 'admin::taghelpers::MultipartRequestParamForwardHelper'->new($parentTag, $self->{page}, $self->{command}, $self->{paramVector}, $self->{pageContext});
             $multipartRequestParamForwardHelper->forward();
-            return unpack('l', pack('L', (($javax::servlet::jsp::tagext::Tag::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::Tag', 'SKIP_BODY'))) & 0xffffffff));
-        } catch ($e) {
-            'org::allbinary::logic::communication::http::request::AbResponseHandler'->sendJspTagLicensingRedirect($self->{pageContext}, $e);
-            return unpack('l', pack('L', (($javax::servlet::jsp::tagext::Tag::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::Tag', 'SKIP_BODY'))) & 0xffffffff));
-        }
+            return ((((($javax::servlet::jsp::tagext::Tag::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::Tag', 'SKIP_BODY'))) & 4294967295) ^ 2147483648) - 2147483648);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagLicensingRedirect($self->{pageContext}, $e);
+            return ((((($javax::servlet::jsp::tagext::Tag::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::Tag', 'SKIP_BODY'))) & 4294967295) ^ 2147483648) - 2147483648);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::AbResponseHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::AbResponseHandler'))->sendJspTagRedirect($self->{pageContext}, $e);
+            return ((((($javax::servlet::jsp::tagext::Tag::SKIP_BODY // java::lang::Object::jstatic('javax::servlet::jsp::tagext::Tag', 'SKIP_BODY'))) & 4294967295) ^ 2147483648) - 2147483648);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::jsp::JspTagException ();
 # use javax::servlet::jsp::tagext::Tag ();
 use admin::taghelpers::MultipartRequestParamForwardHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::AbResponseHandler ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::http::request::AbResponseHandler ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 use tags::CustomTagSupport ();
 use tags::HelperTag ();
 use admin::tags::ParentInventoryTagHelper ();

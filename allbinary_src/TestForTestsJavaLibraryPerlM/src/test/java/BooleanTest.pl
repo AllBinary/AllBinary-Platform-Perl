@@ -15,9 +15,9 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::junit::jupiter::api::Assertions ();
-use org::junit::jupiter::api::DisplayName ();
-use org::junit::jupiter::api::Test ();
+# lazy: use org::junit::jupiter::api::Assertions ();
+# lazy: use org::junit::jupiter::api::DisplayName ();
+# lazy: use org::junit::jupiter::api::Test ();
 
 1;
 

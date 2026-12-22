@@ -40,22 +40,22 @@ sub new {
 # throws Exception
 sub transform {
     my ($self) = @_;
-        my $inputStream = 'org::allbinary::logic::io::AbFileLocalInputStream'->new('org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($self->{xsltFilePath}));
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create('org::allbinary::logic::io::AbFileLocalInputStream'->new('org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($self->{dataFilePath})));
-        my $result = 'org::allbinary::data::tree::dom::XslHelper'->getInstance()->translate('javax::xml::transform::stream::StreamSource'->new($inputStream), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new('org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($document))));
+        my $inputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileLocalInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileLocalInputStream'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($self->{xsltFilePath}));
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileLocalInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileLocalInputStream'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($self->{dataFilePath})));
+        my $result = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::XslHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::XslHelper'))->getInstance()->translate('javax::xml::transform::stream::StreamSource'->new($inputStream), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($document))));
         return $result;
 }
 
 use java::lang::Object ();
 # use java::io::StringBufferInputStream ();
 # use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::io::AbFileLocalInputStream ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
-use org::allbinary::data::tree::dom::XslHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
+# lazy: use org::allbinary::logic::io::AbFileLocalInputStream ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::allbinary::data::tree::dom::XslHelper ();
 
 1;
 

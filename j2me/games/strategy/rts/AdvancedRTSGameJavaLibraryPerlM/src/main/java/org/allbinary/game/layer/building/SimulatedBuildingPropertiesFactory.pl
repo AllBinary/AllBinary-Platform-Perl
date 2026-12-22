@@ -44,7 +44,7 @@ sub getEfficiencyPerLevel {
 sub getDamageFloaters {
     my ($self, $buildingLayer) = @_;
     return $self->SUPER::getDamageFloaters(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamageFloaters');
-        my $damageFloaters = 'org::allbinary::game::combat::damage::DamageFloaters'->getInstance();
+        my $damageFloaters = ($java::lang::Object::jloaded{'org::allbinary::game::combat::damage::DamageFloaters'} // java::lang::Object::jload('org::allbinary::game::combat::damage::DamageFloaters'))->getInstance();
         $self->{damageFloatersPaintableInterface} = $damageFloaters;
         return $damageFloaters;
 }
@@ -54,32 +54,32 @@ sub getDamageFloaters {
 sub getHealthBar {
     my ($self, $buildingLayer) = @_;
     return $self->SUPER::getHealthBar(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getHealthBar');
-        return 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
 }
 
 
 sub getHashtable {
     my ($self) = @_;
     return $self->SUPER::getHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHashtable');
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->{NULL_TABLE};
 }
 
 
 sub getTrackingEvent {
     my ($self, $buildingLayer) = @_;
     return $self->SUPER::getTrackingEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getTrackingEvent');
-        return 'org::allbinary::game::tracking::TrackingEvent'->new('org::allbinary::game::tracking::TrackingEventHandler'->getInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEvent'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventHandler'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventHandler'))->getInstance());
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::combat::damage::DamageFloaters ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::game::tracking::TrackingEventHandler ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::game::combat::damage::DamageFloaters ();
+# lazy: use org::allbinary::game::tracking::TrackingEvent ();
+# lazy: use org::allbinary::game::tracking::TrackingEventHandler ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::graphics::paint::Paintable ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::game::layer::building::BuildingPropertiesFactory ();
 
 1;

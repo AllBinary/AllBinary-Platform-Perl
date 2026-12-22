@@ -52,7 +52,7 @@ sub new {
     my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{UNKNOWN}, $childNameList);
     _init_fields($self);
         # super(...) made $self above
-        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("RunnableCanvas delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("RunnableCanvas delay: ")->appendint($self->{loopTimeHelper}->{delay})), $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->{runnableCanvasRefreshHelper} = ($java::lang::Object::jloaded{'org::allbinary::canvas::RunnableCanvasRefreshHelper'} // java::lang::Object::jload('org::allbinary::canvas::RunnableCanvasRefreshHelper'))->new($self);
         if (defined($commandListener)) {
             $self->initCommands($commandListener);
@@ -135,15 +135,15 @@ sub setWait {
     my ($self, $wait) = @_;
     return $self->SUPER::setWait(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWait');
         $self->{loopTimeHelper}->{delay} = $wait;
-        $self->{pauseWait} = $wait * 3;
-        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("setWait - delay: ")->appendint(int($self->{loopTimeHelper}->{delay}))), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        $self->{pauseWait} = do { use integer; $wait * 3 };
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("setWait - delay: ")->appendint($self->{loopTimeHelper}->{delay})), $self, $self->{commonStrings}->{CONSTRUCTOR});
 }
 
 
 sub getWait {
     my ($self) = @_;
     return $self->SUPER::getWait(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWait');
-        return unpack('l', pack('L', ($self->{loopTimeHelper}->{delay}) & 0xffffffff));
+        return $self->{loopTimeHelper}->{delay};
 }
 
 
@@ -166,9 +166,11 @@ sub showNotify {
     return $self->SUPER::showNotify(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::showNotify');
         try {
             $self->stopWaiting();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "showNotify", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -243,11 +245,11 @@ sub processLoopSleep {
             }
         }
         my $elapsedTime = $self->{loopTimeHelper}->getElapsedTNT();
-        my $wait = int($self->{loopTimeHelper}->{delay});
+        my $wait = $self->{loopTimeHelper}->{delay};
         if ($elapsedTime > $wait) {
             $elapsedTime = $wait;
         } else {
-            $self->processGameSleep($wait - $elapsedTime);
+            $self->processGameSleep(do { use integer; $wait - $elapsedTime });
         }
 }
 
@@ -276,7 +278,7 @@ sub end2 {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 use java::lang::Object ();

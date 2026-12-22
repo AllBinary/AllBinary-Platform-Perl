@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{helpSet} = undef unless exists $self->{helpSet};
 }
 
@@ -45,16 +45,16 @@ sub getHelpSet {
 sub mouseMove_j1 {
     my ($self, $point) = @_;
         $self->mouseMove($point->{x}, $point->{y});
-        $self->{logUtil}->putF("Moved Mouse To: x: " . $point->{x} . " y: " . $point->{y}, $self, "moveMouse");
+        $self->{logUtil}->putF("Moved Mouse To: x: " . ($point->{x} // 'null') . " y: " . ($point->{y} // 'null'), $self, "moveMouse");
 }
 
 
 # throws Exception
 sub mouseMoveToTarget_j3 {
     my ($self, $rectangle, $x, $y) = @_;
-        my $point = 'org::allbinary::input::automation::PointHelper'->getCenterPoint($rectangle);
+        my $point = ($java::lang::Object::jloaded{'org::allbinary::input::automation::PointHelper'} // java::lang::Object::jload('org::allbinary::input::automation::PointHelper'))->getCenterPoint($rectangle);
         $self->mouseMove($point->{x} + $x, $point->{y} + $y);
-        $self->{logUtil}->putF("Moved Mouse To: x: " . $point->{x} . " y: " . $point->{y} . " in the middle of: " . $rectangle, $self, "moveMouseToTarget");
+        $self->{logUtil}->putF("Moved Mouse To: x: " . ($point->{x} // 'null') . " y: " . ($point->{y} // 'null') . " in the middle of: " . ($rectangle // 'null'), $self, "moveMouseToTarget");
 }
 
 
@@ -74,7 +74,7 @@ sub mouseMoveToTarget {
 
 sub mouseMove_j2 {
     my ($self, $x, $y) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 sub mouseMove {
@@ -94,8 +94,8 @@ use java::lang::Object ();
 # use java::awt::Point ();
 # use java::awt::Rectangle ();
 # use javax::help::HelpSet ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::input::automation::PointHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::input::automation::PointHelper ();
 
 1;
 

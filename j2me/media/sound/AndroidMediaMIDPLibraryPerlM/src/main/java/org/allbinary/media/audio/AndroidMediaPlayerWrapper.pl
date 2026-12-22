@@ -23,7 +23,7 @@ tie our $NULL_ANDROID_MEDIA_PLAYER_WRAPPER, 'java::lang::LazyStatic', sub { 'org
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{mediaPlayer} = ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER'));
 }
 
@@ -31,10 +31,12 @@ sub _init_fields {
 sub createPlayerWrapper {
     my ($class) = @_;
         try {
-            return 'org::allbinary::media::audio::AndroidMediaPlayerWrapper'->new('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        } catch ($e) {
-            die ("RuntimeException");
-        }
+            return 'org::allbinary::media::audio::AndroidMediaPlayerWrapper'->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
+            } else { die $jexception; }}
 }
 
 
@@ -43,20 +45,22 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         try {
-            if ($resource eq 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}) {
+            if ($resource eq ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) {
             } else {
-                my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
+                my $resourceUtil = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance();
                 my $mediaPlayer = 'android::media::MediaPlayer'->create($resourceUtil->getContext(), int($resourceUtil->getResourceId($resource)));
                 if (!defined($mediaPlayer)) {
-                    die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Failed to create media player for: ")->append($resource)->append(" with id: ")->append(java::lang::Object::jstring($resourceUtil->getResourceId($resource)))));
+                    die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Failed to create media player for: ")->append($resource)->append(" with id: ")->append(java::lang::Object::jstring($resourceUtil->getResourceId($resource)))));
                 }
                 $self->setMediaPlayer($mediaPlayer);
                 $self->{mediaPlayer}->setLooping(0);
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION_LABEL} . $resource, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put(($self->{commonStrings}->{EXCEPTION_LABEL} // 'null') . ($resource // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
             die $e;
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -93,9 +97,9 @@ sub getState {
     my ($self) = @_;
     return $self->SUPER::getState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getState');
         if ($self->{mediaPlayer}->isPlaying()) {
-            return unpack('l', pack('L', (($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED'))) & 0xffffffff));
+            return ($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED'));
         } else {
-            return unpack('l', pack('L', (($javax::microedition::media::Player::PREFETCHED // java::lang::Object::jstatic('javax::microedition::media::Player', 'PREFETCHED'))) & 0xffffffff));
+            return ($javax::microedition::media::Player::PREFETCHED // java::lang::Object::jstatic('javax::microedition::media::Player', 'PREFETCHED'));
         }
 }
 
@@ -106,9 +110,11 @@ sub close {
         try {
             $self->{mediaPlayer}->release();
             $self->{mediaPlayer} = ($org::allbinary::android::NullAndroidCanvas::NULL_MEDIA_PLAYER // java::lang::Object::jstatic('org::allbinary::android::NullAndroidCanvas', 'NULL_MEDIA_PLAYER'));
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CLOSE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -123,9 +129,11 @@ sub start {
             }
             $self->{mediaPlayer}->start();
             $self->SUPER::start();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{START_METHOD_NAME}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -137,20 +145,22 @@ sub stop {
             $self->{mediaPlayer}->stop();
             $self->{mediaPlayer}->prepare();
             $self->SUPER::stop();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "stop", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub update {
     my ($self, $event) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
-        $self->{logUtil}->putF("LineEvent: " . $event, $self, $self->{commonStrings}->{UPDATE});
+        $self->{logUtil}->putF("LineEvent: " . ($event // 'null'), $self, $self->{commonStrings}->{UPDATE});
         my $size = $self->{listenersList}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $listener = $self->{listenersList}->{objectArray}->[$index];
-            $listener->playerUpdate($self, $event, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+            $listener->playerUpdate($self, $event, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT});
         }
 }
 
@@ -184,16 +194,16 @@ sub getMediaPlayer {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::media::MediaException ();
+# lazy: use javax::microedition::media::MediaException ();
 use javax::microedition::media::Player ();
-use javax::microedition::media::PlayerListener ();
+# lazy: use javax::microedition::media::PlayerListener ();
 # use android::media::MediaPlayer ();
 use org::allbinary::android::NullAndroidCanvas ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::media::audio::BasicPlayer ();
 
 1;

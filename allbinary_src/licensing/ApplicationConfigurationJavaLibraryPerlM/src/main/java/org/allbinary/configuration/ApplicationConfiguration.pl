@@ -21,7 +21,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::configuration::ApplicationConfiguration::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::configuration::ApplicationConfiguration::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::configuration::ApplicationConfiguration::instance = 'org::allbinary::configuration::ApplicationConfiguration'->new();
         }
@@ -39,10 +39,12 @@ sub new {
             } else {
                 $self->write();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -59,7 +61,7 @@ sub read {
         } elsif ($fullScreen == 1) {
             $self->setFullscreen(1);
         } else {
-            die ("Invalid FullScreen ActivityConfiguration");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Invalid FullScreen ActivityConfiguration");
         }
         my $progressBarView = $dataInputStream->readInt();
         if ($progressBarView == 0) {
@@ -67,7 +69,7 @@ sub read {
         } elsif ($progressBarView == 1) {
             $self->setProgressBarView(1);
         } else {
-            die ("Invalid ProgressBarView ActivityConfiguration");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Invalid ProgressBarView ActivityConfiguration");
         }
         my $showTitleBar = $dataInputStream->readInt();
         if ($showTitleBar == 0) {
@@ -75,9 +77,9 @@ sub read {
         } elsif ($showTitleBar == 1) {
             $self->setShowTitleBar(1);
         } else {
-            die ("Invalid ShowTitleBar ActivityConfiguration");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Invalid ShowTitleBar ActivityConfiguration");
         }
-        $self->{logUtil}->putF("Read Configuration: " . java::lang::Object::jstring($self), $self, "read");
+        $self->{logUtil}->putF("Read Configuration: " . (java::lang::Object::jstring($self) // 'null'), $self, "read");
 }
 
 
@@ -86,7 +88,7 @@ sub write {
     my ($self) = @_;
         my $closeable = ($org::allbinary::logic::io::NullCloseable::NULL_CLOSEABLE // java::lang::Object::jstatic('org::allbinary::logic::io::NullCloseable', 'NULL_CLOSEABLE'));
         try {
-            $self->{logUtil}->putF("Write Configuration: " . java::lang::Object::jstring($self), $self, "write");
+            $self->{logUtil}->putF("Write Configuration: " . (java::lang::Object::jstring($self) // 'null'), $self, "write");
             my $fileInputStreamFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance();
             my $fileOutputStream = $fileInputStreamFactory->getFileOutputStreamInstance(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $self->{FILE});
             my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbDataOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbDataOutputStream'))->new($fileOutputStream);
@@ -107,9 +109,11 @@ sub write {
                 $dataOutputStream->writeInt(0);
             }
             $dataOutputStream->flush();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        } finally {
+            } else { die $jexception; }} finally {
             ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($closeable);
         }
 }

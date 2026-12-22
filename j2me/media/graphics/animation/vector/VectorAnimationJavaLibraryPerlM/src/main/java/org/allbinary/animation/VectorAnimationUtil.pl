@@ -78,8 +78,8 @@ sub toFrameArrayFromPointBasicArrayList {
         my $size = $list->size();
         for (my $index = 0; $index < $size; $index++) {
             my $nextPoint = $list->{objectArray}->[$index];
-            $points->[$index]->[0] = $nextPoint->getX();
-            $points->[$index]->[1] = $nextPoint->getY();
+            do { my $ja = $points->[$index]; my $ji = 0; $ja->[$ji] = $nextPoint->getX() };
+            do { my $ja = $points->[$index]; my $ji = 1; $ja->[$ji] = $nextPoint->getY() };
         }
         return $points;
 }

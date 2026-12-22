@@ -68,7 +68,7 @@ sub isCollision_j2 {
 
 use java::lang::Object ();
 # use java::awt::Rectangle ();
-use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::GPoint ();
 
 1;
 

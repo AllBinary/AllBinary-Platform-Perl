@@ -23,10 +23,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::us
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{VISA} = 'org::allbinary::business::user::commerce::money::payment::types::CreditCardType'->new("Visa");
-    $self->{MASTERCARD} = 'org::allbinary::business::user::commerce::money::payment::types::CreditCardType'->new("MasterCard");
-    $self->{DISCOVER} = 'org::allbinary::business::user::commerce::money::payment::types::CreditCardType'->new("Discover");
-    $self->{AMERICANEXPRESS} = 'org::allbinary::business::user::commerce::money::payment::types::CreditCardType'->new("AMX");
+    $self->{VISA} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::CreditCardType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::CreditCardType'))->new("Visa");
+    $self->{MASTERCARD} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::CreditCardType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::CreditCardType'))->new("MasterCard");
+    $self->{DISCOVER} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::CreditCardType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::CreditCardType'))->new("Discover");
+    $self->{AMERICANEXPRESS} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::CreditCardType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::CreditCardType'))->new("AMX");
 }
 
 sub new {
@@ -44,7 +44,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::types::CreditCardType ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::CreditCardType ();
 
 1;
 

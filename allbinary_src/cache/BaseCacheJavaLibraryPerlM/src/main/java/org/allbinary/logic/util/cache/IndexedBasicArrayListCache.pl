@@ -51,7 +51,7 @@ sub init {
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
         if ($self->{size} < $size) {
             $self->{list}->ensureCapacity($size);
-            for (my $index = $size - 1; $index >= $self->{size}; $index--) {
+            for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= $self->{size}; $index--) {
                 $self->addDefault();
             }
             $self->{size} = $size;
@@ -93,7 +93,7 @@ sub add {
 sub addArray {
     my ($self, $cacheableInterfaces) = @_;
     return $self->SUPER::addArray(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addArray');
-        die ("No Imple");
+        die java::lang::Throwable::jnew('java::lang::Exception', "No Imple");
 }
 
 

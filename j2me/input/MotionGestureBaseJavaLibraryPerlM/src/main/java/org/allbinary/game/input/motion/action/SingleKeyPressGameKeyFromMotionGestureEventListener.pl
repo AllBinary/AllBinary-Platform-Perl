@@ -47,10 +47,12 @@ sub onCompleteMotionGestureInputEvent {
             my $gameKeyCompleteMotionGestureInputEvent = $completeMotionGestureInputEvent;
             my $gameKeyEvent = $gameKeyCompleteMotionGestureInputEvent->getGameKeyEvent();
             ($java::lang::Object::jloaded{'org::allbinary::game::input::event::PressGameKeyEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::event::PressGameKeyEventHandler'))->getInstance()->fireEvent($gameKeyEvent);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "onCompleteMotionGestureInputEvent", $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

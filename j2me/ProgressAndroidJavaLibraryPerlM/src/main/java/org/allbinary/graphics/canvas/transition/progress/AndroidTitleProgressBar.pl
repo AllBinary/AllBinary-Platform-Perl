@@ -66,9 +66,11 @@ sub start {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START_METHOD_NAME});
             $self->SUPER::start();
             $self->{progressActivity}->runOnUiThread($self->{showTitleProgressBarRunnable});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{START_METHOD_NAME}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -79,9 +81,11 @@ sub end {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
             $self->{progressActivity}->runOnUiThread($self->{dismissTitleProgressBarRunnable});
             $self->SUPER::end();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{END_METHOD_NAME}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -92,9 +96,11 @@ sub addPortion {
             $self->SUPER::addPortion($value, $text, $index);
             $self->{portion} = $value;
             $self->{progressActivity}->runOnUiThread($self->{progressDialogPortionSetProgressRunnable});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{ADD_PORTION}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -105,9 +111,11 @@ sub addNormalPortion {
             $self->SUPER::addNormalPortion($value, $text);
             $self->{portion} = $value;
             $self->{progressActivity}->runOnUiThread($self->{progressDialogPortionSetProgressRunnable});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{ADD_PORTION}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -117,9 +125,11 @@ sub setValue {
         try {
             $self->SUPER::setValue($value);
             $self->{progressActivity}->runOnUiThread($self->{progressDialogSetProgressRunnable});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setValue", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -160,14 +170,16 @@ sub paint {
 
     sub run {
         my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             try {
-                my $value = int($self->{androidTitleProgressBar}->getValue());
+                my $value = java::lang::Object::jd2i($self->{androidTitleProgressBar}->getValue());
                 $self->{androidTitleProgressBar}->{progressActivity}->onTitleProgressBarSetProgress($value);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            }
+                } else { die $jexception; }}
     }
     }
 
@@ -198,14 +210,16 @@ sub paint {
 
     sub run {
         my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             try {
-                my $value = int(($self->{androidTitleProgressBar}->getValue() + $self->{androidTitleProgressBar}->getMaxValue() / $self->{androidTitleProgressBar}->{portion}));
+                my $value = java::lang::Object::jd2i(($self->{androidTitleProgressBar}->getValue() + do { my $jl = $self->{androidTitleProgressBar}->getMaxValue(); my $jr = $self->{androidTitleProgressBar}->{portion}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) }));
                 $self->{androidTitleProgressBar}->{progressActivity}->onTitleProgressBarSetProgress($value);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            }
+                } else { die $jexception; }}
     }
     }
 
@@ -236,14 +250,16 @@ sub paint {
 
     sub run {
         my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             try {
-                my $maxValue = int($self->{androidTitleProgressBar}->getMaxValue());
+                my $maxValue = java::lang::Object::jd2i($self->{androidTitleProgressBar}->getMaxValue());
                 $self->{androidTitleProgressBar}->{progressActivity}->onShowTitleProgressBar($maxValue, 0);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            }
+                } else { die $jexception; }}
     }
     }
 
@@ -274,24 +290,26 @@ sub paint {
 
     sub run {
         my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             try {
                 $self->{androidTitleProgressBar}->{progressActivity}->onDismissTitleProgressBar();
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            }
+                } else { die $jexception; }}
     }
     }
 
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 use org::allbinary::android::activity::NullProgressActivity ();
-use org::allbinary::android::activity::ProgressActivityInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::android::activity::ProgressActivityInterface ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
 
 1;

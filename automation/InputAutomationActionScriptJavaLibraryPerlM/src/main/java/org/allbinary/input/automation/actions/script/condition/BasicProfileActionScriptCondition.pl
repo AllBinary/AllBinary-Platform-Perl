@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::input::automation::actions::script::Profi
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{profileActionProcessorInterfaceVector} = undef unless exists $self->{profileActionProcessorInterfaceVector};
     $self->{profileActionConditionInterfaceVector} = undef unless exists $self->{profileActionConditionInterfaceVector};
 }
@@ -45,14 +45,13 @@ sub _new2 {
         my $nodeList = $node->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $actionItemNode = $nodeList->item($index);
-            if (java::lang::Object::jsame($actionItemNode->getNodeType(), ($org::w3c::dom::Node::ELEMENT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'ELEMENT_NODE')))
-            ) {
+            if ($actionItemNode->getNodeType() == ($org::w3c::dom::Node::ELEMENT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'ELEMENT_NODE'))) {
                 if ($actionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData', 'NAME'))) == 0) {
-                    $self->addCondition('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'->getInstance($actionItemNode));
+                    $self->addCondition(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory'))->getInstance($actionItemNode));
                 } elsif ($actionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'NAME'))) == 0) {
-                    $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'->getInstance($actionItemNode));
+                    $self->addProcessor(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'))->getInstance($actionItemNode));
                 } elsif ($actionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData', 'NAME'))) == 0) {
-                    $self->addProcessor('org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'->getInstance($actionItemNode));
+                    $self->addProcessor(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'))->getInstance($actionItemNode));
                 }
             }
         }
@@ -68,9 +67,9 @@ sub addProcessorNodes {
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $processorActionItemNode = $nodeList->item($index);
             if ($processorActionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'NAME'))) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'->getInstance($processorActionItemNode));
+                $self->addProcessor(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory'))->getInstance($processorActionItemNode));
             } elsif ($processorActionItemNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData', 'NAME'))) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'->getInstance($processorActionItemNode));
+                $self->addProcessor(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory'))->getInstance($processorActionItemNode));
             }
         }
 }
@@ -89,8 +88,8 @@ sub _new1 {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        $self->setProfileActionProcessorInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
-        $self->setProfileActionConditionInterfaceVector('org::allbinary::util::BasicArrayListD'->new());
+        $self->setProfileActionProcessorInterfaceVector(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
+        $self->setProfileActionConditionInterfaceVector(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
         $self->getJPopupMenu()->add($self->getConditionJPopupMenu());
         $self->getJPopupMenu()->add($self->getInputJPopupMenu());
         $self->getJPopupMenu()->add($self->getOutputJPopupMenu());
@@ -222,30 +221,32 @@ sub actionPerformed {
                 if ((Scalar::Util::blessed($self->getParent()) && $self->getParent()->isa('org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface'))) {
                     my $profileActionScriptNodeInterface = $self->getParent();
                     $profileActionScriptNodeInterface->removeCondition($self);
-                    'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->updateJTree();
+                    ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'))->getInstance()->getJTreeInterface()->updateJTree();
                 }
             } elsif ($actionEvent->getActionCommand()->compareTo(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_COLOR_AT')) == 0) {
-                $self->addCondition('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'->new());
+                $self->addCondition(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition'))->new());
                 $self->updateTree();
             } elsif ($actionEvent->getActionCommand()->compareTo(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_ALWAYS')) == 0) {
-                $self->addCondition('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'->new());
+                $self->addCondition(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition'))->new());
                 $self->updateTree();
             } elsif ($actionEvent->getActionCommand()->compareTo(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_TIME_INTERVAL')) == 0) {
-                $self->addCondition('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'->new());
+                $self->addCondition(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition'))->new());
                 $self->updateTree();
             } elsif ($actionEvent->getActionCommand()->compareTo(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_KEY_INPUT')) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'->new());
+                $self->addProcessor(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput'))->new());
                 $self->updateTree();
             } elsif ($actionEvent->getActionCommand()->compareTo(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_MOUSE_INPUT')) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'->new());
+                $self->addProcessor(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput'))->new());
                 $self->updateTree();
             } elsif ($actionEvent->getActionCommand()->compareTo(java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition', 'NEW_IMAGE_OUTPUT')) == 0) {
-                $self->addProcessor('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'->new());
+                $self->addProcessor(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'))->new());
                 $self->updateTree();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Error", $self, "actionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -266,9 +267,9 @@ sub setProfileActionProcessorInterfaceVector {
 sub updateTree {
     my ($self) = @_;
     return $self->SUPER::updateTree(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTree');
-        'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->updateJTree();
+        ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'))->getInstance()->getJTreeInterface()->updateJTree();
         my $treePath = 'javax::swing::tree::TreePath'->new($self);
-        'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'->getInstance()->getJTreeInterface()->getActionScriptJTree()->expandPath($treePath);
+        ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::JTreeInterfaceFactory'))->getInstance()->getJTreeInterface()->getActionScriptJTree()->expandPath($treePath);
 }
 
 
@@ -292,7 +293,7 @@ sub shouldProcess {
 sub process {
     my ($self, $frame) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Start - Processing ")->appendint($self->getProfileActionProcessorInterfaceVector()->size())->append(" inputs")), $self, $self->{commonStrings}->{PROCESS});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Start - Processing ")->appendint($self->getProfileActionProcessorInterfaceVector()->size())->append(" inputs")), $self, $self->{commonStrings}->{PROCESS});
         my $profileActionProcessorInterfaceVector = $self->getProfileActionProcessorInterfaceVector();
         my $size = $profileActionProcessorInterfaceVector->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -303,33 +304,33 @@ sub process {
 
 use java::lang::Object ();
 # use java::awt::event::ActionEvent ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::swing::JMenu ();
 # use javax::swing::JMenuItem ();
 # use javax::swing::tree::TreePath ();
-use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
+# lazy: use org::allbinary::input::automation::actions::script::JTreeInterfaceFactory ();
 use org::allbinary::input::automation::actions::script::ProfileActionScriptItem ();
-use org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface ();
-use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
+# lazy: use org::allbinary::input::automation::actions::script::ProfileActionScriptNodeInterface ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::processors::ProfileActionScriptProcessorInterface ();
 use org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInput ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInput ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::processors::input::ProfileActionScriptInputFactory ();
 use org::allbinary::input::automation::module::actions::script::condition::processors::output::GenericProfileActionScriptOutputData ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput ();
+# lazy: use org::allbinary::input::automation::module::actions::script::condition::processors::output::ProfileActionScriptOutputFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::w3c::dom::Document ();
 use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
 use org::allbinary::input::automation::actions::script::condition::GenericProfileActionScriptConditionData ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory ();
-use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition ();
-use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionFactory ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptCondition ();
 
 1;
 

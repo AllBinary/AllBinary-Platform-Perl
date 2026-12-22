@@ -30,13 +30,13 @@ sub new {
 
 sub getAsTextureSize {
     my ($self, $textureSize) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub getCellSize {
     my ($self, $cellSize) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 use java::lang::Object ();

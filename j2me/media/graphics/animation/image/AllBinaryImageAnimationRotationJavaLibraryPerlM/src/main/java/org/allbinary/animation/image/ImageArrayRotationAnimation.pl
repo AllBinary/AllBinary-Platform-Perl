@@ -48,10 +48,10 @@ sub new {
 sub initImageArray {
     my ($self, $imageArray, $angleInfo, $totalAngle) = @_;
     return $self->SUPER::initImageArray(@_[1..$#_]) if (@_ != 4 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::math::AngleInfo'))) && __PACKAGE__->can('SUPER::initImageArray');
-        $self->{expectedTotalFrames} = $totalAngle / $self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement();
+        $self->{expectedTotalFrames} = ((((int($totalAngle / $self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement())) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{angleInfo}->adjustAngle(0);
-        if ($self->{expectedTotalFrames} != $self->getSize()) {
-            die ("Wrong Number of Frames");
+        if ((0 + $self->{expectedTotalFrames}) != $self->getSize()) {
+            die java::lang::Throwable::jnew('java::lang::Exception', "Wrong Number of Frames");
         }
 }
 

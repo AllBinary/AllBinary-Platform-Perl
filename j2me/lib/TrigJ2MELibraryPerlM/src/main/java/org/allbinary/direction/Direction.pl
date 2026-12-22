@@ -51,13 +51,13 @@ sub getInstance {
 
 sub getValue {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
+        return $self->{value};
 }
 
 
 sub getFrameFactor {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{frameFactor}) & 0xffffffff));
+        return $self->{frameFactor};
 }
 
 

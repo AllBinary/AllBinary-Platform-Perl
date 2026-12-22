@@ -46,18 +46,20 @@ sub run {
             $self->{demoCanvas}->create();
             $self->{demoCanvas}->start();
             $self->setRunning(0);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->setRunning(0);
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::DemoGameStartupRunnable::TYPE) & 0xffffffff));
+        return (((($org::allbinary::game::displayable::canvas::DemoGameStartupRunnable::TYPE) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

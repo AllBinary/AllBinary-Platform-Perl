@@ -49,8 +49,8 @@ sub getDecalBasicColor {
     die "abstract method getDecalBasicColor";
 }
 
-use org::allbinary::game::GameType ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::game::GameType ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 use org::allbinary::game::layer::RTSPlayerLayerInterface ();
 
 1;

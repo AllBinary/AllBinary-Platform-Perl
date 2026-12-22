@@ -37,10 +37,10 @@ sub getKey {
         if ($key < scalar(@{$org::allbinary::game::input::AndroidNumberKeyToJ2MECanvasNumberKey::androidtoJavaMicroEditionKeyMap})) {
             my $value = $org::allbinary::game::input::AndroidNumberKeyToJ2MECanvasNumberKey::androidtoJavaMicroEditionKeyMap->[$key];
             if ($value != 0) {
-                return unpack('l', pack('L', ($value) & 0xffffffff));
+                return $value;
             }
         }
-        return unpack('l', pack('L', ($key) & 0xffffffff));
+        return $key;
 }
 
 use java::lang::Object ();

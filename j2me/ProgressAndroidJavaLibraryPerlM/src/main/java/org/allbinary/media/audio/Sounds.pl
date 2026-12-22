@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{soundStrings} = 'org::allbinary::media::audio::SoundStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{soundStrings} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::SoundStrings'} // java::lang::Object::jload('org::allbinary::media::audio::SoundStrings'))->getInstance();
     $self->{soundsFactoryInterface} = undef unless exists $self->{soundsFactoryInterface};
 }
 
@@ -42,14 +42,14 @@ sub new {
 sub init {
     my ($self) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{INIT});
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+        my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
         $self->{soundsFactoryInterface}->init();
         my $soundInterfaceArray = $self->{soundsFactoryInterface}->getSoundInterfaceArray();
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
+        my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
         my $indexInteger = undef;
         my $indexString = undef;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         for (my $i = 0; $i < scalar(@{$soundInterfaceArray}); $i++) {
             my $soundInterfaceCanBeNull = $soundInterfaceArray->[$i];
             if (defined($soundInterfaceCanBeNull)) {
@@ -62,7 +62,7 @@ sub init {
                 $stringBuffer->append(ref($soundInterfaceCanBeNull));
                 $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{INIT});
                 $soundInterfaceCanBeNull->init();
-                $progressCanvas->addNormalPortion(100, java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{soundStrings}->{INIT_SOUND})->append($indexString)));
+                $progressCanvas->addNormalPortion(100, java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{soundStrings}->{INIT_SOUND})->append($indexString)));
             }
         }
         $self->{soundsFactoryInterface}->setInitialized(1);
@@ -75,7 +75,7 @@ sub stopAll {
     my ($self) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{soundStrings}->{STOP_ALL});
         my $soundInterfaceArray = $self->{soundsFactoryInterface}->getSoundInterfaceArray();
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
+        my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
         my $player = undef;
         for (my $index = 0; $index < scalar(@{$soundInterfaceArray}); $index++) {
             if (defined($soundInterfaceArray->[$index])) {
@@ -94,7 +94,7 @@ sub closeAll {
     my ($self) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{soundStrings}->{CLOSE_ALL});
         my $soundInterfaceArray = $self->{soundsFactoryInterface}->getSoundInterfaceArray();
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
+        my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
         my $player = undef;
         for (my $index = 0; $index < scalar(@{$soundInterfaceArray}); $index++) {
             if (defined($soundInterfaceArray->[$index])) {
@@ -108,15 +108,15 @@ sub closeAll {
 }
 
 use java::lang::Object ();
-use javax::microedition::media::Player ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::audio::SoundStrings ();
+# lazy: use javax::microedition::media::Player ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::media::audio::SoundStrings ();
 
 1;
 

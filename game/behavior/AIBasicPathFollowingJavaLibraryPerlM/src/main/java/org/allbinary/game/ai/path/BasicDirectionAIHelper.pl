@@ -44,7 +44,7 @@ sub turnAI {
         my $keyDirection = -1;
         my $directionAngle = $self->{angleInfo}->getAngleIncrementInfo()->getFrameAngle($frame);
         my $angle = $self->{angleInfo}->getAngle();
-        my $degrees = abs($directionAngle - $angle);
+        my $degrees = abs((((($directionAngle - $angle) & 4294967295) ^ 2147483648) - 2147483648));
         if ($degrees < 180) {
             if ($angle > $directionAngle) {
                 $keyDirection = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
@@ -58,7 +58,7 @@ sub turnAI {
                 $keyDirection = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
             }
         }
-        return unpack('l', pack('L', ($keyDirection) & 0xffffffff));
+        return $keyDirection;
 }
 
 
@@ -66,9 +66,9 @@ sub getAIKeyPressed {
     my ($self, $frame) = @_;
         my $angle = ((int($self->{angleInfo}->getAngleIncrementInfo()->getFrameAngle(int($frame))) + 32768) % 65536 - 32768);
         if ($self->{angleInfo}->getAngle() != $angle) {
-            return unpack('l', pack('L', ($self->turnAI(int($frame))) & 0xffffffff));
+            return $self->turnAI(int($frame));
         } else {
-            return unpack('l', pack('L', (($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))) & 0xffffffff));
+            return ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'));
         }
 }
 
@@ -77,7 +77,7 @@ sub getAIKeyPressedFromDirection {
     my ($self, $geographicMapDirectionData) = @_;
         my $keyDirection = -1;
         my $angleIncrementInfo = $self->{angleInfo}->getAngleIncrementInfo();
-        my $directionFactory = 'org::allbinary::direction::DirectionFactory'->getInstance();
+        my $directionFactory = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance();
         if (java::lang::Object::jsame($geographicMapDirectionData, $directionFactory->{DOWN})
             ) {
             $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{DOWN_FRAME});
@@ -91,7 +91,7 @@ sub getAIKeyPressedFromDirection {
             ) {
             $keyDirection = $self->getAIKeyPressed($angleIncrementInfo->{RIGHT_FRAME});
         }
-        return unpack('l', pack('L', ($keyDirection) & 0xffffffff));
+        return $keyDirection;
 }
 
 
@@ -108,10 +108,10 @@ sub getName {
 
 use java::lang::Object ();
 use javax::microedition::lcdui::Canvas ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::math::AngleIncrementInfo ();
-use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::direction::Direction ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::math::AngleIncrementInfo ();
+# lazy: use org::allbinary::math::AngleInfo ();
 
 1;
 

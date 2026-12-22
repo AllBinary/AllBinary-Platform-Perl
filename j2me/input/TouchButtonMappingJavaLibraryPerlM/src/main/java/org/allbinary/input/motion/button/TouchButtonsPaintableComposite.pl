@@ -80,9 +80,11 @@ sub onCompleteMotionGestureInputEvent {
             $self->{released} = 0;
             $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("GameKey: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($gameKey))->append(" MotionGestureInput: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($motionGestureInput))), $self, $self->{METHOD_NAME});
             $self->{inputMappingInterface}->processInputMapping($gameKey, $motionGestureInput);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{METHOD_NAME}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

@@ -20,17 +20,17 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
 our $JVM_STATISTICS = "JVM_STATISTICS_";
-tie our $NAME, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "NAME" };
-tie our $TOTAL_MEMORY_BYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "TOTAL_MEMORY_BYTES" };
-tie our $TOTAL_MEMORY_KILOBYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "TOTAL_MEMORY_KILOBYTES" };
-tie our $TOTAL_MEMORY_MEGABYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "TOTAL_MEMORY_MEGABYTES" };
-tie our $FREE_MEMORY_BYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "FREE_MEMORY_BYTES" };
-tie our $FREE_MEMORY_KILOBYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "FREE_MEMORY_KILOBYTES" };
-tie our $FREE_MEMORY_MEGABYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "FREE_MEMORY_MEGABYTES" };
-tie our $MAX_MEMORY_BYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "MAX_MEMORY_BYTES" };
-tie our $MAX_MEMORY_KILOBYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "MAX_MEMORY_KILOBYTES" };
-tie our $MAX_MEMORY_MEGABYTES, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "MAX_MEMORY_MEGABYTES" };
-tie our $NUMBER_OF_THREADS, 'java::lang::LazyStatic', sub { $org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS . "NUMBER_OF_THREADS" };
+tie our $NAME, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "NAME" };
+tie our $TOTAL_MEMORY_BYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "TOTAL_MEMORY_BYTES" };
+tie our $TOTAL_MEMORY_KILOBYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "TOTAL_MEMORY_KILOBYTES" };
+tie our $TOTAL_MEMORY_MEGABYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "TOTAL_MEMORY_MEGABYTES" };
+tie our $FREE_MEMORY_BYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "FREE_MEMORY_BYTES" };
+tie our $FREE_MEMORY_KILOBYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "FREE_MEMORY_KILOBYTES" };
+tie our $FREE_MEMORY_MEGABYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "FREE_MEMORY_MEGABYTES" };
+tie our $MAX_MEMORY_BYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "MAX_MEMORY_BYTES" };
+tie our $MAX_MEMORY_KILOBYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "MAX_MEMORY_KILOBYTES" };
+tie our $MAX_MEMORY_MEGABYTES, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "MAX_MEMORY_MEGABYTES" };
+tie our $NUMBER_OF_THREADS, 'java::lang::LazyStatic', sub { ($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::JVM_STATISTICS // 'null') . "NUMBER_OF_THREADS" };
 
 
 sub new {

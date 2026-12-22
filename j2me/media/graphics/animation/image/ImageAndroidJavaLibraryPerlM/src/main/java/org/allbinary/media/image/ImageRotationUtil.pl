@@ -46,30 +46,30 @@ sub new {
 # throws Exception
 sub createRotatedImage {
     my ($self, $originalImage, $rotationInDegrees) = @_;
-        my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCreationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCreationUtil'))->getInstance()->createImageWH($originalImage->getWidth(), $originalImage->getHeight());
         if ($image->isMutable()) {
             my $bitmap = ($image)->getBitmap();
             my $width = $bitmap->getWidth();
             my $height = $bitmap->getHeight();
-            $self->{matrix}->setRotate($rotationInDegrees, (POSIX::floor(($width) / (2 ** (1)))), (POSIX::floor(($height) / (2 ** (1)))));
+            $self->{matrix}->setRotate($rotationInDegrees, (do { use integer; $width >> 1 }), (do { use integer; $height >> 1 }));
             my $canvas = ($image)->getCanvas();
             $canvas->concat($self->{matrix});
             $image->getGraphics()->drawImage($originalImage, 0, 0, $self->{anchor});
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::graphics::Anchor ();
 # use android::graphics::Bitmap ();
 # use android::graphics::Canvas ();
 # use android::graphics::Matrix ();
-use org::microemu::android::device::AndroidImageInterface ();
-use org::allbinary::media::image::ImageCreationUtil ();
+# lazy: use org::microemu::android::device::AndroidImageInterface ();
+# lazy: use org::allbinary::media::image::ImageCreationUtil ();
 
 1;
 

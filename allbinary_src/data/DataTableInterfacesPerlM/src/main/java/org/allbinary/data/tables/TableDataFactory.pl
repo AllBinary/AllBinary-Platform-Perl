@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::data::tables
 sub _init_fields {
     my ($self) = @_;
     $self->{INTEGER_MAX_VALUE_STRING} = ("" . (2147483647));
-    $self->{ZERO_STRING} = 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO};
+    $self->{ZERO_STRING} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO};
 }
 
 sub new {
@@ -42,7 +42,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
 
 1;
 

@@ -36,7 +36,7 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{animationInterfaceArray} = $animationInterfaceArray;
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{animationInterfaceArray}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $self->{animationInterfaceArray}->[$index]->setFrame($self->{animationInterfaceArray}->[$index]->getSize() - 1);
         }
         $self->{layerInterface} = $layerInterface;
@@ -65,17 +65,19 @@ sub paint {
             my $y = $viewPosition->getY();
             for (my $index = 0; $index < scalar(@{$self->{animationInterfaceArray}}); $index++) {
                 my $animationInterface = $self->{animationInterfaceArray}->[$index];
-                if ($animationInterface->getFrame() < $animationInterface->getAnimationSize() - 1) {
-                    my $delta = $animationInterface->getFrame() * 20;
-                    $animationInterface->paintXY($graphics, $x + $self->{dx}, $y - $delta + $self->{dy});
+                if ($animationInterface->getFrame() < (((($animationInterface->getAnimationSize() - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+                    my $delta = (((($animationInterface->getFrame() * 20) & 4294967295) ^ 2147483648) - 2147483648);
+                    $animationInterface->paintXY($graphics, (((($x + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y - $delta + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648));
                     $animationInterface->nextFrame();
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             my $canvasStrings = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $canvasStrings->{PAINT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

@@ -24,10 +24,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::resour
 sub _init_fields {
     my ($self) = @_;
     $self->{LOAD_EARLY} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Load Early", 2147483647);
-    $self->{LOAD_TOUCH} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Load Touch", 2147483647 - 1);
-    $self->{LOAD_GAME} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Load Game", 2147483647 - 2);
-    $self->{LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Level", 2147483647 - 99);
-    $self->{MAX_LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Max Level", 2147483647 - 100);
+    $self->{LOAD_TOUCH} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Load Touch", ((((2147483647 - 1) & 4294967295) ^ 2147483648) - 2147483648));
+    $self->{LOAD_GAME} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Load Game", ((((2147483647 - 2) & 4294967295) ^ 2147483648) - 2147483648));
+    $self->{LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Level", ((((2147483647 - 99) & 4294967295) ^ 2147483648) - 2147483648));
+    $self->{MAX_LEVEL} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Max Level", ((((2147483647 - 100) & 4294967295) ^ 2147483648) - 2147483648));
     $self->{LOAD_ALL} = ($java::lang::Object::jloaded{'org::allbinary::game::resource::ResourceLoadingLevel'} // java::lang::Object::jload('org::allbinary::game::resource::ResourceLoadingLevel'))->new("Load All", -1);
     $self->{RESOURCE_LOADING_LEVEL_ARRAY} = [$self->{LOAD_ALL}, $self->{MAX_LEVEL}, $self->{LEVEL}, $self->{LOAD_GAME}, $self->{LOAD_TOUCH}, $self->{LOAD_EARLY}];
 }

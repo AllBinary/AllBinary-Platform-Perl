@@ -22,11 +22,11 @@ use parent -norequire,'org::allbinary::logic::control::validate::Validation','or
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{logoFileItem} = undef unless exists $self->{logoFileItem};
     $self->{logoAbPath} = undef unless exists $self->{logoAbPath};
     $self->{logoFile} = undef unless exists $self->{logoFile};
-    $self->{isFile} = undef unless exists $self->{isFile};
+    $self->{isFile} = 0 unless exists $self->{isFile};
 }
 
 sub new {
@@ -60,8 +60,8 @@ sub _new1_1 {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{isFile} = 0;
-        $self->{logoAbPath} = 'org::allbinary::logic::io::path::AbPath'->new('org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}, $node->getChildNodes())->getNodeValue(), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
-        $self->{logoFile} = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEFILENAME}, $node->getChildNodes())->getNodeValue();
+        $self->{logoAbPath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGEPATH}, $node->getChildNodes())->getNodeValue(), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+        $self->{logoFile} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGEFILENAME}, $node->getChildNodes())->getNodeValue();
     return $self;
 }
 
@@ -80,13 +80,13 @@ sub _new1_2 {
 sub getFormData {
     my ($self, $hashMap) = @_;
     return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getFormData');
-        $self->{logoFileItem} = $hashMap->get('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGE});
-        $self->{logoAbPath} = 'org::allbinary::logic::io::path::AbPath'->new($hashMap->get('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        $self->{logoFileItem} = $hashMap->get(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGE});
+        $self->{logoAbPath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGEPATH}), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         if (defined($self->{logoFileItem})) {
-            $self->{logoFile} = 'org::allbinary::logic::communication::http::request::HttpRequestUtil'->getInstance()->generateFileName($self->{logoFileItem}->getName());
+            $self->{logoFile} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::HttpRequestUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::HttpRequestUtil'))->getInstance()->generateFileName($self->{logoFileItem}->getName());
         }
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("HashMap: ");
             $stringBuffer->append(java::lang::Object::jstring($hashMap));
             $stringBuffer->append("\nLogoFileName: ");
@@ -101,19 +101,19 @@ sub isValid {
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $valid = 1;
-            my $fileData = 'org::allbinary::logic::io::file::FileData'->getInstance();
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+            my $fileData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileData'))->getInstance();
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("LogoValidation", $self, $self->{commonStrings}->{IS_VALID});
             }
-            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired(java::lang::Object::jstring($self->{logoAbPath}), 0, 512))) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("logoPath is invalid: " . java::lang::Object::jstring($self->{logoAbPath}), $self, $self->{commonStrings}->{IS_VALID});
+            if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isValidRequired(java::lang::Object::jstring($self->{logoAbPath}), 0, 512))) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                    $self->{logUtil}->putF("logoPath is invalid: " . (java::lang::Object::jstring($self->{logoAbPath}) // 'null'), $self, $self->{commonStrings}->{IS_VALID});
                 }
                 return 0;
             }
-            if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{logoFile}, $fileData->{MINLEN}, $fileData->{MAXLEN}))) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                    $self->{logUtil}->putF("logoFile is invalid: " . $self->{logoFile}, $self, $self->{commonStrings}->{IS_VALID});
+            if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isValidRequired($self->{logoFile}, $fileData->{MINLEN}, $fileData->{MAXLEN}))) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                    $self->{logUtil}->putF("logoFile is invalid: " . ($self->{logoFile} // 'null'), $self, $self->{commonStrings}->{IS_VALID});
                 }
                 return 0;
             }
@@ -122,22 +122,24 @@ sub isValid {
                     return 0;
                 }
                 if ($self->{logoFileItem}->getSize() > $fileData->{MAXIMAGEFILESIZE} || $self->{logoFileItem}->getSize() < $fileData->{MINIMAGEFILESIZE}) {
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                         $self->{logUtil}->putF("Image File Is Not The Right Size. " . $fileData->{MINIMAGEFILESIZE} . "< > " . $fileData->{MAXIMAGEFILESIZE}, $self, $self->{commonStrings}->{IS_VALID});
                     }
                     return 0;
                 }
             }
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("Logo Validation: " . $valid, $self, $self->{commonStrings}->{IS_VALID});
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+                $self->{logUtil}->putF("Logo Validation: " . ($valid // 'null'), $self, $self->{commonStrings}->{IS_VALID});
             }
             return $valid;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -145,15 +147,17 @@ sub validationInfo {
     my ($self) = @_;
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Logo is not valid.");
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -174,15 +178,15 @@ sub toValidationInfoNode {
 sub toHashMap {
     my ($self) = @_;
     return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGE}, $stringUtil->{EMPTY_STRING});
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGE}, $stringUtil->{EMPTY_STRING});
         if (defined($self->{logoFile})) {
-            $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}, java::lang::Object::jstring($self->{logoAbPath}));
-            $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEFILENAME}, $self->{logoFile});
+            $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGEPATH}, java::lang::Object::jstring($self->{logoAbPath}));
+            $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGEFILENAME}, $self->{logoFile});
         } else {
-            $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEPATH}, undef);
-            $hashMap->put('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{IMAGEFILENAME}, $self->{logoFile});
+            $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGEPATH}, undef);
+            $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGEFILENAME}, $self->{logoFile});
         }
         return $hashMap;
 }
@@ -193,7 +197,7 @@ sub toXmlNode {
     my ($self, $document) = @_;
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         my $hashMap = $self->toHashMap();
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'->getInstance()->{NAME}, $hashMap);
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{NAME}, $hashMap);
 }
 
 
@@ -201,37 +205,37 @@ sub toXmlNode {
 sub processLogoFile {
     my ($self) = @_;
     return $self->SUPER::processLogoFile(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processLogoFile');
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEW})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Processing logoFile: ");
             $stringBuffer->append(java::lang::Object::jstring($self->{logoAbPath}));
             $stringBuffer->append($self->{logoFile});
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "processLogoFile()");
         }
-        'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoImageFileUtil'->new($self->{logoAbPath}, $self->{logoFile})->saveFiles($self->{logoFileItem});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoImageFileUtil'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoImageFileUtil'))->new($self->{logoAbPath}, $self->{logoFile})->saveFiles($self->{logoFileItem});
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::HttpRequestUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::http::request::HttpRequestUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::control::validate::Validation ();
-use org::allbinary::logic::io::file::FileData ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::apache::commons::fileupload::FileItem ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::io::file::FileData ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::apache::commons::fileupload::FileItem ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData ();
-use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoImageFileUtil ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData ();
+# lazy: use org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoImageFileUtil ();
 
 1;
 

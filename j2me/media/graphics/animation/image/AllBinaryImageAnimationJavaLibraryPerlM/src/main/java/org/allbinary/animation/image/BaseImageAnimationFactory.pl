@@ -77,8 +77,8 @@ sub setInitialScale {
     my ($self, $scaleProperties) = @_;
         $self->{scaleProperties} = $scaleProperties;
         if ($self->{scaleProperties}->{shouldScale}) {
-            $self->{scaleProperties}->{scaleWidth} = int(($self->{animationFactoryInitializationVisitor}->{width} * $self->{scaleProperties}->{scaleX}));
-            $self->{scaleProperties}->{scaleHeight} = int(($self->{animationFactoryInitializationVisitor}->{height} * $self->{scaleProperties}->{scaleY}));
+            $self->{scaleProperties}->{scaleWidth} = java::lang::Object::jd2i(($self->{animationFactoryInitializationVisitor}->{width} * $self->{scaleProperties}->{scaleX}));
+            $self->{scaleProperties}->{scaleHeight} = java::lang::Object::jd2i(($self->{animationFactoryInitializationVisitor}->{height} * $self->{scaleProperties}->{scaleY}));
         } else {
         }
 }
@@ -103,7 +103,7 @@ sub toString {
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->SUPER::toString());
         $stringBuffer->append($commonLabels->{HEIGHT_LABEL});
-        $stringBuffer->appendint(int($self->{image}->getHeight()));
+        $stringBuffer->appendint($self->{image}->getHeight());
         $stringBuffer->append($commonSeps->{SPACE});
         $stringBuffer->append(java::lang::Object::jstring($self->{animationFactoryInitializationVisitor}));
         return java::lang::Object::jstring($stringBuffer);

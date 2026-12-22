@@ -52,14 +52,14 @@ sub new {
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', ($self->SUPER::getWidth()) & 0xffffffff));
+        return (((($self->SUPER::getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getHeight {
     my ($self) = @_;
     return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
-        return unpack('l', pack('L', ($self->SUPER::getHeight()) & 0xffffffff));
+        return (((($self->SUPER::getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

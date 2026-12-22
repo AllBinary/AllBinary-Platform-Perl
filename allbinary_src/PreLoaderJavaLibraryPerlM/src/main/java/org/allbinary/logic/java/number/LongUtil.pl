@@ -30,10 +30,10 @@ sub new {
 
 sub fillIn {
     my ($class, $end) = @_;
-        my $frameStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $frameStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if (java::lang::Object::jstring_call($frameStringBuffer, 'length') < ($org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH // java::lang::Object::jstatic('org::allbinary::logic::java::number::LongData', 'MAX_LONG_LENGTH'))) {
-            my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
-            my $size = ($org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH // java::lang::Object::jstatic('org::allbinary::logic::java::number::LongData', 'MAX_LONG_LENGTH')) - java::lang::Object::jstring_call($frameStringBuffer, 'length');
+            my $commonPhoneStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance();
+            my $size = ((((($org::allbinary::logic::java::number::LongData::MAX_LONG_LENGTH // java::lang::Object::jstatic('org::allbinary::logic::java::number::LongData', 'MAX_LONG_LENGTH')) - java::lang::Object::jstring_call($frameStringBuffer, 'length')) & 4294967295) ^ 2147483648) - 2147483648);
             for (my $index = 0; $index < $size; $index++) {
                 $frameStringBuffer->append($commonPhoneStrings->{ZERO});
             }
@@ -43,8 +43,8 @@ sub fillIn {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
 use org::allbinary::logic::java::number::LongData ();
 
 1;

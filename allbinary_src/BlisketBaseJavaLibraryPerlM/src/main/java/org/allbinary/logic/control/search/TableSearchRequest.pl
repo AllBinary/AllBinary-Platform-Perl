@@ -88,7 +88,7 @@ sub getParams {
 # throws Exception
 sub getXslFile {
     my ($self) = @_;
-        my $path = 'org::allbinary::globals::URLGLOBALS'->getMainPath() + 'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH} . $self->{xslFile};
+        my $path = (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'))->getInstance()->{XSLPATH} // 'null') . ($self->{xslFile} // 'null');
         return $path;
 }
 
@@ -108,15 +108,15 @@ sub getContentType {
 # throws Exception
 sub getFileBaseNameNode {
     my ($self, $document) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::control::search::SearchData::FILENAME // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'FILENAME')), $self->getFileBaseName());
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::control::search::SearchData::FILENAME // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'FILENAME')), $self->getFileBaseName());
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::logic::control::search::SearchData ();
 
 1;

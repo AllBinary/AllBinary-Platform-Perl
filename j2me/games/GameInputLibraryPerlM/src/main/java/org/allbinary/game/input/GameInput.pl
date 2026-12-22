@@ -76,7 +76,7 @@ sub removeNonAIInputGameKeyEvents {
     my ($self) = @_;
         my $list = $self->{gameKeyEventList};
         my $gameKeyEvent = undef;
-        for (my $index = $list->size(); --$index >= 0; ) {
+        for (my $index = $list->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $gameKeyEvent = $list->{objectArray}->[$index];
             if ($gameKeyEvent->getSourceId() != 1) {
                 $list->removeAt($index);
@@ -92,7 +92,7 @@ sub update {
         my $size = $removeList->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $removeList->{objectArray}->[$index];
-            for (my $index2 = $list->size(); --$index2 >= 0; ) {
+            for (my $index2 = $list->size(); (--$index2 < -2147483648 ? ($index2 = 2147483647) : $index2) >= 0; ) {
                 if (java::lang::Object::jsame($list->{objectArray}->[$index2], $anyType)
             ) {
                     $list->removeAt($index2);

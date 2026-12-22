@@ -75,9 +75,11 @@ sub getHostName {
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_GET_HOST_NAME}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -88,9 +90,11 @@ sub addUsers {
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_ADD_USERS}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -101,9 +105,11 @@ sub addDatabases {
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_ADD_DATABASES}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -114,9 +120,11 @@ sub addTables {
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_ADD_TABLES}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -127,9 +135,11 @@ sub useTemporaryMainPath {
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_TEMP_MAIN_PATH}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -140,15 +150,17 @@ sub useNormalMainPath {
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_MAIN_PATH}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
             return $result;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 # use java::lang::reflect::Method ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::business::init::db::DbConnectionInfo ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 
 1;
 

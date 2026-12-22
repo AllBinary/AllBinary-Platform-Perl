@@ -41,15 +41,17 @@ sub init {
     my ($self, $ROOT, $SIZE) = @_;
         try {
             my $scale = int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SCALE}->getValue());
-            if ($scale > 1 && $scale - 1 < scalar(@{$SIZE})) {
+            if ($scale > 1 && (((($scale - 1) & 4294967295) ^ 2147483648) - 2147483648) < scalar(@{$SIZE})) {
                 $self->append($ROOT, $SIZE->[$scale - 1]);
             } else {
-                die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Invalid Value: ")->appendint($scale)));
+                die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Invalid Value: ")->appendint($scale)));
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

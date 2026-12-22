@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub registerAsService_j3 {
     my ($class, $bundleContext, $anyType, $serviceName) = @_;
-        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($bundleContext, $anyType, $serviceName, 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable());
+        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($bundleContext, $anyType, $serviceName, ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable());
 }
 
 
@@ -41,9 +41,9 @@ sub registerAsService_j4 {
         my $serviceRegistration = $bundleContext->registerService($serviceName, $anyType, $properties);
         my $serviceReference = $serviceRegistration->getReference();
         $serviceReference = $bundleContext->getServiceReference($serviceName);
-        if (java::lang::Object::jsame($serviceReference, 'org::osgi::framework::NullServiceReferenceFactory'->getInstance()->{NULL_SERVICE_REFERENCE})
+        if (java::lang::Object::jsame($serviceReference, ($java::lang::Object::jloaded{'org::osgi::framework::NullServiceReferenceFactory'} // java::lang::Object::jload('org::osgi::framework::NullServiceReferenceFactory'))->getInstance()->{NULL_SERVICE_REFERENCE})
             ) {
-            die ("No Such Service Reference");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Such Service Reference");
         }
 }
 
@@ -55,12 +55,12 @@ sub registerAsService {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::NullServiceReferenceFactory ();
-use org::osgi::framework::ServiceReference ();
-use org::osgi::framework::ServiceRegistration ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::NullServiceReferenceFactory ();
+# lazy: use org::osgi::framework::ServiceReference ();
+# lazy: use org::osgi::framework::ServiceRegistration ();
 
 1;
 

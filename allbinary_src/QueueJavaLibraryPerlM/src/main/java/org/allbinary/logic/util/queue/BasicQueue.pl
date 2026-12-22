@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{queueVector} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{queueVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -50,14 +50,14 @@ sub remove {
 
 sub removeLast {
     my ($self) = @_;
-        my $anyType = $self->{queueVector}->get($self->{queueVector}->size() - 1);
+        my $anyType = $self->{queueVector}->get((((($self->{queueVector}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{queueVector}->remove($anyType);
         return $anyType;
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 
 1;
 

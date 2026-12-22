@@ -69,7 +69,7 @@ sub processRandomPage {
 
 sub stopAllPage {
     my ($self) = @_;
-        for (my $index = $self->{pageList}->size(); --$index >= 0; ) {
+        for (my $index = $self->{pageList}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $advertisementProcessorInterface = $self->{pageList}->{objectArray}->[$index];
             $advertisementProcessorInterface->stop();
         }
@@ -86,7 +86,7 @@ sub addBanner {
 
 sub startAll {
     my ($self) = @_;
-        for (my $index = $self->{bannerList}->size(); --$index >= 0; ) {
+        for (my $index = $self->{bannerList}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $advertisementProcessorInterface = $self->{bannerList}->{objectArray}->[$index];
             $advertisementProcessorInterface->start();
         }
@@ -95,7 +95,7 @@ sub startAll {
 
 sub stopAllBanner {
     my ($self) = @_;
-        for (my $index = $self->{bannerList}->size(); --$index >= 0; ) {
+        for (my $index = $self->{bannerList}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $advertisementProcessorInterface = $self->{bannerList}->{objectArray}->[$index];
             $advertisementProcessorInterface->stop();
         }

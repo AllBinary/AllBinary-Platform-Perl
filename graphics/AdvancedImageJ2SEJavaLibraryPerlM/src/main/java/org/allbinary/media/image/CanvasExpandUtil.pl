@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
 }
 
 sub new {
@@ -44,7 +44,7 @@ sub getInstance {
 # throws Exception
 sub process {
     my ($self, $imageProcessorInput, $increaseX, $increaseY, $visitor) = @_;
-        my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
+        my $imageUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
         my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
         my $subBufferedImageArray = [(undef) x (scalar(@{$bufferedImageArray}))];
         my $size = scalar(@{$bufferedImageArray});
@@ -59,9 +59,9 @@ sub process {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
 
 1;
 

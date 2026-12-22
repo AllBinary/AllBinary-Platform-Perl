@@ -23,7 +23,7 @@ our $NAME = "constrainedMotionRectangles_";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{motionRectangleConstraintsInterface} = undef unless exists $self->{motionRectangleConstraintsInterface};
 }
 
@@ -45,7 +45,7 @@ sub applyMotionRectangleConstraints {
         $self->{logUtil}->putF("Start - Size Before: " . $motionRectangles->getVector()->size(), $self, "applyMotionRectangleConstraints");
         my $bufferedImageArray = $motionRectangles->getImageComparisonResult()->getBufferedImages();
         my $bufferedImage = $bufferedImageArray->[1];
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $vector2 = $motionRectangles->getVector();
         my $size = $vector2->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -91,10 +91,10 @@ sub setMotionRectangleConstraintsInterface {
 use java::lang::Object ();
 # use java::awt::Rectangle ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::media::image::comparison::motion::MotionRectangles ();
 
 1;

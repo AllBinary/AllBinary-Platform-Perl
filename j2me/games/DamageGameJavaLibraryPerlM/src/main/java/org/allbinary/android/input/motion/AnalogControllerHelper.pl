@@ -44,7 +44,7 @@ sub new {
 # throws Exception
 sub right {
     my ($self, $collidableDestroyableDamageableLayer, $xAnalogValue) = @_;
-        $self->{rightTimeElapsedHelper}->{delay} = (POSIX::floor((($self->{SCALE_VALUE} - $xAnalogValue)) / (2 ** ($self->{reduceTimeFactor}))));
+        $self->{rightTimeElapsedHelper}->{delay} = (do { use integer; ((((($self->{SCALE_VALUE} - $xAnalogValue) & 4294967295) ^ 2147483648) - 2147483648)) >> (($self->{reduceTimeFactor}) & 31) });
         if ($self->{rightTimeElapsedHelper}->isTimeTNT()) {
             $collidableDestroyableDamageableLayer->right();
         }
@@ -54,7 +54,7 @@ sub right {
 # throws Exception
 sub left {
     my ($self, $collidableDestroyableDamageableLayer, $xAnalogValue) = @_;
-        $self->{leftTimeElapsedHelper}->{delay} = (POSIX::floor((($self->{SCALE_VALUE} + $xAnalogValue)) / (2 ** ($self->{reduceTimeFactor}))));
+        $self->{leftTimeElapsedHelper}->{delay} = (do { use integer; ((((($self->{SCALE_VALUE} + $xAnalogValue) & 4294967295) ^ 2147483648) - 2147483648)) >> (($self->{reduceTimeFactor}) & 31) });
         if ($self->{leftTimeElapsedHelper}->isTimeTNT()) {
             $collidableDestroyableDamageableLayer->left();
         }
@@ -64,7 +64,7 @@ sub left {
 # throws Exception
 sub up {
     my ($self, $collidableDestroyableDamageableLayer, $xAnalogValue) = @_;
-        $self->{upTimeElapsedHelper}->{delay} = (POSIX::floor((($self->{SCALE_VALUE} - $xAnalogValue)) / (2 ** ($self->{reduceTimeFactor}))));
+        $self->{upTimeElapsedHelper}->{delay} = (do { use integer; ((((($self->{SCALE_VALUE} - $xAnalogValue) & 4294967295) ^ 2147483648) - 2147483648)) >> (($self->{reduceTimeFactor}) & 31) });
         if ($self->{upTimeElapsedHelper}->isTimeTNT()) {
             $collidableDestroyableDamageableLayer->up();
         }
@@ -74,7 +74,7 @@ sub up {
 # throws Exception
 sub down {
     my ($self, $collidableDestroyableDamageableLayer, $xAnalogValue) = @_;
-        $self->{downTimeElapsedHelper}->{delay} = (POSIX::floor((($self->{SCALE_VALUE} + $xAnalogValue)) / (2 ** ($self->{reduceTimeFactor}))));
+        $self->{downTimeElapsedHelper}->{delay} = (do { use integer; ((((($self->{SCALE_VALUE} + $xAnalogValue) & 4294967295) ^ 2147483648) - 2147483648)) >> (($self->{reduceTimeFactor}) & 31) });
         if ($self->{downTimeElapsedHelper}->isTimeTNT()) {
             $collidableDestroyableDamageableLayer->down();
         }

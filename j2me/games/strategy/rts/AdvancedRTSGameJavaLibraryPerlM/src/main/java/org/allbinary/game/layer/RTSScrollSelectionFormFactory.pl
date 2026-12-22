@@ -30,26 +30,26 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $formLabel, $items) = @_;
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        my $touchButtonLocationHelper = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        my $menuX = 'org::allbinary::input::motion::button::CommonButtons'->getInstance()->{STANDARD_BUTTON_SIZE} + $touchButtonLocationHelper->getColumnsRemainderHalf();
-        my $width = $displayInfo->getLastWidth() - ($menuX * 2);
-        my $menuRectangle = 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->createXY($menuX, 16), $width, 'org::allbinary::input::motion::button::CommonButtons'->getInstance()->{STANDARD_BUTTON_SIZE});
-        return 'org::allbinary::graphics::form::MultipleScrollSelectionHorizontalForm'->createForm($formLabel, $items, $menuRectangle, 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->{HORIZONTAL_FORM}, 0, $basicColorFactory->{BLACK}, $basicColorFactory->{WHITE});
+        my $basicColorFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
+        my $touchButtonLocationHelper = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonLocationHelper'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonLocationHelper'))->new();
+        my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+        my $menuX = ((((($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance()->{STANDARD_BUTTON_SIZE} + $touchButtonLocationHelper->getColumnsRemainderHalf()) & 4294967295) ^ 2147483648) - 2147483648);
+        my $width = (((($displayInfo->getLastWidth() - ((((($menuX * 2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        my $menuRectangle = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY($menuX, 16), $width, ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance()->{STANDARD_BUTTON_SIZE});
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::form::MultipleScrollSelectionHorizontalForm'} // java::lang::Object::jload('org::allbinary::graphics::form::MultipleScrollSelectionHorizontalForm'))->createForm($formLabel, $items, $menuRectangle, ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance()->{HORIZONTAL_FORM}, 0, $basicColorFactory->{BLACK}, $basicColorFactory->{WHITE});
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::form::FormTypeFactory ();
-use org::allbinary::graphics::form::MultipleScrollSelectionHorizontalForm ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::input::motion::button::CommonButtons ();
-use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::form::FormTypeFactory ();
+# lazy: use org::allbinary::graphics::form::MultipleScrollSelectionHorizontalForm ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::input::motion::button::CommonButtons ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
 
 1;
 

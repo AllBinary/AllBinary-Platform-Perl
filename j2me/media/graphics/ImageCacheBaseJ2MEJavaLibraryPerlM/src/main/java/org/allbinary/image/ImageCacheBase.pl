@@ -39,11 +39,11 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        for (my $index = scalar(@{$self->{listOfList}}) - 1; $index >= 0; $index--) {
-            $self->{listOfList}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        for (my $index = ((((scalar(@{$self->{listOfList}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            do { my $ja = $self->{listOfList}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new() };
         }
-        for (my $index = scalar(@{$self->{availableListOfList}}) - 1; $index >= 0; $index--) {
-            $self->{availableListOfList}->[$index] = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        for (my $index = ((((scalar(@{$self->{availableListOfList}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            do { my $ja = $self->{availableListOfList}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new() };
         }
     return $self;
 }
@@ -61,7 +61,7 @@ sub getImage {
 
 sub releaseAll {
     my ($self) = @_;
-        for (my $index = scalar(@{$self->{listOfList}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{listOfList}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $self->{availableListOfList}->[$index]->clear();
             $self->{availableListOfList}->[$index]->addAllList($self->{listOfList}->[$index]);
         }
@@ -76,10 +76,10 @@ sub getIndexWH {
         for (my $index = 0; $index < $size; $index++) {
             if ($self->{widths}->[$index] == $width && $self->{heights}->[$index] == $height) {
                 $foundIndex = $index;
-                return unpack('l', pack('L', ($foundIndex) & 0xffffffff));
+                return $foundIndex;
             }
         }
-        return unpack('l', pack('L', ($foundIndex) & 0xffffffff));
+        return $foundIndex;
 }
 
 
@@ -88,7 +88,7 @@ sub getFromAvailable {
         if ($foundIndex != -1) {
             if ($self->{availableListOfList}->[$foundIndex]->size() > 0) {
                 my $list = $self->{availableListOfList}->[$foundIndex];
-                return $list->removeAt($list->size() - 1);
+                return $list->removeAt((((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648));
             }
         }
         return ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
@@ -98,14 +98,14 @@ sub getFromAvailable {
 # throws Exception
 sub get {
     my ($self, $caller, $width, $height) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub getWithKey {
     my ($self, $key) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -126,7 +126,7 @@ sub createImageFromInputStream {
 sub toString {
     my ($self) = @_;
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
-        for (my $index = $self->{nextIndex} - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{nextIndex} - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $width = $self->{widths}->[$index];
             my $height = $self->{heights}->[$index];
             my $total = $self->{listOfList}->[$index]->size();

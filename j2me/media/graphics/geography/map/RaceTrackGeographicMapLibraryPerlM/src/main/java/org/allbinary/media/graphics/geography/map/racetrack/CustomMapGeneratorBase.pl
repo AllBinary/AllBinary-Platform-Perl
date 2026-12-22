@@ -35,18 +35,18 @@ sub copyMapIntoCustomMap {
 
 sub getCustomMapArray {
     my ($self) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY};
 }
 
 
 # throws Exception
 sub getCustomType {
     my ($self, $column, $row, $currentType) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

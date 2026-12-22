@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
+    $self->{imageUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
 }
 
 sub new {
@@ -36,21 +36,21 @@ sub createSpriteImage {
         if (scalar(@{$bufferedImageArray}) < $columns) {
             $columns = scalar(@{$bufferedImageArray});
         }
-        $rows = (int(scalar(@{$bufferedImageArray}) / $columns));
-        if (scalar(@{$bufferedImageArray}) % $columns != 0) {
-            $rows++;
+        $rows = (((((int(scalar(@{$bufferedImageArray}) / $columns)) & 4294967295) ^ 2147483648) - 2147483648));
+        if (do { use integer; scalar(@{$bufferedImageArray}) % $columns } != 0) {
+            (++$rows > 2147483647 && ($rows = -2147483648));
         }
         my $bufferedImage = $self->{imageUtil}->create($bufferedImageArray->[0]->getWidth(undef) * $columns, $bufferedImageArray->[0]->getHeight(undef) * $rows);
         my $g = $bufferedImage->createGraphics();
         my $columnIndex = 0;
         my $rowIndex = 0;
         for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            if (int($index / $max) != 0 && $index % $max == 0) {
-                $rowIndex++;
+            if (((((int($index / $max)) & 4294967295) ^ 2147483648) - 2147483648) != 0 && do { use integer; $index % $max } == 0) {
+                (++$rowIndex > 2147483647 && ($rowIndex = -2147483648));
                 $columnIndex = 0;
             }
             $g->drawImage($bufferedImageArray->[$index], $bufferedImageArray->[$index]->getWidth(undef) * $columnIndex, $bufferedImageArray->[$index]->getHeight(undef) * $rowIndex, $bufferedImageArray->[$index]->getWidth(undef), $bufferedImageArray->[$index]->getHeight(undef), undef);
-            $columnIndex++;
+            (++$columnIndex > 2147483647 && ($columnIndex = -2147483648));
         }
         $g->dispose();
         return $bufferedImage;
@@ -60,7 +60,7 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::awt::Graphics2D ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
 
 1;
 

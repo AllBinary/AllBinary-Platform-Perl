@@ -32,10 +32,12 @@ sub new {
 sub createDocument {
     my ($class, $xmlFile) = @_;
         try {
-            return 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create('org::allbinary::logic::io::AbFileInputStream'->createFromAbFile($xmlFile));
-        } catch ($e) {
+            return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->createFromAbFile($xmlFile));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -51,14 +53,16 @@ sub save {
                 $file->delete();
             }
             $file->createNewFile();
-            $dataOutputStream = 'org::allbinary::logic::io::DataOutputStreamFactory'->getInstance()->getInstanceForAbFile($file);
+            $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::DataOutputStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::DataOutputStreamFactory'))->getInstance()->getInstanceForAbFile($file);
             my $streamResult = 'javax::xml::transform::stream::StreamResult'->new($dataOutputStream);
             $copyTransformer->transform($domSource, $streamResult);
             $dataOutputStream->flush();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        } finally {
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($dataOutputStream);
+            } else { die $jexception; }} finally {
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($dataOutputStream);
         }
 }
 
@@ -67,13 +71,13 @@ use java::lang::Object ();
 # use javax::xml::transform::TransformerFactory ();
 # use javax::xml::transform::dom::DOMSource ();
 # use javax::xml::transform::stream::StreamResult ();
-use org::allbinary::logic::io::AbDataOutputStream ();
-use org::allbinary::logic::io::AbFileInputStream ();
-use org::allbinary::logic::io::DataOutputStreamFactory ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::w3c::dom::Document ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::logic::io::AbDataOutputStream ();
+# lazy: use org::allbinary::logic::io::AbFileInputStream ();
+# lazy: use org::allbinary::logic::io::DataOutputStreamFactory ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
 
 1;
 

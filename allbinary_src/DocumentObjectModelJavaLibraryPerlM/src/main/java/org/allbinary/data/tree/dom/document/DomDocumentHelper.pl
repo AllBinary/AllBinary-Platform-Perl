@@ -30,7 +30,7 @@ sub new {
 
 sub init {
     my ($class) = @_;
-        my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
+        my $commonPhoneStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance();
         'java::lang::System'->setProperty("jdk.xml.maxElementDepth", $commonPhoneStrings->{ZERO});
         'java::lang::System'->setProperty("jdk.xml.xpathExprOpLimit", $commonPhoneStrings->{ZERO});
         'java::lang::System'->setProperty("jdk.xml.xpathTotalOpLimit", $commonPhoneStrings->{ZERO});
@@ -47,9 +47,11 @@ sub create_j0 {
             my $builder = $factory->newDocumentBuilder();
             my $document = $builder->newDocument();
             return $document;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -61,9 +63,11 @@ sub create_j1_1 {
             my $builder = $factory->newDocumentBuilder();
             my $document = $builder->parse($inputStream);
             return $document;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -75,9 +79,11 @@ sub create_j1_2 {
             my $builder = $factory->newDocumentBuilder();
             my $document = $builder->parse('java::io::StringBufferInputStream'->new($xmlString));
             return $document;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 sub create {
@@ -98,8 +104,8 @@ use java::io::InputStream ();
 # use java::io::StringBufferInputStream ();
 # use javax::xml::parsers::DocumentBuilder ();
 # use javax::xml::parsers::DocumentBuilderFactory ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::w3c::dom::Document ();
 use java::lang::System ();
 
 1;

@@ -46,7 +46,7 @@ sub removeMoney {
 sub getTotalMoney {
     my ($self) = @_;
     return $self->SUPER::getTotalMoney(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotalMoney');
-        return unpack('l', pack('L', ($self->{capitalGraphic}->get()) & 0xffffffff));
+        return $self->{capitalGraphic}->get();
 }
 
 
@@ -58,7 +58,7 @@ sub addMoney {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::ag::layer::hud::basic::NumberStringHud ();
+# lazy: use org::allbinary::game::ag::layer::hud::basic::NumberStringHud ();
 use org::allbinary::game::layer::capital::Capital ();
 
 1;

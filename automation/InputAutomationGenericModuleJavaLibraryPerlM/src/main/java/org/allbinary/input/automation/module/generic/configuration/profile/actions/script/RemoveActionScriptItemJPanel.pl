@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{genericProfileActionJPanel} = undef unless exists $self->{genericProfileActionJPanel};
     $self->{profileActionScriptConditionInterface} = undef unless exists $self->{profileActionScriptConditionInterface};
     $self->{removeJButton} = undef unless exists $self->{removeJButton};
@@ -74,10 +74,10 @@ sub removeJButtonActionPerformed {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ProfileActionScriptConditionInterface ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileAction ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 # use java::awt::GridLayout ();
 # use java::awt::Panel ();
 # use java::awt::event::ActionEvent ();

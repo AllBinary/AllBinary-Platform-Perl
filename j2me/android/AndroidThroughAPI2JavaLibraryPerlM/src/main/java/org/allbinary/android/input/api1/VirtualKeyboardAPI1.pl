@@ -47,8 +47,8 @@ use java::lang::Object ();
 use org::allbinary::android::input::VirtualKeyboard ();
 use org::allbinary::input::event::VirtualKeyboardEventListenerInterface ();
 # use android::app::Activity ();
-use org::allbinary::input::event::VirtualKeyboardEvent ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::input::event::VirtualKeyboardEvent ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 
 1;
 

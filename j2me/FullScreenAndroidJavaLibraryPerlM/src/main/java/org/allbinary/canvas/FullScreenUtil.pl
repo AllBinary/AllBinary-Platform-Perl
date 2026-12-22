@@ -58,8 +58,8 @@ sub isScreenChangeCanvas {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::CommandListener ();
+# lazy: use javax::microedition::lcdui::Canvas ();
+# lazy: use javax::microedition::lcdui::CommandListener ();
 
 1;
 

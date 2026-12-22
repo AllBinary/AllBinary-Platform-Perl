@@ -77,8 +77,8 @@ sub getInstance_j3 {
 }
 
 use java::util::HashMap ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::w3c::dom::Node ();
 
 1;
 

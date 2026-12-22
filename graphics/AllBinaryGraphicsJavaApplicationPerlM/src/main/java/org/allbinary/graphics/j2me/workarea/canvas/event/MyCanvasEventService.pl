@@ -52,8 +52,8 @@ sub removeListener {
 sub fire {
     my ($class, $evt) = @_;
         my $listeners = $listenerList->getListenerList();
-        for (my $i = 0; $i < scalar(@{$listeners}); $i += 2) {
-            if (java::lang::Object::jsame($listeners->[$i], ref($listeners->[$i + 1]))
+        for (my $i = 0; $i < scalar(@{$listeners}); $i = (((($i + (2)) & 4294967295) ^ 2147483648) - 2147483648)) {
+            if (java::lang::Object::jsame(do { my $jc = $listeners->[$i]; $jc }, ref($listeners->[$i + 1]))
             ) {
                 if ($evt->getCommand()->compareTo($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DELETE) == 0) {
                     ($listeners->[$i + 1])->delete($evt);

@@ -15,8 +15,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -36,15 +36,15 @@ sub getInstance {
 # throws Exception
 sub saveWithBatik {
     my ($self, $file, $bufferedImage) = @_;
-        my $batikPNGImageWriter = 'org::apache::batik::ext::awt::image::codec::png::PNGImageWriter'->new();
-        my $fileOutputStream = 'org::allbinary::logic::io::AbFileOutputStream'->createFromAbFile($file);
+        my $batikPNGImageWriter = ($java::lang::Object::jloaded{'org::apache::batik::ext::awt::image::codec::png::PNGImageWriter'} // java::lang::Object::jload('org::apache::batik::ext::awt::image::codec::png::PNGImageWriter'))->new();
+        my $fileOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileOutputStream'))->createFromAbFile($file);
         try {
             $batikPNGImageWriter->writeImage($bufferedImage, $fileOutputStream);
         } catch ($exception) { die $exception; } finally {
             $fileOutputStream->flush();
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($fileOutputStream);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($fileOutputStream);
         }
-        $self->{logUtil}->putF("Wrote Image: " . $file->getAbsolutePath(), $self, $self->{commonStrings}->{SAVE});
+        $self->{logUtil}->putF("Wrote Image: " . ($file->getAbsolutePath() // 'null'), $self, $self->{commonStrings}->{SAVE});
 }
 
 
@@ -71,10 +71,12 @@ sub saveWithImageIO_j2_2 {
             $iwp->setCompressionMode(($javax::imageio::ImageWriteParam::MODE_EXPLICIT // java::lang::Object::jstatic('javax::imageio::ImageWriteParam', 'MODE_EXPLICIT')));
             $iwp->setCompressionQuality(0.95);
             $writer->write(undef, 'javax::imageio::IIOImage'->new($bufferedImage, undef, undef), $iwp);
-            $self->{logUtil}->putF("Wrote Image: " . $file->getAbsolutePath(), $self, $self->{commonStrings}->{SAVE});
-        } catch ($e) {
+            $self->{logUtil}->putF("Wrote Image: " . ($file->getAbsolutePath() // 'null'), $self, $self->{commonStrings}->{SAVE});
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e);
-        } finally {
+            } else { die $jexception; }} finally {
             try {
                 if (defined($ios)) {
                     $ios->flush();
@@ -83,16 +85,22 @@ sub saveWithImageIO_j2_2 {
                             $self->{logUtil}->putF(java::lang::Object::jstring($ios), $ios, $self->{commonStrings}->{CLOSE});
                             $ios->close();
                         }
-                    } catch ($e) {
+                    } catch ($jexception) {
+                        $jexception = java::lang::Throwable::jwrap($jexception);
+                        if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                         $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $ios, $self->{commonStrings}->{CLOSE}, $e);
-                    }
+                        } else { die $jexception; }
+                }
                 }
                 if (defined($writer)) {
                     $writer->dispose();
                 }
-            } catch ($e2) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::io::IOException')) { my $e2 = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e2);
-            }
+                } else { die $jexception; }
+        }
         }
 }
 
@@ -119,12 +127,12 @@ use java::util::Iterator ();
 # use javax::imageio::ImageWriteParam ();
 # use javax::imageio::ImageWriter ();
 # use javax::imageio::stream::ImageOutputStream ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::string::CommonStrings ();
-use org::apache::batik::ext::awt::image::codec::png::PNGImageWriter ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::AbFileOutputStream ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::apache::batik::ext::awt::image::codec::png::PNGImageWriter ();
 
 1;
 

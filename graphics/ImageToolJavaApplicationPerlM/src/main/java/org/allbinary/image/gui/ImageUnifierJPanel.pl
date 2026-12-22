@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::image::ImageP
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageStrings} = 'org::allbinary::media::image::ImageStrings'->getInstance();
-    $self->{imagesRatioUtil} = 'org::allbinary::media::image::ImagesRatioUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{imageStrings} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageStrings'} // java::lang::Object::jload('org::allbinary::media::image::ImageStrings'))->getInstance();
+    $self->{imagesRatioUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImagesRatioUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImagesRatioUtil'))->getInstance();
     $self->{imageProcessorInput} = undef unless exists $self->{imageProcessorInput};
     $self->{icon} = undef unless exists $self->{icon};
     $self->{imageUnifierProperties} = undef unless exists $self->{imageUnifierProperties};
@@ -78,17 +78,19 @@ sub init {
                 my $width = $bufferedImageArray->[$index]->getWidth();
                 my $height = $bufferedImageArray->[$index]->getHeight();
                 my $newWidth = 52;
-                my $oldRatio = $width / $height;
-                my $newHeight = int(($newWidth / $oldRatio));
-                my $iconBufferedImage = 'org::allbinary::media::image::ImageUtil'->getInstance()->createBufferedImage($bufferedImageArray->[$index], $newWidth, $newHeight, 1);
-                $self->{icon}->[$index] = 'org::allbinary::image::gui::ImageIconUnique'->new($iconBufferedImage, $index);
+                my $oldRatio = do { my $jl = $width; my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                my $newHeight = java::lang::Object::jd2i((do { my $jl = $newWidth; my $jr = $oldRatio; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) }));
+                my $iconBufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance()->createBufferedImage($bufferedImageArray->[$index], $newWidth, $newHeight, 1);
+                do { my $ja = $self->{icon}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::image::gui::ImageIconUnique'} // java::lang::Object::jload('org::allbinary::image::gui::ImageIconUnique'))->new($iconBufferedImage, $index) };
                 $defaultListModel->addElement($self->{icon}->[$index]);
             }
             $self->{imageJList}->setModel($defaultListModel);
             $self->updateOnPropertiesChange();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -99,14 +101,14 @@ sub updateImage_j0 {
             my $tempBufferedImageArray = [(undef) x (scalar(@{$bufferedImageArray}))];
             for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
                 my $indexedImageIcon = $self->{imageJList}->getModel()->getElementAt($index);
-                my $bufferedImage = 'org::allbinary::media::image::ImageUtil'->getInstance()->createBufferedImage($bufferedImageArray->[$indexedImageIcon->getId()], $self->{imageUnifierProperties}->getImageUnifierCell()->getWidth(), $self->{imageUnifierProperties}->getImageUnifierCell()->getHeight(), 0);
+                my $bufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance()->createBufferedImage($bufferedImageArray->[$indexedImageIcon->getId()], $self->{imageUnifierProperties}->getImageUnifierCell()->getWidth(), $self->{imageUnifierProperties}->getImageUnifierCell()->getHeight(), 0);
                 $tempBufferedImageArray->[$index] = $bufferedImage;
             }
             my $totalImages = $self->{imageUnifierProperties}->getRows() * $self->{imageUnifierProperties}->getColumns();
             my $averageRatio = $self->{imagesRatioUtil}->getAverage($tempBufferedImageArray, $totalImages);
             my $averageRatioString = java::lang::Object::jstring($averageRatio);
             if (length($averageRatioString) > 4) {
-                $averageRatioString = substr($averageRatioString, 0, (4) - (0));
+                $averageRatioString = (4 <= length($averageRatioString) ? substr($averageRatioString, 0, 4) : java::lang::Object::jsubstring($averageRatioString, 0, 4));
             }
             $self->{avgRatioJTextField}->setText($averageRatioString);
             $self->{fudgeItJButton}->setEnabled(0);
@@ -116,9 +118,11 @@ sub updateImage_j0 {
                 }
             }
             $self->updateImage($tempBufferedImageArray);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "updateImage", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -130,22 +134,24 @@ sub updateImageWithFudgedImages {
             my $tempBufferedImageArray = [(undef) x (scalar(@{$bufferedImageArray}))];
             for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
                 my $indexedImageIcon = $self->{imageJList}->getModel()->getElementAt($index);
-                my $bufferedImage = 'org::allbinary::media::image::ImageUtil'->getInstance()->createBufferedImage($bufferedImageArray->[$indexedImageIcon->getId()], $self->{imageUnifierProperties}->getImageUnifierCell()->getWidth(), $self->{imageUnifierProperties}->getImageUnifierCell()->getHeight(), 0);
+                my $bufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance()->createBufferedImage($bufferedImageArray->[$indexedImageIcon->getId()], $self->{imageUnifierProperties}->getImageUnifierCell()->getWidth(), $self->{imageUnifierProperties}->getImageUnifierCell()->getHeight(), 0);
                 $tempBufferedImageArray->[$index] = $bufferedImage;
             }
             my $totalImages = $self->{imageUnifierProperties}->getRows() * $self->{imageUnifierProperties}->getColumns();
             my $averageRatio = $self->{imagesRatioUtil}->getAverage($tempBufferedImageArray, $totalImages);
             my $fudgedBufferedImageArray = $self->{imagesRatioUtil}->fudge($tempBufferedImageArray, $totalImages, $averageRatio);
             $self->updateImage($fudgedBufferedImageArray);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "updateImageWithFudgedImages", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub updateImage_j1 {
     my ($self, $tempBufferedImageArray) = @_;
-        $self->{result} = 'org::allbinary::media::image::ImageUnifierUtil'->getInstance()->getImage($tempBufferedImageArray, $self->{imageUnifierProperties});
+        $self->{result} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUnifierUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUnifierUtil'))->getInstance()->getImage($tempBufferedImageArray, $self->{imageUnifierProperties});
         my $image = 'javax::swing::ImageIcon'->new($self->{result});
         my $label = 'javax::swing::JLabel'->new($image);
         $self->{jScrollPane2}->getViewport()->add($label);
@@ -165,15 +171,15 @@ sub updateOnPropertiesChange {
     my ($self) = @_;
     return $self->SUPER::updateOnPropertiesChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateOnPropertiesChange');
         if (java::lang::Object::jstring_call($self->{rowsJTextField}->getText(), 'length') > 0 && java::lang::Object::jstring_call($self->{columnsJTextField}->getText(), 'length') > 0 && java::lang::Object::jstring_call($self->{cellWidthJTextField}->getText(), 'length') > 0 && java::lang::Object::jstring_call($self->{cellHeightJTextField}->getText(), 'length') > 0) {
-            $self->{imageUnifierProperties} = 'org::allbinary::media::image::ImageUnifierProperties'->new();
+            $self->{imageUnifierProperties} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUnifierProperties'} // java::lang::Object::jload('org::allbinary::media::image::ImageUnifierProperties'))->new();
             $self->{imageUnifierProperties}->setRows($self->{rowsJTextField}->getText());
             $self->{imageUnifierProperties}->setColumns($self->{columnsJTextField}->getText());
-            my $imageUnifierCell = 'org::allbinary::media::image::ImageUnifierCell'->new($self->{cellWidthJTextField}->getText(), $self->{cellHeightJTextField}->getText());
+            my $imageUnifierCell = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUnifierCell'} // java::lang::Object::jload('org::allbinary::media::image::ImageUnifierCell'))->new($self->{cellWidthJTextField}->getText(), $self->{cellHeightJTextField}->getText());
             $self->{imageUnifierProperties}->setImageUnifierCell($imageUnifierCell);
             my $cellRatio = ($imageUnifierCell->getWidth() / $imageUnifierCell->getHeight());
             my $cellRatioString = java::lang::Object::jstring($cellRatio);
             if (length($cellRatioString) > 4) {
-                $cellRatioString = substr($cellRatioString, 0, (4) - (0));
+                $cellRatioString = (4 <= length($cellRatioString) ? substr($cellRatioString, 0, 4) : java::lang::Object::jsubstring($cellRatioString, 0, 4));
             }
             $self->{cellRatioJTextField}->setText($cellRatioString);
             $self->updateImage();
@@ -184,7 +190,7 @@ sub updateOnPropertiesChange {
 sub initComponents {
     my ($self) = @_;
     return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
-        my $commonPhoneStrings = 'org::allbinary::string::CommonPhoneStrings'->getInstance();
+        my $commonPhoneStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance();
         $self->{jScrollPane1} = 'javax::swing::JScrollPane'->new();
         $self->{imageJList} = 'javax::swing::JList'->new();
         $self->{jScrollPane2} = 'javax::swing::JScrollPane'->new();
@@ -446,13 +452,15 @@ sub jButton1ActionPerformed {
             my $file = $fileArray->[0];
             my $filePath = $file->getAbsolutePath();
             my $extensionIndex = index($filePath, $self->{imageStrings}->{PNG_EXTENSION});
-            $filePath = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(substr($filePath, 0, ($extensionIndex) - (0)))->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->appendint(int($self->{imageUnifierProperties}->getColumns()))->append("_By_")->appendint(int($self->{imageUnifierProperties}->getRows()))->append("_Unified")->append($self->{imageStrings}->{PNG_EXTENSION}));
-            $self->{logUtil}->putF("New File Path: " . $filePath, $self, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $filePath = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append((($extensionIndex) <= length($filePath) && ($extensionIndex) >= 0 ? substr($filePath, 0, ($extensionIndex)) : java::lang::Object::jsubstring($filePath, 0, ($extensionIndex))))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{UNDERSCORE})->appendint($self->{imageUnifierProperties}->getColumns())->append("_By_")->appendint($self->{imageUnifierProperties}->getRows())->append("_Unified")->append($self->{imageStrings}->{PNG_EXTENSION}));
+            $self->{logUtil}->putF("New File Path: " . ($filePath // 'null'), $self, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
             my $outputFile = 'java::io::File'->new($filePath);
-            'org::allbinary::media::image::ImagePersistanceUtil'->getInstance()->saveWithBatik('org::allbinary::logic::io::file::FileWrapperUtil'->wrapFile($outputFile), $self->{result});
-        } catch ($e) {
+            ($java::lang::Object::jloaded{'org::allbinary::media::image::ImagePersistanceUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImagePersistanceUtil'))->getInstance()->saveWithBatik(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFile($outputFile), $self->{result});
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "jButton1ActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -461,10 +469,10 @@ sub downJButtonActionPerformed {
     return $self->SUPER::downJButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::downJButtonActionPerformed');
         my $index = $self->{imageJList}->getSelectedIndex();
         my $defaultListModel = $self->{imageJList}->getModel();
-        if ($index >= 0 && $index + 1 < $defaultListModel->size()) {
+        if ($index >= 0 && (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648) < $defaultListModel->size()) {
             my $indexedImageIcon = $defaultListModel->remove($index);
-            $defaultListModel->insertElementAt($indexedImageIcon, $index + 1);
-            $self->{imageJList}->setSelectedIndex($index + 1);
+            $defaultListModel->insertElementAt($indexedImageIcon, (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648));
+            $self->{imageJList}->setSelectedIndex((((($index + 1) & 4294967295) ^ 2147483648) - 2147483648));
             $self->updateImage();
         }
 }
@@ -477,8 +485,8 @@ sub upJButtonActionPerformed {
         if ($index > 0) {
             my $defaultListModel = $self->{imageJList}->getModel();
             my $indexedImageIcon = $defaultListModel->remove($index);
-            $defaultListModel->insertElementAt($indexedImageIcon, $index - 1);
-            $self->{imageJList}->setSelectedIndex($index - 1);
+            $defaultListModel->insertElementAt($indexedImageIcon, (((($index - 1) & 4294967295) ^ 2147483648) - 2147483648));
+            $self->{imageJList}->setSelectedIndex((((($index - 1) & 4294967295) ^ 2147483648) - 2147483648));
             $self->updateImage();
         }
 }
@@ -489,10 +497,10 @@ sub jButtonOrderActionPerformed {
     return $self->SUPER::jButtonOrderActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jButtonOrderActionPerformed');
         my $defaultListModel = $self->{imageJList}->getModel();
         my $size = $defaultListModel->size();
-        my $last = $size - 1;
+        my $last = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648);
         for (my $index = $last; $index >= 0; $index--) {
             my $indexedImageIcon = $defaultListModel->remove($last);
-            $defaultListModel->insertElementAt($indexedImageIcon, $last - $index);
+            $defaultListModel->insertElementAt($indexedImageIcon, (((($last - $index) & 4294967295) ^ 2147483648) - 2147483648));
         }
         if ($size > 0) {
             $self->{imageJList}->setSelectedIndex(0);
@@ -521,22 +529,22 @@ use java::io::File ();
 # use javax::swing::DefaultListModel ();
 # use javax::swing::ImageIcon ();
 # use javax::swing::Icon ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::FileWrapperUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::image::ImagePersistanceUtil ();
-use org::allbinary::media::image::ImageProcessorInput ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::FileWrapperUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::image::ImagePersistanceUtil ();
+# lazy: use org::allbinary::media::image::ImageProcessorInput ();
 use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
-use org::allbinary::media::image::ImageStrings ();
-use org::allbinary::media::image::ImageUnifierCell ();
-use org::allbinary::media::image::ImageUnifierProperties ();
-use org::allbinary::media::image::ImageUnifierUtil ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::ImagesRatioUtil ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::image::ImageStrings ();
+# lazy: use org::allbinary::media::image::ImageUnifierCell ();
+# lazy: use org::allbinary::media::image::ImageUnifierProperties ();
+# lazy: use org::allbinary::media::image::ImageUnifierUtil ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::media::image::ImagesRatioUtil ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();
@@ -552,7 +560,7 @@ use org::allbinary::string::CommonStrings ();
 # use javax::swing::JScrollPane ();
 # use javax::swing::JTextField ();
 # use javax::swing::LayoutStyle ();
-use org::allbinary::image::gui::ImageIconUnique ();
+# lazy: use org::allbinary::image::gui::ImageIconUnique ();
 
 1;
 

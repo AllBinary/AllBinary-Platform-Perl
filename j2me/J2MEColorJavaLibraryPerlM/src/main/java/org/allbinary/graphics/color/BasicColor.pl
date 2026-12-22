@@ -46,20 +46,20 @@ sub new {
         my $basicColorUtil = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance();
         if ($basicColorUtil->{isAlpha}) {
             if ($basicColorUtil->{ffOpaque}) {
-                $tempValue = $alphaValue | $value;
+                $tempValue = (((($alphaValue | $value) & 4294967295) ^ 2147483648) - 2147483648);
             } else {
-                $tempValue = 0x00000000 | $value;
+                $tempValue = ((((0x00000000 | $value) & 4294967295) ^ 2147483648) - 2147483648);
             }
         } else {
             $tempValue = $value;
         }
-        my $alphaInt = ((POSIX::floor(($tempValue) / (2 ** (24)))) & 255);
+        my $alphaInt = ((do { use integer; $tempValue >> 24 }) & 255);
         $self->{alpha} = ((int($alphaInt) + 32768) % 65536 - 32768);
         $self->{alphaComponent} = ($alphaInt) / 255.0;
-        my $redInt = ((POSIX::floor(($tempValue) / (2 ** (16)))) & 255);
+        my $redInt = ((do { use integer; $tempValue >> 16 }) & 255);
         $self->{red} = ((int($redInt) + 32768) % 65536 - 32768);
         $self->{redComponent} = ($redInt) / 255.0;
-        my $greenInt = ((POSIX::floor(($tempValue) / (2 ** (8)))) & 255);
+        my $greenInt = ((do { use integer; $tempValue >> 8 }) & 255);
         $self->{green} = ((int($greenInt) + 32768) % 65536 - 32768);
         $self->{greenComponent} = ($greenInt) / 255.0;
         my $blueInt = (($tempValue) & 255);
@@ -72,13 +72,13 @@ sub new {
 
 sub intValue {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
+        return $self->{value};
 }
 
 
 sub toInt {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
+        return $self->{value};
 }
 
 

@@ -25,16 +25,16 @@ sub new {
     my ($class, $abeClientInformation, $transformInfoInterface) = @_;
     my $self = $class->SUPER::new($abeClientInformation, $transformInfoInterface);
         # super(...) made $self above
-        $self->setURIResolver('org::allbinary::data::tree::dom::ContextUriResolver'->new($self->getURIResolver()));
+        $self->setURIResolver(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ContextUriResolver'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ContextUriResolver'))->new($self->getURIResolver()));
     return $self;
 }
 
 use java::lang::Object ();
 # use javax::xml::transform::URIResolver ();
-use org::allbinary::data::tree::dom::BasicUriResolver ();
-use org::allbinary::data::tree::dom::ContextUriResolver ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::data::tree::dom::BasicUriResolver ();
+# lazy: use org::allbinary::data::tree::dom::ContextUriResolver ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
 use org::allbinary::logic::visual::transform::BasicTransformer ();
 
 1;

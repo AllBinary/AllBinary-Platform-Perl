@@ -76,12 +76,12 @@ sub paint {
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->{basicColor}, $self->{color});
         my $beginWidth = 0;
-        for (my $index = scalar(@{$self->{lineYOffsetArray}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{lineYOffsetArray}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             if ($self->{hasChanged}) {
-                $self->{lastWidth}->[$index] = (POSIX::floor(($graphics->getFont()->stringWidth($self->{stringArray}->[$index])) / (2 ** (1))));
+                do { my $ja = $self->{lastWidth}; my $ji = $index; $ja->[$ji] = (do { use integer; $graphics->getFont()->stringWidth($self->{stringArray}->[$index]) >> 1 }) };
             }
             $beginWidth = $self->{lastWidth}->[$index];
-            $graphics->drawString($self->{stringArray}->[$index], $displayInfo->getLastHalfWidth() - $beginWidth, $displayInfo->getLastHalfHeight() - $self->{lineYOffsetArray}->[$index], $self->{anchor});
+            $graphics->drawString($self->{stringArray}->[$index], (((($displayInfo->getLastHalfWidth() - $beginWidth) & 4294967295) ^ 2147483648) - 2147483648), (((($displayInfo->getLastHalfHeight() - $self->{lineYOffsetArray}->[$index]) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         }
         $self->{hasChanged} = 0;
         $self->{fontDebugFactory}->setFont($existingFont, $graphics);
@@ -92,8 +92,8 @@ sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $level = $self->{gameCanvas}->getLayerManager()->getGameInfo()->getCurrentLevel();
-        $self->{stringArray}->[0] = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{BEGIN_LEVEL})->appendint($level));
-        for (my $index = scalar(@{$self->{stringArray}}) - 1; $index >= 1; $index--) {
+        do { my $ja = $self->{stringArray}; my $ji = 0; $ja->[$ji] = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{BEGIN_LEVEL})->appendint($level)) };
+        for (my $index = ((((scalar(@{$self->{stringArray}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 1; $index--) {
             $self->{stringArray}->[$index] = $self->{EMPTY_STRING};
         }
 }

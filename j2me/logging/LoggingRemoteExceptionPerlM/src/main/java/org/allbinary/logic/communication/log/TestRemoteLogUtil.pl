@@ -25,10 +25,10 @@ our $PATH = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\";
 sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
-        'org::allbinary::globals::Globals'->getInstance()->init(ref($self)->getClassLoader(), $org::allbinary::logic::communication::log::TestRemoteLogUtil::PATH);
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->put($commonStrings->{EXCEPTION}, "Test", "TestClass", ("Pretend Exception"));
+        ($java::lang::Object::jloaded{'org::allbinary::globals::Globals'} // java::lang::Object::jload('org::allbinary::globals::Globals'))->getInstance()->init(ref($self)->getClassLoader(), $org::allbinary::logic::communication::log::TestRemoteLogUtil::PATH);
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        $logUtil->put($commonStrings->{EXCEPTION}, "Test", "TestClass", java::lang::Throwable::jnew('java::lang::Exception', "Pretend Exception"));
     return $self;
 }
 
@@ -40,9 +40,9 @@ sub main {
 }
 
 use java::lang::Object ();
-use org::allbinary::globals::Globals ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::globals::Globals ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

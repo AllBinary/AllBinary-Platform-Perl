@@ -54,7 +54,7 @@ sub getTwoDimensionalConstraint {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
+# lazy: use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
 use org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface ();
 
 1;

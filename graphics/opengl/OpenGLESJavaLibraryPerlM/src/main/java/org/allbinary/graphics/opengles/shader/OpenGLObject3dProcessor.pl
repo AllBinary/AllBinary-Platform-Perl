@@ -10,7 +10,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -38,8 +38,8 @@ sub process {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

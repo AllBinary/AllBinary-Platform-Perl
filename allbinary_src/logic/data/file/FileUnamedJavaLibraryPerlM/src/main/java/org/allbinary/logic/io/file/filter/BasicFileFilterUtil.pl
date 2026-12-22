@@ -30,18 +30,18 @@ sub new {
 
 sub getInstance {
     my ($class, $extension) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $vector->add($extension);
-        my $includeFileExtensionsBooleanFileVisitor = 'org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor'->new($vector);
-        return 'org::allbinary::logic::io::file::filter::VisitorFileFilter'->new($includeFileExtensionsBooleanFileVisitor);
+        my $includeFileExtensionsBooleanFileVisitor = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor'} // java::lang::Object::jload('org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor'))->new($vector);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::filter::VisitorFileFilter'} // java::lang::Object::jload('org::allbinary::logic::io::file::filter::VisitorFileFilter'))->new($includeFileExtensionsBooleanFileVisitor);
 }
 
 use java::lang::Object ();
 # use java::io::FileFilter ();
-use org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::io::file::filter::VisitorFileFilter ();
+# lazy: use org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::io::file::filter::VisitorFileFilter ();
 
 1;
 

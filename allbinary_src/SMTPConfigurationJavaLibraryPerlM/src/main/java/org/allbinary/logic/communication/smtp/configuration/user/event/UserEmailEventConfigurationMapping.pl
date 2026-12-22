@@ -37,7 +37,7 @@ sub new {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'NAME')), $self->{userEmailEventConfigurationInterface}->getName());
         $hashMap->put(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData::LISTENER_CLASSPATH // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData', 'LISTENER_CLASSPATH')), $self->{userEmailEventConfigurationInterface}->getEventListenerClassPath());
         return $hashMap;
@@ -54,7 +54,7 @@ sub getKey {
 # throws Exception
 sub toVector {
     my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $vector->add($self->{userEmailEventConfigurationInterface}->getName());
         $vector->add($self->{userEmailEventConfigurationInterface}->getEventListenerClassPath());
         return $vector;
@@ -62,10 +62,10 @@ sub toVector {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
 use org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationData ();
 
 1;

@@ -158,11 +158,11 @@ sub setThumbnail {
     die "abstract method setThumbnail";
 }
 
-use org::allbinary::business::advertisement::image::AdvertisementImageInterface ();
-use org::allbinary::business::advertisement::product::AdvertisementProductInterface ();
-use org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
+# lazy: use org::allbinary::business::advertisement::image::AdvertisementImageInterface ();
+# lazy: use org::allbinary::business::advertisement::product::AdvertisementProductInterface ();
+# lazy: use org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::Money ();
+# lazy: use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
 
 1;
 

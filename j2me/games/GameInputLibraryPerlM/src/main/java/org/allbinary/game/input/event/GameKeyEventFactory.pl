@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::input::event::GameKeyEventFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::input::event::GameKeyEventFactory::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::input::event::GameKeyEventFactory::instance = 'org::allbinary::game::input::event::GameKeyEventFactory'->new();
         }
@@ -53,9 +53,9 @@ sub init {
     my ($self) = @_;
         my $nullUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance();
         my $size = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX};
-        for (my $index = $self->{MAX_SOURCES}; --$index >= 0; ) {
-            for (my $index2 = $size; --$index2 >= 0; ) {
-                $self->{ARRAY}->[$index]->[$index2] = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEvent'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEvent'))->createEvent($nullUtil->{NULL_OBJECT}, $index, $index2);
+        for (my $index = $self->{MAX_SOURCES}; (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
+            for (my $index2 = $size; (--$index2 < -2147483648 ? ($index2 = 2147483647) : $index2) >= 0; ) {
+                do { my $ja = $self->{ARRAY}->[$index]; my $ji = $index2; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::input::event::GameKeyEvent'} // java::lang::Object::jload('org::allbinary::game::input::event::GameKeyEvent'))->createEvent($nullUtil->{NULL_OBJECT}, $index, $index2) };
             }
         }
 }

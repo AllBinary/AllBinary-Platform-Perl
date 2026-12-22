@@ -59,8 +59,8 @@ sub new {
         $self->{cellpadding} = $cellpadding;
         $self->{cellspacing} = $cellspacing;
         $self->{after} = $after;
-        $self->{htmlRowsVector} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->addAttribute($self->{BORDER}, 'org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{htmlRowsVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->addAttribute($self->{BORDER}, ($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->addAttribute($self->{CELLPADDING}, $self->{cellpadding});
         $self->addAttribute($self->{CELLSPACING}, $self->{cellspacing});
         $self->addAttribute($self->{STYLE}, $self->{BORDERCOLLAPSE});
@@ -71,7 +71,7 @@ sub new {
 sub addRow {
     my ($self, $htmlRow) = @_;
     return $self->SUPER::addRow(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addRow');
-        if ($self->{numberOfColumns} < $htmlRow->getNumberOfColumns()) {
+        if ((0 + $self->{numberOfColumns}) < $htmlRow->getNumberOfColumns()) {
             $self->{numberOfColumns} = $htmlRow->getNumberOfColumns();
         }
         $self->{htmlRowsVector}->add($htmlRow);
@@ -81,7 +81,7 @@ sub addRow {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $result = $stringUtil->{EMPTY_STRING};
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
         $result = $self->{before};
@@ -109,12 +109,12 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::visual::dhtml::html::HtmlTag ();
-use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
 
 1;
 

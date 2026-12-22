@@ -127,7 +127,7 @@ sub getSelectedId {
     my ($self) = @_;
     return $self->SUPER::getSelectedId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedId');
         my $choiceGroup = $self->get(0);
-        return unpack('l', pack('L', ($choiceGroup->getSelectedIndex()) & 0xffffffff));
+        return $choiceGroup->getSelectedIndex();
 }
 
 
@@ -136,7 +136,7 @@ sub getSelectedText {
     return $self->SUPER::getSelectedText(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedText');
         my $choiceGroup = $self->get(0);
         my $value = int(("" . ($choiceGroup->getString($choiceGroup->getSelectedIndex()))));
-        return unpack('l', pack('L', ($value) & 0xffffffff));
+        return $value;
 }
 
 use java::lang::Object ();

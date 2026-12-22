@@ -38,7 +38,7 @@ sub new {
 
 sub putL {
     my ($self, $log) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -54,7 +54,7 @@ sub putFS {
 
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

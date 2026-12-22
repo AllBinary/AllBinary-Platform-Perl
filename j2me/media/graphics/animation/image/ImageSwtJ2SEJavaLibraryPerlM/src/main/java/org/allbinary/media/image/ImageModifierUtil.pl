@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{imageCopyUtil} = 'org::allbinary::media::image::ImageCopyUtil'->getInstance();
-    $self->{features} = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{imageCopyUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCopyUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCopyUtil'))->getInstance();
+    $self->{features} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
 }
 
 sub new {
@@ -70,7 +70,7 @@ sub setColor {
             my $index3 = 0;
             for (my $index = 0; $index < $width; $index++) {
                 for (my $index2 = 0; $index2 < $height; $index2++) {
-                    $index3 = ($index2 * $imageData->{bytesPerLine}) + ($index * 4);
+                    $index3 = ((((((((($index2 * $imageData->{bytesPerLine}) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($index * 4) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
                     $rx = ($imageData->{data}->[$index3] & 0xFF) << 16;
                     $gx = ($imageData->{data}->[$index3 + 1] & 0xFF) << 8;
                     $bx = ($imageData->{data}->[$index3 + 2] & 0xFF);
@@ -87,13 +87,13 @@ sub setColor {
 
 sub changeColor {
     my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
-        if ($self->{features}->isFeature('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
+        if ($self->{features}->isFeature(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL})) {
             if ($image->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
-                my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($image);
-                $openGLESImage->{imageProcessor} = 'org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'->getInstance();
-                $openGLESImage->{openGLESImageProperties}->{redf} = $basicColor->getRedComponent();
-                $openGLESImage->{openGLESImageProperties}->{greenf} = $basicColor->getGreenComponent();
-                $openGLESImage->{openGLESImageProperties}->{bluef} = $basicColor->getBlueComponent();
+                my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage($image);
+                $openGLESImage->{imageProcessor} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'} // java::lang::Object::jload('org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'))->getInstance();
+                do { my $jo = $openGLESImage->{openGLESImageProperties}; $jo->{redf} = $basicColor->getRedComponent() };
+                do { my $jo = $openGLESImage->{openGLESImageProperties}; $jo->{greenf} = $basicColor->getGreenComponent() };
+                do { my $jo = $openGLESImage->{openGLESImageProperties}; $jo->{bluef} = $basicColor->getBlueComponent() };
                 return;
             }
         }
@@ -106,22 +106,22 @@ sub changeColor {
             $newBufferedImage = $swtImage->getImage();
         }
         my $MAX = 255.0;
-        my $r = ($basicColor->{red}) / $MAX;
-        my $g = ($basicColor->{green}) / $MAX;
-        my $b = ($basicColor->{blue}) / $MAX;
+        my $r = do { my $jl = ($basicColor->{red}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $g = do { my $jl = ($basicColor->{green}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $b = do { my $jl = ($basicColor->{blue}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
         my $rx = 0;
         my $gx = 0;
         my $bx = 0;
         my $imageData = $newBufferedImage->getImageData();
         if ($imageData->{depth} == 24) {
             my $size = scalar(@{$imageData->{data}});
-            for (my $index = 0; $index < $size; $index += 4) {
+            for (my $index = 0; $index < $size; $index = (((($index + (4)) & 4294967295) ^ 2147483648) - 2147483648)) {
                 $rx = ($imageData->{data}->[$index] & 0xFF) << 16;
                 $gx = ($imageData->{data}->[$index + 1] & 0xFF) << 8;
                 $bx = ($imageData->{data}->[$index + 2] & 0xFF);
-                $rx = int($rx * $r);
-                $gx = int($gx * $g);
-                $bx = int($bx * $b);
+                $rx = java::lang::Object::jd2i($rx * $r);
+                $gx = java::lang::Object::jd2i($gx * $g);
+                $bx = java::lang::Object::jd2i($bx * $b);
                 $imageData->{data}->[$index] = ((int($rx) + 128) % 256 - 128);
                 $imageData->{data}->[$index + 1] = ((int($gx) + 128) % 256 - 128);
                 $imageData->{data}->[$index + 2] = ((int($bx) + 128) % 256 - 128);
@@ -132,11 +132,11 @@ sub changeColor {
 
 sub setAlpha {
     my ($self, $unusedOriginalImage, $image, $imageIndex, $alphaInt) = @_;
-        if ($self->{features}->isFeature('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
+        if ($self->{features}->isFeature(($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureFactory'))->getInstance()->{OPENGL})) {
             if ($image->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
-                my $openGLESImage = 'org::allbinary::media::image::SwtOpenGLESImageBridge'->getOpenGLESImage($image);
-                $openGLESImage->{imageProcessor} = 'org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'->getInstance();
-                $openGLESImage->{openGLESImageProperties}->{alphaf} = ($alphaInt) / 255;
+                my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage($image);
+                $openGLESImage->{imageProcessor} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'} // java::lang::Object::jload('org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'))->getInstance();
+                $openGLESImage->{openGLESImageProperties}->{alphaf} = do { my $jl = ($alphaInt); my $jr = 255; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
                 return;
             }
         }
@@ -171,11 +171,13 @@ sub getImageArray {
                 $newImageArray->[$index] = $image;
             }
             return $newImageArray;
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, "getImageArray", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, "getImageArray", $e);
             return $originalImageArray;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -190,20 +192,20 @@ sub reset {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::image::opengles::ModifierOpenGLESImageProcessor ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+# lazy: use org::allbinary::image::opengles::ModifierOpenGLESImageProcessor ();
 use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-BEGIN { require org::eclipse::swt::graphics::ImageData if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/ImageData.pm" } @INC; }
-use org::microemu::device::swt::SwtImmutableImage ();
-use org::microemu::device::swt::SwtMutableImage ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::media::image::SwtOpenGLESImageBridge ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::eclipse::swt::graphics::ImageData ();
+# lazy: use org::microemu::device::swt::SwtImmutableImage ();
+# lazy: use org::microemu::device::swt::SwtMutableImage ();
+# lazy: use org::allbinary::media::image::ImageCopyUtil ();
+# lazy: use org::allbinary::media::image::SwtOpenGLESImageBridge ();
 
 1;
 

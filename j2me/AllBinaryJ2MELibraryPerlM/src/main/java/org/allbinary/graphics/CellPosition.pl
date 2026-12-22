@@ -34,7 +34,7 @@ sub new {
     _init_fields($self);
         $self->{column} = $column;
         $self->{row} = $row;
-        $self->{id} = ($row * $columns) + $column;
+        $self->{id} = ((((((((($row * $columns) & 4294967295) ^ 2147483648) - 2147483648)) + $column) & 4294967295) ^ 2147483648) - 2147483648);
     return $self;
 }
 
@@ -42,14 +42,14 @@ sub new {
 sub getColumn {
     my ($self) = @_;
     return $self->SUPER::getColumn(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColumn');
-        return unpack('l', pack('L', ($self->{column}) & 0xffffffff));
+        return $self->{column};
 }
 
 
 sub getRow {
     my ($self) = @_;
     return $self->SUPER::getRow(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRow');
-        return unpack('l', pack('L', ($self->{row}) & 0xffffffff));
+        return $self->{row};
 }
 
 
@@ -82,7 +82,7 @@ sub toStringColRow {
 sub getId {
     my ($self) = @_;
     return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
-        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
+        return $self->{id};
 }
 
 use java::lang::Object ();

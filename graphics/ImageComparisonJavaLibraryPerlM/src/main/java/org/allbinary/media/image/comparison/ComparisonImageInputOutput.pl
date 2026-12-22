@@ -23,7 +23,7 @@ our $ROOT_NAME = "_Changed_";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -38,17 +38,17 @@ sub new {
 # throws Exception
 sub save_j1 {
     my ($self, $frame) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         if ($frame > 0) {
-            my $imageComparisonResultFrameCacheable = ('org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton'->getInstance())->get($frame);
+            my $imageComparisonResultFrameCacheable = (($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton'} // java::lang::Object::jload('org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton'))->getInstance())->get($frame);
             if (defined($imageComparisonResultFrameCacheable)) {
                 my $imageComparisonResult = $imageComparisonResultFrameCacheable->getImageComparisonResult();
                 $self->save($imageComparisonResult, $imageComparisonResultFrameCacheable->getFrame());
             } else {
-                $self->{logUtil}->putF("Comparison Results Not Available for Output: " . $frame, $self, $commonStrings->{SAVE});
+                $self->{logUtil}->putF("Comparison Results Not Available for Output: " . ($frame // 'null'), $self, $commonStrings->{SAVE});
             }
         } else {
-            $self->{logUtil}->putF("No Comparison Results: for first frame: " . $frame, $self, $commonStrings->{SAVE});
+            $self->{logUtil}->putF("No Comparison Results: for first frame: " . ($frame // 'null'), $self, $commonStrings->{SAVE});
         }
 }
 
@@ -56,28 +56,28 @@ sub save_j1 {
 # throws Exception
 sub save_j2 {
     my ($self, $imageComparisonResult, $frame) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $filePathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        my $filePathStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $filePathStringBuffer->append(($org::allbinary::input::automation::ImageOutputData::SAVE_PATH // java::lang::Object::jstatic('org::allbinary::input::automation::ImageOutputData', 'SAVE_PATH')));
-        $filePathStringBuffer->append('org::allbinary::logic::java::number::LongUtil'->fillIn(("" . ($frame))));
+        $filePathStringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::java::number::LongUtil'} // java::lang::Object::jload('org::allbinary::logic::java::number::LongUtil'))->fillIn(("" . ($frame))));
         $filePathStringBuffer->append($org::allbinary::media::image::comparison::ComparisonImageInputOutput::ROOT_NAME);
-        my $filePathStringBuffer1 = 'org::allbinary::logic::string::StringMaker'->new();
+        my $filePathStringBuffer1 = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $filePathStringBuffer1->append(java::lang::Object::jstring($filePathStringBuffer));
         $filePathStringBuffer1->append("_1");
-        $filePathStringBuffer1->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
+        $filePathStringBuffer1->append(($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaDataFactory'))->getInstance()->{JPG}->getExtension());
         my $filePath1 = java::lang::Object::jstring($filePathStringBuffer1);
-        my $filePathStringBuffer2 = 'org::allbinary::logic::string::StringMaker'->new();
+        my $filePathStringBuffer2 = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $filePathStringBuffer2->append(java::lang::Object::jstring($filePathStringBuffer));
         $filePathStringBuffer2->append("_2");
-        $filePathStringBuffer2->append('org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG}->getExtension());
+        $filePathStringBuffer2->append(($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaDataFactory'))->getInstance()->{JPG}->getExtension());
         my $filePath2 = java::lang::Object::jstring($filePathStringBuffer2);
-        my $bufferedImageCacheables = 'org::allbinary::media::image::comparison::ChangedPixelsUtil'->generateBufferedImageChacheables($imageComparisonResult);
-        $self->{logUtil}->putF("Comparison Image File Path 1: " . $filePath1, $self, $commonStrings->{SAVE});
-        $self->{logUtil}->putF("Comparison Image File Path 2: " . $filePath2, $self, $commonStrings->{SAVE});
+        my $bufferedImageCacheables = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::ChangedPixelsUtil'} // java::lang::Object::jload('org::allbinary::media::image::comparison::ChangedPixelsUtil'))->generateBufferedImageChacheables($imageComparisonResult);
+        $self->{logUtil}->putF("Comparison Image File Path 1: " . ($filePath1 // 'null'), $self, $commonStrings->{SAVE});
+        $self->{logUtil}->putF("Comparison Image File Path 2: " . ($filePath2 // 'null'), $self, $commonStrings->{SAVE});
         my $bufferedImageArray = [(undef) x (2)];
         $bufferedImageArray->[0] = $bufferedImageCacheables->[0]->getBufferedImage();
         $bufferedImageArray->[1] = $bufferedImageCacheables->[1]->getBufferedImage();
-        my $imagePersistanceUtil = 'org::allbinary::media::image::ImagePersistanceUtil'->getInstance();
+        my $imagePersistanceUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImagePersistanceUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImagePersistanceUtil'))->getInstance();
         $imagePersistanceUtil->saveWithImageIO($filePath1, $bufferedImageArray->[0]);
         $imagePersistanceUtil->saveWithImageIO($filePath2, $bufferedImageArray->[1]);
 }
@@ -92,17 +92,17 @@ sub save {
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
 use org::allbinary::input::automation::ImageOutputData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::number::LongUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-use org::allbinary::logic::visual::media::MediaDataFactory ();
-use org::allbinary::media::image::ImagePersistanceUtil ();
-use org::allbinary::media::image::cache::BufferedImageCacheable ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::java::number::LongUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
+# lazy: use org::allbinary::logic::visual::media::MediaDataFactory ();
+# lazy: use org::allbinary::media::image::ImagePersistanceUtil ();
+# lazy: use org::allbinary::media::image::cache::BufferedImageCacheable ();
 use org::allbinary::media::image::io::ImageIOInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton ();
-use org::allbinary::media::image::comparison::ChangedPixelsUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResultCacheSingleton ();
+# lazy: use org::allbinary::media::image::comparison::ChangedPixelsUtil ();
 
 1;
 

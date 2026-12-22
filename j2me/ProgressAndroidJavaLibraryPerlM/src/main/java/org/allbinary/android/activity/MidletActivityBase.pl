@@ -69,14 +69,14 @@ sub onShowProgress {
 sub getRootView {
     my ($self) = @_;
     return $self->SUPER::getRootView(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRootView');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getView {
     my ($self) = @_;
     return $self->SUPER::getView(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getView');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -89,7 +89,7 @@ sub setKeyInputView {
 sub onGenericMotionEvent {
     my ($self, $event) = @_;
     return $self->SUPER::onGenericMotionEvent(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onGenericMotionEvent');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
@@ -97,11 +97,11 @@ use java::lang::Object ();
 # use android::view::MotionEvent ();
 # use android::view::View ();
 use org::allbinary::android::GenericMotionEventVerifyInterface ();
-use org::allbinary::game::configuration::event::GameFeatureEvent ();
+# lazy: use org::allbinary::game::configuration::event::GameFeatureEvent ();
 use org::allbinary::game::configuration::event::GameFeatureListenerInterface ();
-use org::allbinary::game::configuration::event::GameInitializedEvent ();
+# lazy: use org::allbinary::game::configuration::event::GameInitializedEvent ();
 use org::allbinary::game::configuration::event::GameInitializedListenerInterface ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::android::activity::SimpleProgressActivityInterface ();
 use org::allbinary::android::activity::KeyInputViewCompositeInterface ();
 

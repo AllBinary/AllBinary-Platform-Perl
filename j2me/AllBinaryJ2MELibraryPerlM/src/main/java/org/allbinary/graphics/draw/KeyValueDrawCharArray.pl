@@ -43,8 +43,8 @@ sub new {
 
 sub updateMeasurement {
     my ($self, $graphics) = @_;
-        my $labelWidth = $graphics->getFont()->stringWidth($self->{LABEL}) - length($self->{LABEL});
-        $self->{valueX} = $labelWidth + $self->{labelX};
+        my $labelWidth = (((($graphics->getFont()->stringWidth($self->{LABEL}) - length($self->{LABEL})) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{valueX} = (((($labelWidth + $self->{labelX}) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 

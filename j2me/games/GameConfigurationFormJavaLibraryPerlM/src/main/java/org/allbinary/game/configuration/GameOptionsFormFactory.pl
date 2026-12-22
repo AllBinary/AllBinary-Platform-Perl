@@ -45,11 +45,13 @@ sub init {
     my ($self, $commandListener, $title, $backgrounBasicColor, $foregroundBasicColor) = @_;
         try {
             return ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameOptionsForm'} // java::lang::Object::jload('org::allbinary::game::configuration::GameOptionsForm'))->new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
             return ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::screen::CommandForm'} // java::lang::Object::jload('org::allbinary::graphics::displayable::screen::CommandForm'))->getNullCommandForm();
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

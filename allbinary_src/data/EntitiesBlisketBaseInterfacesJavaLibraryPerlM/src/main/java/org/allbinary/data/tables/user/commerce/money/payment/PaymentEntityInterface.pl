@@ -70,9 +70,9 @@ sub insert {
     die "abstract method insert";
 }
 
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::money::payment::PaymentInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::PaymentInterface ();
 use org::allbinary::data::tables::BasicDataTableInterface ();
 
 1;

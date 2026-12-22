@@ -43,10 +43,12 @@ sub pointerDragged {
     my ($self, $x, $y) = @_;
         try {
             $self->{motionRecognizer}->processDraggedMotionEvent($x, $y, $self->{DEVICE_ID}, 0);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "pointerDragged", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -54,10 +56,12 @@ sub pointerPressed {
     my ($self, $x, $y) = @_;
         try {
             $self->{motionRecognizer}->processStartMotionEvent($x, $y, $self->{DEVICE_ID}, 0);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "pointerPressed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -65,10 +69,12 @@ sub pointerReleased {
     my ($self, $x, $y) = @_;
         try {
             $self->{motionRecognizer}->processEndMotionEvent($x, $y, $self->{DEVICE_ID}, 0);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "pointerReleased", $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

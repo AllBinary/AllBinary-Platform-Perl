@@ -61,7 +61,7 @@ sub paint {
         if ($self->{timeDelayHelper}->isTimeTNT()) {
             $self->{timeDelayHelper}->{delay} = 2147483647;
             $self->{myFontProcessor}->process($graphics);
-            $graphics->drawString($self->{VIBRATING}, $self->{displayInfoSingleton}->getLastHalfWidth() - (POSIX::floor(($self->{width}) / (2 ** (1)))), 0, $self->{anchor});
+            $graphics->drawString($self->{VIBRATING}, (((($self->{displayInfoSingleton}->getLastHalfWidth() - (do { use integer; $self->{width} >> 1 })) & 4294967295) ^ 2147483648) - 2147483648), 0, $self->{anchor});
         }
 }
 

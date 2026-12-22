@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::graphics::paint::Paintable';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{upgradeCost} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{downGradeCost} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{upgradeCost} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+    $self->{downGradeCost} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{UPGRADE} = "Up: \$";
     $self->{DOWNGRADE} = "Down: \$-";
     $self->{upgradableRTSLayerHudPaintable} = undef unless exists $self->{upgradableRTSLayerHudPaintable};
@@ -43,14 +43,14 @@ sub update {
     my ($self, $rtsLayer) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         if ($rtsLayer->isUpgradeable()) {
-            $self->setUpgradeCost(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{UPGRADE})->appendint(int($rtsLayer->getUpgradeCost()))));
+            $self->setUpgradeCost(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{UPGRADE})->appendint($rtsLayer->getUpgradeCost())));
         } else {
-            $self->setUpgradeCost('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $self->setUpgradeCost(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         }
         if ($rtsLayer->isDowngradeable()) {
-            $self->setDownGradeCost(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{DOWNGRADE})->appendint(int($rtsLayer->getDowngradeCost()))));
+            $self->setDownGradeCost(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{DOWNGRADE})->appendint($rtsLayer->getDowngradeCost())));
         } else {
-            $self->setDownGradeCost('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $self->setDownGradeCost(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         }
 }
 
@@ -91,10 +91,10 @@ sub getDownGradeCost {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{id} = undef unless exists $self->{id};
     $self->{userName} = undef unless exists $self->{userName};
     $self->{projectInfo} = undef unless exists $self->{projectInfo};
@@ -45,16 +45,16 @@ sub _new2 {
     my ($class, $userName, $request) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
-        $self->{id} = 'org::allbinary::data::generator::QuoteRequestIdGenerator'->new()->getNext();
+        my $quoteRequestData = ($java::lang::Object::jloaded{'org::allbinary::business::quoterequest::QuoteRequestData'} // java::lang::Object::jload('org::allbinary::business::quoterequest::QuoteRequestData'))->getInstance();
+        $self->{id} = ($java::lang::Object::jloaded{'org::allbinary::data::generator::QuoteRequestIdGenerator'} // java::lang::Object::jload('org::allbinary::data::generator::QuoteRequestIdGenerator'))->new()->getNext();
         $self->setUserName($userName);
         $self->setProjectInfo($request->getParameter($quoteRequestData->{PROJECT_INFO}));
         $self->setUserComments($request->getParameter($quoteRequestData->{CUSTOMER_COMMENTS}));
         $self->setBudget($request->getParameter($quoteRequestData->{BUDGET}));
         $self->setTimeFrame($request->getParameter($quoteRequestData->{TIMEFRAME}));
         $self->setComments($request->getParameter($quoteRequestData->{COMMENTS}));
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
-            $self->{logUtil}->putF("Created with: " . $self->toHashMap(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPER})) {
+            $self->{logUtil}->putF("Created with: " . ($self->toHashMap() // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
 }
@@ -64,7 +64,7 @@ sub _new1 {
     my ($class, $hashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
+        my $quoteRequestData = ($java::lang::Object::jloaded{'org::allbinary::business::quoterequest::QuoteRequestData'} // java::lang::Object::jload('org::allbinary::business::quoterequest::QuoteRequestData'))->getInstance();
         $self->{id} = $hashMap->get($quoteRequestData->{ID});
         $self->setUserName($hashMap->get(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME'))));
         $self->setProjectInfo($hashMap->get($quoteRequestData->{PROJECT_INFO}));
@@ -72,8 +72,8 @@ sub _new1 {
         $self->setBudget($hashMap->get($quoteRequestData->{BUDGET}));
         $self->setTimeFrame($hashMap->get($quoteRequestData->{TIMEFRAME}));
         $self->setComments($hashMap->get($quoteRequestData->{COMMENTS}));
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{TAGHELPER})) {
-            $self->{logUtil}->putF("Created with: " . $self->toHashMap(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPER})) {
+            $self->{logUtil}->putF("Created with: " . ($self->toHashMap() // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
 }
@@ -102,19 +102,21 @@ sub isValid {
                 $valid = 0;
             }
             return $valid;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
 sub validationInfo {
     my ($self) = @_;
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             if (!defined($self->{userName}) || length($self->{userName}) < 4 || length($self->{userName}) > 250) {
                 $stringBuffer->append("Please enter a User Name with more than 4 characters.<br>");
             }
@@ -134,18 +136,20 @@ sub validationInfo {
                 $stringBuffer->append("Please enter comments with less than " . ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB')) . " characters.<br>");
             }
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SQLTAGSERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGSERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
-        }
+            } else { die $jexception; }}
 }
 
 
 sub toVector {
     my ($self) = @_;
-        my $values = 'org::allbinary::util::BasicArrayListD'->new();
+        my $values = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $values->add($self->{id});
         $values->add($self->{userName});
         $values->add($self->{projectInfo});
@@ -163,8 +167,8 @@ sub toVector {
 
 sub toHashMap {
     my ($self) = @_;
-        my $quoteRequestData = 'org::allbinary::business::quoterequest::QuoteRequestData'->getInstance();
-        my $values = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $quoteRequestData = ($java::lang::Object::jloaded{'org::allbinary::business::quoterequest::QuoteRequestData'} // java::lang::Object::jload('org::allbinary::business::quoterequest::QuoteRequestData'))->getInstance();
+        my $values = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $values->put(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')), $self->{userName});
         $values->put($quoteRequestData->{PROJECT_INFO}, $self->{projectInfo});
         $values->put($quoteRequestData->{CUSTOMER_COMMENTS}, $self->{userComments});
@@ -173,7 +177,7 @@ sub toHashMap {
         $values->put($quoteRequestData->{COMMENTS}, $self->{comments});
         my $calendar = 'java::util::Calendar'->getInstance();
         my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
-        $values->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $time);
+        $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }
 
@@ -211,7 +215,7 @@ sub setTimeFrame {
 sub setComments {
     my ($self, $value) = @_;
         $self->{comments} = $value;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         if (!defined($self->{comments})) {
             $self->{comments} = $stringUtil->{EMPTY_STRING};
         }
@@ -256,20 +260,20 @@ sub getComments {
 use java::lang::Object ();
 use java::util::Calendar ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::business::quoterequest::QuoteRequestData ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::quoterequest::QuoteRequestData ();
 use org::allbinary::business::user::UserData ();
-use org::allbinary::data::generator::QuoteRequestIdGenerator ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::data::generator::QuoteRequestIdGenerator ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::communication::sql::AbSqlData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

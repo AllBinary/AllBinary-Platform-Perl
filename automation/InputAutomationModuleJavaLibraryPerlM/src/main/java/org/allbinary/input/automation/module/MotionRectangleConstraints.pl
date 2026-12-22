@@ -51,7 +51,7 @@ sub getMaxDimension {
 
 sub isTooSmall {
     my ($self, $rectangle) = @_;
-        if ($rectangle->{width} < $self->getMinDimension()->{width} || $rectangle->{height} < $self->getMinDimension()->{height}) {
+        if (do { my $jc = $rectangle->{width}; $jc } < $self->getMinDimension()->{width} || do { my $jc = $rectangle->{height}; $jc } < $self->getMinDimension()->{height}) {
             return 1;
         } else {
             return 0;
@@ -71,7 +71,7 @@ sub isAreaTooSmall {
 
 sub isTooBig {
     my ($self, $rectangle) = @_;
-        if ($rectangle->{width} > $self->getMaxDimension()->{width} || $rectangle->{height} > $self->getMaxDimension()->{height}) {
+        if (do { my $jc = $rectangle->{width}; $jc } > $self->getMaxDimension()->{width} || do { my $jc = $rectangle->{height}; $jc } > $self->getMaxDimension()->{height}) {
             return 1;
         } else {
             return 0;
@@ -82,7 +82,7 @@ sub isTooBig {
 # throws Exception
 sub isValid {
     my ($self, $frame, $bufferedImage, $rectangle) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -100,7 +100,7 @@ sub setMaxDimension {
 
 sub getMaxMotionRectangles {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{maxMotionRectangles}) & 0xffffffff));
+        return $self->{maxMotionRectangles};
 }
 
 
@@ -112,7 +112,7 @@ sub setMaxMotionRectangles {
 
 sub getMinArea {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{minArea}) & 0xffffffff));
+        return $self->{minArea};
 }
 
 

@@ -45,7 +45,7 @@ sub setReverse {
 
 sub getReverse {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{reverse}) & 0xffffffff));
+        return $self->{reverse};
 }
 
 
@@ -57,7 +57,7 @@ sub setForward {
 
 sub getForward {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{forward}) & 0xffffffff));
+        return $self->{forward};
 }
 
 use java::lang::Object ();

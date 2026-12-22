@@ -22,16 +22,16 @@ use parent -norequire,'java::lang::Object','org::allbinary::gui::dialog::FileJDi
 our $MAXWORKAREAS = 10;
 our $numberOfWorkAreas = 0;
 our $PATH = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication";
-tie our $SAVE_PATH, 'java::lang::LazyStatic', sub { $org::allbinary::graphics::j2me::MyFrame::PATH . "/save" };
-tie our $TEMPLATE_EXPORT_PATH, 'java::lang::LazyStatic', sub { $org::allbinary::graphics::j2me::MyFrame::PATH . "/templates/export" };
+tie our $SAVE_PATH, 'java::lang::LazyStatic', sub { ($org::allbinary::graphics::j2me::MyFrame::PATH // 'null') . "/save" };
+tie our $TEMPLATE_EXPORT_PATH, 'java::lang::LazyStatic', sub { ($org::allbinary::graphics::j2me::MyFrame::PATH // 'null') . "/templates/export" };
 our $statusJLabel = undef;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{guiLog} = 'org::allbinary::logic::communication::log::GuiLog'->getInstance();
-    $self->{xslHelper} = 'org::allbinary::data::tree::dom::XslHelper'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{guiLog} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::GuiLog'} // java::lang::Object::jload('org::allbinary::logic::communication::log::GuiLog'))->getInstance();
+    $self->{xslHelper} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::XslHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::XslHelper'))->getInstance();
     $self->{JAVA_TEMPLATE} = "svgExport.xsl";
     $self->{SAVEEXTENSION} = ".gxml";
     $self->{JAVAEXTENSION} = ".javax";
@@ -94,9 +94,9 @@ sub new {
         $self->setSize('java::awt::Dimension'->new(550, 400));
         $self->{mainJPanel}->setSize('java::awt::Dimension'->new(550, 400));
         $self->{jTabbedPane}->setSize('java::awt::Dimension'->new(550, 400));
-        $self->{fileJDialog} = 'org::allbinary::gui::dialog::FileJDialog'->new();
+        $self->{fileJDialog} = ($java::lang::Object::jloaded{'org::allbinary::gui::dialog::FileJDialog'} // java::lang::Object::jload('org::allbinary::gui::dialog::FileJDialog'))->new();
         $self->{fileJDialog}->addFinishedListener($self);
-        $self->{rotateJDialog} = 'org::allbinary::graphics::j2me::dialog::RotateJDialog'->new($self, 0);
+        $self->{rotateJDialog} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::dialog::RotateJDialog'} // java::lang::Object::jload('org::allbinary::graphics::j2me::dialog::RotateJDialog'))->new($self, 0);
     return $self;
 }
 
@@ -409,7 +409,7 @@ sub initComponents {
         });
         $self->{previousFrameJMenuItem}->setText("Previous");
         $self->{frameJMenu}->add($self->{previousFrameJMenuItem});
-        $self->{nextFrameJMenuItem}->setText('org::allbinary::string::CommonLabels'->getInstance()->{NEXT});
+        $self->{nextFrameJMenuItem}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{NEXT});
         $self->{frameJMenu}->add($self->{nextFrameJMenuItem});
         $self->{removeJMenuItem}->setText("Remove");
         $self->{frameJMenu}->add($self->{removeJMenuItem});
@@ -493,10 +493,12 @@ sub explodeAllJMenuItemMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::explodeAllJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::explodeAllJMenuItemMousePressed');
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::EXPLODE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'EXPLODE')), undef)));
-        } catch ($e) {
+            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::EXPLODE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'EXPLODE')), undef)));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "explodeAllJMenuItemMousePressed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -504,10 +506,12 @@ sub autoExplodeJMenuItemMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::autoExplodeJMenuItemMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::autoExplodeJMenuItemMousePressed');
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::AUTOEXPLODE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'AUTOEXPLODE')), undef)));
-        } catch ($e) {
+            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::AUTOEXPLODE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'AUTOEXPLODE')), undef)));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "autoExplodeJMenuItemMousePressed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -625,10 +629,12 @@ sub centerJMenuItemActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::centerJMenuItemActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::centerJMenuItemActionPerformed');
         try {
-            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'->new('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::CENTER // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'CENTER')), undef)));
-        } catch ($e) {
+            'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::CENTER // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'CENTER')), undef)));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "centerJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -651,9 +657,11 @@ sub jMenuItem1ActionPerformed {
     return $self->SUPER::jMenuItem1ActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::jMenuItem1ActionPerformed');
         try {
             $self->getSelectedWorkArea()->autoMirror();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "centerJMenuItemActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -661,17 +669,19 @@ sub onFiles {
     my ($self, $files) = @_;
     return $self->SUPER::onFiles(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onFiles');
         try {
-            $self->{logUtil}->putF("Reading: " . $files, $self, "onFiles");
+            $self->{logUtil}->putF("Reading: " . ($files // 'null'), $self, "onFiles");
             for (my $index = 0; $index < scalar(@{$files}); $index++) {
-                my $document = 'org::allbinary::dom::DomHelper'->getInstance()->createDocument($files->[$index]);
-                my $workAreaJPanel = 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'->new('org::allbinary::graphics::j2me::workarea::WorkAreaDom'->new($document), $self->getSize());
+                my $document = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->createDocument($files->[$index]);
+                my $workAreaJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaDom'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaDom'))->new($document), $self->getSize());
                 $workAreaJPanel->setLayout('java::awt::GridLayout'->new(1, 1));
                 $self->add($workAreaJPanel);
             }
             $self->{fileJDialog}->setVisible(0);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onFiles", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -679,14 +689,16 @@ sub newGraphics {
     my ($self) = @_;
     return $self->SUPER::newGraphics(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::newGraphics');
         try {
-            my $newName = "graphic" . $org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas;
+            my $newName = "graphic" . ($org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas // 'null');
             my $dim = $self->getSize();
-            my $newDialog = 'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog'->new($self, 0, $dim, $newName);
-        } catch ($e) {
+            my $newDialog = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog'} // java::lang::Object::jload('org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog'))->new($self, 0, $dim, $newName);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "newJMenuItemActionPerformed", $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -696,11 +708,13 @@ sub openGraphics {
         try {
             $self->{logUtil}->putF("Starting", $self, "openImageJMenuItemActionPerformed");
             $self->{fileJDialog}->setVisible(1);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "open", $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -709,15 +723,17 @@ sub export {
     return $self->SUPER::export(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::export');
         try {
             my $workAreaJPanel = $self->{jTabbedPane}->getSelectedComponent();
-            my $file = 'java::io::File'->new($org::allbinary::graphics::j2me::MyFrame::SAVE_PATH . "/" . $workAreaJPanel->getName() . $self->{JAVAEXTENSION});
+            my $file = 'java::io::File'->new(($org::allbinary::graphics::j2me::MyFrame::SAVE_PATH // 'null') . "/" . ($workAreaJPanel->getName() // 'null') . ($self->{JAVAEXTENSION} // 'null'));
             my $document = $workAreaJPanel->toDocument();
-            $self->{logUtil}->putF("Export: " . 'org::allbinary::dom::DomHelper'->getInstance()->toString($document), $self, "exportJMenuItem1ActionPerformed");
-            $self->{xslHelper}->export($file, $org::allbinary::graphics::j2me::MyFrame::TEMPLATE_EXPORT_PATH . "/" . $self->{JAVA_TEMPLATE}, $document);
-        } catch ($e) {
+            $self->{logUtil}->putF("Export: " . (($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->toString($document) // 'null'), $self, "exportJMenuItem1ActionPerformed");
+            $self->{xslHelper}->export($file, ($org::allbinary::graphics::j2me::MyFrame::TEMPLATE_EXPORT_PATH // 'null') . "/" . ($self->{JAVA_TEMPLATE} // 'null'), $document);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "export", $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -726,12 +742,14 @@ sub save {
     return $self->SUPER::save(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::save');
         try {
             my $workAreaJPanel = $self->{jTabbedPane}->getSelectedComponent();
-            'org::allbinary::dom::DomHelper'->getInstance()->save('java::io::File'->new($org::allbinary::graphics::j2me::MyFrame::SAVE_PATH . "/" . $workAreaJPanel->getName() . $self->{SAVEEXTENSION}), $workAreaJPanel->toDocument());
-        } catch ($e) {
+            ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->save('java::io::File'->new(($org::allbinary::graphics::j2me::MyFrame::SAVE_PATH // 'null') . "/" . ($workAreaJPanel->getName() // 'null') . ($self->{SAVEEXTENSION} // 'null')), $workAreaJPanel->toDocument());
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::MENUEVENT // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'MENUEVENT')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{SAVE}, $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -772,20 +790,22 @@ sub add {
     my ($self, $newCanvasInterface) = @_;
     return $self->SUPER::add(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface'))) && __PACKAGE__->can('SUPER::add');
         try {
-            $org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas++;
+            (++$org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas > 2147483647 && ($org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas = -2147483648));
             if ($org::allbinary::graphics::j2me::MyFrame::numberOfWorkAreas == $org::allbinary::graphics::j2me::MyFrame::MAXWORKAREAS) {
-                die ("Exception");
+                die java::lang::Throwable::jnew('java::lang::Exception');
             }
             $self->{jTabbedPane}->addTab($newCanvasInterface->getName(), $newCanvasInterface);
             $self->{jTabbedPane}->setSelectedComponent($newCanvasInterface);
             my $animationThread = 'java::lang::Thread'->new($newCanvasInterface);
             $animationThread->start();
             $self->updateSelectedWorkArea();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if ('org::allbinary::log::LOGGING'->contains(($org::allbinary::log::LOGGING::GRAPHICSCREATION // java::lang::Object::jstatic('org::allbinary::log::LOGGING', 'GRAPHICSCREATION')))) {
                 $self->{guiLog}->put($self->{commonStrings}->{EXCEPTION}, $self, "addNewCanvas", $e);
             }
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -811,13 +831,15 @@ sub keyTyped {
 sub main {
     my ($class, $args) = @_;
         try {
-            'org::allbinary::math::AngleFactory'->getInstance();
-            'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->init();
+            ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->init();
             'org::allbinary::graphics::j2me::MyFrame'->new()->show();
-        } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            $logUtil->put('org::allbinary::string::CommonStrings'->getInstance()->{EXCEPTION}, undef, "main", $e);
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            $logUtil->put(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EXCEPTION}, undef, "main", $e);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -826,27 +848,27 @@ use java::lang::LazyStatic ();
 use java::io::File ();
 use java::util::HashMap ();
 # use javax::swing ();
-use org::allbinary::data::tree::dom::XslHelper ();
-use org::allbinary::dom::DomHelper ();
-use org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog ();
-use org::allbinary::graphics::j2me::dialog::RotateJDialog ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaDom ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
-use org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent ();
+# lazy: use org::allbinary::data::tree::dom::XslHelper ();
+# lazy: use org::allbinary::dom::DomHelper ();
+# lazy: use org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog ();
+# lazy: use org::allbinary::graphics::j2me::dialog::RotateJDialog ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaDom ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaJPanel ();
+# lazy: use org::allbinary::graphics::j2me::workarea::WorkAreaJPanelInterface ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent ();
 use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService ();
-use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource ();
-use org::allbinary::gui::dialog::FileJDialog ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource ();
+# lazy: use org::allbinary::gui::dialog::FileJDialog ();
 use org::allbinary::gui::dialog::FileJDialogListenerInterface ();
 use org::allbinary::gui::dialog::HashMapJDialogListenerInterface ();
 use org::allbinary::log::LOGGING ();
-use org::allbinary::logic::communication::log::GuiLog ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::communication::log::GuiLog ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
 # use java::awt::BorderLayout ();
 # use java::awt::Dimension ();
 # use java::awt::GridLayout ();

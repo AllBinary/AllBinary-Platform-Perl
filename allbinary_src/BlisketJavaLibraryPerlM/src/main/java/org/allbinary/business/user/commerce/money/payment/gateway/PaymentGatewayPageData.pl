@@ -20,10 +20,10 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
 our $EXTENSION = ".jsp";
-tie our $NAME, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING} };
+tie our $NAME, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING} };
 our $FORWARDMAKEPAYMENT = "MakePayment.jsp";
-tie our $PAYMENTOPTIONS, 'java::lang::LazyStatic', sub { "PaymentOptions" . $org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPageData::EXTENSION };
-tie our $STARTCHECKOUT, 'java::lang::LazyStatic', sub { "StartCheckout" . $org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPageData::EXTENSION };
+tie our $PAYMENTOPTIONS, 'java::lang::LazyStatic', sub { "PaymentOptions" . ($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPageData::EXTENSION // 'null') };
+tie our $STARTCHECKOUT, 'java::lang::LazyStatic', sub { "StartCheckout" . ($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPageData::EXTENSION // 'null') };
 
 sub _init_fields {
     my ($self) = @_;
@@ -43,8 +43,8 @@ sub new {
     my ($class, $location, $paymentMethod) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $paymentMethodString = $org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPageData::NAME . $paymentMethod;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $paymentMethodString = ($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPageData::NAME // 'null') . ($paymentMethod // 'null');
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($location);
         $stringBuffer->append("MakePayment");
         $stringBuffer->append($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPageData::EXTENSION);
@@ -94,8 +94,8 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

@@ -33,8 +33,8 @@ sub new {
 sub createInstance {
     my ($self, $i_column, $i_row, $width, $height) = @_;
     return $self->SUPER::createInstance(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::createInstance');
-        my $hashtable = 'org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory'->getHashtable();
-        my $cellPositionKey = 'org::allbinary::graphics::CellPosition'->toStringColRow($i_column, $i_row);
+        my $hashtable = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory'))->getHashtable();
+        my $cellPositionKey = ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPosition'} // java::lang::Object::jload('org::allbinary::graphics::CellPosition'))->toStringColRow($i_column, $i_row);
         my $cellPositionCanBeNull = $hashtable->get($cellPositionKey);
         if (!defined($cellPositionCanBeNull)) {
             $cellPositionCanBeNull = $self->{geographicMapCellPositionFactoryInterface}->getInstance($self->{geographicMapInterface}, $i_column, $i_row, $self->getColumns(), $self->getRows(), $width, $height);
@@ -45,10 +45,10 @@ sub createInstance {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::graphics::CellPosition ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory ();
 
 1;
 

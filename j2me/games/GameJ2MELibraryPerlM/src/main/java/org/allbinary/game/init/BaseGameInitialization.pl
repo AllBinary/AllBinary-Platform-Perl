@@ -148,7 +148,7 @@ sub isGameInitialized {
 
 sub getPortion {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{portion}) & 0xffffffff));
+        return $self->{portion};
 }
 
 

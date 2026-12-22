@@ -34,7 +34,7 @@ sub setObjectConfigFile {
     my ($self, $value) = @_;
     return $self->SUPER::setObjectConfigFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setObjectConfigFile');
         $self->setObjectConfigFileName($value);
-        $self->setObjectConfigInterface('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigNoManipulationFactory'->getInstance()->getInstance($self, $self->getObjectConfigFilePath()));
+        $self->setObjectConfigInterface(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigNoManipulationFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigNoManipulationFactory'))->getInstance()->getInstance($self, $self->getObjectConfigFilePath()));
 }
 
 
@@ -42,13 +42,13 @@ sub setObjectConfigFile {
 sub setObjectConfig {
     my ($self, $value) = @_;
     return $self->SUPER::setObjectConfig(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setObjectConfig');
-        die ("Should not set from config");
+        die java::lang::Throwable::jnew('java::lang::Exception', "Should not set from config");
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigNoManipulationFactory ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigNoManipulationFactory ();
 use org::allbinary::logic::visual::transform::info::TransformInfoHttpStore ();
 
 1;

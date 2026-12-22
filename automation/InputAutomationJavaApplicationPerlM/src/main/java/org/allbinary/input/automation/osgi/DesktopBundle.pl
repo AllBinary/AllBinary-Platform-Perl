@@ -42,7 +42,7 @@ sub new {
                 }
             }
         } else {
-            my $textJDialog = 'org::allbinary::gui::dialog::BasicTextJDialog'->new("BundlContext is Null");
+            my $textJDialog = ($java::lang::Object::jloaded{'org::allbinary::gui::dialog::BasicTextJDialog'} // java::lang::Object::jload('org::allbinary::gui::dialog::BasicTextJDialog'))->new("BundlContext is Null");
             $textJDialog->setVisible(1);
         }
     return $self;
@@ -57,10 +57,10 @@ sub start {
 
 use java::lang::Object ();
 # use javax::swing::JDialog ();
-use org::osgi::framework::Bundle ();
-use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::Bundle ();
+# lazy: use org::osgi::framework::BundleContext ();
 use bundle::input::automation::InputAutomationBundleActivator ();
-use org::allbinary::gui::dialog::BasicTextJDialog ();
+# lazy: use org::allbinary::gui::dialog::BasicTextJDialog ();
 
 1;
 

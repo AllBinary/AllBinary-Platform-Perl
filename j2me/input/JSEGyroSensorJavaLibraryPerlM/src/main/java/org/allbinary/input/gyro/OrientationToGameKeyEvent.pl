@@ -34,7 +34,7 @@ sub new {
         if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::SensorFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::SensorFeatureFactory'))->getInstance()->{NO_ORIENTATION})) {
             $self->{allBinaryGyroSensor} = ($java::lang::Object::jloaded{'org::allbinary::input::gyro::NoGyroSensor'} // java::lang::Object::jload('org::allbinary::input::gyro::NoGyroSensor'))->new();
         } else {
-            die ("Not Such Feature");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Such Feature");
         }
     return $self;
 }

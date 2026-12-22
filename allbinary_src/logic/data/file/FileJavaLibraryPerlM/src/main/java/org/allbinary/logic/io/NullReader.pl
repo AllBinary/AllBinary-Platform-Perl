@@ -31,14 +31,14 @@ sub new {
 # throws IOException
 sub read_j0 {
     my ($self) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 # throws IOException
 sub read_j3 {
     my ($self, $cbuf, $off, $len) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 sub read {

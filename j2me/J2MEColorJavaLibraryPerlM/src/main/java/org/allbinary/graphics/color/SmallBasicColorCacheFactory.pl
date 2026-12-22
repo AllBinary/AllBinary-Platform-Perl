@@ -47,8 +47,8 @@ sub new {
 sub add {
     my ($self, $basicDefaultColor) = @_;
         $self->{BASIC_COLOR_ARRAY}->[$self->{colorIndex}] = $basicDefaultColor;
-        $self->{INDEX_TO_COLOR}->[$self->{colorIndex}] = int($basicDefaultColor);
-        $self->{colorIndex}++;
+        do { my $ja = $self->{INDEX_TO_COLOR}; my $ji = $self->{colorIndex}; $ja->[$ji] = int($basicDefaultColor) };
+        (++$self->{colorIndex} > 2147483647 && ($self->{colorIndex} = -2147483648));
 }
 
 
@@ -60,8 +60,8 @@ sub getAndOrCreate {
                 return $self->{BASIC_COLOR_ARRAY}->[$index];
             }
         }
-        my $ALPHA_MASK = 0xFF000000;
-        $basicColor = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->createInstanceAN($colorAsInt & $ALPHA_MASK, $colorAsInt & 0x00FFFFFF, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
+        my $ALPHA_MASK = ((((0xFF000000) & 4294967295) ^ 2147483648) - 2147483648);
+        $basicColor = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->createInstanceAN((((($colorAsInt & $ALPHA_MASK) & 4294967295) ^ 2147483648) - 2147483648), (((($colorAsInt & 0x00FFFFFF) & 4294967295) ^ 2147483648) - 2147483648), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         $self->add($basicColor);
         return $basicColor;
 }

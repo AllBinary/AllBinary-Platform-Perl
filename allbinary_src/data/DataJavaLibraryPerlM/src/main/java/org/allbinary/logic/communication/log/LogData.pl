@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{MAX} = 5000000;
     $self->{extension} = "log";
-    $self->{backupFileExt} = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . "bak" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . "txt";
+    $self->{backupFileExt} = (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP} // 'null') . "bak" . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP} // 'null') . "txt";
     $self->{ALLBINARY} = "allbinary";
     $self->{NAME} = "LOG_NAME";
     $self->{DESCRIPTION} = "LOG_DESCRIPTION";
@@ -38,7 +38,7 @@ sub new {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
 
 1;
 

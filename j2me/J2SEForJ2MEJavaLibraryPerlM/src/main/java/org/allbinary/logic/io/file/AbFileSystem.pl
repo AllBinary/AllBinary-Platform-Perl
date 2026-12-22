@@ -83,9 +83,11 @@ sub readAsString_j2 {
             if ($size > 0) {
                 return pack("C*", @{$bytes}[0 .. 0 + ($size) - 1]);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "readAsString", $e);
-        } finally {
+            } else { die $jexception; }} finally {
             $self->close($closeable);
         }
         return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
@@ -107,10 +109,12 @@ sub close {
                 $inputStream->close();
             }
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CLOSE}, $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -118,7 +122,7 @@ sub close {
 sub main {
     my ($class, $args) = @_;
         my $isDirectory = 'org::allbinary::logic::io::file::AbFileSystem'->getInstance()->isDirectory("c:");
-        print("isDirectory: " . $isDirectory, "\n");
+        print("isDirectory: " . ($isDirectory ? "true" : "false"), "\n");
 }
 
 use java::lang::Object ();

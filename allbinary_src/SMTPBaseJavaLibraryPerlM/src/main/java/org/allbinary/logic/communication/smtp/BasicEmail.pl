@@ -31,7 +31,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         my $basicEmailInfo = $emailInfo->getBasicEmailInfo();
-        $self->{email} = 'org::allbinary::logic::communication::smtp::AbEmail'->new($basicEmailInfo->getEmailServerConfigurationInterface()->getSmtpServer(), $basicEmailInfo->getEmailServerConfigurationInterface()->getAccountName(), $to, $basicEmailInfo->getSubject(), $basicEmailInfo->getTextBody(), $emailInfo->getHtmlAttachment(), $emailInfo->getContentBase());
+        $self->{email} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::AbEmail'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::AbEmail'))->new($basicEmailInfo->getEmailServerConfigurationInterface()->getSmtpServer(), $basicEmailInfo->getEmailServerConfigurationInterface()->getAccountName(), $to, $basicEmailInfo->getSubject(), $basicEmailInfo->getTextBody(), $emailInfo->getHtmlAttachment(), $emailInfo->getContentBase());
     return $self;
 }
 
@@ -84,12 +84,12 @@ sub toXmlDoc {
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::mail::internet::MimeMessage ();
-use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
-use org::allbinary::logic::communication::smtp::info::EmailInfo ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::smtp::info::BasicEmailInfo ();
+# lazy: use org::allbinary::logic::communication::smtp::info::EmailInfo ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::logic::communication::smtp::EmailInterface ();
-use org::allbinary::logic::communication::smtp::AbEmail ();
+# lazy: use org::allbinary::logic::communication::smtp::AbEmail ();
 
 1;
 

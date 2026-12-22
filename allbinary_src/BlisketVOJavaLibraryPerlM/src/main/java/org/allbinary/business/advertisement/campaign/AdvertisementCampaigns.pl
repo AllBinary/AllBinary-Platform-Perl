@@ -49,7 +49,7 @@ sub get {
 
 sub size {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{advertisementsVector}->size()) & 0xffffffff));
+        return $self->{advertisementsVector}->size();
 }
 
 
@@ -65,11 +65,11 @@ sub search {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::advertisement::AdvertisementInterface ();
-use org::allbinary::business::advertisement::AdvertisementsInterface ();
-use org::allbinary::business::advertisement::search::AdvertisementSearchInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::advertisement::AdvertisementInterface ();
+# lazy: use org::allbinary::business::advertisement::AdvertisementsInterface ();
+# lazy: use org::allbinary::business::advertisement::search::AdvertisementSearchInterface ();
 use org::allbinary::business::advertisement::campaign::AdvertisementCampaignsInterface ();
 
 1;

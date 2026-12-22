@@ -63,11 +63,11 @@ sub _new1_1 {
         $self->{name} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NAME')));
         $self->{type} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TYPE')));
         $self->{expiration} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'EXPIRATION')));
-        $self->{encryption} = $payment->get('org::allbinary::business::entry::EntryData'->getInstance()->{ENCRYPTION});
-        $self->{number} = 'org::allbinary::logic::control::crypt::SuperCrypt'->new(int($self->{encryption}))->decrypt($payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NUMBER'))));
+        $self->{encryption} = $payment->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENCRYPTION});
+        $self->{number} = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::SuperCrypt'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::SuperCrypt'))->new(int($self->{encryption}))->decrypt($payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::NUMBER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NUMBER'))));
         $self->{id} = $payment->get(($org::allbinary::business::user::commerce::money::payment::PaymentData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ID')));
-        my $def = $payment->get('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT});
-        if (defined($def) && ($def cmp 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}) == 0) {
+        my $def = $payment->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{DEFAULT});
+        if (defined($def) && ($def cmp ($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{DEFAULT}) == 0) {
             $self->{isDefault} = 1;
         } else {
             $self->{isDefault} = 0;
@@ -118,7 +118,7 @@ sub _new0 {
 
 sub isValid {
     my ($self) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $aFalse = 0;
         if (!defined($self->{name}) || ($self->{name} cmp $stringUtil->{EMPTY_STRING}) == 0) {
             return $aFalse;
@@ -316,7 +316,7 @@ sub getMagneticInkCheckReader {
 sub getLastFour {
     my ($self) = @_;
         if (length($self->{number}) > ($org::allbinary::business::user::commerce::money::payment::PaymentData::MIN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'MIN')) && length($self->{number}) <= ($org::allbinary::business::user::commerce::money::payment::PaymentData::MAX // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'MAX'))) {
-            return substr($self->{number}, length($self->{number}) - 4);
+            return ((length($self->{number}) - 4) >= 0 && (length($self->{number}) - 4) <= length($self->{number}) ? substr($self->{number}, (length($self->{number}) - 4)) : java::lang::Object::jsubstring($self->{number}, (length($self->{number}) - 4)));
         } else {
             return "Invalid #";
         }
@@ -331,7 +331,7 @@ sub isDefault {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'NAME')), $self->{name});
         $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::TYPE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'TYPE')), $self->{type});
         $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::EXPIRATION // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'EXPIRATION')), $self->{expiration});
@@ -346,9 +346,9 @@ sub toHashMap {
         $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::DRIVERSLICENSE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'DRIVERSLICENSE')), $self->{driversLicense});
         $hashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::MAGNETICINKCHECKREADER // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'MAGNETICINKCHECKREADER')), $self->{magneticInkCheckReader});
         if ($self->{isDefault}) {
-            $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, 'org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT});
+            $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{DEFAULT}, ($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{DEFAULT});
         } else {
-            $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{DEFAULT}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+            $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{DEFAULT}, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         }
         return $hashMap;
 }
@@ -358,7 +358,7 @@ sub toHashMap {
 sub toXmlNode {
     my ($self, $document) = @_;
         my $hashMap = $self->toHashMap();
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::commerce::money::payment::PaymentData::PAYMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'PAYMENT')), $hashMap);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::money::payment::PaymentData::PAYMENT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'PAYMENT')), $hashMap);
         return $node;
 }
 
@@ -395,14 +395,14 @@ sub validationInfo {
 use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::ServletRequest ();
-use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::entry::EntryData ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::crypt::SuperCrypt ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::control::crypt::SuperCrypt ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::business::user::commerce::money::payment::types::CreditCardType ();
 use org::allbinary::business::user::commerce::money::payment::PaymentInterface ();
 use org::allbinary::business::user::commerce::money::payment::PaymentData ();

@@ -42,8 +42,8 @@ sub getAll {
     die "abstract method getAll";
 }
 
-use org::allbinary::business::category::CategoryInterface ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::business::category::CategoryInterface ();
+# lazy: use org::w3c::dom::Document ();
 use org::allbinary::data::tree::category::CategoryModifierTreeInterface ();
 
 1;

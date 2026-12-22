@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{MIN} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance()->{LAST_MOTION}->getId();
-    $self->{eventPool} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::AllBinaryEventCircularPool'} // java::lang::Object::jload('org::allbinary::logic::util::event::AllBinaryEventCircularPool'))->new((($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX} - 1) - $self->{MIN});
+    $self->{eventPool} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::AllBinaryEventCircularPool'} // java::lang::Object::jload('org::allbinary::logic::util::event::AllBinaryEventCircularPool'))->new((((((($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX} - 1) - $self->{MIN}) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -45,7 +45,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $motionGestureInput) = @_;
-        return $self->{eventPool}->getInstance($motionGestureInput->getId() - $self->{MIN});
+        return $self->{eventPool}->getInstance((((($motionGestureInput->getId() - $self->{MIN}) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();

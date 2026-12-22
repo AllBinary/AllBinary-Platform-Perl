@@ -33,11 +33,11 @@ sub new {
     my $self = $class->SUPER::new($column, $row, $columns, $rows);
     _init_fields($self);
         # super(...) made $self above
-        my $x = $self->getColumn() * $width;
-        my $y = $self->getRow() * $height;
-        my $pointFactory = 'org::allbinary::graphics::PointFactory'->getInstance();
+        my $x = (((($self->getColumn() * $width) & 4294967295) ^ 2147483648) - 2147483648);
+        my $y = (((($self->getRow() * $height) & 4294967295) ^ 2147483648) - 2147483648);
+        my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         $self->{point} = $pointFactory->createXY($x, $y);
-        $self->{midPoint} = $pointFactory->createXY($x + (POSIX::floor(($width) / (2 ** (1)))), $y + (POSIX::floor(($height) / (2 ** (1)))));
+        $self->{midPoint} = $pointFactory->createXY((((($x + (do { use integer; $width >> 1 })) & 4294967295) ^ 2147483648) - 2147483648), (((($y + (do { use integer; $height >> 1 })) & 4294967295) ^ 2147483648) - 2147483648));
     return $self;
 }
 
@@ -64,8 +64,8 @@ sub setMidPoint {
 
 use java::lang::Object ();
 use org::allbinary::graphics::CellPosition ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
 
 1;
 

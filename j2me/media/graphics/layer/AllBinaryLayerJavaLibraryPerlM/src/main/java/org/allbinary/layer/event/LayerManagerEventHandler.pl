@@ -72,13 +72,16 @@ sub removeListener {
 sub fireEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::fireEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::fireEvent');
-        for (my $index = $self->{list}->size(); --$index >= 0; ) {
+        for (my $index = $self->{list}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             try {
                 my $layerManagerEventListener = $self->{list}->{objectArray}->[$index];
                 $layerManagerEventListener->onCreateLayerManagerEvent($eventObject);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
         $self->SUPER::fireEvent($eventObject);
 }
@@ -88,13 +91,16 @@ sub fireEvent {
 sub fireDeleteEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::fireDeleteEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::fireDeleteEvent');
-        for (my $index = $self->{list}->size(); --$index >= 0; ) {
+        for (my $index = $self->{list}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             try {
                 my $layerManagerEventListener = $self->{list}->{objectArray}->[$index];
                 $layerManagerEventListener->onDeleteLayerManagerEvent($eventObject);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
         my $eventListenerInterfaceList = $self->{eventListenerInterfaceList};
         my $eventListenerInterface = undef;
@@ -105,10 +111,13 @@ sub fireDeleteEvent {
                 $eventListenerInterface = $eventListenerInterfaceList->{objectArray}->[$listenerIndex];
                 $layerManagerEventListenerInterface = ($eventListenerInterface);
                 $layerManagerEventListenerInterface->onDeleteLayerManagerEvent($eventObject);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
-            }
-            $listenerIndex++;
+                } else { die $jexception; }
+        }
+            (++$listenerIndex > 2147483647 && ($listenerIndex = -2147483648));
         }
 }
 

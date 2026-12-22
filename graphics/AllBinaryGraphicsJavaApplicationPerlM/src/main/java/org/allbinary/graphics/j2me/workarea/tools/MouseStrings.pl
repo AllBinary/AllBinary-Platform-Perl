@@ -28,11 +28,11 @@ sub _init_fields {
     $self->{MOUSE_CLICKED} = "mouseClicked";
     $self->{MOUSE_DRAGGED} = "mouseDragged";
     $self->{MOUSE_MOVED} = "mouseMoved";
-    $self->{MOUSE_PRESSED_LABEL} = "MousePressed" . 'org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP};
-    $self->{MOUSE_RELEASED_LABEL} = "MouseReleased" . 'org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP};
-    $self->{MOUSE_CLICKED_LABEL} = "MouseClicked" . 'org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP};
-    $self->{MOUSE_DRAGGED_LABEL} = "MouseDragged" . 'org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP};
-    $self->{MOUSE_MOVED_LABEL} = "MouseMoved" . 'org::allbinary::string::CommonSeps'->getInstance()->{COLON_SEP};
+    $self->{MOUSE_PRESSED_LABEL} = "MousePressed" . (($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON_SEP} // 'null');
+    $self->{MOUSE_RELEASED_LABEL} = "MouseReleased" . (($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON_SEP} // 'null');
+    $self->{MOUSE_CLICKED_LABEL} = "MouseClicked" . (($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON_SEP} // 'null');
+    $self->{MOUSE_DRAGGED_LABEL} = "MouseDragged" . (($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON_SEP} // 'null');
+    $self->{MOUSE_MOVED_LABEL} = "MouseMoved" . (($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON_SEP} // 'null');
 }
 
 sub new {
@@ -50,7 +50,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 
@@ -41,7 +41,7 @@ sub getScreenAsBufferedImages {
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getScreenAsBufferedImages");
         my $dimScreenSize = 'java::awt::Toolkit'->getDefaultToolkit()->getScreenSize();
         my $rectScreenSize = 'java::awt::Rectangle'->new($dimScreenSize);
-        my $robotHashtable = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get();
+        my $robotHashtable = ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->get();
         my $bufferedImageArray = [(undef) x (1)];
         my $index = 0;
         my $inputRobotInterface = $robotHashtable->get("Java Robot");
@@ -55,11 +55,11 @@ use java::lang::Object ();
 # use java::awt::Rectangle ();
 # use java::awt::Toolkit ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotFactory ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

@@ -24,7 +24,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{rootCategoryInterface} = undef unless exists $self->{rootCategoryInterface};
     $self->{parentCategoryInterface} = undef unless exists $self->{parentCategoryInterface};
-    $self->{level} = undef unless exists $self->{level};
+    $self->{level} = 0 unless exists $self->{level};
 }
 
 sub new {
@@ -68,7 +68,7 @@ sub _new3_2 {
     my ($class, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesHashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $levelString = 'org::allbinary::logic::string::StringUtil'->getInstance()->getNonNull($categoryPropertiesHashMap->get('org::allbinary::business::category::CategoryData'->getInstance()->{LEVEL}));
+        my $levelString = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getNonNull($categoryPropertiesHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{LEVEL}));
         $self->{level} = int(("" . ($levelString)));
         $self->setRoot($rootCategoryInterface);
         $self->setParent($parentCategoryInterface);
@@ -78,7 +78,7 @@ sub _new3_2 {
 
 sub getLevel {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{level}) & 0xffffffff));
+        return $self->{level};
 }
 
 
@@ -119,9 +119,9 @@ sub getParent {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::business::category::CategoryData ();
+# lazy: use org::allbinary::business::category::CategoryInterface ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
 
 1;

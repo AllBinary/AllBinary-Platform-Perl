@@ -212,10 +212,10 @@ sub duplicate {
 # use java::awt::Color ();
 # use java::awt::Graphics ();
 # use javax::swing::tree::MutableTreeNode ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
-use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::CanvasDom ();
+# lazy: use org::allbinary::graphics::j2me::workarea::canvas::IntegerDimension ();
+# lazy: use org::w3c::dom::Node ();
 # use java::awt::event::KeyEvent ();
 # use java::awt::event::MouseEvent ();
 

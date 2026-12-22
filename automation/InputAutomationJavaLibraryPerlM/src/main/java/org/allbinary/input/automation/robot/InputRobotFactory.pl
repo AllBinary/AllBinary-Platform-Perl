@@ -23,9 +23,9 @@ tie our $inputRobotFactory, 'java::lang::LazyStatic', sub { 'org::allbinary::inp
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
     $self->{helpSetListenerInterface} = undef unless exists $self->{helpSetListenerInterface};
 }
 
@@ -46,14 +46,16 @@ sub new {
             my $screens = $graphenv->getScreenDevices();
             my $inputRobotInterface = undef;
             for (my $i = 0; $i < scalar(@{$screens}); $i++) {
-                $inputRobotInterface = 'org::allbinary::input::automation::robot::InputRobot'->new($screens->[$i]);
-                $self->{logUtil}->putF("Adding Robot: " . $inputRobotInterface->getName(), $self, "getRobots");
+                $inputRobotInterface = ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobot'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobot'))->new($screens->[$i]);
+                $self->{logUtil}->putF("Adding Robot: " . ($inputRobotInterface->getName() // 'null'), $self, "getRobots");
                 $self->get()->put($inputRobotInterface->getName(), $inputRobotInterface);
             }
             $self->{logUtil}->putF("Number Of Robots: " . $self->{hashtable}->size(), $self, "getRobots");
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        }
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -67,17 +69,17 @@ sub addListener {
 # throws Exception
 sub add {
     my ($self, $inputRobotInterface) = @_;
-        $self->{logUtil}->putF("Adding InputRobotInterface: " . $inputRobotInterface->getName(), $self, "add");
+        $self->{logUtil}->putF("Adding InputRobotInterface: " . ($inputRobotInterface->getName() // 'null'), $self, "add");
         $self->get()->put($inputRobotInterface->getName(), $inputRobotInterface);
         my $helpSet = $inputRobotInterface->getHelpSet();
         if (defined($self->{helpSetListenerInterface})) {
             if (defined($helpSet)) {
-                if (!('org::allbinary::logic::java::help::JavaHelpSetNotifier'->isNotified($helpSet))) {
+                if (!(($java::lang::Object::jloaded{'org::allbinary::logic::java::help::JavaHelpSetNotifier'} // java::lang::Object::jload('org::allbinary::logic::java::help::JavaHelpSetNotifier'))->isNotified($helpSet))) {
                     my $helpSetEvent = 'javax::help::event::HelpSetEvent'->new($self, $helpSet, ($javax::help::event::HelpSetEvent::HELPSET_ADDED // java::lang::Object::jstatic('javax::help::event::HelpSetEvent', 'HELPSET_ADDED')));
                     $self->{helpSetListenerInterface}->helpSetAdded($helpSetEvent);
                 }
             } else {
-                $self->{logUtil}->putF("Null HelpSet For: " . $inputRobotInterface->getName(), $self, "add");
+                $self->{logUtil}->putF("Null HelpSet For: " . ($inputRobotInterface->getName() // 'null'), $self, "add");
             }
         } else {
             $self->{logUtil}->putF("No HelpSet Listener", $self, "add");
@@ -102,7 +104,7 @@ sub loadLibraries_j0 {
 # throws Exception
 sub loadLibraries_j1 {
     my ($class, $collection) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         $logUtil->putF("Loading Libraries", "InputRobotFactory", "loadLibraries");
         my $iterator = $collection->iterator();
         while ($iterator->hasNext()) {
@@ -121,9 +123,9 @@ sub loadLibraries {
 # throws Exception
 sub loadLibrary {
     my ($class, $inputRobotInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        if ('org::allbinary::logic::java::anyType::InterfaceUtil'->isImplemented('org::allbinary::logic::system::loader::SecuredNativeLibraryInterface', $inputRobotInterface)) {
-            $logUtil->putF("Loading Library: " . $inputRobotInterface->getName(), "InputRobotFactory", "loadLibraries");
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::java::anyType::InterfaceUtil'} // java::lang::Object::jload('org::allbinary::logic::java::anyType::InterfaceUtil'))->isImplemented(($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::SecuredNativeLibraryInterface'} // java::lang::Object::jload('org::allbinary::logic::system::loader::SecuredNativeLibraryInterface')), $inputRobotInterface)) {
+            $logUtil->putF("Loading Library: " . ($inputRobotInterface->getName() // 'null'), "InputRobotFactory", "loadLibraries");
             my $securedNativeLibraryInterface = $inputRobotInterface;
             $securedNativeLibraryInterface->load();
         }
@@ -140,8 +142,8 @@ sub unloadLibraries {
         my $size = scalar(@{$inputRobotArray});
         for (my $index = 0; $index < $size; $index++) {
             $inputRobotInterface = $self->get($inputRobotArray->[$index]);
-            if ('org::allbinary::logic::java::anyType::InterfaceUtil'->isImplemented('org::allbinary::logic::system::loader::SecuredNativeLibraryInterface', $inputRobotInterface)) {
-                $self->{logUtil}->putF("Unloading Library: " . $inputRobotInterface->getName(), $self, "unloadLibraries");
+            if (($java::lang::Object::jloaded{'org::allbinary::logic::java::anyType::InterfaceUtil'} // java::lang::Object::jload('org::allbinary::logic::java::anyType::InterfaceUtil'))->isImplemented(($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::SecuredNativeLibraryInterface'} // java::lang::Object::jload('org::allbinary::logic::system::loader::SecuredNativeLibraryInterface')), $inputRobotInterface)) {
+                $self->{logUtil}->putF("Unloading Library: " . ($inputRobotInterface->getName() // 'null'), $self, "unloadLibraries");
                 my $securedNativeLibraryInterface = $inputRobotInterface;
                 $securedNativeLibraryInterface->unload();
             }
@@ -158,7 +160,7 @@ sub get_j0 {
 
 sub get_j1 {
     my ($self, $name) = @_;
-        $self->{logUtil}->putF("Getting Robot: " . $name, $self, "getRobots");
+        $self->{logUtil}->putF("Getting Robot: " . ($name // 'null'), $self, "getRobots");
         return $self->{hashtable}->get($name);
 }
 
@@ -179,14 +181,14 @@ use java::util::Set ();
 # use javax::help::HelpSet ();
 # use javax::help::event::HelpSetEvent ();
 # use javax::help::event::HelpSetListener ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::help::JavaHelpSetNotifier ();
-use org::allbinary::logic::java::anyType::InterfaceUtil ();
-use org::allbinary::logic::system::loader::SecuredNativeLibraryInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::input::automation::robot::InputRobot ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::java::help::JavaHelpSetNotifier ();
+# lazy: use org::allbinary::logic::java::anyType::InterfaceUtil ();
+# lazy: use org::allbinary::logic::system::loader::SecuredNativeLibraryInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::input::automation::robot::InputRobot ();
 
 1;
 

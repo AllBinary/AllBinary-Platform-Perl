@@ -31,13 +31,13 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class, $node) = @_;
-        return 'org::allbinary::logic::visual::dhtml::style::css::CssElementValidation'->new($node);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::CssElementValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::CssElementValidation'))->new($node);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::control::validate::ValidationInterface ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::visual::dhtml::style::css::CssElementValidation ();
+# lazy: use org::allbinary::logic::control::validate::ValidationInterface ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::dhtml::style::css::CssElementValidation ();
 
 1;
 

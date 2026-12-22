@@ -47,7 +47,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $raceTrackGeographicMapCellTypes = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypes'->getInstance();
+        my $raceTrackGeographicMapCellTypes = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypes'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypes'))->getInstance();
         $self->{BOTTOM_LEFT_TURN_ROAD_CELL_TYPE} = $raceTrackGeographicMapCellTypes->{BOTTOM_LEFT_TURN_ROAD_CELL_TYPE};
         $self->{BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE} = $raceTrackGeographicMapCellTypes->{BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE};
         $self->{TOP_LEFT_TURN_ROAD_CELL_TYPE} = $raceTrackGeographicMapCellTypes->{TOP_LEFT_TURN_ROAD_CELL_TYPE};
@@ -63,21 +63,21 @@ sub new {
 sub getStartType {
     my ($self) = @_;
     return $self->SUPER::getStartType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartType');
-        return unpack('l', pack('L', ($self->{START_LINE_ROAD_CELL_TYPE}->getType()) & 0xffffffff));
+        return $self->{START_LINE_ROAD_CELL_TYPE}->getType();
 }
 
 
 sub getEndType {
     my ($self) = @_;
     return $self->SUPER::getEndType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndType');
-        return unpack('l', pack('L', ($self->{FINISH_LINE_ROAD_CELL_TYPE}->getType()) & 0xffffffff));
+        return $self->{FINISH_LINE_ROAD_CELL_TYPE}->getType();
 }
 
 
 sub getEmptyType {
     my ($self) = @_;
     return $self->SUPER::getEmptyType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEmptyType');
-        return unpack('l', pack('L', ($self->{EMPTY_CELL_TYPE}->getType()) & 0xffffffff));
+        return $self->{EMPTY_CELL_TYPE}->getType();
 }
 
 
@@ -96,7 +96,7 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypes ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypes ();
 
 1;
 

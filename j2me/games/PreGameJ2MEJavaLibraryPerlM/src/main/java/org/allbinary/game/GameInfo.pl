@@ -70,7 +70,7 @@ sub getPlayerType {
 
 sub getHighestLevel {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{highestLevel}) & 0xffffffff));
+        return $self->{highestLevel};
 }
 
 
@@ -82,7 +82,7 @@ sub setHighestLevel {
 
 sub getCurrentLevel {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{currentLevel}) & 0xffffffff));
+        return $self->{currentLevel};
 }
 
 
@@ -96,7 +96,7 @@ sub setCurrentLevel {
 sub nextGameLevel {
     my ($self) = @_;
         if ($self->getCurrentLevel() < $self->getHighestLevel()) {
-            $self->{currentLevel}++;
+            (++$self->{currentLevel} > 2147483647 && ($self->{currentLevel} = -2147483648));
         }
         $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{NEXT})->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE})->append($self->{NEW_LEVEL})->appendint($self->getCurrentLevel())), $self, $self->{NEXT_GAME_LEVEL});
 }
@@ -105,7 +105,7 @@ sub nextGameLevel {
 sub previousGameLevel {
     my ($self) = @_;
         if ($self->getCurrentLevel() > 1) {
-            $self->{currentLevel}--;
+            (--$self->{currentLevel} < -2147483648 && ($self->{currentLevel} = 2147483647));
         }
 }
 

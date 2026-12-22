@@ -22,7 +22,7 @@ use parent -norequire,'views::generic::order::OrderView','org::allbinary::logic:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,12 +44,12 @@ sub isValid {
             ) {
                 return 0;
             } else {
-                $self->{orderHistory} = 'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'->getInstance($self->{order}->getId());
+                $self->{orderHistory} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'))->getInstance($self->{order}->getId());
                 if (!defined($self->{orderHistory}) || java::lang::Object::jsame($self->{orderHistory}->isValid(), 0)
             ) {
                     return 0;
                 }
-                my $orderItems = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'->new();
+                my $orderItems = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'))->new();
                 $self->{basketReview} = $orderItems->getBasketReview($self->{order}->getId());
                 if (!defined($self->{basketReview}) || java::lang::Object::jsame($self->{basketReview}->isValid(), 0)
             ) {
@@ -57,12 +57,14 @@ sub isValid {
                 }
             }
             return $valid;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to validate form", $self, $self->{commonStrings}->{IS_VALID}, $e);
             }
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -70,19 +72,19 @@ sub validationInfo {
     my ($self) = @_;
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             if (java::lang::Object::jsame($self->{order}->isIdValid(), 0)
             ) {
                 $stringBuffer->append($self->{order}->getIdValidationInfo());
             } else {
-                $self->{orderHistory} = 'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'->getInstance($self->{order}->getId());
+                $self->{orderHistory} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'))->getInstance($self->{order}->getId());
                 if (!defined($self->{orderHistory}) || java::lang::Object::jsame($self->{orderHistory}->isValid(), 0)
             ) {
                     $stringBuffer->append("Order History data error for: ");
                     $stringBuffer->append($self->{order}->getId());
                     $stringBuffer->append("<br />");
                 }
-                my $orderItems = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'->new();
+                my $orderItems = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'))->new();
                 $self->{basketReview} = $orderItems->getBasketReview($self->{order}->getId());
                 if (!defined($self->{basketReview})) {
                     $stringBuffer->append("Order Items data error - does not exist for: ");
@@ -96,12 +98,14 @@ sub validationInfo {
                 }
             }
             return java::lang::Object::jstring($stringBuffer);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put("Failed to generate validation error info", $self, "validationInfo()", $e);
             }
             return "Error Validating Form";
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -127,15 +131,15 @@ sub getTransformInfoInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use views::generic::order::OrderView ();
 

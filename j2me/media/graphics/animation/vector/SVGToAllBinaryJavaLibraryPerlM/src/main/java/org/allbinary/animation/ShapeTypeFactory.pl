@@ -43,15 +43,15 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{LINE} = 'org::allbinary::animation::ShapeType'->new($self->{KEY_LINE});
-        $self->{CIRCLE} = 'org::allbinary::animation::ShapeType'->new($self->{KEY_CIRCLE});
-        $self->{RECTANGLE} = 'org::allbinary::animation::ShapeType'->new($self->{KEY_RECTANGLE});
+        $self->{LINE} = ($java::lang::Object::jloaded{'org::allbinary::animation::ShapeType'} // java::lang::Object::jload('org::allbinary::animation::ShapeType'))->new($self->{KEY_LINE});
+        $self->{CIRCLE} = ($java::lang::Object::jloaded{'org::allbinary::animation::ShapeType'} // java::lang::Object::jload('org::allbinary::animation::ShapeType'))->new($self->{KEY_CIRCLE});
+        $self->{RECTANGLE} = ($java::lang::Object::jloaded{'org::allbinary::animation::ShapeType'} // java::lang::Object::jload('org::allbinary::animation::ShapeType'))->new($self->{KEY_RECTANGLE});
     return $self;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::ShapeType ();
+# lazy: use org::allbinary::animation::ShapeType ();
 
 1;
 

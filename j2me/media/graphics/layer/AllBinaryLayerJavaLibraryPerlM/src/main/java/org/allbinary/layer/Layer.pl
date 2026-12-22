@@ -53,46 +53,46 @@ sub setPosition {
 
 sub moveDXY {
     my ($self, $dx, $dy) = @_;
-        $self->{x} += $dx;
-        $self->{y} += $dy;
+        $self->{x} = (((($self->{x} + ($dx)) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{y} = (((($self->{y} + ($dy)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub moveDXYZ {
     my ($self, $dx, $dy, $dz) = @_;
-        $self->{x} += $dx;
-        $self->{y} += $dy;
-        $self->{z} += $dz;
+        $self->{x} = (((($self->{x} + ($dx)) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{y} = (((($self->{y} + ($dy)) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{z} = (((($self->{z} + ($dz)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getXP {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
+        return $self->{x};
 }
 
 
 sub getYP {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{y}) & 0xffffffff));
+        return $self->{y};
 }
 
 
 sub getZP {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{z}) & 0xffffffff));
+        return $self->{z};
 }
 
 
 sub getWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
+        return $self->{width};
 }
 
 
 sub getHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
+        return $self->{height};
 }
 
 
@@ -125,7 +125,7 @@ sub paint {
 sub setLayerWidth {
     my ($self, $width) = @_;
         if ($width < 0) {
-            die ("IllegalArgumentException");
+            die java::lang::Throwable::jnew('java::lang::IllegalArgumentException');
         }
         $self->{width} = $width;
 }
@@ -134,7 +134,7 @@ sub setLayerWidth {
 sub setLayerHeight {
     my ($self, $height) = @_;
         if ($height < 0) {
-            die ("IllegalArgumentException");
+            die java::lang::Throwable::jnew('java::lang::IllegalArgumentException');
         }
         $self->{height} = $height;
 }

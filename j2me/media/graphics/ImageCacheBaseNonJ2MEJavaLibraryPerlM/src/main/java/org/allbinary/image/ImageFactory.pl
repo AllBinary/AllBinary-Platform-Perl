@@ -38,21 +38,21 @@ sub getInstance {
 # throws Exception
 sub createImageUrl {
     my ($self, $url) = @_;
-        return 'javax::microedition::lcdui::Image'->createImage($url);
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($url);
 }
 
 
 # throws Exception
 sub createImage {
     my ($self, $caller, $width, $height) = @_;
-        return 'javax::microedition::lcdui::Image'->createImageWH($width, $height);
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImageWH($width, $height);
 }
 
 
 # throws Exception
 sub createImageFromInputStream_j2 {
     my ($self, $key, $inputStream) = @_;
-        my $image = 'javax::microedition::lcdui::Image'->createImageFromInputStream($inputStream);
+        my $image = ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImageFromInputStream($inputStream);
         return $image;
 }
 
@@ -60,7 +60,7 @@ sub createImageFromInputStream_j2 {
 # throws Exception
 sub createImageFromInputStream_j1 {
     my ($self, $inputStream) = @_;
-        return 'javax::microedition::lcdui::Image'->createImageFromInputStream($inputStream);
+        return ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImageFromInputStream($inputStream);
 }
 
 sub createImageFromInputStream {
@@ -73,7 +73,7 @@ sub createImageFromInputStream {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::InputStream ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 
 1;
 

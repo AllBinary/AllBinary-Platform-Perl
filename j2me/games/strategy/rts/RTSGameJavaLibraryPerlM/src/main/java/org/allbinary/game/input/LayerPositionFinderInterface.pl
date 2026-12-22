@@ -26,8 +26,8 @@ sub getLayerInterface {
     die "abstract method getLayerInterface";
 }
 
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 
 1;
 

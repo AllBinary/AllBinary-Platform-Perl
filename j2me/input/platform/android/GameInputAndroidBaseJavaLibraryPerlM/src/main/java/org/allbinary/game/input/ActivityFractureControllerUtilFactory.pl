@@ -17,21 +17,21 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        my $SDK_VERSION = 'org::allbinary::android::AndroidInfoFactory'->getInstance()->getVersion();
+        my $SDK_VERSION = ($java::lang::Object::jloaded{'org::allbinary::android::AndroidInfoFactory'} // java::lang::Object::jload('org::allbinary::android::AndroidInfoFactory'))->getInstance()->getVersion();
         if ($SDK_VERSION <= 8) {
-            return 'org::allbinary::game::input::AndroidAPI1KeyFactory'->getInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::game::input::AndroidAPI1KeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::AndroidAPI1KeyFactory'))->getInstance();
         } elsif ($SDK_VERSION <= 11) {
-            return 'org::allbinary::game::input::AndroidAPI9KeyFactory'->getInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::game::input::AndroidAPI9KeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::AndroidAPI9KeyFactory'))->getInstance();
         } else {
-            return 'org::allbinary::game::input::AndroidAPI12KeyFactory'->getAPI12Instance();
+            return ($java::lang::Object::jloaded{'org::allbinary::game::input::AndroidAPI12KeyFactory'} // java::lang::Object::jload('org::allbinary::game::input::AndroidAPI12KeyFactory'))->getAPI12Instance();
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::android::AndroidInfoFactory ();
-use org::allbinary::game::input::AndroidAPI12KeyFactory ();
-use org::allbinary::game::input::AndroidAPI9KeyFactory ();
-use org::allbinary::game::input::AndroidAPI1KeyFactory ();
+# lazy: use org::allbinary::android::AndroidInfoFactory ();
+# lazy: use org::allbinary::game::input::AndroidAPI12KeyFactory ();
+# lazy: use org::allbinary::game::input::AndroidAPI9KeyFactory ();
+# lazy: use org::allbinary::game::input::AndroidAPI1KeyFactory ();
 
 1;
 

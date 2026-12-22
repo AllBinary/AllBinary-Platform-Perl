@@ -45,7 +45,7 @@ sub print_j2 {
         my $tsUtil = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
         my $size = scalar(@{$data});
         for (my $i = 0; $i < $size; $i++) {
-            $stringBuilder->appendint(int($tsUtil->hashCode($data->[$i])));
+            $stringBuilder->appendint($tsUtil->hashCode($data->[$i]));
             $stringBuilder->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
         }
         print(java::lang::Object::jstring($stringBuilder), "\n");

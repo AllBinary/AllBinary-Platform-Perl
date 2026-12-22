@@ -37,7 +37,7 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::configuration::InGameOptionsFormFactory::instance, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::configuration::InGameOptionsFormFactory::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::configuration::InGameOptionsFormFactory::instance = 'org::allbinary::game::configuration::InGameOptionsFormFactory'->new();
         }
@@ -53,10 +53,12 @@ sub init {
                 $initInterface->init();
                 $self->{SINGLETON} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::InGameOptionsForm'} // java::lang::Object::jload('org::allbinary::game::configuration::InGameOptionsForm'))->new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

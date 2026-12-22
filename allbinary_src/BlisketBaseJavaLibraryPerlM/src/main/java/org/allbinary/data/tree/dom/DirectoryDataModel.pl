@@ -32,15 +32,15 @@ sub new {
     my ($class, $file) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{fileBasicArrayList} = 'org::allbinary::logic::io::file::directory::Directory'->getInstance()->search($file);
-        $self->{transformDocumentInterface} = 'org::allbinary::logic::visual::transform::data::TransformDocumentFactory'->getInstance();
+        $self->{fileBasicArrayList} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::Directory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::Directory'))->getInstance()->search($file);
+        $self->{transformDocumentInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::data::TransformDocumentFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::data::TransformDocumentFactory'))->getInstance();
     return $self;
 }
 
 
 sub getTypeId {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{NO_TYPE}) & 0xffffffff));
+        return $self->{NO_TYPE};
 }
 
 
@@ -72,7 +72,7 @@ sub toXmlNode {
         my $fileNode = undef;
         for (my $index = 0; $index < $size; $index++) {
             $nextFile = $self->{fileBasicArrayList}->get($index);
-            $fileNode = 'org::allbinary::data::tree::dom::FileDomDataModel'->new($nextFile)->toXmlNode($document);
+            $fileNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::FileDomDataModel'} // java::lang::Object::jload('org::allbinary::data::tree::dom::FileDomDataModel'))->new($nextFile)->toXmlNode($document);
             $dirNode->appendChild($fileNode);
         }
         return $dirNode;
@@ -91,22 +91,22 @@ sub view {
     my ($self) = @_;
         my $node = $self->toXmlNode($self->getTransformDocumentInterface()->getDoc());
         $self->getTransformDocumentInterface()->getBaseNode()->appendChild($node);
-        return 'org::allbinary::data::tree::dom::document::XmlDocumentHelper'->toString($self->getTransformDocumentInterface()->getDoc());
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($self->getTransformDocumentInterface()->getDoc());
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::directory::Directory ();
+# lazy: use org::allbinary::data::tree::dom::document::XmlDocumentHelper ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::directory::Directory ();
 use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentFactory ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformDocumentFactory ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::FileDomDataModel ();
+# lazy: use org::allbinary::data::tree::dom::FileDomDataModel ();
 
 1;
 

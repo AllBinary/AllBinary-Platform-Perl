@@ -29,13 +29,13 @@ sub new {
 
 sub paint_j3 {
     my ($self, $alphaBitmap, $originalBitmap, $index) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub paint_j4 {
     my ($self, $colorBitmap, $originalBitmap, $alpha, $basicColor) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 sub paint {
@@ -49,14 +49,14 @@ sub paint {
 # throws IOException
 sub createImage {
     my ($self, $name) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws IOException
 sub createImageFromInputStream {
     my ($self, $inputStream) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

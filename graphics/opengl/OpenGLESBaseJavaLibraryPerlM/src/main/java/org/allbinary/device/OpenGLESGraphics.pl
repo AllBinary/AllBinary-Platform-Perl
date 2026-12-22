@@ -71,7 +71,7 @@ sub getGl10 {
 sub setFontDebug {
     my ($self, $font, $fontDebug) = @_;
     return $self->SUPER::setFontDebug(@_[1..$#_]) if (@_ != 3 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::font::FontDebugBase'))) && __PACKAGE__->can('SUPER::setFontDebug');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();

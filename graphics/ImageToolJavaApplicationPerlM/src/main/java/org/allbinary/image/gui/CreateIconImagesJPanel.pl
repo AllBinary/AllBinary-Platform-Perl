@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::image::ImageP
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{imageProcessorInput} = undef unless exists $self->{imageProcessorInput};
     $self->{aboveJButton} = undef unless exists $self->{aboveJButton};
 }
@@ -60,14 +60,14 @@ sub process {
 
             sub run {
                 my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 try {
-                    my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
-                    my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+                    my $imageUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
+                    my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                     my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $files = $imageProcessorInput->getFiles();
-                    my $iconWidthList = 'org::allbinary::util::BasicArrayListD'->new();
-                    my $iconHeightList = 'org::allbinary::util::BasicArrayListD'->new();
+                    my $iconWidthList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+                    my $iconHeightList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
                     $iconWidthList->add(864);
                     $iconHeightList->add(864);
                     my $ANDROID = "android-icon-";
@@ -79,25 +79,28 @@ sub process {
                         $width = int(($iconWidthList->get($index2)));
                         $height = int(($iconHeightList->get($index2)));
                         my $generatedBufferedImageArray = $imageUtil->createBufferedImage3($imageProcessorInput->getBufferedImageArray(), $width, $height, 1);
-                        my $imagePersistanceUtil = 'org::allbinary::media::image::ImagePersistanceUtil'->getInstance();
+                        my $imagePersistanceUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImagePersistanceUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImagePersistanceUtil'))->getInstance();
                         for (my $index = 0; $index < scalar(@{$generatedBufferedImageArray}); $index++) {
                             my $filePath = $files->[$index]->getAbsolutePath();
                             my $endIndex = rindex($filePath, "\\");
-                            my $path = substr($filePath, 0, ($endIndex + 1) - (0));
+                            my $path = (($endIndex + 1) <= length($filePath) && ($endIndex + 1) >= 0 ? substr($filePath, 0, ($endIndex + 1)) : java::lang::Object::jsubstring($filePath, 0, ($endIndex + 1)));
                             $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
-                            $stringMaker->append($path)->append($ANDROID)->appendint($width)->append('org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{_PNG});
+                            $stringMaker->append($path)->append($ANDROID)->appendint($width)->append(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{_PNG});
                             my $newFilePath = java::lang::Object::jstring($stringMaker);
-                            $imagePersistanceUtil->saveWithBatik('org::allbinary::logic::io::file::AbFile'->createAbFile($newFilePath), $generatedBufferedImageArray->[$index]);
+                            $imagePersistanceUtil->saveWithBatik(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($newFilePath), $generatedBufferedImageArray->[$index]);
                             $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
-                            $stringMaker->append($path)->append($IOS)->appendint($width)->append('org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{_PNG});
+                            $stringMaker->append($path)->append($IOS)->appendint($width)->append(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{_PNG});
                             $newFilePath = java::lang::Object::jstring($stringMaker);
-                            $imagePersistanceUtil->saveWithBatik('org::allbinary::logic::io::file::AbFile'->createAbFile($newFilePath), $generatedBufferedImageArray->[$index]);
+                            $imagePersistanceUtil->saveWithBatik(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($newFilePath), $generatedBufferedImageArray->[$index]);
                         }
                     }
                     $self->{jouter}->getParent()->repaint();
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
-                }
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN66773'->can('new') ? 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN66773'->new() : bless({}, 'org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN66773'); $anonymous->{jouter} = $self; $anonymous
@@ -152,17 +155,17 @@ use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
 # use java::awt::image::Raster ();
 use java::io::File ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::image::ImagePersistanceUtil ();
-use org::allbinary::media::image::ImageProcessorInput ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::image::ImagePersistanceUtil ();
+# lazy: use org::allbinary::media::image::ImageProcessorInput ();
 use org::allbinary::media::image::ImageProcessorInputCompositeInterface ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();
 # use javax::swing::GroupLayout ();

@@ -55,25 +55,25 @@ sub update {
 
 sub getLastWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{lastWidth}) & 0xffffffff));
+        return $self->{lastWidth};
 }
 
 
 sub getLastHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{lastHeight}) & 0xffffffff));
+        return $self->{lastHeight};
 }
 
 
 sub getLastHalfWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{lastHalfWidth}) & 0xffffffff));
+        return $self->{lastHalfWidth};
 }
 
 
 sub getLastHalfHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{lastHalfHeight}) & 0xffffffff));
+        return $self->{lastHalfHeight};
 }
 
 use java::lang::Object ();

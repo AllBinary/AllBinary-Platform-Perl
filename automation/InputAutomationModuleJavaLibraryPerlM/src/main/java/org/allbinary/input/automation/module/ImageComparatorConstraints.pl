@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::image::compar
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{avoidVector} = undef unless exists $self->{avoidVector};
     $self->{maxNonMatchingPixelDeltas} = 0 unless exists $self->{maxNonMatchingPixelDeltas};
-    $self->{doImageComparisonEveryNthFrame} = undef unless exists $self->{doImageComparisonEveryNthFrame};
+    $self->{doImageComparisonEveryNthFrame} = 0 unless exists $self->{doImageComparisonEveryNthFrame};
 }
 
 
@@ -34,7 +34,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{doImageComparisonEveryNthFrame} = $doImageComparisonEveryNthFrame;
-        $self->setAvoidVector('org::allbinary::util::BasicArrayListD'->new());
+        $self->setAvoidVector(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
     return $self;
 }
 
@@ -47,7 +47,7 @@ sub getAvoidVector {
 
 sub isColorAllowed {
     my ($self, $frame, $point, $color) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -58,7 +58,7 @@ sub isCollisionWithAvoidRectangles_j1_1 {
         my $size = $avoidVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $avoidRectangle = $avoidVector->get($index);
-            if ('org::allbinary::collision::RectangleCollisionUtil'->isCollision($avoidRectangle, $rectangle)) {
+            if (($java::lang::Object::jloaded{'org::allbinary::collision::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::collision::RectangleCollisionUtil'))->isCollision($avoidRectangle, $rectangle)) {
                 $isCollsionWithAvoidRectangles = 1;
             }
         }
@@ -73,7 +73,7 @@ sub isCollisionWithAvoidRectangles_j1_2 {
         my $size = $avoidVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $avoidRectangle = $avoidVector->get($index);
-            if ('org::allbinary::collision::RectangleCollisionUtil'->isCollision($avoidRectangle, $point)) {
+            if (($java::lang::Object::jloaded{'org::allbinary::collision::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::collision::RectangleCollisionUtil'))->isCollision($avoidRectangle, $point)) {
                 $isCollsionWithAvoidRectangles = 1;
                 last;
             }
@@ -102,7 +102,7 @@ sub setAvoidVector {
 
 sub getMaxNonMatchingPixelDeltas {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{maxNonMatchingPixelDeltas}) & 0xffffffff));
+        return $self->{maxNonMatchingPixelDeltas};
 }
 
 
@@ -114,7 +114,7 @@ sub setMaxNonMatchingPixelDeltas {
 
 sub isFrameAllowed {
     my ($self, $frame) = @_;
-        my $remainder = (($frame + 1) % $self->{doImageComparisonEveryNthFrame});
+        my $remainder = (do { use integer; ((((($frame + 1) & 4294967295) ^ 2147483648) - 2147483648)) % $self->{doImageComparisonEveryNthFrame} });
         $self->{logUtil}->putF(" Frame: " . $frame . " remainder: " . $remainder . " this.doImageComparisonEveryNthFrame: " . $self->{doImageComparisonEveryNthFrame}, $self, "isCollisionWithAvoidRectangles");
         if ($remainder == 0) {
             return 1;
@@ -127,7 +127,7 @@ sub isFrameAllowed {
 # throws Exception
 sub isImageValid {
     my ($self, $bufferedImage) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -137,7 +137,7 @@ sub log {
         my $size = $avoidVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $avoidRectangle = $avoidVector->get($index);
-            $self->{logUtil}->putF("Avoid Rectangle: " . $avoidRectangle, $self, "log");
+            $self->{logUtil}->putF("Avoid Rectangle: " . ($avoidRectangle // 'null'), $self, "log");
         }
 }
 
@@ -145,11 +145,11 @@ use java::lang::Object ();
 # use java::awt::Color ();
 # use java::awt::Rectangle ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::collision::RectangleCollisionUtil ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::collision::RectangleCollisionUtil ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface ();
 
 1;

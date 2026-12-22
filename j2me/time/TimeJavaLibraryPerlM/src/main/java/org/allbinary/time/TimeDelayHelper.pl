@@ -42,7 +42,7 @@ sub new {
 sub isTimeTNT {
     my ($self) = @_;
         my $currentTime = int(Time::HiRes::time() * 1000);
-        if ($currentTime - $self->{startTime} > $self->{delay}) {
+        if (do { use integer; $currentTime - $self->{startTime} } > $self->{delay}) {
             $self->{startTime} = $currentTime;
             return 1;
         }
@@ -53,7 +53,7 @@ sub isTimeTNT {
 sub isTimeSinceTNT {
     my ($self, $delay) = @_;
         my $currentTime = int(Time::HiRes::time() * 1000);
-        if ($currentTime - $self->{startTime} > $delay) {
+        if (do { use integer; $currentTime - $self->{startTime} } > $delay) {
             $self->{startTime} = $currentTime;
             return 1;
         }
@@ -63,7 +63,7 @@ sub isTimeSinceTNT {
 
 sub isTime {
     my ($self, $currentTime) = @_;
-        if ($currentTime - $self->{startTime} > $self->{delay}) {
+        if (do { use integer; $currentTime - $self->{startTime} } > $self->{delay}) {
             $self->{startTime} = $currentTime;
             return 1;
         }
@@ -73,7 +73,7 @@ sub isTime {
 
 sub isTimeWithoutReset {
     my ($self, $currentTime) = @_;
-        if ($currentTime - $self->{startTime} > $self->{delay}) {
+        if (do { use integer; $currentTime - $self->{startTime} } > $self->{delay}) {
             return 1;
         }
         return 0;
@@ -82,7 +82,7 @@ sub isTimeWithoutReset {
 
 sub isTimeSince {
     my ($self, $delay, $currentTime) = @_;
-        if ($currentTime - $self->{startTime} > $self->{delay}) {
+        if (do { use integer; $currentTime - $self->{startTime} } > $self->{delay}) {
             $self->{startTime} = $currentTime;
             return 1;
         }
@@ -98,7 +98,7 @@ sub getElapsedTNT {
 
 sub getElapsed {
     my ($self, $currentTime) = @_;
-        return $currentTime - $self->{startTime};
+        return do { use integer; $currentTime - $self->{startTime} };
 }
 
 

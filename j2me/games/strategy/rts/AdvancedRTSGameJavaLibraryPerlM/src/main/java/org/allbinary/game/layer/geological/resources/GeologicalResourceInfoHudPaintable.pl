@@ -32,7 +32,7 @@ sub new {
     my ($class) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{keyvalueDrawString} = 'org::allbinary::graphics::draw::KeyValueDrawCharArray'->new($org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintable::RESOURCES, $self->{textX});
+        $self->{keyvalueDrawString} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::KeyValueDrawCharArray'} // java::lang::Object::jload('org::allbinary::graphics::draw::KeyValueDrawCharArray'))->new($org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintable::RESOURCES, $self->{textX});
     return $self;
 }
 
@@ -42,7 +42,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         $self->SUPER::updateMeasurement($graphics);
         my $font = $graphics->getFont();
-        $self->{fontHeight} = (2 * $font->getHeight());
+        $self->{fontHeight} = (((((2 * $font->getHeight()) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -53,9 +53,9 @@ sub updateSelectionInfo {
         my $rtsLayer = $self->{rtsLayerP};
         my $list = $rtsLayer->{geographicMapCellPositionAreaBase}->getOccupyingGeographicMapCellPositionList();
         my $total = 0;
-        for (my $index = $list->size(); --$index >= 0; ) {
+        for (my $index = $list->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $geographicMapCellPosition = $list->get($index);
-            $total += $geographicMapCellPosition->getGeologicalResource()->getTotal();
+            $total = (((($total + ($geographicMapCellPosition->getGeologicalResource()->getTotal())) & 4294967295) ^ 2147483648) - 2147483648);
         }
         $self->{keyvalueDrawString}->update($self->getPrimitiveLongUtil()->getCharArray($total), $self->getPrimitiveLongUtil()->getCurrentTotalDigits());
 }
@@ -65,16 +65,16 @@ sub paint {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paint($graphics);
-        $self->{keyvalueDrawString}->paint($graphics, ($self->{y} + $self->{fontHeight}));
+        $self->{keyvalueDrawString}->paint($graphics, ((((($self->{y} + $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648)));
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::layer::RTSLayer ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::layer::RTSLayer ();
 use org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::graphics::draw::KeyValueDrawCharArray ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::graphics::draw::KeyValueDrawCharArray ();
 
 1;
 

@@ -36,7 +36,7 @@ sub _init_fields {
     $self->{ALL_VISITED} = "All Visited";
     $self->{ALREADY_THERE_SHORT} = "Again?";
     $self->{ALREADY_THERE} = "Already There";
-    $self->{NEXT_PATH_NODE} = 'org::allbinary::string::CommonLabels'->getInstance()->{NEXT} . " Path Node";
+    $self->{NEXT_PATH_NODE} = (($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{NEXT} // 'null') . " Path Node";
     $self->{_ALL_VISITED_SHORT} = " Arrived";
     $self->{_ALREADY_THERE_SHORT} = " Again?";
     $self->{VISITED_MOST_OF_THE_PATH} = " visited most of the path";
@@ -58,7 +58,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonLabels ();
 
 1;
 

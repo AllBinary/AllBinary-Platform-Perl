@@ -115,11 +115,11 @@ sub notOnPath {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::math::NamedAngle ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::math::NamedAngle ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

@@ -35,8 +35,8 @@ sub visit {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInitVisitorInterface ();
 
 1;

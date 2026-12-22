@@ -45,10 +45,12 @@ sub commandAction {
             if ((Scalar::Util::blessed($item) && $item->isa('org::allbinary::game::configuration::GameConfigurationGauge'))) {
                 ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->change($self->{gameOptionsForm}, $item);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::midlet::MidletStrings'} // java::lang::Object::jload('org::allbinary::midlet::MidletStrings'))->getInstance()->{COMMAND_ACTION}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

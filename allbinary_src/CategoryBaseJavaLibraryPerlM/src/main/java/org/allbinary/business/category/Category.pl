@@ -23,12 +23,12 @@ our $NOT_ROOT = "This is not the root so it has no file path.";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{categoryHierarchyInterface} = undef unless exists $self->{categoryHierarchyInterface};
     $self->{categoryPropertiesInterface} = undef unless exists $self->{categoryPropertiesInterface};
-    $self->{childCategoryVector} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{typeVector} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{childCategoryVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{typeVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{PROPERTIES} = 1;
     $self->{CATEGORY} = 0;
 }
@@ -46,11 +46,11 @@ sub _new1 {
     my ($class, $categoryPropertiesFactoryInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, "Category(CategoryPropertiesFactoryInterface)");
         }
         $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
-        $self->{categoryHierarchyInterface} = 'org::allbinary::business::category::hierarchy::CategoryHierarchy'->new($self, $self);
+        $self->{categoryHierarchyInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::hierarchy::CategoryHierarchy'} // java::lang::Object::jload('org::allbinary::business::category::hierarchy::CategoryHierarchy'))->new($self, $self);
         $self->log();
     return $self;
 }
@@ -61,7 +61,7 @@ sub _new2 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
-        $self->{categoryHierarchyInterface} = 'org::allbinary::business::category::hierarchy::CategoryHierarchy'->new($self, $self, $level);
+        $self->{categoryHierarchyInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::hierarchy::CategoryHierarchy'} // java::lang::Object::jload('org::allbinary::business::category::hierarchy::CategoryHierarchy'))->new($self, $self, $level);
         $self->log();
     return $self;
 }
@@ -72,7 +72,7 @@ sub _new3 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
-        $self->{categoryHierarchyInterface} = 'org::allbinary::business::category::hierarchy::CategoryHierarchy'->new($rootCategoryInterface, $parentCategoryInterface);
+        $self->{categoryHierarchyInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::hierarchy::CategoryHierarchy'} // java::lang::Object::jload('org::allbinary::business::category::hierarchy::CategoryHierarchy'))->new($rootCategoryInterface, $parentCategoryInterface);
         $self->log();
     return $self;
 }
@@ -88,7 +88,7 @@ sub getKey {
 # throws Exception
 sub getRootFilePath {
     my ($self) = @_;
-        my $rootAbPath = 'org::allbinary::logic::io::path::AbPath'->new($NOT_ROOT, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        my $rootAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($NOT_ROOT, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         my $categoryInterface = $self->{categoryHierarchyInterface}->getRoot();
         if ($categoryInterface->getProperties()->isRoot()) {
             my $rootCategoryPropertiesInterface = $categoryInterface->getProperties();
@@ -101,7 +101,7 @@ sub getRootFilePath {
 # throws Exception
 sub getFilePath {
     my ($self) = @_;
-        return 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($self->getRootFilePath()) . java::lang::Object::jstring($self->getProperties()->getPath($self->getHierarchy())), $self->getProperties()->getFileName());
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new((java::lang::Object::jstring($self->getRootFilePath()) // 'null') . (java::lang::Object::jstring($self->getProperties()->getPath($self->getHierarchy())) // 'null'), $self->getProperties()->getFileName());
 }
 
 
@@ -130,7 +130,7 @@ sub addChildProperty {
 sub addChild {
     my ($self, $categoryInterface) = @_;
         $self->removeDuplicateChild($categoryInterface);
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF("adding", $self, "addChild");
         }
         my $childCategoryHierarchyInterface = $categoryInterface->getHierarchy();
@@ -150,7 +150,7 @@ sub getChildNodes {
 
 sub removeChild {
     my ($self, $categoryInterface) = @_;
-        my $removalVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $removalVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $bool_return = 0;
         my $size = $self->{childCategoryVector}->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -183,7 +183,7 @@ sub removal {
 
 sub removeDuplicateChild {
     my ($self, $categoryInterface) = @_;
-        my $removalVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $removalVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $bool_return = 0;
         my $size = $self->{childCategoryVector}->size();
         for (my $index = 0; $index < $size; $index++) {
@@ -216,7 +216,7 @@ sub removeDuplicateChild {
 sub isLeaf {
     my ($self) = @_;
         if (!defined($self->{childCategoryVector})) {
-            die ("Category Error");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Category Error");
         }
         if ($self->{childCategoryVector}->size() == 0) {
             return 1;
@@ -318,8 +318,8 @@ sub toVector {
 # throws Exception
 sub log {
     my ($self) = @_;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Category Name: ");
             $stringBuffer->append($self->{categoryPropertiesInterface}->getValue());
             $stringBuffer->append("\nPath = ");
@@ -332,22 +332,22 @@ sub log {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchy ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-use org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface ();
-use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
-use org::allbinary::business::category::properties::root::RootCategoryPropertiesInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::category::hierarchy::CategoryHierarchy ();
+# lazy: use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
+# lazy: use org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface ();
+# lazy: use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
+# lazy: use org::allbinary::business::category::properties::root::RootCategoryPropertiesInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::business::category::CategoryInterface ();
 

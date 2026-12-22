@@ -45,13 +45,13 @@ sub down {
 
 sub left {
     my ($self) = @_;
-        $self->{testValue}++;
+        (++$self->{testValue} > 2147483647 && ($self->{testValue} = -2147483648));
 }
 
 
 sub right {
     my ($self) = @_;
-        $self->{testValue}--;
+        (--$self->{testValue} < -2147483648 && ($self->{testValue} = 2147483647));
 }
 
 

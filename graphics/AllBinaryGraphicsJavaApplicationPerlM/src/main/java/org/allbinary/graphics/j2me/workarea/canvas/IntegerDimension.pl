@@ -39,7 +39,7 @@ sub new {
 
 sub getWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
+        return $self->{width};
 }
 
 
@@ -51,7 +51,7 @@ sub setWidth {
 
 sub getHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
+        return $self->{height};
 }
 
 

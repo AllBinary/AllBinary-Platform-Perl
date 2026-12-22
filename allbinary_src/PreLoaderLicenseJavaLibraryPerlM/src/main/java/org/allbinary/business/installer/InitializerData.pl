@@ -82,7 +82,7 @@ sub getInstance {
 
 sub getJdbcDriverSolutionInfo {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>");
         $stringBuffer->append("1. A JDBC driver you specified is not in your classpath.<br/>");
         $stringBuffer->append("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>");
@@ -97,7 +97,7 @@ sub getJdbcDriverSolutionInfo {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

@@ -42,7 +42,7 @@ sub remove {
     return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         my $size = $self->{buffers}->size();
         if ($size > 0) {
-            return $self->{buffers}->removeAt($size - 1);
+            return $self->{buffers}->removeAt((((($size - 1) & 4294967295) ^ 2147483648) - 2147483648));
         } else {
             return $self->{cacheableInterfaceFactoryInterface}->getInstance($key);
         }
@@ -53,7 +53,7 @@ sub remove {
 sub addAll {
     my ($self, $usedList) = @_;
     return $self->SUPER::addAll(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::addAll');
-        for (my $index = $usedList->size(); --$index >= 0; ) {
+        for (my $index = $usedList->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $anyType = $usedList->{objectArray}->[$index];
             $self->add($anyType);
         }
@@ -65,7 +65,7 @@ sub addAll {
 sub releaseUsedBackToPool {
     my ($self, $usedList) = @_;
     return $self->SUPER::releaseUsedBackToPool(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::releaseUsedBackToPool');
-        for (my $index = $usedList->size(); --$index >= 0; ) {
+        for (my $index = $usedList->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $list = $usedList->{objectArray}->[$index];
             if ($list->size() == 0) {
                 $usedList->removeAt($index);

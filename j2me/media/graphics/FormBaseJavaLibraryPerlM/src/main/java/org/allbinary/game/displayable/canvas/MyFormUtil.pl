@@ -52,9 +52,9 @@ sub updateMeasurement {
         my $width = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultStringWidth($font, $TOTAL_CHAR_WIDTH);
         my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         if ($displayInfo->getLastHeight() < 320) {
-            $self->{popupMenuRectangle} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(0, 25), $width, ($font->getHeight() * 4) + 2);
+            $self->{popupMenuRectangle} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(0, 25), $width, ((((((((($font->getHeight() * 4) & 4294967295) ^ 2147483648) - 2147483648)) + 2) & 4294967295) ^ 2147483648) - 2147483648));
         } else {
-            $self->{popupMenuRectangle} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(0, $displayInfo->getLastHalfHeight() - 70), $width, ($font->getHeight() * 5));
+            $self->{popupMenuRectangle} = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(0, (((($displayInfo->getLastHalfHeight() - 70) & 4294967295) ^ 2147483648) - 2147483648)), $width, ((((($font->getHeight() * 5) & 4294967295) ^ 2147483648) - 2147483648)));
         }
 }
 

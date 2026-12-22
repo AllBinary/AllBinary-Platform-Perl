@@ -34,7 +34,7 @@ sub new {
         # super(...) made $self above
         $self->{currentWidth} = 0;
         if ($self->getSequence()->[0] == -1) {
-            $self->setFrame($self->getSize() - 1);
+            $self->setFrame((((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648));
         }
     return $self;
 }
@@ -75,7 +75,7 @@ sub setFrame {
 sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
-        $self->{currentWidth} = $self->getDrawWidth() * $self->getFrame() / $self->getSize();
+        $self->{currentWidth} = ((((int((((($self->getDrawWidth() * $self->getFrame()) & 4294967295) ^ 2147483648) - 2147483648) / $self->getSize())) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

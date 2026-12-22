@@ -30,7 +30,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{pointVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{pointVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -65,12 +65,12 @@ sub isValid {
 
 sub getSize {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{pointVector}->size()) & 0xffffffff));
+        return $self->{pointVector}->size();
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::graphics::j2me::workarea::tools::PointsInterface ();
 
 1;

@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{name} = undef unless exists $self->{name};
     $self->{vector} = undef unless exists $self->{vector};
     $self->{genericProfileActions} = undef unless exists $self->{genericProfileActions};
@@ -46,15 +46,15 @@ sub _new1_1 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->setName('org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node));
-        $self->{vector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->setName(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($node));
+        $self->{vector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $nodeList = $node->getChildNodes();
-        $self->{logUtil}->putF("Name: " . $self->getName() . " Child Nodes: " . $nodeList->getLength(), $self, "Contructor");
+        $self->{logUtil}->putF("Name: " . ($self->getName() // 'null') . " Child Nodes: " . $nodeList->getLength(), $self, "Contructor");
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $profileNode = $nodeList->item($index);
             if ($profileNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData', 'NAME'))) == 0) {
-                my $genericProfileDataWorkerType = 'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'->getInstance($profileNode);
-                $self->{logUtil}->putF("Adding GenericProfileDataWorkerType: " . java::lang::Object::jstring($genericProfileDataWorkerType), $self, "Contructor");
+                my $genericProfileDataWorkerType = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'))->getInstance($profileNode);
+                $self->{logUtil}->putF("Adding GenericProfileDataWorkerType: " . (java::lang::Object::jstring($genericProfileDataWorkerType) // 'null'), $self, "Contructor");
                 $self->{vector}->add($genericProfileDataWorkerType);
             }
         }
@@ -67,7 +67,7 @@ sub _new1_2 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->setName($name);
-        $self->{vector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{vector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -95,7 +95,7 @@ sub remove {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData', 'NAME')), $self->{name});
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createTextNode($document, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData', 'NAME')), $self->{name});
         my $size = $self->{vector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $genericProfileDataWorkerType = $self->{vector}->get($index);
@@ -129,18 +129,18 @@ sub setGenericProfileActions {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType ();
 use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData ();
 
 1;

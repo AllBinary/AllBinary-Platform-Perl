@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{width} = undef unless exists $self->{width};
-    $self->{height} = undef unless exists $self->{height};
-    $self->{type} = undef unless exists $self->{type};
+    $self->{width} = 0 unless exists $self->{width};
+    $self->{height} = 0 unless exists $self->{height};
+    $self->{type} = 0 unless exists $self->{type};
 }
 
 
@@ -41,7 +41,7 @@ sub new {
 
 sub getWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{width}) & 0xffffffff));
+        return $self->{width};
 }
 
 
@@ -53,7 +53,7 @@ sub setWidth {
 
 sub getHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{height}) & 0xffffffff));
+        return $self->{height};
 }
 
 
@@ -65,7 +65,7 @@ sub setHeight {
 
 sub getType {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{type}) & 0xffffffff));
+        return $self->{type};
 }
 
 
@@ -77,8 +77,8 @@ sub setType {
 
 sub toString {
     my ($self) = @_;
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("BufferedImageInfo -");
         $stringBuffer->append($commonLabels->{WIDTH_LABEL});
         $stringBuffer->appendint($self->getWidth());
@@ -90,8 +90,8 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
 
 1;
 

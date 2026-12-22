@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::graphics::paint::InitUpdatePaintable','or
 sub _init_fields {
     my ($self) = @_;
     $self->{halfHeight} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastHalfHeight();
-    $self->{yArray} = [$self->{halfHeight} + 30, $self->{halfHeight} + 30, $self->{halfHeight} + 30 + 15, $self->{halfHeight} + 30 + 15, $self->{halfHeight} + 30 + 30, $self->{halfHeight} + 30 + 30, $self->{halfHeight} + 30 + 45, $self->{halfHeight} + 30 + 45];
+    $self->{yArray} = [(((($self->{halfHeight} + 30) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{halfHeight} + 30) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{halfHeight} + 30 + 15) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{halfHeight} + 30 + 15) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{halfHeight} + 30 + 30) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{halfHeight} + 30 + 30) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{halfHeight} + 30 + 45) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{halfHeight} + 30 + 45) & 4294967295) ^ 2147483648) - 2147483648)];
     $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{baseRefreshHelperCharArray} = [map { [("\0") x (0)] } 1 .. (0)];
     $self->{defaultStringWidth} = 0 unless exists $self->{defaultStringWidth};
@@ -69,14 +69,14 @@ sub paint {
         my $charArray2 = undef;
         my $size2 = 0;
         my $size3 = 0;
-        my $size = scalar(@{$self->{baseRefreshHelperCharArray}}) - 2;
-        for (my $index = $size; $index >= 0; $index -= 2) {
+        my $size = ((((scalar(@{$self->{baseRefreshHelperCharArray}}) - 2) & 4294967295) ^ 2147483648) - 2147483648);
+        for (my $index = $size; $index >= 0; $index = (((($index - (2)) & 4294967295) ^ 2147483648) - 2147483648)) {
             $charArray = $self->{baseRefreshHelperCharArray}->[$index];
             $charArray2 = $self->{baseRefreshHelperCharArray}->[$index + 1];
             $size2 = scalar(@{$charArray});
             $size3 = scalar(@{$charArray2});
             $graphics->drawChars($charArray, 0, $size2, 0, $self->{yArray}->[$index], 0);
-            $graphics->drawChars($charArray2, 0, $size3, $size2 * $self->{defaultStringWidth}, $self->{yArray}->[$index + 1], 0);
+            $graphics->drawChars($charArray2, 0, $size3, (((($size2 * $self->{defaultStringWidth}) & 4294967295) ^ 2147483648) - 2147483648), $self->{yArray}->[$index + 1], 0);
         }
 }
 

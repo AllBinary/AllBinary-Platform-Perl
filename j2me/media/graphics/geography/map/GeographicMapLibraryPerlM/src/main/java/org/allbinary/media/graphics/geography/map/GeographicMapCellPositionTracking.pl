@@ -56,7 +56,7 @@ sub updateStart {
             ) {
             my $geographicMapCompositeInterface = $gameCanvasInterface->getLayerManager();
             my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-            $self->{newGeographicMapCellPosition} = $geographicMapInterface->getCellPositionAtXY($layer->getXP() + $layer->getHalfWidth(), $layer->getYP() + $layer->getHalfHeight());
+            $self->{newGeographicMapCellPosition} = $geographicMapInterface->getCellPositionAtXY((((($layer->getXP() + $layer->getHalfWidth()) & 4294967295) ^ 2147483648) - 2147483648), (((($layer->getYP() + $layer->getHalfHeight()) & 4294967295) ^ 2147483648) - 2147483648));
             if (!java::lang::Object::jsame($self->{newGeographicMapCellPosition}, $self->{currentGeographicMapCellPosition})
             ) {
                 $self->{currentGeographicMapCellPosition} = $self->{newGeographicMapCellPosition};
@@ -90,8 +90,8 @@ sub getCurrentGeographicMapCellPosition {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvasInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::displayable::canvas::AllBinaryGameCanvasInterface ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 

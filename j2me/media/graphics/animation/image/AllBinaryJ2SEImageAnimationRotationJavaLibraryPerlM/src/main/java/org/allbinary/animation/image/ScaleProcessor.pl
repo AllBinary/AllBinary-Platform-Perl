@@ -23,9 +23,9 @@ tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageScaleUtil} = 'org::allbinary::media::image::ImageScaleUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{imageScaleUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageScaleUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageScaleUtil'))->getInstance();
 }
 
 sub new {
@@ -47,17 +47,19 @@ sub update {
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 9) && __PACKAGE__->can('SUPER::update');
         try {
             $self->{imageScaleUtil}->scale2($originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::ImageScaleUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::image::ImageScaleUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::animation::image::ScaleBaseProcessor ();
 
 1;

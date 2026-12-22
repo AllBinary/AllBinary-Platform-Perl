@@ -22,10 +22,10 @@ use parent -norequire,'org::allbinary::game::layer::WaypointBehaviorBase','org::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{unitWaypointStrings} = 'org::allbinary::game::layer::unit::UnitWaypointStrings'->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{unitWaypointStrings} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::unit::UnitWaypointStrings'} // java::lang::Object::jload('org::allbinary::game::layer::unit::UnitWaypointStrings'))->getInstance();
     $self->{longWeaponRange} = 0;
-    $self->{sensorAction} = 'org::allbinary::game::layer::SensorActionFactory'->getInstance()->{ATTACK};
+    $self->{sensorAction} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::SensorActionFactory'} // java::lang::Object::jload('org::allbinary::game::layer::SensorActionFactory'))->getInstance()->{ATTACK};
     $self->{completeTimeDelayHelper} = undef unless exists $self->{completeTimeDelayHelper};
     $self->{currentGeographicMapCellHistoryP} = undef unless exists $self->{currentGeographicMapCellHistoryP};
     $self->{lastPathGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
@@ -36,11 +36,11 @@ sub _init_fields {
     $self->{associatedAdvancedRTSGameLayer} = undef unless exists $self->{associatedAdvancedRTSGameLayer};
     $self->{moving} = 0;
     $self->{movingFromStopped} = 0;
-    $self->{waypointPathsListP} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    $self->{waypointPathsListP} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance();
     $self->{currentTargetDistance} = 2147483647;
-    $self->{currentTargetLayerInterfaceP} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
+    $self->{currentTargetLayerInterfaceP} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance();
     $self->{trackingWaypoint} = 0 unless exists $self->{trackingWaypoint};
-    $self->{repeatedToLong} = 'org::allbinary::time::TimeDelayHelper'->new(22000);
+    $self->{repeatedToLong} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(22000);
 }
 
 
@@ -49,11 +49,11 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{associatedAdvancedRTSGameLayer} = $associatedAdvancedRTSGameLayer;
-        $self->{completeTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(30000);
-        $self->{targetList} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{possibleTargetList} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->setWaypointPathsList('org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance());
-        $self->{currentGeographicMapCellHistoryP} = 'org::allbinary::media::graphics::geography::map::GeographicMapCellHistory'->new();
+        $self->{completeTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(30000);
+        $self->{targetList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->{possibleTargetList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->setWaypointPathsList(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getImmutableInstance());
+        $self->{currentGeographicMapCellHistoryP} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellHistory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellHistory'))->new();
         $self->{FAKE_WAYPOINT_LAYER} = $fakeWaypoint;
     return $self;
 }
@@ -69,7 +69,7 @@ sub initRange {
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -98,13 +98,13 @@ sub addWaypointFromUser {
 sub addWaypointFromBuilding {
     my ($self, $advancedRTSGameLayer) = @_;
     return $self->SUPER::addWaypointFromBuilding(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AdvancedRTSGameLayer'))) && __PACKAGE__->can('SUPER::addWaypointFromBuilding');
-        if (java::lang::Object::jsame($advancedRTSGameLayer, 'org::allbinary::game::input::form::PrimaryWaypointHelper'->getInstance()->getWaypointLayer())
+        if (java::lang::Object::jsame($advancedRTSGameLayer, ($java::lang::Object::jloaded{'org::allbinary::game::input::form::PrimaryWaypointHelper'} // java::lang::Object::jload('org::allbinary::game::input::form::PrimaryWaypointHelper'))->getInstance()->getWaypointLayer())
              || java::lang::Object::jsame($advancedRTSGameLayer->getParentLayer(), $self->{associatedAdvancedRTSGameLayer}->getParentLayer())
             ) {
             if (!($self->{targetList}->contains($advancedRTSGameLayer))) {
                 $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->addWaypointFromBuilding($self->{associatedAdvancedRTSGameLayer}, $advancedRTSGameLayer);
                 if ($advancedRTSGameLayer->isDestroyed()) {
-                    die ("Trying to add a dead: " . $advancedRTSGameLayer);
+                    die java::lang::Throwable::jnew('java::lang::Exception', "Trying to add a dead: " . ($advancedRTSGameLayer // 'null'));
                 }
                 $self->{targetList}->add($advancedRTSGameLayer);
                 $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->addWaypointFromBuildingList($self->{associatedAdvancedRTSGameLayer}, $advancedRTSGameLayer, $self->{targetList});
@@ -127,7 +127,7 @@ sub insertWaypoint {
         if ($self->canInsertWaypoint($index, $rtsLayer)) {
             $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->insertWaypoint($self->{associatedAdvancedRTSGameLayer}, $index, $rtsLayer, $self->getName());
             if ($rtsLayer->isDestroyed()) {
-                die ("Trying to add a dead: " . $rtsLayer);
+                die java::lang::Throwable::jnew('java::lang::Exception', "Trying to add a dead: " . ($rtsLayer // 'null'));
             }
             $self->{targetList}->addAt($index, $rtsLayer);
             $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->insertWaypointList($self->{associatedAdvancedRTSGameLayer}, $index, $rtsLayer, $self->getName(), $self->{targetList});
@@ -156,7 +156,7 @@ sub setRandomGeographicMapCellHistory {
         my $size = $pathsList->size();
         $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->setRandomGeographicMapCellHistoryList($self->{associatedAdvancedRTSGameLayer}, $pathsList);
         if ($size > 0) {
-            my $geographicMapCellPositionBasicArrayList = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getRandom($pathsList);
+            my $geographicMapCellPositionBasicArrayList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getRandom($pathsList);
             $self->setGeographicMapCellHistoryPath($geographicMapCellPositionBasicArrayList);
         }
 }
@@ -168,7 +168,7 @@ sub setGeographicMapCellHistoryPath {
     return $self->SUPER::setGeographicMapCellHistoryPath(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::setGeographicMapCellHistoryPath');
         $self->{lastPathGeographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
         if ($self->{associatedAdvancedRTSGameLayer}->{showMoreCaptionStates}) {
-            $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{PATHING}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREEN});
+            $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{PATHING}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREEN});
         }
         $self->{currentGeographicMapCellHistoryP}->init();
         $self->{associatedAdvancedRTSGameLayer}->init($self->{currentGeographicMapCellHistoryP}, $geographicMapCellPositionBasicArrayList);
@@ -217,15 +217,15 @@ sub needToMove {
     my ($self) = @_;
     return $self->SUPER::needToMove(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::needToMove');
         $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->needToMove($self->{associatedAdvancedRTSGameLayer}, $self);
-        if ($self->isTrackingWaypoint() || java::lang::Object::jsame($self->{sensorAction}, 'org::allbinary::game::layer::SensorActionFactory'->getInstance()->{EVADE})
-             || (!java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
-             && $self->getCurrentTargetDistance() >= $self->{longWeaponRange} + $self->{currentTargetLayerInterfaceP}->getHalfHeight())) {
+        if ($self->isTrackingWaypoint() || java::lang::Object::jsame(do { my $jc = $self->{sensorAction}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::game::layer::SensorActionFactory'} // java::lang::Object::jload('org::allbinary::game::layer::SensorActionFactory'))->getInstance()->{EVADE})
+             || (!java::lang::Object::jsame(do { my $jc = $self->{currentTargetLayerInterfaceP}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance())
+             && $self->getCurrentTargetDistance() >= (((((0 + $self->{longWeaponRange}) + $self->{currentTargetLayerInterfaceP}->getHalfHeight()) & 4294967295) ^ 2147483648) - 2147483648))) {
             $self->{repeatedToLong}->setStartTimeTNT();
             return 1;
         }
         if ($self->{repeatedToLong}->isTimeTNT()) {
-            my $message = "Repeating too long: " . $self->getMovementLogicAsString();
-            'org::allbinary::logic::communication::log::ForcedLogUtil'->log($message, $self->{associatedAdvancedRTSGameLayer});
+            my $message = "Repeating too long: " . ($self->getMovementLogicAsString() // 'null');
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log($message, $self->{associatedAdvancedRTSGameLayer});
         }
         return 0;
 }
@@ -234,19 +234,19 @@ sub needToMove {
 sub getMovementLogicAsString {
     my ($self) = @_;
     return $self->SUPER::getMovementLogicAsString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMovementLogicAsString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("isTrackingWaypoint: ");
         $stringBuffer->appendboolean($self->isTrackingWaypoint());
         $stringBuffer->append(" sensorAction: ");
         $stringBuffer->append($self->{sensorAction}->{name});
         $stringBuffer->append(" getCurrentTargetLayerInterface: ");
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{currentTargetLayerInterfaceP}));
-        if (!java::lang::Object::jsame($self->{currentTargetLayerInterfaceP}, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($self->{currentTargetLayerInterfaceP}));
+        if (!java::lang::Object::jsame(do { my $jc = $self->{currentTargetLayerInterfaceP}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance())
             ) {
             $stringBuffer->append(" Target Range: ");
             $stringBuffer->appendint($self->getCurrentTargetDistance());
             $stringBuffer->append(" >= ");
-            $stringBuffer->appendint(int($self->{longWeaponRange} + $self->{currentTargetLayerInterfaceP}->getHalfHeight()));
+            $stringBuffer->appendint((((((0 + $self->{longWeaponRange}) + $self->{currentTargetLayerInterfaceP}->getHalfHeight()) & 4294967295) ^ 2147483648) - 2147483648));
         }
         return java::lang::Object::jstring($stringBuffer);
 }
@@ -374,7 +374,7 @@ sub setCurrentTargetDistance {
 sub getCurrentTargetDistance {
     my ($self) = @_;
     return $self->SUPER::getCurrentTargetDistance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentTargetDistance');
-        return unpack('l', pack('L', ($self->{currentTargetDistance}) & 0xffffffff));
+        return $self->{currentTargetDistance};
 }
 
 
@@ -399,31 +399,31 @@ sub setTrackingWaypoint {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::input::form::PrimaryWaypointHelper ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::game::layer::SensorAction ();
-use org::allbinary::game::layer::SensorActionFactory ();
+# lazy: use org::allbinary::game::input::form::PrimaryWaypointHelper ();
+# lazy: use org::allbinary::game::layer::AdvancedRTSGameLayer ();
+# lazy: use org::allbinary::game::layer::RTSLayerEvent ();
+# lazy: use org::allbinary::game::layer::SensorAction ();
+# lazy: use org::allbinary::game::layer::SensorActionFactory ();
 use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::layer::building::BuildingLayer ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::game::layer::building::BuildingLayer ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
 use org::allbinary::game::layer::waypoint::event::WaypointEventListenerInterface ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::game::layer::unit::UnitWaypointStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::game::layer::unit::UnitWaypointStrings ();
 
 1;
 

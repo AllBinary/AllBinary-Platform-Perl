@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -50,14 +50,14 @@ sub waitForMediaPlayer {
         while ($mediaPlayer->isPlaying() && $index < 50) {
             $self->{logUtil}->putF($MESSAGE, $self, $METHOD_NAME);
             'java::lang::Thread'->sleep(100);
-            $index++;
+            (++$index > 2147483647 && ($index = -2147483648));
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use android::media::MediaPlayer ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use java::lang::Thread ();
 
 1;

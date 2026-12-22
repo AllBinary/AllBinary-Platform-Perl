@@ -43,18 +43,23 @@ sub init {
         try {
             try {
                 'java::security::Security'->addProvider(($java::lang::Object::jloaded{'org::bouncycastle::jce::provider::BouncyCastleProvider'} // java::lang::Object::jload('org::bouncycastle::jce::provider::BouncyCastleProvider'))->new());
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{INIT}, $e);
-            }
+                } else { die $jexception; }
+        }
             my $key = $self->{tsUtil}->getByteArray($keyAsString);
             my $keySpec = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'))->getInstance()->getInstance($self->{algorithm}, $key);
             my $keyFactory = 'javax::crypto::SecretKeyFactory'->getInstance($self->{algorithm});
             my $secretKey = $keyFactory->generateSecret($keySpec);
             my $cipher = 'javax::crypto::Cipher'->getInstance($self->{algorithm});
             $self->{secretComposite} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::SecretComposite'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::SecretComposite'))->new($secretKey, $cipher, $key);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("init Failed", $self, $commonStrings->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -62,10 +67,12 @@ sub encrypt {
     my ($self, $array) = @_;
         try {
             return $self->{secretComposite}->encrypt($array);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("Encrypt Failed", $self, "encrypt", $e);
             return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -73,10 +80,12 @@ sub decrypt {
     my ($self, $array) = @_;
         try {
             return $self->{secretComposite}->decrypt($array);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("decrypt Failed", $self, "decrypt", $e);
             return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_BYTE_ARRAY};
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

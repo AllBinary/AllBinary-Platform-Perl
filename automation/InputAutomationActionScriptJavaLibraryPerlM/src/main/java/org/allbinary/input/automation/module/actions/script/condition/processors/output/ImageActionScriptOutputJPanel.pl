@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{capturedImageActionScriptOutputInterface} = undef unless exists $self->{capturedImageActionScriptOutputInterface};
     $self->{capturedImageActionJButton} = undef unless exists $self->{capturedImageActionJButton};
     $self->{capturedImageActionJDialog} = undef unless exists $self->{capturedImageActionJDialog};
@@ -59,7 +59,7 @@ sub set {
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $imageType = $vector->get($index);
-            $selectedArray->[$index++] = $imageType->getIndex();
+            $selectedArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = $imageType->getIndex();
         }
         $self->{itemTypesJList}->setSelectedIndices($selectedArray);
         if ($self->{capturedImageActionScriptOutputInterface}->isSaved()) {
@@ -76,7 +76,7 @@ sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         my $anyType = $self->{itemTypesJList}->getSelectedValues();
-        my $imageTypes = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'->valueOf($anyType);
+        my $imageTypes = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'))->valueOf($anyType);
         $self->{capturedImageActionScriptOutputInterface}->setImageTypes($imageTypes);
         if ($self->{saveJCheckBox}->isSelected()) {
             $self->{capturedImageActionScriptOutputInterface}->setSaved(1);
@@ -96,7 +96,7 @@ sub setImageTypeJlistModel {
     my ($self) = @_;
     return $self->SUPER::setImageTypeJlistModel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setImageTypeJlistModel');
         my $defaultListModel = 'javax::swing::DefaultListModel'->new();
-        my $vector = 'org::allbinary::input::media::image::InputImageType'->getAllAsVector();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::input::media::image::InputImageType'} // java::lang::Object::jload('org::allbinary::input::media::image::InputImageType'))->getAllAsVector();
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $imageType = $vector->get($index);
@@ -169,7 +169,7 @@ sub initComponents {
 
             sub getSize {
                 my ($self) = @_;
-                return unpack('l', pack('L', (scalar(@{$self->{strings}})) & 0xffffffff));
+                return scalar(@{$self->{strings}});
             }
             
 
@@ -182,7 +182,7 @@ sub initComponents {
                 $self->{strings} = ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"];
             }
             }
-            my $anonymous = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'->can('new') ? 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'->new() : bless({}, 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'); $anonymous->{jouter} = $self; $anonymous->_init_anonymous_fields(); $anonymous
+            my $anonymous = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'->can('new') ? 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'->new() : bless({}, 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819'); $anonymous->_init_anonymous_fields(); $anonymous
         });
         $self->{jScrollPane1}->setViewportView($self->{itemTypesJList});
         my $capturedImageActionJDialogLayout = 'javax::swing::GroupLayout'->new($self->{capturedImageActionJDialog}->getContentPane());
@@ -231,12 +231,12 @@ sub capturedImageActionJButtonActionPerformed {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::swing::DefaultListModel ();
-use org::allbinary::input::media::image::InputImageType ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::media::image::InputImageType ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::Insets ();
 # use java::awt::event::ActionEvent ();
@@ -252,7 +252,7 @@ use org::allbinary::string::CommonStrings ();
 # use javax::swing::JPanel ();
 # use javax::swing::JScrollPane ();
 # use javax::swing::LayoutStyle ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes ();
+# lazy: use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes ();
 
 1;
 

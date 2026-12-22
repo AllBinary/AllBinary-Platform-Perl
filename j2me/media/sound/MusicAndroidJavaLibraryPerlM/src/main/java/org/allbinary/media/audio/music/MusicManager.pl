@@ -12,18 +12,18 @@ sub _init_fields {
     my ($self) = @_;
     $self->{PLAY} = "Play ";
     $self->{FOR} = " for: ";
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{musicStrings} = 'org::allbinary::media::audio::music::MusicStrings'->getInstance();
-    $self->{commonStateStrings} = 'org::allbinary::string::CommonStateStrings'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{resourceUtil} = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-    $self->{androidServicesUtil} = 'org::allbinary::android::AndroidServicesUtil'->getInstance();
-    $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(0);
-    $self->{timeDelayHelper2} = 'org::allbinary::time::TimeDelayHelper'->new(1200);
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{musicStrings} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::music::MusicStrings'} // java::lang::Object::jload('org::allbinary::media::audio::music::MusicStrings'))->getInstance();
+    $self->{commonStateStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStateStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStateStrings'))->getInstance();
+    $self->{basicArrayListUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance();
+    $self->{resourceUtil} = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance();
+    $self->{androidServicesUtil} = ($java::lang::Object::jloaded{'org::allbinary::android::AndroidServicesUtil'} // java::lang::Object::jload('org::allbinary::android::AndroidServicesUtil'))->getInstance();
+    $self->{gameTickTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance();
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(0);
+    $self->{timeDelayHelper2} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(1200);
     $self->{songList} = undef unless exists $self->{songList};
-    $self->{currentSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
-    $self->{nextSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
+    $self->{currentSongSound} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance();
+    $self->{nextSongSound} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance();
     $self->{leftVolume} = 100;
     $self->{rightVolume} = 100;
     $self->{musicServiceClass} = undef unless exists $self->{musicServiceClass};
@@ -35,7 +35,7 @@ sub new {
     my ($class, $musicServiceClass, $songList) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{commonStateStrings}->{CONTEXT} + $self->{resourceUtil}->getContext(), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(($self->{commonStateStrings}->{CONTEXT} // 'null') . ($self->{resourceUtil}->getContext() // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->{musicServiceClass} = $musicServiceClass;
         $self->{currentIntent} = 'android::content::Intent'->new($self->{resourceUtil}->getContext(), $musicServiceClass);
         $self->{songList} = $songList;
@@ -46,7 +46,7 @@ sub new {
 sub nextSong {
     my ($self, $nextSongSound, $leftVolume, $rightVolume) = @_;
         if (!defined($nextSongSound)) {
-            $nextSongSound = 'org::allbinary::media::audio::NoSound'->getInstance();
+            $nextSongSound = ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance();
         }
         $self->{nextSongSound} = $nextSongSound;
         $self->{leftVolume} = $leftVolume;
@@ -81,10 +81,10 @@ sub process {
 
 sub show {
     my ($self) = @_;
-        for (my $index = $self->{songList}->size(); --$index >= 0; ) {
+        for (my $index = $self->{songList}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $sound = $self->{songList}->get($index);
-            my $duration = int($sound->getDuration());
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($sound->getResource())->append($self->{FOR})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
+            my $duration = $sound->getDuration();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{PLAY})->append($sound->getResource())->append($self->{FOR})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
         }
 }
 
@@ -93,27 +93,29 @@ sub startNewSong {
     my ($self) = @_;
         try {
             $self->{resourceUtil}->getContext()->stopService($self->{currentIntent});
-            if (java::lang::Object::jsame($self->{nextSongSound}, 'org::allbinary::media::audio::NoSound'->getInstance())
+            if (java::lang::Object::jsame(do { my $jc = $self->{nextSongSound}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance())
             ) {
                 $self->{currentSongSound} = $self->{basicArrayListUtil}->getRandom($self->{songList});
             } else {
                 $self->{currentSongSound} = $self->{nextSongSound};
-                $self->{nextSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
+                $self->{nextSongSound} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance();
             }
-            my $duration = int($self->{currentSongSound}->getDuration());
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($self->{currentSongSound}->getResource())->append($self->{FOR})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
-            $self->{timeDelayHelper}->{delay} = $duration;
+            my $duration = $self->{currentSongSound}->getDuration();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{PLAY})->append($self->{currentSongSound}->getResource())->append($self->{FOR})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
+            $self->{timeDelayHelper}->{delay} = (((($duration) & 4294967295) ^ 2147483648) - 2147483648);
             $self->{currentIntent}->putExtra($self->{musicStrings}->{SONG_EXTRA}, int($self->{resourceUtil}->getResourceId($self->{currentSongSound}->getResource())));
             $self->{currentIntent}->putExtra($self->{musicStrings}->{LEFT_VOLUME}, $self->{leftVolume});
             $self->{currentIntent}->putExtra($self->{musicStrings}->{RIGHT_VOLUME}, $self->{rightVolume});
             $self->{resourceUtil}->getContext()->startService($self->{currentIntent});
-        } catch ($e) {
-            my $resource = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $resource = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
             if (defined($self->{currentSongSound})) {
                 $resource = $self->{currentSongSound}->getResource();
             }
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION_LABEL} . $resource, $self, $self->{commonStrings}->{PROCESS}, $e);
-        }
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(($self->{commonStrings}->{EXCEPTION_LABEL} // 'null') . ($resource // 'null'), $self, $self->{commonStrings}->{PROCESS}, $e);
+            } else { die $jexception; }}
 }
 
 
@@ -126,7 +128,7 @@ sub stop {
 
 sub pause {
     my ($class, $activity, $musicServiceClass) = @_;
-        my $commonStateStrings = 'org::allbinary::string::CommonStateStrings'->getInstance();
+        my $commonStateStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStateStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStateStrings'))->getInstance();
         my $musicPauseIntent = 'android::content::Intent'->new($activity, $musicServiceClass);
         $musicPauseIntent->putExtra($commonStateStrings->{ON_START_COMMAND}, 1);
         $activity->startService($musicPauseIntent);
@@ -135,8 +137,8 @@ sub pause {
 
 sub resume {
     my ($class, $activity, $musicServiceClass) = @_;
-        if ('org::allbinary::android::AndroidServicesUtil'->getInstance()->isServiceRunning((($musicServiceClass) =~ s/::/./gr))) {
-            my $commonStateStrings = 'org::allbinary::string::CommonStateStrings'->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::android::AndroidServicesUtil'} // java::lang::Object::jload('org::allbinary::android::AndroidServicesUtil'))->getInstance()->isServiceRunning((($musicServiceClass) =~ s/::/./gr))) {
+            my $commonStateStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStateStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStateStrings'))->getInstance();
             my $musicResumeIntent = 'android::content::Intent'->new($activity, $musicServiceClass);
             $musicResumeIntent->putExtra($commonStateStrings->{ON_START_COMMAND}, 2);
             $activity->startService($musicResumeIntent);
@@ -147,21 +149,21 @@ use java::lang::Object ();
 # use android::app::Activity ();
 # use android::content::Context ();
 # use android::content::Intent ();
-use org::allbinary::android::AndroidServicesUtil ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::audio::NoSound ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::string::CommonStateStrings ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::media::audio::music::MusicStrings ();
+# lazy: use org::allbinary::android::AndroidServicesUtil ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::audio::NoSound ();
+# lazy: use org::allbinary::media::audio::Sound ();
+# lazy: use org::allbinary::string::CommonStateStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelper ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::media::audio::music::MusicStrings ();
 
 1;
 

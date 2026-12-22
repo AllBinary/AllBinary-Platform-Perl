@@ -39,7 +39,7 @@ sub getInstance {
 sub process {
     my ($self, $layerManager, $collidableInterfaceCompositeInterface, $startIndex) = @_;
         my $size = $layerManager->getSize();
-        for (my $index = $startIndex + 1; $index < $size; $index++) {
+        for (my $index = (((($startIndex + 1) & 4294967295) ^ 2147483648) - 2147483648); $index < $size; $index++) {
             my $collidableInterfaceCompositeInterface2 = $layerManager->getLayerAt($index);
             $self->collide($layerManager, $collidableInterfaceCompositeInterface, $collidableInterfaceCompositeInterface2);
         }

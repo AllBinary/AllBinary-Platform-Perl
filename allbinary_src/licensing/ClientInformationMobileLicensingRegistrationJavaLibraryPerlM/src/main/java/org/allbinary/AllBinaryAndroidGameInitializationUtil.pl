@@ -29,19 +29,19 @@ sub new {
 
 sub init {
     my ($class) = @_;
-        my $resourceUtil = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-        my $androidResources = 'org::allbinary::AndroidResources'->getInstance();
-        my $licenseInitInfoUtil = 'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance();
+        my $resourceUtil = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance();
+        my $androidResources = ($java::lang::Object::jloaded{'org::allbinary::AndroidResources'} // java::lang::Object::jload('org::allbinary::AndroidResources'))->getInstance();
+        my $licenseInitInfoUtil = ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance();
         $resourceUtil->addResource($licenseInitInfoUtil->{INITFILENAME}, ("" . ($androidResources->{raw}->{licenseinitdata})));
-        $resourceUtil->addResource('org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil'->getInstance()->{FILE_NAME}, ("" . ($androidResources->{raw}->{partner})));
+        $resourceUtil->addResource(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil'))->getInstance()->{FILE_NAME}, ("" . ($androidResources->{raw}->{partner})));
         $resourceUtil->addResource($licenseInitInfoUtil->{ABOUT}, ("" . ($androidResources->{raw}->{about})));
 }
 
 use java::lang::Object ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil ();
-use org::allbinary::AndroidResources ();
+# lazy: use org::allbinary::business::init::LicenseInitInfoUtil ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::PartnerIdentifierFileUtil ();
+# lazy: use org::allbinary::AndroidResources ();
 
 1;
 

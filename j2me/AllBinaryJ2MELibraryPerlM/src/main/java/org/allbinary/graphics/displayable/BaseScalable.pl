@@ -35,13 +35,13 @@ sub getRatio {
 
 sub getLeft {
     my ($self, $xOffset) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub getTop {
     my ($self, $yOffset) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 

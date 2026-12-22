@@ -37,13 +37,13 @@ sub new {
 
 sub processX {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', ($value) & 0xffffffff));
+        return $value;
 }
 
 
 sub processY {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', ($value) & 0xffffffff));
+        return $value;
 }
 
 
@@ -54,10 +54,10 @@ sub process {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
 
 1;
 

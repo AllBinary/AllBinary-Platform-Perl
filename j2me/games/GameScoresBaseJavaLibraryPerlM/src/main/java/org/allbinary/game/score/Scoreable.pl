@@ -38,13 +38,13 @@ sub new {
 
 sub addPoints {
     my ($self, $points) = @_;
-        $self->{points} += $points;
+        $self->{points} = (((($self->{points} + ($points)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub removePoints {
     my ($self, $points) = @_;
-        $self->{points} -= $points;
+        $self->{points} = (((($self->{points} - ($points)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -56,7 +56,7 @@ sub setPoints {
 
 sub getPoints {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{points}) & 0xffffffff));
+        return $self->{points};
 }
 
 use java::lang::Object ();

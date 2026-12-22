@@ -48,7 +48,7 @@ sub new {
 sub updateUrl {
     my ($self) = @_;
         $self->updateHost();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->getHost());
         $stringBuffer->append($self->getName());
         $stringBuffer->append($self->getUserNameKey());
@@ -91,15 +91,15 @@ sub getPassword {
 
 sub updateHost {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->getSchema());
         $stringBuffer->append($self->{SCHEMA_SEP});
         $stringBuffer->append($self->getServer());
         if (defined($self->getPort()) && java::lang::Object::jstring_call($self->getPort(), 'length') > 1) {
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{COLON});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON});
             $stringBuffer->append($self->getPort());
         }
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         $self->{host} = java::lang::Object::jstring($stringBuffer);
 }
 
@@ -188,9 +188,9 @@ sub getPasswordKey {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
 
 1;

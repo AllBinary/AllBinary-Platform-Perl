@@ -30,7 +30,7 @@ sub new {
 
 sub viewAll {
     my ($class, $myClass, $lineBreak) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $constructor = $myClass->getConstructors();
         $stringBuffer->append("Constructors: ");
         $stringBuffer->append($lineBreak);
@@ -44,8 +44,8 @@ sub viewAll {
 sub view {
     my ($class, $constructor, $lineBreak) = @_;
         if (defined($constructor)) {
-            my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($constructor->getName());
             my $classes = $constructor->getParameterTypes();
             for (my $index = 0; $index < scalar(@{$classes}); $index++) {
@@ -63,8 +63,8 @@ sub view {
 
 use java::lang::Object ();
 # use java::lang::reflect::Constructor ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

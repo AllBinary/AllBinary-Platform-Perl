@@ -24,10 +24,10 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 sub _init_fields {
     my ($self) = @_;
     $self->{TABLE_LABEL} = "Table: ";
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{sqlStrings} = 'org::allbinary::logic::communication::sql::SqlStrings'->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{sqlStrings} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance();
 }
 
 sub new {
@@ -47,14 +47,14 @@ sub getInstance {
 sub backupTable {
     my ($self, $abSqlTable) = @_;
         my $tableName = $abSqlTable->getTableName();
-        return $self->{TABLE_LABEL} . $tableName . " Backup Failed";
+        return ($self->{TABLE_LABEL} // 'null') . ($tableName // 'null') . " Backup Failed";
 }
 
 
 sub restoreTable {
     my ($self, $abSqlTable, $portion) = @_;
         my $tableName = $abSqlTable->getTableName();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{TABLE_LABEL});
         $stringBuffer->append($tableName);
         $stringBuffer->append(" Restoration Failed");
@@ -63,12 +63,12 @@ sub restoreTable {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::installer::Portion ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::sql::SqlStrings ();
+# lazy: use org::allbinary::business::installer::Portion ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::sql::SqlStrings ();
 
 1;
 

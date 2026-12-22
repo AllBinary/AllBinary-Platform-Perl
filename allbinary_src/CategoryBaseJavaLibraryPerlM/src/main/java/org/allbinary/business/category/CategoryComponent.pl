@@ -38,7 +38,7 @@ sub new {
 sub getTypeId {
     my ($self) = @_;
     return $self->SUPER::getTypeId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTypeId');
-        return unpack('l', pack('L', ($self->{NO_TYPE}) & 0xffffffff));
+        return $self->{NO_TYPE};
 }
 
 
@@ -67,7 +67,7 @@ sub setTransformDocumentInterface {
 sub toXmlDoc {
     my ($self) = @_;
     return $self->SUPER::toXmlDoc(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toXmlDoc');
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create();
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create();
         $document->appendChild('org::allbinary::business::category::CategoryView'->new($self->getCategoryInterface())->toXmlNode($document));
         return $document;
 }
@@ -81,11 +81,11 @@ sub view {
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
 use org::allbinary::logic::visual::transform::TransformInterface ();
-use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformDocumentInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
 use org::allbinary::business::category::CategoryView ();
 
 1;

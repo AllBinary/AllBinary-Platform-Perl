@@ -31,14 +31,14 @@ sub new {
     my ($class, $storeFrontInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{totalInventorySaleValueMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        my $inventoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'->getInstance()->getInventoryEntityInstance();
+        $self->{totalInventorySaleValueMoney} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
+        my $inventoryEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance();
         my $itemVector = $inventoryEntityInterface->getItems($storeFrontInterface);
         my $size = $itemVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $itemInterface = $itemVector->get($index);
             my $numberInStock = int(("" . ($itemInterface->getNumber())));
-            $self->{totalNumberOfItems} = $self->{totalNumberOfItems} + $numberInStock;
+            $self->{totalNumberOfItems} = do { use integer; $self->{totalNumberOfItems} + $numberInStock };
             my $itemPriceMoney = $itemInterface->getPrice();
             $itemPriceMoney->multiply($numberInStock);
             $self->{totalInventorySaleValueMoney}->add(java::lang::Object::jstring($itemPriceMoney));
@@ -61,9 +61,9 @@ sub getTotal {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'->getInstance()->{NUMBEROFITEMS}, java::lang::Object::jstring($self->getNumber()));
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'->getInstance()->{TOTALVALUE}, java::lang::Object::jstring($self->getTotal()));
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'))->getInstance()->{NUMBEROFITEMS}, java::lang::Object::jstring($self->getNumber()));
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'))->getInstance()->{TOTALVALUE}, java::lang::Object::jstring($self->getTotal()));
         return $hashMap;
 }
 
@@ -81,16 +81,16 @@ sub getKey {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityInterface ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::Money ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
 use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData ();
 
 1;
 

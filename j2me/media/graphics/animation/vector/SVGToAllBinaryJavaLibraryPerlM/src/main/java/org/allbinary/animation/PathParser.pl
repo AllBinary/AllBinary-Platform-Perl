@@ -17,10 +17,10 @@ sub new {
 
 sub tokenize {
     my ($class, $d) = @_;
-        my $tokens = 'org::allbinary::util::BasicArrayListD'->new();
+        my $tokens = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $sb = 'java::lang::StringBuilder'->new();
         for (my $i = 0; $i < length($d); $i++) {
-            my $c = substr($d, $i, 1);
+            my $c = (($i) >= 0 && ($i) < length($d) ? substr($d, $i, 1) : java::lang::Object::jsioobe($i, $d));
             if ($c eq " " || $c eq "," || $c eq "\t" || $c eq "\n" || $c eq "\r") {
                 if (java::lang::Object::jstring_call($sb, 'length') > 0) {
                     $tokens->add(java::lang::Object::jstring($sb));
@@ -49,21 +49,21 @@ sub parsePath {
     my ($class, $d, $outX, $outY, $maxPoints) = @_;
         my $tokens = __PACKAGE__->tokenize($d);
         my $count = [0];
-        my $fixedPoint = 'org::allbinary::animation::FixedPoint'->getInstance();
+        my $fixedPoint = ($java::lang::Object::jloaded{'org::allbinary::animation::FixedPoint'} // java::lang::Object::jload('org::allbinary::animation::FixedPoint'))->getInstance();
         my $curX = 0;
         my $curY = 0;
         my $startX = 0;
         my $startY = 0;
         my $idx = 0;
         while ($idx < scalar(@{$tokens})) {
-            my $tok = $tokens->[$idx++];
-            my $cmd = substr($tok, 0, 1);
+            my $tok = $tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))];
+            my $cmd = (0 < length($tok) ? substr($tok, 0, 1) : java::lang::Object::jsioobe(0, $tok));
             if ($cmd eq "M" || $cmd eq "m") {
-                my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $x = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
                 if ($cmd eq "m") {
-                    $x += $curX;
-                    $y += $curY;
+                    $x = (((($x + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
+                    $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 $curX = $x;
                 $curY = $y;
@@ -71,44 +71,44 @@ sub parsePath {
                 $startY = $y;
                 $outX->[$count->[0]] = $curX;
                 $outY->[$count->[0]] = $curY;
-                $count->[0]++;
+                (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
             } elsif ($cmd eq "L" || $cmd eq "l") {
-                my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $x = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
                 if ($cmd eq "l") {
-                    $x += $curX;
-                    $y += $curY;
+                    $x = (((($x + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
+                    $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 $curX = $x;
                 $curY = $y;
                 $outX->[$count->[0]] = $curX;
                 $outY->[$count->[0]] = $curY;
-                $count->[0]++;
+                (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
             } elsif ($cmd eq "V" || $cmd eq "v") {
-                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
                 if ($cmd eq "v") {
-                    $y += $curY;
+                    $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 $curY = $y;
                 $outX->[$count->[0]] = $curX;
                 $outY->[$count->[0]] = $curY;
-                $count->[0]++;
+                (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
             } elsif ($cmd eq "C" || $cmd eq "c") {
-                my $x1 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y1 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $x2 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y2 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $x3 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y3 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $x1 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $y1 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $x2 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $y2 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $x3 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $y3 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
                 if ($cmd eq "c") {
-                    $x1 += $curX;
-                    $y1 += $curY;
-                    $x2 += $curX;
-                    $y2 += $curY;
-                    $x3 += $curX;
-                    $y3 += $curY;
+                    $x1 = (((($x1 + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
+                    $y1 = (((($y1 + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
+                    $x2 = (((($x2 + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
+                    $y2 = (((($y2 + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
+                    $x3 = (((($x3 + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
+                    $y3 = (((($y3 + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
-                'org::allbinary::animation::PGUtil'->getInstance()->flattenCubicBezier($curX, $curY, $x1, $y1, $x2, $y2, $x3, $y3, $outX, $outY, $count, $maxPoints);
+                ($java::lang::Object::jloaded{'org::allbinary::animation::PGUtil'} // java::lang::Object::jload('org::allbinary::animation::PGUtil'))->getInstance()->flattenCubicBezier($curX, $curY, $x1, $y1, $x2, $y2, $x3, $y3, $outX, $outY, $count, $maxPoints);
                 $curX = $x3;
                 $curY = $y3;
             } elsif ($cmd eq "Z" || $cmd eq "z") {
@@ -116,50 +116,50 @@ sub parsePath {
                 $curY = $startY;
                 $outX->[$count->[0]] = $curX;
                 $outY->[$count->[0]] = $curY;
-                $count->[0]++;
+                (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
             }
             while ($idx < scalar(@{$tokens}) && !(__PACKAGE__->isCommand($tokens->[$idx]))) {
                 if ($cmd eq "M" || $cmd eq "m" || $cmd eq "L" || $cmd eq "l") {
-                    my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                    my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                    my $x = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                    my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
                     if ($cmd eq "m" || $cmd eq "l") {
-                        $x += $curX;
-                        $y += $curY;
+                        $x = (((($x + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
+                        $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
                     }
                     $curX = $x;
                     $curY = $y;
                     $outX->[$count->[0]] = $curX;
                     $outY->[$count->[0]] = $curY;
-                    $count->[0]++;
+                    (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
                 } elsif ($cmd eq "V" || $cmd eq "v") {
-                    my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                    my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
                     if ($cmd eq "v") {
-                        $y += $curY;
+                        $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
                     }
                     $curY = $y;
                     $outX->[$count->[0]] = $curX;
                     $outY->[$count->[0]] = $curY;
-                    $count->[0]++;
+                    (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
                 }
             }
         }
-        return unpack('l', pack('L', ($count->[0]) & 0xffffffff));
+        return $count->[0];
 }
 
 
 sub isCommand {
     my ($class, $tok) = @_;
-        my $c = substr($tok, 0, 1);
+        my $c = (0 < length($tok) ? substr($tok, 0, 1) : java::lang::Object::jsioobe(0, $tok));
         return index("MmLlVvCcZz", $c) >= 0;
 }
 
 use java::lang::Object ();
 use java::lang::StringBuilder ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::animation::FixedPoint ();
-use org::allbinary::animation::PGUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::animation::FixedPoint ();
+# lazy: use org::allbinary::animation::PGUtil ();
 
 1;
 

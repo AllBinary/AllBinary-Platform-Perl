@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{basicSetColorUtil} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorSetUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorSetUtil'))->getInstance();
     $self->{RED} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED};
-    $self->{paintable} = __PACKAGE__->createPaintable();
+    $self->{paintable} = 'org::allbinary::game::layer::AllBinaryGameLayer'->createPaintable();
     $self->{gameKeyEventList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
@@ -53,7 +53,7 @@ sub new {
 sub set {
     my ($self, $gl) = @_;
     return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -74,7 +74,7 @@ sub getGameKeyEventList {
 sub processInput {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -82,7 +82,7 @@ sub processInput {
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -135,7 +135,7 @@ sub setWidth {
     my ($self, $width) = @_;
     return $self->SUPER::setWidth(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setWidth');
         $self->SUPER::setLayerWidth($width);
-        $self->setHalfWidth(POSIX::floor(($width) / (2 ** (1))));
+        $self->setHalfWidth(do { use integer; $width >> 1 });
 }
 
 
@@ -143,7 +143,7 @@ sub setHeight {
     my ($self, $height) = @_;
     return $self->SUPER::setHeight(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setHeight');
         $self->SUPER::setLayerHeight($height);
-        $self->setHalfHeight(POSIX::floor(($height) / (2 ** (1))));
+        $self->setHalfHeight(do { use integer; $height >> 1 });
 }
 
 use java::lang::Object ();

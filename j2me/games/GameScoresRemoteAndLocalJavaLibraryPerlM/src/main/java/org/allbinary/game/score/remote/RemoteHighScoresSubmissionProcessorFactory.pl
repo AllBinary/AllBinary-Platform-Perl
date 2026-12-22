@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessor'->new() };
+tie our $SINGLETON, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessor'} // java::lang::Object::jload('org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessor'))->new() };
 
 sub new {
     my ($class) = @_;
@@ -35,7 +35,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessor ();
+# lazy: use org::allbinary::game::score::remote::RemoteHighScoresSubmissionProcessor ();
 
 1;
 

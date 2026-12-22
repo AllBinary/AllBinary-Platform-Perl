@@ -44,9 +44,9 @@ sub _new1_1 {
     my $self = bless({}, $class);
     _init_fields($self);
         my $childNodeList = $node->getChildNodes();
-        $self->{contextConfigurationInterface} = 'org::allbinary::business::context::configuration::ContextConfiguration'->new();
-        my $emailConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'NAME')), $childNodeList);
-        my $emailServerConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'->new($emailConfigurationNode);
+        $self->{contextConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfiguration'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfiguration'))->new();
+        my $emailConfigurationNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'NAME')), $childNodeList);
+        my $emailServerConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'))->new($emailConfigurationNode);
         $self->{contextConfigurationInterface}->setEmailServerConfigurationInterface($emailServerConfigurationView->getEmailConfigurationInterface());
     return $self;
 }
@@ -70,23 +70,23 @@ sub getContextConfigurationInterface {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $node = $document->createElement('org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance()->{NAME});
-        my $emailServerConfigurationView = 'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'->new($self->getContextConfigurationInterface()->getEmailServerConfigurationInterface());
+        my $node = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationData'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationData'))->getInstance()->{NAME});
+        my $emailServerConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView'))->new($self->getContextConfigurationInterface()->getEmailServerConfigurationInterface());
         $node->appendChild($emailServerConfigurationView->toXmlNode($document));
         return $node;
 }
 
 use java::lang::Object ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
 use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
-use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::business::context::configuration::ContextConfiguration ();
-use org::allbinary::business::context::configuration::ContextConfigurationData ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationInterface ();
+# lazy: use org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationView ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfiguration ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationData ();
 
 1;
 

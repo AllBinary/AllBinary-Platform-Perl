@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::osgi::framework::NullSe
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NULL_SERVICE_REFERENCE} = 'org::osgi::framework::NullServiceReference'->new();
+    $self->{NULL_SERVICE_REFERENCE} = ($java::lang::Object::jloaded{'org::osgi::framework::NullServiceReference'} // java::lang::Object::jload('org::osgi::framework::NullServiceReference'))->new();
 }
 
 sub new {
@@ -41,7 +41,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::osgi::framework::NullServiceReference ();
+# lazy: use org::osgi::framework::NullServiceReference ();
 
 1;
 

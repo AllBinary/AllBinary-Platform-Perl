@@ -59,7 +59,7 @@ sub sendNotifications {
 
 sub isAnySensor {
     my ($self) = @_;
-        if (java::lang::Object::jsame($self->{inputSensor}, ($java::lang::Object::jloaded{'org::allbinary::input::NoAllBinarySensor'} // java::lang::Object::jload('org::allbinary::input::NoAllBinarySensor'))->getInstance())
+        if (java::lang::Object::jsame(do { my $jc = $self->{inputSensor}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::input::NoAllBinarySensor'} // java::lang::Object::jload('org::allbinary::input::NoAllBinarySensor'))->getInstance())
             ) {
             return 0;
         } else {

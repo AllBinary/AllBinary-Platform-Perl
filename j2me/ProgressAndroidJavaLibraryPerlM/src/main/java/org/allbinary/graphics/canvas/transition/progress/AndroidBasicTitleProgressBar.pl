@@ -24,15 +24,15 @@ our $background = 0;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{showTitleProgressBarRunnable} = 'org::allbinary::thread::NullRunnable'->getInstance();
-    $self->{dismissTitleProgressBarRunnable} = 'org::allbinary::thread::NullRunnable'->getInstance();
-    $self->{titleProgressDialogPortionSetProgressRunnable} = 'org::allbinary::thread::NullRunnable'->getInstance();
-    $self->{titleProgressDialogSetProgressRunnable} = 'org::allbinary::thread::NullRunnable'->getInstance();
+    $self->{showTitleProgressBarRunnable} = ($java::lang::Object::jloaded{'org::allbinary::thread::NullRunnable'} // java::lang::Object::jload('org::allbinary::thread::NullRunnable'))->getInstance();
+    $self->{dismissTitleProgressBarRunnable} = ($java::lang::Object::jloaded{'org::allbinary::thread::NullRunnable'} // java::lang::Object::jload('org::allbinary::thread::NullRunnable'))->getInstance();
+    $self->{titleProgressDialogPortionSetProgressRunnable} = ($java::lang::Object::jloaded{'org::allbinary::thread::NullRunnable'} // java::lang::Object::jload('org::allbinary::thread::NullRunnable'))->getInstance();
+    $self->{titleProgressDialogSetProgressRunnable} = ($java::lang::Object::jloaded{'org::allbinary::thread::NullRunnable'} // java::lang::Object::jload('org::allbinary::thread::NullRunnable'))->getInstance();
     $self->{midletActivity} = ($org::allbinary::AndroidUtil::NULL_ACTIVITY // java::lang::Object::jstatic('org::allbinary::AndroidUtil', 'NULL_ACTIVITY'));
     $self->{portion} = 0;
     $self->{IMAGE} = [(undef) x (4)];
     $self->{image} = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
-    $self->{animation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+    $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
 }
 
 
@@ -42,7 +42,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->init();
-        'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'->getInstance()->addListenerInterface($self);
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'} // java::lang::Object::jload('org::allbinary::graphics::displayable::event::DisplayChangeEventHandler'))->getInstance()->addListenerInterface($self);
         my $size = scalar(@{$self->{IMAGE}});
         for (my $index = 0; $index < $size; $index++) {
             $self->{IMAGE}->[$index] = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
@@ -56,13 +56,15 @@ sub init {
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         try {
             if ($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::background != 0) {
-                'org::allbinary::data::resource::ResourceUtil'->getInstance()->addResource($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::RESOURCE, $org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::background);
-                'org::allbinary::image::GameFeatureImageCacheFactory'->init();
-                $self->{image} = 'org::allbinary::image::ImageCacheFactory'->getInstance()->getWithKey($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::RESOURCE);
+                ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->addResource($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::RESOURCE, $org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::background);
+                ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->init();
+                $self->{image} = ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->getWithKey($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::RESOURCE);
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -73,16 +75,18 @@ sub initActivity {
             if (!java::lang::Object::jsame($self->{midletActivity}, $activity)
             ) {
                 $self->{midletActivity} = $activity;
-                $self->{showTitleProgressBarRunnable} = 'org::allbinary::graphics::canvas::transition::progress::ShowTitleProgressBarRunnable'->new($self->{midletActivity}, $self);
-                $self->{dismissTitleProgressBarRunnable} = 'org::allbinary::graphics::canvas::transition::progress::DismissTitleProgressBarRunnable'->new($self->{midletActivity}, $self);
-                $self->{titleProgressDialogSetProgressRunnable} = 'org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable'->new($self->{midletActivity}, $self);
-                $self->{titleProgressDialogPortionSetProgressRunnable} = 'org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable'->new($self->{midletActivity}, $self);
+                $self->{showTitleProgressBarRunnable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ShowTitleProgressBarRunnable'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ShowTitleProgressBarRunnable'))->new($self->{midletActivity}, $self);
+                $self->{dismissTitleProgressBarRunnable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::DismissTitleProgressBarRunnable'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::DismissTitleProgressBarRunnable'))->new($self->{midletActivity}, $self);
+                $self->{titleProgressDialogSetProgressRunnable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable'))->new($self->{midletActivity}, $self);
+                $self->{titleProgressDialogPortionSetProgressRunnable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable'))->new($self->{midletActivity}, $self);
                 $self->loadProgressImages();
             }
             $self->updateCurrent();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -91,9 +95,9 @@ sub updateCurrent {
     return $self->SUPER::updateCurrent(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateCurrent');
         try {
             if (!($self->isBackground())) {
-                $self->{animation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+                $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
             } elsif ($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::background != 0) {
-                my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+                my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
                 my $currentImage = undef;
                 if ($displayInfo->isPortrait()) {
                     $currentImage = $self->getImage(0);
@@ -101,21 +105,23 @@ sub updateCurrent {
                     $currentImage = $self->getImage(2);
                 }
                 if (!defined($currentImage)) {
-                    $self->{animation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
+                    $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
                 } else {
-                    $self->{animation} = 'org::allbinary::animation::image::ImageAnimation'->new($currentImage, 'org::allbinary::animation::AnimationBehavior'->getInstance());
+                    $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::ImageAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::ImageAnimation'))->new($currentImage, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log(($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{PERFORMANCE_MESSAGE}, $self);
 }
 
 
@@ -125,10 +131,12 @@ sub onDisplayChangeEvent {
         try {
             $self->loadProgressImages();
             $self->updateCurrent();
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION_LABEL} + 'org::allbinary::logic::java::exception::ExceptionUtil'->getInstance()->getStackTrace($e), $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT});
-            $self->{animation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->putF(($self->{commonStrings}->{EXCEPTION_LABEL} // 'null') . (($java::lang::Object::jloaded{'org::allbinary::logic::java::exception::ExceptionUtil'} // java::lang::Object::jload('org::allbinary::logic::java::exception::ExceptionUtil'))->getInstance()->getStackTrace($e) // 'null'), $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT});
+            $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
+            } else { die $jexception; }}
 }
 
 
@@ -136,7 +144,7 @@ sub loadProgressImages {
     my ($self) = @_;
     return $self->SUPER::loadProgressImages(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::loadProgressImages');
         try {
-            my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
+            my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
             my $lastWidth = $displayInfo->getLastWidth();
             my $lastHeight = $displayInfo->getLastHeight();
             if ($displayInfo->isPortraitWH($lastWidth, $lastHeight)) {
@@ -144,10 +152,16 @@ sub loadProgressImages {
             } else {
                 $self->setImages(2, $lastWidth, $lastHeight);
             }
-        } catch ($e) {
-            $self->{logUtil}->putF("IllegalArgumentException " . 'org::allbinary::logic::java::exception::ExceptionUtil'->getInstance()->getStackTrace($e), $self, "loadProgressImages");
-            $self->{animation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::IllegalArgumentException')) { my $e = $jexception;
+            $self->{logUtil}->putF("IllegalArgumentException " . (($java::lang::Object::jloaded{'org::allbinary::logic::java::exception::ExceptionUtil'} // java::lang::Object::jload('org::allbinary::logic::java::exception::ExceptionUtil'))->getInstance()->getStackTrace($e) // 'null'), $self, "loadProgressImages");
+            $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->putF(($self->{commonStrings}->{EXCEPTION_LABEL} // 'null') . (($java::lang::Object::jloaded{'org::allbinary::logic::java::exception::ExceptionUtil'} // java::lang::Object::jload('org::allbinary::logic::java::exception::ExceptionUtil'))->getInstance()->getStackTrace($e) // 'null'), $self, "loadProgressImages");
+            $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
+            } else { die $jexception; }}
 }
 
 
@@ -170,9 +184,11 @@ sub start {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{START_METHOD_NAME});
             $self->SUPER::start();
             $self->{midletActivity}->runOnUiThread($self->{showTitleProgressBarRunnable});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{START_METHOD_NAME}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -183,9 +199,11 @@ sub end {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
             $self->{midletActivity}->runOnUiThread($self->{dismissTitleProgressBarRunnable});
             $self->SUPER::end();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{END_METHOD_NAME}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -199,9 +217,11 @@ sub addEarlyPortion {
             ) {
                 $self->{midletActivity}->runOnUiThread($self->{titleProgressDialogPortionSetProgressRunnable});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{ADD_PORTION}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -212,9 +232,11 @@ sub addPortion {
             $self->{portion} = $value;
             $self->SUPER::addPortion($value, $text, $index);
             $self->{midletActivity}->runOnUiThread($self->{titleProgressDialogPortionSetProgressRunnable});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{ADD_PORTION}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -225,9 +247,11 @@ sub addNormalPortion {
             $self->{portion} = $value;
             $self->SUPER::addNormalPortion($value, $text);
             $self->{midletActivity}->runOnUiThread($self->{titleProgressDialogPortionSetProgressRunnable});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{ADD_PORTION}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -237,9 +261,11 @@ sub setValue {
         try {
             $self->SUPER::setValue($value);
             $self->{midletActivity}->runOnUiThread($self->{titleProgressDialogSetProgressRunnable});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "setValue", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -256,16 +282,16 @@ sub setImages {
         my $image = $self->{image};
         if (!java::lang::Object::jsame($image, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
             ) {
-            if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{FULL_SCREEN})) {
+            if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{FULL_SCREEN})) {
                 if (java::lang::Object::jsame($self->{IMAGE}->[$index], ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
             ) {
-                    $self->{IMAGE}->[$index] = 'org::allbinary::media::image::ImageScaleUtil'->getInstance()->createImage2('org::allbinary::image::ImageCacheFactory'->getInstance(), $image, $lastWidth, $image->getWidth(), $lastHeight - 20.0, $image->getHeight(), 0);
+                    do { my $ja = $self->{IMAGE}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageScaleUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageScaleUtil'))->getInstance()->createImage2(($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance(), $image, $lastWidth, $image->getWidth(), $lastHeight - 20.0, $image->getHeight(), 0) };
                 }
             } else {
-                my $nextIndex = $index + 1;
+                my $nextIndex = (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648);
                 if (java::lang::Object::jsame($self->{IMAGE}->[$nextIndex], ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
             ) {
-                    $self->{IMAGE}->[$nextIndex] = 'org::allbinary::media::image::ImageScaleUtil'->getInstance()->createImage2('org::allbinary::image::ImageCacheFactory'->getInstance(), $image, $lastWidth, $image->getWidth(), $lastHeight - 28.0, $image->getHeight(), 0);
+                    do { my $ja = $self->{IMAGE}; my $ji = $nextIndex; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageScaleUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageScaleUtil'))->getInstance()->createImage2(($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance(), $image, $lastWidth, $image->getWidth(), $lastHeight - 28.0, $image->getHeight(), 0) };
                 }
             }
         }
@@ -277,13 +303,13 @@ sub initOpenGL {
     my ($self, $graphics) = @_;
     return $self->SUPER::initOpenGL(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initOpenGL');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{INIT});
-        $self->{image} = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->getWithKey($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::RESOURCE);
-        my $preResourceImageUtil = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
+        $self->{image} = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->getWithKey($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::RESOURCE);
+        my $preResourceImageUtil = ($java::lang::Object::jloaded{'org::allbinary::image::PreResourceImageUtil'} // java::lang::Object::jload('org::allbinary::image::PreResourceImageUtil'))->getInstance();
         my $size = scalar(@{$self->{IMAGE}});
         for (my $index = 0; $index < $size; $index++) {
             if (!java::lang::Object::jsame($self->{IMAGE}->[$index], ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
             ) {
-                $self->{IMAGE}->[$index] = $preResourceImageUtil->encapsulate($self->{IMAGE}->[$index]);
+                do { my $ja = $self->{IMAGE}; my $ji = $index; $ja->[$ji] = $preResourceImageUtil->encapsulate($self->{IMAGE}->[$index]) };
             }
         }
         $self->updateCurrent();
@@ -296,8 +322,8 @@ sub update {
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{UPDATE});
         $self->initOpenGL($graphics);
-        $self->{image} = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->getWithKey($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::RESOURCE);
-        my $preResourceImageUtil = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
+        $self->{image} = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->getWithKey($org::allbinary::graphics::canvas::transition::progress::AndroidBasicTitleProgressBar::RESOURCE);
+        my $preResourceImageUtil = ($java::lang::Object::jloaded{'org::allbinary::image::PreResourceImageUtil'} // java::lang::Object::jload('org::allbinary::image::PreResourceImageUtil'))->getInstance();
         my $size = scalar(@{$self->{IMAGE}});
         for (my $index = 0; $index < $size; $index++) {
             if (!java::lang::Object::jsame($self->{IMAGE}->[$index], ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
@@ -313,7 +339,7 @@ sub getImage {
     my ($self, $index) = @_;
     return $self->SUPER::getImage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getImage');
         my $image = ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE'));
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::MainFeatureFactory'->getInstance()->{FULL_SCREEN})) {
+        if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MainFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MainFeatureFactory'))->getInstance()->{FULL_SCREEN})) {
             $image = $self->{IMAGE}->[$index];
         } else {
             $image = $self->{IMAGE}->[$index + 1];
@@ -328,9 +354,11 @@ sub paint2 {
         try {
             $self->{animation}->paintXY($graphics, 0, 20);
             $self->SUPER::paint2($graphics);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{canvasStrings}->{PAINT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -358,42 +386,42 @@ sub setPortion {
 sub getPortion {
     my ($self) = @_;
     return $self->SUPER::getPortion(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPortion');
-        return unpack('l', pack('L', ($self->{portion}) & 0xffffffff));
+        return $self->{portion};
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
 # use android::app::Activity ();
 use org::allbinary::AndroidUtil ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::image::PreResourceImageUtil ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::java::exception::ExceptionUtil ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::MainFeatureFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
-use org::allbinary::graphics::displayable::event::DisplayChangeEventHandler ();
+# lazy: use org::allbinary::image::GameFeatureImageCacheFactory ();
+# lazy: use org::allbinary::image::PreResourceImageUtil ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::java::exception::ExceptionUtil ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::MainFeatureFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEvent ();
+# lazy: use org::allbinary::graphics::displayable::event::DisplayChangeEventHandler ();
 use org::allbinary::graphics::displayable::event::DisplayChangeEventListener ();
-use org::allbinary::image::ImageCacheFactory ();
-use org::allbinary::media::image::ImageScaleUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::animation::image::ImageAnimation ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::thread::ARunnable ();
-use org::allbinary::thread::NullRunnable ();
+# lazy: use org::allbinary::image::ImageCacheFactory ();
+# lazy: use org::allbinary::media::image::ImageScaleUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::image::ImageAnimation ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::logic::util::event::EventStrings ();
+# lazy: use org::allbinary::thread::ARunnable ();
+# lazy: use org::allbinary::thread::NullRunnable ();
 use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ShowTitleProgressBarRunnable ();
-use org::allbinary::graphics::canvas::transition::progress::DismissTitleProgressBarRunnable ();
-use org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable ();
-use org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::ShowTitleProgressBarRunnable ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::DismissTitleProgressBarRunnable ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::TitleProgressBarSetProgressRunnable ();
+# lazy: use org::allbinary::graphics::canvas::transition::progress::TitleProgressBarPortionSetProgressRunnable ();
 
 1;
 

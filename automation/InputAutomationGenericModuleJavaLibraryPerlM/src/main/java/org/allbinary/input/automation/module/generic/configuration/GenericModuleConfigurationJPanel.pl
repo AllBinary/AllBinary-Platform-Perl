@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object','org::allbinary::input::automation::m
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{stringUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{genericProfiles} = undef unless exists $self->{genericProfiles};
     $self->{selectedGenericProfile} = undef unless exists $self->{selectedGenericProfile};
     $self->{blankGenericProfileActionsJPanel} = undef unless exists $self->{blankGenericProfileActionsJPanel};
@@ -242,9 +242,11 @@ sub savedCaptureJRadioButtonActionPerformed {
                 $self->{screenCaptureJRadioButton}->setSelected(0);
                 $self->getGenericProfiles()->save();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "savedCaptureJRadioButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -259,9 +261,11 @@ sub screenCaptureJRadioButtonActionPerformed {
                 $self->{savedCaptureJRadioButton}->setSelected(0);
                 $self->getGenericProfiles()->save();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "screenCaptureJRadioButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -275,9 +279,11 @@ sub captureMotionAnalysisJCheckBoxActionPerformed {
                 $self->getSelectedGenericProfile()->remove(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::MOTION // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'MOTION')));
             }
             $self->getGenericProfiles()->save();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "captureComparisonJCheckBoxActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -291,9 +297,11 @@ sub captureComparisonJCheckBoxActionPerformed {
                 $self->getSelectedGenericProfile()->remove(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::COMPARISON // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'COMPARISON')));
             }
             $self->getGenericProfiles()->save();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "captureComparisonJCheckBoxActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -303,9 +311,9 @@ sub updateProfileUI {
     return $self->SUPER::updateProfileUI(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateProfileUI');
         $self->getBlankGenericProfileActionsJPanel()->removeAll();
         if (defined($profileNameString)) {
-            my $genericProfileActionsJPanel = 'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel'->new();
+            my $genericProfileActionsJPanel = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel'))->new();
             $self->setSelectedGenericProfile($self->getGenericProfiles()->get($profileNameString));
-            $self->getSelectedGenericProfile()->setGenericProfileActions('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions'->new($genericProfileActionsJPanel, $profileNameString));
+            $self->getSelectedGenericProfile()->setGenericProfileActions(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions'))->new($genericProfileActionsJPanel, $profileNameString));
             $genericProfileActionsJPanel->setGenericProfileActions($self->getSelectedGenericProfile()->getGenericProfileActions());
             $genericProfileActionsJPanel->selectFirstElement();
             my $layout = $self->getBlankGenericProfileActionsJPanel()->getLayout();
@@ -345,7 +353,7 @@ sub updateProfileOptions {
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $genericProfileDataWorkerType = $vector->get($index);
-            $self->{logUtil}->putF($genericProfile->getName() . " has GenericProfileDataWorkerType: " . java::lang::Object::jstring($genericProfileDataWorkerType), $self, "updateProfileOptions");
+            $self->{logUtil}->putF(($genericProfile->getName() // 'null') . " has GenericProfileDataWorkerType: " . (java::lang::Object::jstring($genericProfileDataWorkerType) // 'null'), $self, "updateProfileOptions");
             if (java::lang::Object::jsame($genericProfileDataWorkerType, ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType::SCREEN_CAPTURE // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType', 'SCREEN_CAPTURE')))
             ) {
                 $self->{logUtil}->putF("Screen Capture Selected", $self, "updateProfileOptions");
@@ -420,9 +428,11 @@ sub genericProfilesJListValueChanged {
         try {
             my $profileNameString = $self->{genericProfilesJList}->getSelectedValue();
             $self->updateProfileUI($profileNameString);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "genericProfilesJListValueChanged", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -436,9 +446,11 @@ sub deleteProfileJButtonActionPerformed {
                 $self->getGenericProfiles()->remove($nextSelectedValueString);
             }
             $self->selectFirstElement();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "deleteProfileJButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -452,9 +464,11 @@ sub okNewProfileJButtonActionPerformed {
             $self->{genericProfilesJList}->setSelectedValue($newProfileName, 1);
             $self->{newProfileJDialog}->setVisible(0);
             $self->updateProfileUI($newProfileName);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "okNewProfileJButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -465,16 +479,16 @@ sub newProfileJButtonActionPerformed {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
 use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType ();
 use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfiles ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions ();
-use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActions ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::GridLayout ();
 # use java::awt::Insets ();

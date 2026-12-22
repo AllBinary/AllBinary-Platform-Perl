@@ -30,7 +30,7 @@ sub new {
 
 sub getInfo {
     my ($class) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Memory: Free: ");
         $stringBuffer->append('java::lang::Runtime'->getRuntime()->freeMemory());
         $stringBuffer->append(" Total: ");
@@ -39,7 +39,7 @@ sub getInfo {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 use java::lang::Runtime ();
 
 1;

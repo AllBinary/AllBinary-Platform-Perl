@@ -48,27 +48,27 @@ sub putL {
 
 sub putF {
     my ($self, $specialMessage, $anyType, $functionName) = @_;
-        'org::allbinary::log::FileLog'->put($specialMessage, $anyType, $functionName);
+        ($java::lang::Object::jloaded{'org::allbinary::log::FileLog'} // java::lang::Object::jload('org::allbinary::log::FileLog'))->put($specialMessage, $anyType, $functionName);
 }
 
 
 sub putFS {
     my ($self, $specialMessage, $className, $functionName) = @_;
-        'org::allbinary::log::FileLog'->put($specialMessage, $className, $functionName);
+        ($java::lang::Object::jloaded{'org::allbinary::log::FileLog'} // java::lang::Object::jload('org::allbinary::log::FileLog'))->put($specialMessage, $className, $functionName);
 }
 
 
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
-        'org::allbinary::log::FileLog'->put($specialMessage, $anyType, $functionName, $exception);
+        ($java::lang::Object::jloaded{'org::allbinary::log::FileLog'} // java::lang::Object::jload('org::allbinary::log::FileLog'))->put($specialMessage, $anyType, $functionName, $exception);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::log::FileLog ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::log::FileLog ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

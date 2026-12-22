@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::game::layer::resources::BasicGameResources';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT} };
 
 
 sub getInstance {
     my ($class) = @_;
-        if (java::lang::Object::jsame($org::allbinary::game::layer::unit::Unit2DecalGameResources::instance, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        if (java::lang::Object::jsame(do { my $jc = $org::allbinary::game::layer::unit::Unit2DecalGameResources::instance; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $org::allbinary::game::layer::unit::Unit2DecalGameResources::instance = 'org::allbinary::game::layer::unit::Unit2DecalGameResources'->new();
         }
@@ -59,8 +59,8 @@ sub append {
 sub getString {
     my ($self) = @_;
     return $self->SUPER::getString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getString');
-        if ('org::allbinary::AndroidUtil'->isAndroid()) {
-            return 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->getInstance()->getStringForFeature('org::allbinary::game::configuration::feature::GraphicsFeatureFactory'->getInstance()->{SPRITE_QUARTER_ROTATION_GRAPHICS});
+        if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
+            return ($java::lang::Object::jloaded{'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'} // java::lang::Object::jload('org::allbinary::game::layer::resources::GameGraphicsResourceUtil'))->getInstance()->getStringForFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GraphicsFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GraphicsFeatureFactory'))->getInstance()->{SPRITE_QUARTER_ROTATION_GRAPHICS});
         } else {
             return $self->SUPER::getString();
         }
@@ -69,10 +69,10 @@ sub getString {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::game::layer::resources::BasicGameResources ();
-use org::allbinary::game::layer::resources::GameGraphicsResourceUtil ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::game::configuration::feature::GraphicsFeatureFactory ();
-use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::game::layer::resources::GameGraphicsResourceUtil ();
+# lazy: use org::allbinary::AndroidUtil ();
+# lazy: use org::allbinary::game::configuration::feature::GraphicsFeatureFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
 
 1;
 

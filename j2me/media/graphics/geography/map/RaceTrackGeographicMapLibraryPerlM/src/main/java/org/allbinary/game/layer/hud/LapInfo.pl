@@ -23,8 +23,8 @@ tie our $NULL_LAP_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::game::l
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{numberOfLaps} = undef unless exists $self->{numberOfLaps};
-    $self->{totalLaps} = undef unless exists $self->{totalLaps};
+    $self->{numberOfLaps} = 0 unless exists $self->{numberOfLaps};
+    $self->{totalLaps} = 0 unless exists $self->{totalLaps};
 }
 
 
@@ -40,19 +40,19 @@ sub new {
 
 sub add {
     my ($self) = @_;
-        $self->{numberOfLaps}++;
+        (++$self->{numberOfLaps} > 2147483647 && ($self->{numberOfLaps} = -2147483648));
 }
 
 
 sub getCurrentLap {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{numberOfLaps}) & 0xffffffff));
+        return $self->{numberOfLaps};
 }
 
 
 sub getTotalLaps {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{totalLaps}) & 0xffffffff));
+        return $self->{totalLaps};
 }
 
 
@@ -67,7 +67,7 @@ sub isDone {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("isDone: ");
         $stringBuffer->appendboolean($self->isDone());
         $stringBuffer->append(" CurrentLap: ");
@@ -79,7 +79,7 @@ sub toString {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

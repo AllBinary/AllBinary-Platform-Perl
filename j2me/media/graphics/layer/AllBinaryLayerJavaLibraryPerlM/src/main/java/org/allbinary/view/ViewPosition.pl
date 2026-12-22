@@ -44,42 +44,42 @@ sub new {
 sub getX {
     my ($self) = @_;
     return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
-        return unpack('l', pack('L', ($self->{allbinaryLayer}->getXP()) & 0xffffffff));
+        return $self->{allbinaryLayer}->getXP();
 }
 
 
 sub getY {
     my ($self) = @_;
     return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
-        return unpack('l', pack('L', ($self->{allbinaryLayer}->getYP()) & 0xffffffff));
+        return $self->{allbinaryLayer}->getYP();
 }
 
 
 sub getZ {
     my ($self) = @_;
     return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
-        return unpack('l', pack('L', ($self->{allbinaryLayer}->getZP()) & 0xffffffff));
+        return $self->{allbinaryLayer}->getZP();
 }
 
 
 sub getX2 {
     my ($self) = @_;
     return $self->SUPER::getX2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX2');
-        return unpack('l', pack('L', ($self->getX() + $self->{allbinaryLayer}->getWidth()) & 0xffffffff));
+        return (((($self->getX() + $self->{allbinaryLayer}->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getY2 {
     my ($self) = @_;
     return $self->SUPER::getY2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY2');
-        return unpack('l', pack('L', ($self->getY() + $self->{allbinaryLayer}->getHeight()) & 0xffffffff));
+        return (((($self->getY() + $self->{allbinaryLayer}->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getZ2 {
     my ($self) = @_;
     return $self->SUPER::getZ2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ2');
-        return unpack('l', pack('L', (int(($self->getZ() + $self->{allbinaryLayer}->getDepth()))) & 0xffffffff));
+        return (((((do { use integer; $self->getZ() + $self->{allbinaryLayer}->getDepth() })) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

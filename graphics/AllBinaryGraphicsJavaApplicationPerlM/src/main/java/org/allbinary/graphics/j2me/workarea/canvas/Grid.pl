@@ -77,7 +77,7 @@ sub getGrid {
 
 sub getZoom {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{zoom}) & 0xffffffff));
+        return $self->{zoom};
 }
 
 
@@ -97,7 +97,7 @@ sub setZoom {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::GPoint ();
 
 1;
 

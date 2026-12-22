@@ -24,7 +24,7 @@ use parent -norequire,'org::allbinary::game::graphics::hud::BasicHud';
 sub _init_fields {
     my ($self) = @_;
     $self->{position} = 0 unless exists $self->{position};
-    $self->{positionString} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{positionString} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -42,7 +42,7 @@ sub new {
 sub get {
     my ($self) = @_;
     return $self->SUPER::get(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::get');
-        return unpack('l', pack('L', ($self->{position}) & 0xffffffff));
+        return $self->{position};
 }
 
 
@@ -63,7 +63,7 @@ sub paint {
 
 sub toString {
     my ($class, $position) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(("" . ($position)));
         if ($position == 1) {
             $stringBuffer->append("st");
@@ -78,11 +78,11 @@ sub toString {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
 
 1;
 

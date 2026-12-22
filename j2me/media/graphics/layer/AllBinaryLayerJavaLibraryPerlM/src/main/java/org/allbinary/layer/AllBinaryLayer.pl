@@ -39,12 +39,12 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         my $localName = undef;
-        $localName = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($name)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append(sprintf("%x", ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($self))));
+        $localName = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($name)->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON})->append(sprintf("%x", (($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($self)) & 4294967295)));
         $self->{name} = $localName;
         my $point = $rectangle->getPoint();
         $self->setPosition($point->getX(), $point->getY(), $point->getZ());
-        $self->setHalfWidth((POSIX::floor(($self->getWidth()) / (2 ** (1)))));
-        $self->setHalfHeight((POSIX::floor(($self->getHeight()) / (2 ** (1)))));
+        $self->setHalfWidth((do { use integer; $self->getWidth() >> 1 }));
+        $self->setHalfHeight((do { use integer; $self->getHeight() >> 1 }));
         $self->{viewPosition} = $viewPosition;
         $self->{viewPosition}->setAllbinaryLayer($self);
     return $self;
@@ -68,35 +68,35 @@ sub moveDXYZ {
 sub getXP {
     my ($self) = @_;
     return $self->SUPER::getXP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getXP');
-        return unpack('l', pack('L', ($self->SUPER::getXP()) & 0xffffffff));
+        return (((($self->SUPER::getXP()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getYP {
     my ($self) = @_;
     return $self->SUPER::getYP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getYP');
-        return unpack('l', pack('L', ($self->SUPER::getYP()) & 0xffffffff));
+        return (((($self->SUPER::getYP()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getZP {
     my ($self) = @_;
     return $self->SUPER::getZP(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZP');
-        return unpack('l', pack('L', ($self->SUPER::getZP()) & 0xffffffff));
+        return (((($self->SUPER::getZP()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', ($self->SUPER::getWidth()) & 0xffffffff));
+        return (((($self->SUPER::getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getHeight {
     my ($self) = @_;
     return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
-        return unpack('l', pack('L', ($self->SUPER::getHeight()) & 0xffffffff));
+        return (((($self->SUPER::getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -134,24 +134,31 @@ sub paintThreed {
 }
 
 
+# throws Exception
+sub release {
+    my ($self) = @_;
+    return $self->SUPER::release(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::release');
+}
+
+
 sub getX2 {
     my ($self) = @_;
     return $self->SUPER::getX2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX2');
-        return unpack('l', pack('L', ($self->getXP() + $self->getWidth()) & 0xffffffff));
+        return (((($self->getXP() + $self->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getY2 {
     my ($self) = @_;
     return $self->SUPER::getY2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY2');
-        return unpack('l', pack('L', ($self->getYP() + $self->getHeight()) & 0xffffffff));
+        return (((($self->getYP() + $self->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getZ2 {
     my ($self) = @_;
     return $self->SUPER::getZ2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ2');
-        return unpack('l', pack('L', (int(($self->getZP() + $self->getDepth()))) & 0xffffffff));
+        return (((((do { use integer; $self->getZP() + $self->getDepth() })) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -172,7 +179,7 @@ sub setHalfWidth {
 sub getHalfWidth {
     my ($self) = @_;
     return $self->SUPER::getHalfWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfWidth');
-        return unpack('l', pack('L', ($self->{halfWidth}) & 0xffffffff));
+        return $self->{halfWidth};
 }
 
 
@@ -186,14 +193,14 @@ sub setHalfHeight {
 sub getHalfHeight {
     my ($self) = @_;
     return $self->SUPER::getHalfHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfHeight');
-        return unpack('l', pack('L', ($self->{halfHeight}) & 0xffffffff));
+        return $self->{halfHeight};
 }
 
 
 sub getHalfDepth {
     my ($self) = @_;
     return $self->SUPER::getHalfDepth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfDepth');
-        return unpack('l', pack('L', (int(int($self->getDepth()) / 2)) & 0xffffffff));
+        return int((((($self->getDepth()) & 4294967295) ^ 2147483648) - 2147483648) / 2);
 }
 
 
@@ -256,14 +263,14 @@ sub implementsThreedInterface {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub getMultiPlayerType {
     my ($self) = @_;
     return $self->SUPER::getMultiPlayerType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMultiPlayerType');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 

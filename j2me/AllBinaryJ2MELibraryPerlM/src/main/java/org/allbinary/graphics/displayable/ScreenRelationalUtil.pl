@@ -44,20 +44,20 @@ sub getScaleWHA {
         if ($largestSize < $height) {
             $largestSize = $height;
         }
-        my $scale = ($largestSize) / $aWidth;
+        my $scale = do { my $jl = ($largestSize); my $jr = $aWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
         return $scale;
 }
 
 
 sub getScaledHeight {
     my ($self, $aWidth, $aHeight) = @_;
-        return unpack('l', pack('L', (int(($self->getScaleWH($aWidth, $aHeight) * $aHeight))) & 0xffffffff));
+        return java::lang::Object::jd2i(($self->getScaleWH($aWidth, $aHeight) * $aHeight));
 }
 
 
 sub getScaledHeightAdd {
     my ($self, $aWidth, $aHeight, $add) = @_;
-        return unpack('l', pack('L', (int(($self->getScaleWHA($aWidth, $aHeight, $add) * $aHeight))) & 0xffffffff));
+        return java::lang::Object::jd2i(($self->getScaleWHA($aWidth, $aHeight, $add) * $aHeight));
 }
 
 use java::lang::Object ();

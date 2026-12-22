@@ -22,10 +22,10 @@ use parent -norequire,'java::lang::Object','org::allbinary::media::image::ImageP
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{imageStrings} = 'org::allbinary::media::image::ImageStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{imageStrings} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageStrings'} // java::lang::Object::jload('org::allbinary::media::image::ImageStrings'))->getInstance();
     $self->{imageProcessorInput} = undef unless exists $self->{imageProcessorInput};
     $self->{result} = undef unless exists $self->{result};
     $self->{generateJButton} = undef unless exists $self->{generateJButton};
@@ -64,22 +64,25 @@ sub process {
 
             sub run {
                 my ($self) = @_;
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+                my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
                 try {
-                    my $canvasTrimUtil = 'org::allbinary::media::image::CanvasTrimUtil'->getInstance();
-                    my $canvasExpandUtil = 'org::allbinary::media::image::CanvasExpandUtil'->getInstance();
+                    my $canvasTrimUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::CanvasTrimUtil'} // java::lang::Object::jload('org::allbinary::media::image::CanvasTrimUtil'))->getInstance();
+                    my $canvasExpandUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::CanvasExpandUtil'} // java::lang::Object::jload('org::allbinary::media::image::CanvasExpandUtil'))->getInstance();
                     my $leftReduction = ("" . ($self->{jouter}->{widthReductionTextField1}->getText()));
                     my $topReduction = ("" . ($self->{jouter}->{heightReductionTextField1}->getText()));
                     my $widthReduction = ("" . ($self->{jouter}->{widthReductionTextField}->getText()));
                     my $heightReduction = ("" . ($self->{jouter}->{heightReductionTextField}->getText()));
                     if ($leftReduction <= 0 || $topReduction <= 0 || $widthReduction <= 0 || $heightReduction <= 0) {
-                        $canvasTrimUtil->process($self->{jouter}->getImageProcessorInput(), -$leftReduction, -$topReduction, -$widthReduction, -$heightReduction, $self->{jouter});
+                        $canvasTrimUtil->process($self->{jouter}->getImageProcessorInput(), ((((-($leftReduction)) & 4294967295) ^ 2147483648) - 2147483648), ((((-($topReduction)) & 4294967295) ^ 2147483648) - 2147483648), ((((-($widthReduction)) & 4294967295) ^ 2147483648) - 2147483648), ((((-($heightReduction)) & 4294967295) ^ 2147483648) - 2147483648), $self->{jouter});
                     } else {
                         $canvasExpandUtil->process($self->{jouter}->getImageProcessorInput(), $leftReduction, $topReduction, $self->{jouter});
                     }
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $logUtil->put($self->{jouter}->{commonStrings}->{EXCEPTION}, $self, $self->{jouter}->{commonStrings}->{RUN}, $e);
-                }
+                    } else { die $jexception; }
+        }
             }
             }
             my $anonymous = 'org::allbinary::image::gui::CanvasImageJPanel::AnonymousN66627'->can('new') ? 'org::allbinary::image::gui::CanvasImageJPanel::AnonymousN66627'->new() : bless({}, 'org::allbinary::image::gui::CanvasImageJPanel::AnonymousN66627'); $anonymous->{jouter} = $self; $anonymous
@@ -146,7 +149,7 @@ sub initComponents {
         });
         $self->{jLabel4}->setText("Results:");
         $self->{jLabel5}->setText("Right:");
-        $self->{widthReductionTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{widthReductionTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{widthReductionTextField}->addActionListener(do {
             package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68814 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
@@ -159,8 +162,8 @@ sub initComponents {
             my $anonymous = 'org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68814'->can('new') ? 'org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68814'->new() : bless({}, 'org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68814'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{jLabel6}->setText("Bottom");
-        $self->{heightReductionTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
-        $self->{widthReductionTextField1}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{heightReductionTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
+        $self->{widthReductionTextField1}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{widthReductionTextField1}->addActionListener(do {
             package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN69053 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
             
@@ -174,7 +177,7 @@ sub initComponents {
         });
         $self->{jLabel7}->setText("Top");
         $self->{jLabel8}->setText("Left:");
-        $self->{heightReductionTextField1}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{heightReductionTextField1}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         my $jPanel2Layout = 'javax::swing::GroupLayout'->new($self->{jPanel2});
         $self->{jPanel2}->setLayout($jPanel2Layout);
         $jPanel2Layout->setHorizontalGroup($jPanel2Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup($jPanel2Layout->createSequentialGroup()->addContainerGap()->addComponent($self->{jLabel8})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{widthReductionTextField1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 41, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel5})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{widthReductionTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 41, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel7})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{heightReductionTextField1}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 46, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{jLabel6})->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED})->addComponent($self->{heightReductionTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), 46, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addContainerGap(140, 32767)));
@@ -236,11 +239,11 @@ sub visit {
         if (!($self->{writeOverOriginalJCheckBox}->isSelected())) {
             my $filePath = $file->getAbsolutePath();
             my $extensionIndex = index($filePath, $self->{imageStrings}->{PNG_EXTENSION});
-            $filePath = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append(substr($filePath, 0, ($extensionIndex) - (0)))->append($self->{commonSeps}->{UNDERSCORE})->append($name)->append($self->{imageStrings}->{PNG_EXTENSION}));
+            $filePath = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append((($extensionIndex) <= length($filePath) && ($extensionIndex) >= 0 ? substr($filePath, 0, ($extensionIndex)) : java::lang::Object::jsubstring($filePath, 0, ($extensionIndex))))->append($self->{commonSeps}->{UNDERSCORE})->append($name)->append($self->{imageStrings}->{PNG_EXTENSION}));
             $file = 'java::io::File'->new($filePath);
         }
         my $isWritten = 'javax::imageio::ImageIO'->write($self->{result}, $self->{imageStrings}->{PNG}, $file);
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("File: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($file))->append(" Wrote: ")->appendboolean($isWritten)), $self, $self->{commonStrings}->{RUN});
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("File: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($file))->append(" Wrote: ")->appendboolean($isWritten)), $self, $self->{commonStrings}->{RUN});
 }
 
 use java::lang::Object ();
@@ -250,17 +253,17 @@ use java::lang::Object ();
 use java::io::File ();
 # use java::io::IOException ();
 # use javax::imageio::ImageIO ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::image::CanvasExpandUtil ();
-use org::allbinary::media::image::CanvasTrimUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::image::CanvasExpandUtil ();
+# lazy: use org::allbinary::media::image::CanvasTrimUtil ();
 use org::allbinary::media::image::ImageProcessedVisitor ();
-use org::allbinary::media::image::ImageProcessorInput ();
-use org::allbinary::media::image::ImageStrings ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::image::ImageProcessorInput ();
+# lazy: use org::allbinary::media::image::ImageStrings ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();
 # use javax::swing::GroupLayout ();

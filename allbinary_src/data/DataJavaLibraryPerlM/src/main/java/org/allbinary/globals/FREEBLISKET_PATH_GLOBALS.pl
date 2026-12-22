@@ -25,11 +25,11 @@ sub _init_fields {
     my ($self) = @_;
     $self->{INSTALLPATH} = undef unless exists $self->{INSTALLPATH};
     $self->{XSLPATH} = undef unless exists $self->{XSLPATH};
-    $self->{TEMPLATEPATH} = "template" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{STYLEPATH} = $self->{TEMPLATEPATH} . "style" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{THEMEPATH} = $self->{STYLEPATH} . "theme" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{DBINITPATH} = 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH} . "db" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-    $self->{LINEDATAPATH} = 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH} . "lineData" . 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
+    $self->{TEMPLATEPATH} = "template" . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR} // 'null');
+    $self->{STYLEPATH} = ($self->{TEMPLATEPATH} // 'null') . "style" . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR} // 'null');
+    $self->{THEMEPATH} = ($self->{STYLEPATH} // 'null') . "theme" . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR} // 'null');
+    $self->{DBINITPATH} = (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} // 'null') . "db" . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR} // 'null');
+    $self->{LINEDATAPATH} = (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} // 'null') . "lineData" . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR} // 'null');
     $self->{CONFIGURATIONPATH} = undef unless exists $self->{CONFIGURATIONPATH};
     $self->{USERCONFIGURATIONPATH} = undef unless exists $self->{USERCONFIGURATIONPATH};
     $self->{CONTEXTCONFIGURATIONPATH} = undef unless exists $self->{CONTEXTCONFIGURATIONPATH};
@@ -48,29 +48,29 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("install");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         $self->{INSTALLPATH} = java::lang::Object::jstring($stringBuffer);
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-        $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH});
         $stringBuffer->append("views");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         $self->{XSLPATH} = java::lang::Object::jstring($stringBuffer);
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{XSLPATH});
         $stringBuffer->append("configuration");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         $self->{CONFIGURATIONPATH} = java::lang::Object::jstring($stringBuffer);
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{CONFIGURATIONPATH});
         $stringBuffer->append("user");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         $self->{USERCONFIGURATIONPATH} = java::lang::Object::jstring($stringBuffer);
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
         $stringBuffer->append($self->{CONFIGURATIONPATH});
         $stringBuffer->append("context");
-        $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         $self->{CONTEXTCONFIGURATIONPATH} = java::lang::Object::jstring($stringBuffer);
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
     return $self;
@@ -78,9 +78,9 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::globals::PATH_GLOBALS ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::globals::PATH_GLOBALS ();
 
 1;
 

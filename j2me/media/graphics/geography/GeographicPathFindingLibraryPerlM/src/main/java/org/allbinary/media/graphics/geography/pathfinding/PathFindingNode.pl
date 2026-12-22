@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{parent} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+    $self->{parent} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
     $self->{geographicMapCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
 }
 
@@ -35,7 +35,7 @@ sub new {
         $self->setGeographicMapCellPositionP($geographicMapCellPosition);
         if (java::lang::Object::jsame($self->{geographicMapCellPosition}, ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION')))
             ) {
-            die ("No GeographicMapCellPosition");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No GeographicMapCellPosition");
         }
     return $self;
 }
@@ -55,27 +55,27 @@ sub setGeographicMapCellPositionP {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(ref($self));
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COLON_SEP});
         $stringBuffer->append(" Path: ");
         $stringBuffer->append(java::lang::Object::jstring($self->{geographicMapCellPosition}));
         my $pathFindingNode = $self->getParentP();
         while (defined($pathFindingNode)) {
             $stringBuffer->append(java::lang::Object::jstring($pathFindingNode->{geographicMapCellPosition}));
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
             $pathFindingNode = $pathFindingNode->getParentP();
         }
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonLabels ();
 
 1;
 

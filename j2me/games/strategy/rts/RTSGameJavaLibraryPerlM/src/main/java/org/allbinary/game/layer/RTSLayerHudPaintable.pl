@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{weaponProperties} = 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance();
-    $self->{rtsLayer} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
+    $self->{weaponProperties} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getArrayInstance();
+    $self->{rtsLayer} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance();
     $self->{costY} = 0 unless exists $self->{costY};
     $self->{costY1} = 0 unless exists $self->{costY1};
     $self->{fontHeight} = 0 unless exists $self->{fontHeight};
@@ -51,11 +51,11 @@ sub updateMeasurement {
         $self->SUPER::updateMeasurement($graphics);
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
-        $self->{costY1} = ($self->{y} + ((scalar(@{$self->{weaponProperties}}) + 1) * $self->{fontHeight}));
-        if (!('org::allbinary::AndroidUtil'->isAndroid())) {
+        $self->{costY1} = ((((($self->{y} + ((((((((((scalar(@{$self->{weaponProperties}}) + 1) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
+        if (!(($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid())) {
             $self->{costY} = $self->{costY1};
         } else {
-            $self->{costY} = ($self->{y} + ((scalar(@{$self->{weaponProperties}}) + 2) * $self->{fontHeight}));
+            $self->{costY} = ((((($self->{y} + ((((((((((scalar(@{$self->{weaponProperties}}) + 2) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
@@ -76,7 +76,7 @@ sub paint {
         $self->SUPER::paint($graphics);
         my $size = scalar(@{$self->{weaponProperties}});
         for (my $index = 0; $index < $size; $index++) {
-            $graphics->drawString($self->{weaponProperties}->[$index], $self->{textX}, $self->{y} + (($index + 1) * $self->{fontHeight}), 0);
+            $graphics->drawString($self->{weaponProperties}->[$index], $self->{textX}, (((($self->{y} + (((((((((($index + 1) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648), 0);
         }
 }
 
@@ -96,12 +96,12 @@ sub getRtsLayer {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::game::part::weapon::BasicWeaponPart ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::AndroidUtil ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::game::part::weapon::BasicWeaponPart ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
 use org::allbinary::game::layer::SelectionHudPaintable ();
 

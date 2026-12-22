@@ -26,9 +26,9 @@ sub _init_fields {
     my ($self) = @_;
     $self->{MESSAGE} = "message";
     $self->{isFirstException} = 1;
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(200000);
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(200000);
     $self->{abeClientInformation} = undef unless exists $self->{abeClientInformation};
-    $self->{stringBuffer} = 'org::allbinary::logic::string::StringMaker'->new();
+    $self->{stringBuffer} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
 }
 
 
@@ -72,35 +72,38 @@ sub putFS {
 sub put {
     my ($self, $specialMessage, $anyType, $functionName, $exception) = @_;
         if (defined($exception)) {
-            if (ref($exception)->compareTo((('org::apache::xmlrpc::XmlRpcException') =~ s/::/./gr)) == 0) {
+            if (ref($exception)->compareTo(((($java::lang::Object::jloaded{'org::apache::xmlrpc::XmlRpcException'} // java::lang::Object::jload('org::apache::xmlrpc::XmlRpcException'))) =~ s/::/./gr)) == 0) {
                 return;
             }
             if (ref($exception)->compareTo((('java::io::IOException') =~ s/::/./gr)) == 0) {
                 return;
             }
             if ($self->{isFirstException} || $self->{timeDelayHelper}->isTimeTNT()) {
-                my $className = 'org::allbinary::string::CommonStrings'->getInstance()->{EMPTY};
+                my $className = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EMPTY};
                 $self->{isFirstException} = 0;
                 if (defined($anyType) && defined(ref($anyType))) {
                     $className = ("" . ref($anyType));
                 }
-                my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
+                my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->get($className, $functionName, $specialMessage, $exception);
                 try {
                     print("Eeeek", "\n");
                     if (!defined($self->{abeClientInformation})) {
-                        die ("RuntimeException");
+                        die java::lang::Throwable::jnew('java::lang::RuntimeException');
                     }
                     my $hashtable = $self->{abeClientInformation}->toHashtable();
                     $self->{stringBuffer}->delete(0, java::lang::Object::jstring_call($self->{stringBuffer}, 'length'));
                     $self->{stringBuffer}->append($message);
-                    $self->{stringBuffer}->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-                    $self->{stringBuffer}->append('org::allbinary::canvas::SpecialMessageUtil'->getInstance()->get());
+                    $self->{stringBuffer}->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
+                    $self->{stringBuffer}->append(($java::lang::Object::jloaded{'org::allbinary::canvas::SpecialMessageUtil'} // java::lang::Object::jload('org::allbinary::canvas::SpecialMessageUtil'))->getInstance()->get());
                     $hashtable->put($self->{MESSAGE}, java::lang::Object::jstring($self->{stringBuffer}));
-                    'org::allbinary::logic::communication::log::XmlRpcRemoteLogClient'->new($self->{abeClientInformation})->get($hashtable);
-                } catch ($e) {
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::XmlRpcRemoteLogClient'} // java::lang::Object::jload('org::allbinary::logic::communication::log::XmlRpcRemoteLogClient'))->new($self->{abeClientInformation})->get($hashtable);
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if (1) { my $e = $jexception;
                     print("Exception", "\n");
-                    print(STDERR $e, "\n");
-                }
+                    java::lang::Throwable::jwrap($e)->printStackTrace();
+                    } else { die $jexception; }
+            }
             }
         }
 }
@@ -108,17 +111,17 @@ sub put {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::io::IOException ();
-use org::apache::xmlrpc::XmlRpcException ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::canvas::SpecialMessageUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::apache::xmlrpc::XmlRpcException ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::canvas::SpecialMessageUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
 use java::lang::System ();
-use org::allbinary::logic::communication::log::XmlRpcRemoteLogClient ();
+# lazy: use org::allbinary::logic::communication::log::XmlRpcRemoteLogClient ();
 
 1;
 

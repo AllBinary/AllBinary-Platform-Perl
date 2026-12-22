@@ -44,7 +44,7 @@ sub isEnabled {
     die "abstract method isEnabled";
 }
 
-use org::allbinary::business::advertisement::AdvertisementInterface ();
+# lazy: use org::allbinary::business::advertisement::AdvertisementInterface ();
 
 1;
 

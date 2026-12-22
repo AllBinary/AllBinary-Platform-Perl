@@ -54,7 +54,7 @@ sub init {
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', ($self->{rectangle}->getWidth()) & 0xffffffff));
+        return $self->{rectangle}->getWidth();
 }
 
 use java::lang::Object ();

@@ -29,14 +29,14 @@ sub new {
 
 sub getInstance {
     my ($class) = @_;
-        return 'org::allbinary::data::tables::transform::info::TransformInfoEntityFactory'->getInstance('org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'->getInstance(), 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'->getInstance(), 'org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory'->getInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tables::transform::info::TransformInfoEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::transform::info::TransformInfoEntityFactory'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'))->getInstance(), ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory'))->getInstance());
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory ();
-use org::allbinary::data::tables::transform::info::TransformInfoEntityFactory ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoHttpStoreFactory ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory ();
+# lazy: use org::allbinary::data::tables::transform::info::TransformInfoEntityFactory ();
 
 1;
 

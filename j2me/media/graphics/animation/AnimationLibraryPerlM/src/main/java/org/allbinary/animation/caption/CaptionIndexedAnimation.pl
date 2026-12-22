@@ -48,7 +48,7 @@ sub new {
         $self->{dy} = $dy;
         $self->{time} = $time;
         $self->{END_EVENT} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::AllBinaryEventObject'} // java::lang::Object::jload('org::allbinary::logic::util::event::AllBinaryEventObject'))->new($self);
-        my $timePerFrame = int($self->{time} / $self->getSize());
+        my $timePerFrame = ((((int((0 + $self->{time}) / $self->getSize())) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new($timePerFrame);
         $self->{player} = $player;
         $self->{player}->start();
@@ -72,7 +72,7 @@ sub nextFrame {
 sub isLastFrame {
     my ($self) = @_;
     return $self->SUPER::isLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isLastFrame');
-        if ($self->{movieIndexedAnimationInterface}->getFrame() == $self->getSize() - 1) {
+        if ($self->{movieIndexedAnimationInterface}->getFrame() == (((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
             return 1;
         } else {
             return 0;
@@ -97,14 +97,14 @@ sub setFrame {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{movieIndexedAnimationInterface}->getFrame()) & 0xffffffff));
+        return $self->{movieIndexedAnimationInterface}->getFrame();
 }
 
 
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{movieIndexedAnimationInterface}->getSize()) & 0xffffffff));
+        return $self->{movieIndexedAnimationInterface}->getSize();
 }
 
 
@@ -124,16 +124,16 @@ sub getSequence {
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $self->{animationInterface}->paintXY($graphics, $x + $self->{captionDx}, $y + $self->{captionDy});
-        $self->{movieIndexedAnimationInterface}->paintXY($graphics, $x + $self->{captionDx} + $self->{dx}, $y + $self->{captionDy} + $self->{dy});
+        $self->{animationInterface}->paintXY($graphics, (((($x + $self->{captionDx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{captionDy}) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->{movieIndexedAnimationInterface}->paintXY($graphics, (((($x + $self->{captionDx} + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{captionDy} + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub paintThreedXYZ {
     my ($self, $graphics, $x, $y, $z) = @_;
     return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
-        $self->{animationInterface}->paintThreedXYZ($graphics, $x + $self->{captionDx}, $y + $self->{captionDy}, $z);
-        $self->{movieIndexedAnimationInterface}->paintThreedXYZ($graphics, $x + $self->{captionDx} + $self->{dx}, $y + $self->{captionDy} + $self->{dy}, $z);
+        $self->{animationInterface}->paintThreedXYZ($graphics, (((($x + $self->{captionDx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{captionDy}) & 4294967295) ^ 2147483648) - 2147483648), $z);
+        $self->{movieIndexedAnimationInterface}->paintThreedXYZ($graphics, (((($x + $self->{captionDx} + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{captionDy} + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648), $z);
 }
 
 use java::lang::Object ();

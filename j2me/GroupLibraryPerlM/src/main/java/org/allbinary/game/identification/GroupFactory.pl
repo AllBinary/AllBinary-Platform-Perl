@@ -46,7 +46,7 @@ sub getInstance {
 sub getNextGroup {
     my ($self) = @_;
         my $group = $self->{list}->{objectArray}->[$self->{index}];
-        $self->{index}++;
+        (++$self->{index} > 2147483647 && ($self->{index} = -2147483648));
         return $group;
 }
 
@@ -76,8 +76,8 @@ sub init {
                 $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                 $name = java::lang::Object::jstring($stringMaker->append($TEAM)->appendint($size));
             }
-            $self->{list}->add(($java::lang::Object::jloaded{'org::allbinary::game::identification::Group'} // java::lang::Object::jload('org::allbinary::game::identification::Group'))->new($name, ((int(($size + 3)) + 32768) % 65536 - 32768)));
-            $size++;
+            $self->{list}->add(($java::lang::Object::jloaded{'org::allbinary::game::identification::Group'} // java::lang::Object::jload('org::allbinary::game::identification::Group'))->new($name, ((int(((((($size + 3) & 4294967295) ^ 2147483648) - 2147483648))) + 32768) % 65536 - 32768)));
+            (++$size > 2147483647 && ($size = -2147483648));
         }
 }
 

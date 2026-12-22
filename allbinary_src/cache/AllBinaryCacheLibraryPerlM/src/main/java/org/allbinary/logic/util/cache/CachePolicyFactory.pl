@@ -25,11 +25,11 @@ sub _init_fields {
     my ($self) = @_;
     $self->{NAME} = "lru";
     $self->{MAX_TIME_THOUSAND_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, 9223372036854775807, 1000);
-    $self->{THIRTY_MINUTES_TEN_THOUSAND_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, 1000 * 60 * 30, 10000);
-    $self->{THIRTY_MINUTES_FIFTY_THOUSAND_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, 1000 * 60 * 30, 100000);
-    $self->{ONE_MINUTE_FIVE_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, 1000 * 60 * 1, 5);
-    $self->{ONE_MINUTE_TEN_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, 1000 * 60 * 1, 10);
-    $self->{ONE_MINUTE_ONE_HUNDRED_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, 1000 * 60 * 1, 100);
+    $self->{THIRTY_MINUTES_TEN_THOUSAND_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, ((((((((1000 * 60) & 4294967295) ^ 2147483648) - 2147483648) * 30) & 4294967295) ^ 2147483648) - 2147483648), 10000);
+    $self->{THIRTY_MINUTES_FIFTY_THOUSAND_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, ((((((((1000 * 60) & 4294967295) ^ 2147483648) - 2147483648) * 30) & 4294967295) ^ 2147483648) - 2147483648), 100000);
+    $self->{ONE_MINUTE_FIVE_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, ((((((((1000 * 60) & 4294967295) ^ 2147483648) - 2147483648) * 1) & 4294967295) ^ 2147483648) - 2147483648), 5);
+    $self->{ONE_MINUTE_TEN_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, ((((((((1000 * 60) & 4294967295) ^ 2147483648) - 2147483648) * 1) & 4294967295) ^ 2147483648) - 2147483648), 10);
+    $self->{ONE_MINUTE_ONE_HUNDRED_MAX} = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicy'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicy'))->new($self->{NAME}, ((((((((1000 * 60) & 4294967295) ^ 2147483648) - 2147483648) * 1) & 4294967295) ^ 2147483648) - 2147483648), 100);
 }
 
 sub new {

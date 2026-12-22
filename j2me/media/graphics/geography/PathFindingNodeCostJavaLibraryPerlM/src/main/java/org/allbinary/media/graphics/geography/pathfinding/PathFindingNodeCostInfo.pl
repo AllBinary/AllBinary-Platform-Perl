@@ -22,9 +22,9 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{pathFindingNodeCostInfoData} = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'->getInstance();
-    $self->{costFromStartP} = undef unless exists $self->{costFromStartP};
-    $self->{costToEndP} = undef unless exists $self->{costToEndP};
+    $self->{pathFindingNodeCostInfoData} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'))->getInstance();
+    $self->{costFromStartP} = 0 unless exists $self->{costFromStartP};
+    $self->{costToEndP} = 0 unless exists $self->{costToEndP};
     $self->{totalCostP} = 0 unless exists $self->{totalCostP};
 }
 
@@ -55,9 +55,9 @@ sub setTotalCost {
 # throws Exception
 sub setCalculatedTotalCost {
     my ($self) = @_;
-        $self->{totalCostP} = $self->{costFromStartP} + $self->{costToEndP};
+        $self->{totalCostP} = do { use integer; $self->{costFromStartP} + $self->{costToEndP} };
         if ($self->{totalCostP} > $self->{pathFindingNodeCostInfoData}->{MAX_NODE_COST}) {
-            die ("Max Cost Exceeded");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Max Cost Exceeded");
         }
 }
 
@@ -70,14 +70,14 @@ sub setCostFromStart {
 
 sub addCostFromStart {
     my ($self, $cost) = @_;
-        $self->{costFromStartP} += $cost;
+        $self->{costFromStartP} = do { use integer; $self->{costFromStartP} + ($cost) };
 }
 
 
 sub compareTo {
     my ($self, $pathFindingNodeCostInfo) = @_;
         if ($self->{totalCostP} < $pathFindingNodeCostInfo->{totalCostP}) {
-            return unpack('l', pack('L', (-1) & 0xffffffff));
+            return -1;
         } elsif ($self->{totalCostP} > $pathFindingNodeCostInfo->{totalCostP}) {
             return 1;
         }
@@ -87,9 +87,9 @@ sub compareTo {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(ref($self));
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP});
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COLON_SEP});
         $stringBuffer->append("CostFromStart: ");
         $stringBuffer->appendlong($self->{costFromStartP});
         $stringBuffer->append(" CostToEnd: ");
@@ -100,9 +100,9 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData ();
 
 1;
 

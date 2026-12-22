@@ -37,7 +37,7 @@ sub getInstance {
 sub getSize {
     my ($self, $anyType) = @_;
         my $vector = $anyType;
-        return unpack('l', pack('L', ($vector->size()) & 0xffffffff));
+        return $vector->size();
 }
 
 

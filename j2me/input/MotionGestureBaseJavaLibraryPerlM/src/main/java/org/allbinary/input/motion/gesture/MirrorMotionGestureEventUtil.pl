@@ -55,11 +55,11 @@ sub getNewX {
     my ($self, $x, $halfWidth) = @_;
         my $newX = 0;
         if ($x > $halfWidth) {
-            $newX = $halfWidth - ($x - $halfWidth);
+            $newX = (((($halfWidth - ($x - $halfWidth)) & 4294967295) ^ 2147483648) - 2147483648);
         } else {
-            $newX = $halfWidth + ($halfWidth - $x);
+            $newX = (((($halfWidth + ($halfWidth - $x)) & 4294967295) ^ 2147483648) - 2147483648);
         }
-        return unpack('l', pack('L', ($newX) & 0xffffffff));
+        return $newX;
 }
 
 

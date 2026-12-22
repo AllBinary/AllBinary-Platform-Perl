@@ -32,19 +32,19 @@ sub new {
 sub getInstance {
     my ($class, $node) = @_;
         my $profileActionScriptOutputInterface = undef;
-        if (defined('org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'NAME')), $node->getChildNodes()))) {
-            $profileActionScriptOutputInterface = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'->new($node);
+        if (defined(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'NAME')), $node->getChildNodes()))) {
+            $profileActionScriptOutputInterface = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput'))->new($node);
         } else {
-            die ("No Such ActionScript Output");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Such ActionScript Output");
         }
         return $profileActionScriptOutputInterface;
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput ();
+# lazy: use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutput ();
 
 1;
 

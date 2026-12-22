@@ -23,7 +23,7 @@ our $START_X = 0;
 our $START_Y = 0;
 our $OFFSET = 0;
 our $SCAN_SIZE = 0;
-our $CLEAR_INT_ARRAY = [(0) x (1800 * 1600)];
+our $CLEAR_INT_ARRAY = [(0) x (((((1800 * 1600) & 4294967295) ^ 2147483648) - 2147483648))];
 
 
 sub new {
@@ -39,8 +39,8 @@ sub generateBufferedImageChacheables {
         my $bufferedImageCacheables = undef;
         my $originalBufferedImage = $imageComparisonInfo->getBufferedImages()->[0];
         $bufferedImageCacheables = [(undef) x (2)];
-        my $bufferedImageInfo = 'org::allbinary::media::image::cache::BufferedImageInfoFactory'->getInstance($imageComparisonInfo->{imageWidth}, $imageComparisonInfo->{imageHeight}, $originalBufferedImage->getType());
-        my $poolInterface = 'org::allbinary::media::image::cache::BufferedImagePoolSingleton'->getInstance();
+        my $bufferedImageInfo = ($java::lang::Object::jloaded{'org::allbinary::media::image::cache::BufferedImageInfoFactory'} // java::lang::Object::jload('org::allbinary::media::image::cache::BufferedImageInfoFactory'))->getInstance($imageComparisonInfo->{imageWidth}, $imageComparisonInfo->{imageHeight}, $originalBufferedImage->getType());
+        my $poolInterface = ($java::lang::Object::jloaded{'org::allbinary::media::image::cache::BufferedImagePoolSingleton'} // java::lang::Object::jload('org::allbinary::media::image::cache::BufferedImagePoolSingleton'))->getInstance();
         for (my $index = 0; $index < scalar(@{$bufferedImageCacheables}); $index++) {
             my $bufferedImageCacheable = $poolInterface->remove($bufferedImageInfo);
             $bufferedImageCacheables->[$index] = $bufferedImageCacheable;
@@ -62,14 +62,14 @@ sub generateBufferedImageChacheables {
 
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::util::cache::PoolInterface ();
-use org::allbinary::media::image::cache::BufferedImageCacheable ();
-use org::allbinary::media::image::cache::BufferedImageInfo ();
-use org::allbinary::media::image::cache::BufferedImageInfoFactory ();
-use org::allbinary::media::image::cache::BufferedImagePoolSingleton ();
-use org::allbinary::media::image::comparison::pixel::PixelDelta ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::util::cache::PoolInterface ();
+# lazy: use org::allbinary::media::image::cache::BufferedImageCacheable ();
+# lazy: use org::allbinary::media::image::cache::BufferedImageInfo ();
+# lazy: use org::allbinary::media::image::cache::BufferedImageInfoFactory ();
+# lazy: use org::allbinary::media::image::cache::BufferedImagePoolSingleton ();
+# lazy: use org::allbinary::media::image::comparison::pixel::PixelDelta ();
 use java::lang::System ();
 
 1;

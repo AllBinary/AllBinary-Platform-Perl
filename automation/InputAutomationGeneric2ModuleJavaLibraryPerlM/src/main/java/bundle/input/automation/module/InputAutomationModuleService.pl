@@ -47,7 +47,7 @@ sub setInputAutomationModuleInterfaceArray {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
 use bundle::input::automation::module::InputAutomationModuleServiceInterface ();
 
 1;

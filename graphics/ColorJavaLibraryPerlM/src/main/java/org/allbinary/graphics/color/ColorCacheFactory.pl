@@ -27,16 +27,18 @@ sub _static_initializer1 {
     our $_static_initialized1;
     return if $_static_initialized1;
     $_static_initialized1 = 1;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         my $STATIC_BLOCK = "Static Block";
         try {
             $logUtil->putF($commonStrings->{START}, 'org::allbinary::graphics::color::ColorCacheFactory', $STATIC_BLOCK);
-            $org::allbinary::graphics::color::ColorCacheFactory::cacheInterface = 'org::allbinary::logic::util::cache::AutomaticCacheInterfaceFactory'->getInstance('org::allbinary::graphics::color::ColorCacheableFactory'->new(), 'org::allbinary::logic::util::cache::CacheTypeFactory'->getInstance()->{CACHE}, 'org::allbinary::logic::util::cache::CachePolicyFactory'->getInstance()->{THIRTY_MINUTES_TEN_THOUSAND_MAX});
+            $org::allbinary::graphics::color::ColorCacheFactory::cacheInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::AutomaticCacheInterfaceFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::AutomaticCacheInterfaceFactory'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::graphics::color::ColorCacheableFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::ColorCacheableFactory'))->new(), ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CacheTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CacheTypeFactory'))->getInstance()->{CACHE}, ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicyFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicyFactory'))->getInstance()->{THIRTY_MINUTES_TEN_THOUSAND_MAX});
             $logUtil->putF($commonStrings->{END}, 'org::allbinary::graphics::color::ColorCacheFactory', $STATIC_BLOCK);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $logUtil->put($commonStrings->{EXCEPTION}, 'org::allbinary::graphics::color::ColorCacheFactory', $STATIC_BLOCK, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -54,13 +56,13 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterfaceFactory ();
-use org::allbinary::logic::util::cache::CachePolicyFactory ();
-use org::allbinary::logic::util::cache::CacheTypeFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::graphics::color::ColorCacheableFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
+# lazy: use org::allbinary::logic::util::cache::AutomaticCacheInterfaceFactory ();
+# lazy: use org::allbinary::logic::util::cache::CachePolicyFactory ();
+# lazy: use org::allbinary::logic::util::cache::CacheTypeFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::graphics::color::ColorCacheableFactory ();
 
 1;
 

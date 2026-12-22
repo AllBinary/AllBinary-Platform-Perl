@@ -36,7 +36,7 @@ sub build {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Command ();
+# lazy: use javax::microedition::lcdui::Command ();
 # use android::app::Notification ();
 # use android::app::Notification ();
 # use android::app::PendingIntent ();

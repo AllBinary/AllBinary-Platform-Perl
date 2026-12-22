@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::business::user::comm
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{shippingVector} = undef unless exists $self->{shippingVector};
     $self->{defaultShippingMethodInterface} = undef unless exists $self->{defaultShippingMethodInterface};
 }
@@ -33,8 +33,8 @@ sub new {
     my ($class, $abeClientInformation, $storeFrontInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{defaultShippingMethodInterface} = 'org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'->new($abeClientInformation, $storeFrontInterface)->getDefaultInstance();
-        $self->{shippingVector} = 'org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'->new($abeClientInformation, $storeFrontInterface)->getInstance();
+        $self->{defaultShippingMethodInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'))->new($abeClientInformation, $storeFrontInterface)->getDefaultInstance();
+        $self->{shippingVector} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'))->new($abeClientInformation, $storeFrontInterface)->getInstance();
     return $self;
 }
 
@@ -56,11 +56,11 @@ sub getShippingInterface {
                 return $shipping;
             }
         }
-        my $error = "Error Finding Shipping: " . $name;
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SHIPPINGERROR})) {
+        my $error = "Error Finding Shipping: " . ($name // 'null');
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SHIPPINGERROR})) {
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "getShippingInterface(String name)");
         }
-        die ($error);
+        die java::lang::Throwable::jnew('java::lang::Exception', $error);
 }
 
 
@@ -71,17 +71,17 @@ sub getDefault {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::business::user::commerce::shipping::ShippingMethodsInterface ();
-use org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory ();
+# lazy: use org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory ();
 
 1;
 

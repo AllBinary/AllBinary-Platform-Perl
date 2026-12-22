@@ -31,7 +31,7 @@ sub new {
 
 sub getPlayerId {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{playerId}) & 0xffffffff));
+        return $self->{playerId};
 }
 
 
@@ -43,7 +43,7 @@ sub getCustomGPoint {
 
 sub getRz {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{rz}) & 0xffffffff));
+        return $self->{rz};
 }
 
 
@@ -55,7 +55,7 @@ sub setRz {
 
 sub getRightTrigger {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{rightTrigger}) & 0xffffffff));
+        return $self->{rightTrigger};
 }
 
 
@@ -67,7 +67,7 @@ sub setRightTrigger {
 
 sub getLeftTrigger {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{leftTrigger}) & 0xffffffff));
+        return $self->{leftTrigger};
 }
 
 

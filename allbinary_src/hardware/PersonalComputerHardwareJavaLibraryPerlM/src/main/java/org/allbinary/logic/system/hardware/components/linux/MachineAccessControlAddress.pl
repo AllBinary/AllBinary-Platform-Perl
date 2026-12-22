@@ -36,11 +36,11 @@ sub compareTo {
 
 sub toString {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::system::hardware::components::interfaces::HardwareComponentInterface ();
 use org::allbinary::logic::system::hardware::components::interfaces::MachineAccessControlAddressInterface ();
 

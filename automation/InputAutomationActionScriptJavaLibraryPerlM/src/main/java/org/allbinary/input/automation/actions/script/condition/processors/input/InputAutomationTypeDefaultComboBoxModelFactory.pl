@@ -32,7 +32,7 @@ sub new {
 sub getInstance {
     my ($class) = @_;
         my $defaultComboBoxModel = 'javax::swing::DefaultComboBoxModel'->new();
-        my $set = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get()->keySet();
+        my $set = ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->get()->keySet();
         my $nameArray = $set->toArray();
         my $size = scalar(@{$nameArray});
         for (my $index = 0; $index < $size; $index++) {
@@ -44,7 +44,7 @@ sub getInstance {
 use java::lang::Object ();
 use java::util::Set ();
 # use javax::swing::DefaultComboBoxModel ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotFactory ();
 
 1;
 

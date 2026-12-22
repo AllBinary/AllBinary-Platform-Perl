@@ -45,8 +45,8 @@ sub createImage2 {
 # throws Exception
 sub createImage3 {
     my ($self, $imageCache, $originalImage, $scaleNominatorX, $scaleDenominatorX, $scaleNominatorY, $scaleDenominatorY, $cached, $mutable) = @_;
-        my $scaleX = $scaleNominatorX / $scaleDenominatorX;
-        my $scaleY = $scaleNominatorY / $scaleDenominatorY;
+        my $scaleX = do { my $jl = $scaleNominatorX; my $jr = $scaleDenominatorX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $scaleY = do { my $jl = $scaleNominatorY; my $jr = $scaleDenominatorY; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
         return $self->createImage($imageCache, $originalImage, $scaleX, $scaleY, $cached);
 }
 
@@ -61,7 +61,7 @@ sub createImage {
 # throws Exception
 sub createImageInternal {
     my ($self, $originalImage, $scaleX, $scaleY) = @_;
-        my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->createImageWH(int(($originalImage->getWidth() * $scaleX)), int(($originalImage->getHeight() * $scaleY)));
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCreationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCreationUtil'))->getInstance()->createImageWH(java::lang::Object::jd2i(($originalImage->getWidth() * $scaleX)), java::lang::Object::jd2i(($originalImage->getHeight() * $scaleY)));
         if ($image->isMutable()) {
             my $originalPlayNImage = undef;
             if ($originalImage->isMutable()) {
@@ -77,19 +77,20 @@ sub createImageInternal {
             $canvasSurface->drawImage($originalPlayNImage, 0, 0, $image->getWidth(), $image->getHeight(), 0, 0, $originalImage->getWidth(), $originalImage->getHeight());
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::ImageCache ();
-use org::microemu::device::playn::PlaynImmutableImage ();
-use org::microemu::device::playn::PlaynMutableImage ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::microemu::device::playn::PlaynImmutableImage ();
+# lazy: use org::microemu::device::playn::PlaynMutableImage ();
 use playn::core::CanvasImage ();
 use playn::core::CanvasSurface ();
-use org::allbinary::media::image::ImageCreationUtil ();
+use playn::core::CoreImage ();
+# lazy: use org::allbinary::media::image::ImageCreationUtil ();
 
 1;
 

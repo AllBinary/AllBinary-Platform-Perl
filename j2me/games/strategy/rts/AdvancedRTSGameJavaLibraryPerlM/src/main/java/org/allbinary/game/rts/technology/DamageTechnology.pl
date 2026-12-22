@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::game::layer::RTSInte
 sub _init_fields {
     my ($self) = @_;
     $self->{level} = 0 unless exists $self->{level};
-    $self->{maxLevel} = undef unless exists $self->{maxLevel};
+    $self->{maxLevel} = 0 unless exists $self->{maxLevel};
 }
 
 
@@ -50,13 +50,13 @@ sub getPercentComplete {
 
 sub getLevel {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{level}) & 0xffffffff));
+        return $self->{level};
 }
 
 
 sub getMaxLevel {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{maxLevel}) & 0xffffffff));
+        return $self->{maxLevel};
 }
 
 
@@ -85,7 +85,7 @@ sub isDowngradeable {
 
 sub getUpgradeCost {
     my ($self) = @_;
-        return unpack('l', pack('L', (($self->getLevel() * $self->getLevel()) * 1000) & 0xffffffff));
+        return ((((((((($self->getLevel() * $self->getLevel()) & 4294967295) ^ 2147483648) - 2147483648)) * 1000) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -101,9 +101,9 @@ sub isUpgradeable {
 
 sub upgrade {
     my ($self) = @_;
-        $self->{level}++;
-        my $unitTechnologySingletonFactory = 'org::allbinary::game::rts::technology::UnitTechnologySingletonFactory'->getInstance();
-        $unitTechnologySingletonFactory->setDamage($unitTechnologySingletonFactory->getDamage() + ($self->getLevel() * 100));
+        (++$self->{level} > 2147483647 && ($self->{level} = -2147483648));
+        my $unitTechnologySingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::game::rts::technology::UnitTechnologySingletonFactory'} // java::lang::Object::jload('org::allbinary::game::rts::technology::UnitTechnologySingletonFactory'))->getInstance();
+        $unitTechnologySingletonFactory->setDamage((((($unitTechnologySingletonFactory->getDamage() + ((((($self->getLevel() * 100) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -114,7 +114,7 @@ sub isSelfUpgradeable {
 
 use java::lang::Object ();
 use org::allbinary::game::layer::RTSInterface ();
-use org::allbinary::game::rts::technology::UnitTechnologySingletonFactory ();
+# lazy: use org::allbinary::game::rts::technology::UnitTechnologySingletonFactory ();
 
 1;
 

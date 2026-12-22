@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -45,7 +45,7 @@ sub new {
 sub scaleArray {
     my ($self, $images, $width, $height) = @_;
         my $scaledImages = [(undef) x (scalar(@{$images}))];
-        for (my $index = scalar(@{$images}); --$index >= 0; ) {
+        for (my $index = scalar(@{$images}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $scaledImages->[$index] = $self->scale($images->[$index], $width, $height);
         }
         return $scaledImages;
@@ -63,7 +63,7 @@ sub scale {
             my $originalHTMLImage = $image;
             $originalPlayNImage = $originalHTMLImage->getImage();
         }
-        my $scaledImage = 'javax::microedition::lcdui::Image'->createImage($width, $height);
+        my $scaledImage = ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($width, $height);
         my $htmlImage = $scaledImage;
         my $canvasImage = $htmlImage->getImage();
         my $canvasSurface = $htmlImage->getCanvasSurface($canvasImage);
@@ -73,12 +73,13 @@ sub scale {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::microemu::device::playn::PlaynImmutableImage ();
-use org::microemu::device::playn::PlaynMutableImage ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::microemu::device::playn::PlaynImmutableImage ();
+# lazy: use org::microemu::device::playn::PlaynMutableImage ();
 use playn::core::CanvasImage ();
 use playn::core::CanvasSurface ();
+use playn::core::CoreImage ();
 
 1;
 

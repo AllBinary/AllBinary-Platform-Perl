@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::visual::trans
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{transformInfoInterface} = undef unless exists $self->{transformInfoInterface};
     $self->{inputStream} = undef unless exists $self->{inputStream};
     $self->{uriResolver} = undef unless exists $self->{uriResolver};
@@ -79,24 +79,26 @@ sub getStreamSource {
 sub translate {
     my ($self, $xmlDocumentStr) = @_;
         try {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XMLLOGGING})) {
-                $self->{logUtil}->putF("xml: \n" . $xmlDocumentStr, $self, "translate(String xmlDocumentStr)");
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{XMLLOGGING})) {
+                $self->{logUtil}->putF("xml: \n" . ($xmlDocumentStr // 'null'), $self, "translate(String xmlDocumentStr)");
             }
             if (!defined($self->getURIResolver())) {
-                die ("No URIResolver");
+                die java::lang::Throwable::jnew('java::lang::Exception', "No URIResolver");
             }
-            my $result = 'org::allbinary::data::tree::dom::XslHelper'->getInstance()->translate($self->getURIResolver(), 'javax::xml::transform::stream::StreamSource'->new($self->getInputStream()), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new($xmlDocumentStr)));
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XSLLOGGING})) {
-                $self->{logUtil}->putF("translated xml: " . $result, $self, "translate(String xmlDocumentStr)");
+            my $result = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::XslHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::XslHelper'))->getInstance()->translate($self->getURIResolver(), 'javax::xml::transform::stream::StreamSource'->new($self->getInputStream()), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new($xmlDocumentStr)));
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{XSLLOGGING})) {
+                $self->{logUtil}->putF("translated xml: " . ($result // 'null'), $self, "translate(String xmlDocumentStr)");
             }
-            my $transformInfoObjectConfigGeneratorInterface = 'org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'->getInstance()->getInstance($self->getTransformInfoInterface());
+            my $transformInfoObjectConfigGeneratorInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory'))->getInstance()->getInstance($self->getTransformInfoInterface());
             return $transformInfoObjectConfigGeneratorInterface->process($result);
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{transformInfoInterface}->log(), $self, "translate(document)", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -104,13 +106,13 @@ use java::io::InputStream ();
 # use java::io::StringBufferInputStream ();
 # use javax::xml::transform::URIResolver ();
 # use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::data::tree::dom::XslHelper ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGenerator ();
-use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::data::tree::dom::XslHelper ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGenerator ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::generator::TransformInfoObjectConfigGeneratorFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::visual::transform::BasicTransformerInterface ();
 

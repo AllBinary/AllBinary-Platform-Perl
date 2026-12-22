@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::android::Toa
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -46,7 +46,7 @@ sub makeToast {
         my ($self) = @_;
         $self->{context} = undef unless exists $self->{context};
         $self->{string} = undef unless exists $self->{string};
-        $self->{time} = undef unless exists $self->{time};
+        $self->{time} = 0 unless exists $self->{time};
     }
     
 
@@ -63,13 +63,15 @@ sub makeToast {
 
     sub run {
         my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
             try {
                 'android::widget::Toast'->makeText($self->{context}, $self->{string}, $self->{time})->show();
-            } catch ($e) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            }
+                } else { die $jexception; }}
     }
     }
 
@@ -79,8 +81,8 @@ use java::lang::LazyStatic ();
 # use android::content::Context ();
 # use android::view::View ();
 # use android::widget::Toast ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

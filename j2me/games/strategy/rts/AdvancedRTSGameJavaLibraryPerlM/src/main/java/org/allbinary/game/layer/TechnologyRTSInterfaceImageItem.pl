@@ -23,14 +23,14 @@ use parent -norequire,'org::allbinary::graphics::form::item::ABCustomImageItem',
 sub _init_fields {
     my ($self) = @_;
     $self->{rtsInterface} = undef unless exists $self->{rtsInterface};
-    $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen(10000);
+    $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen(10000);
     $self->{LEVEL} = "Level";
     $self->{COST} = "Cost";
     $self->{DOLLAR} = "\$";
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{costString} = 'org::allbinary::logic::java::character::CharArrayFactory'->getInstance()->getZeroCharArray();
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
+    $self->{costString} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::character::CharArrayFactory'} // java::lang::Object::jload('org::allbinary::logic::java::character::CharArrayFactory'))->getInstance()->getZeroCharArray();
     $self->{costLength} = 0 unless exists $self->{costLength};
-    $self->{levelString} = 'org::allbinary::logic::java::character::CharArrayFactory'->getInstance()->getZeroCharArray();
+    $self->{levelString} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::character::CharArrayFactory'} // java::lang::Object::jload('org::allbinary::logic::java::character::CharArrayFactory'))->getInstance()->getZeroCharArray();
     $self->{levelLength} = 0 unless exists $self->{levelLength};
     $self->{adjustedCostLabelY} = 0 unless exists $self->{adjustedCostLabelY};
     $self->{adjustedCostX} = 0 unless exists $self->{adjustedCostX};
@@ -62,12 +62,12 @@ sub updateMeasurement {
             ) {
             $imageHeight = $image->getHeight();
         }
-        $self->{adjustedCostLabelY} = -$self->{yOffset} + $imageHeight - (3 * $fontHeight);
-        $self->{adjustedCostY} = -$self->{yOffset} + $imageHeight - (2 * $fontHeight);
-        $self->{adjustedCostX} = 2 + (length($self->{DOLLAR}) * ($fontHeight - 1));
-        $self->{adjustedLevelY} = -$self->{yOffset} + $imageHeight - $fontHeight;
-        $self->{adjustedLevelX} = 2 + (length($self->{LEVEL}) * ($fontHeight - 1));
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{adjustedCostLabelY} = ((((((((-($self->{yOffset})) & 4294967295) ^ 2147483648) - 2147483648) + $imageHeight - (((((3 * $fontHeight) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{adjustedCostY} = ((((((((-($self->{yOffset})) & 4294967295) ^ 2147483648) - 2147483648) + $imageHeight - (((((2 * $fontHeight) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{adjustedCostX} = ((((2 + (((((length($self->{DOLLAR}) * ((((($fontHeight - 1) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{adjustedLevelY} = ((((((((-($self->{yOffset})) & 4294967295) ^ 2147483648) - 2147483648) + $imageHeight - $fontHeight) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{adjustedLevelX} = ((((2 + (((((length($self->{LEVEL}) * ((((($fontHeight - 1) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
@@ -91,26 +91,26 @@ sub paintXY {
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{myFontProcessor}->process($graphics);
         $self->SUPER::paintXY($graphics, $x, $y);
-        my $xa = $x + 2;
-        $graphics->drawString($self->{COST}, $xa, $y + $self->{adjustedCostLabelY}, 0);
-        $graphics->drawString($self->{DOLLAR}, $xa, $y + $self->{adjustedCostY}, 0);
-        $graphics->drawChars($self->{costString}, 0, $self->{costLength}, $x + $self->{adjustedCostX}, $y + $self->{adjustedCostY}, 0);
-        $graphics->drawString($self->{LEVEL}, $xa, $y + $self->{adjustedLevelY}, 0);
-        $graphics->drawChars($self->{levelString}, 0, $self->{levelLength}, $x + $self->{adjustedLevelX}, $y + $self->{adjustedLevelY}, 0);
+        my $xa = (((($x + 2) & 4294967295) ^ 2147483648) - 2147483648);
+        $graphics->drawString($self->{COST}, $xa, (((($y + $self->{adjustedCostLabelY}) & 4294967295) ^ 2147483648) - 2147483648), 0);
+        $graphics->drawString($self->{DOLLAR}, $xa, (((($y + $self->{adjustedCostY}) & 4294967295) ^ 2147483648) - 2147483648), 0);
+        $graphics->drawChars($self->{costString}, 0, $self->{costLength}, (((($x + $self->{adjustedCostX}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{adjustedCostY}) & 4294967295) ^ 2147483648) - 2147483648), 0);
+        $graphics->drawString($self->{LEVEL}, $xa, (((($y + $self->{adjustedLevelY}) & 4294967295) ^ 2147483648) - 2147483648), 0);
+        $graphics->drawChars($self->{levelString}, 0, $self->{levelLength}, (((($x + $self->{adjustedLevelX}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{adjustedLevelY}) & 4294967295) ^ 2147483648) - 2147483648), 0);
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
 use org::allbinary::graphics::form::item::ABCustomImageItem ();
-use org::allbinary::logic::java::character::CharArrayFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use org::allbinary::logic::java::character::CharArrayFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::logic::math::PrimitiveLongUtil ();
 
 1;
 

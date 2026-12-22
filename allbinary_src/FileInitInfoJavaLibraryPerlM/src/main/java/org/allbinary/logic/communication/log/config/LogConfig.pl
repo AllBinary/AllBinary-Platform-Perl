@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{isEnabled} = undef unless exists $self->{isEnabled};
+    $self->{isEnabled} = 0 unless exists $self->{isEnabled};
     $self->{name} = undef unless exists $self->{name};
     $self->{description} = undef unless exists $self->{description};
     $self->{path} = undef unless exists $self->{path};
@@ -54,16 +54,16 @@ sub _new1 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $enabledValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::business::entry::EntryData'->getInstance()->{ENABLE}, $node->getChildNodes());
-        my $isEnabledString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($enabledValueNode);
-        $self->{isEnabled} = 'org::allbinary::logic::java::bool::BooleanUtil'->getInstance()->getFromString($isEnabledString);
-        my $logConfigData = 'org::allbinary::logic::communication::log::config::LogConfigData'->getInstance();
-        my $nameValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($logConfigData->{NAME}, $node->getChildNodes());
-        $self->{name} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($nameValueNode);
-        my $descriptionValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($logConfigData->{DESCRIPTION}, $node->getChildNodes());
-        $self->{description} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($descriptionValueNode);
-        my $fileValueNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($logConfigData->{FILE}, $node->getChildNodes());
-        $self->{fileName} = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($fileValueNode);
+        my $enabledValueNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENABLE}, $node->getChildNodes());
+        my $isEnabledString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($enabledValueNode);
+        $self->{isEnabled} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanUtil'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanUtil'))->getInstance()->getFromString($isEnabledString);
+        my $logConfigData = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::LogConfigData'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::LogConfigData'))->getInstance();
+        my $nameValueNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($logConfigData->{NAME}, $node->getChildNodes());
+        $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($nameValueNode);
+        my $descriptionValueNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($logConfigData->{DESCRIPTION}, $node->getChildNodes());
+        $self->{description} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($descriptionValueNode);
+        my $fileValueNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($logConfigData->{FILE}, $node->getChildNodes());
+        $self->{fileName} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($fileValueNode);
     return $self;
 }
 
@@ -131,12 +131,12 @@ sub setFileName {
 # throws Exception
 sub getDoc {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
-        $stringBuffer->append('org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath());
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH});
         $stringBuffer->append($self->getFileName());
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($stringBuffer));
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create('org::allbinary::logic::io::AbFileLocalInputStream'->new($file));
+        my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(java::lang::Object::jstring($stringBuffer));
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileLocalInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileLocalInputStream'))->new($file));
         return $document;
 }
 
@@ -144,41 +144,41 @@ sub getDoc {
 # throws Exception
 sub getTypeVector {
     my ($self) = @_;
-        my $logKeyVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $logKeyVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $document = $self->getDoc();
-        my $logConfigTypesNodeList = $document->getElementsByTagName('org::allbinary::logic::communication::log::config::type::LogConfigTypesData'->getInstance()->{NAME});
+        my $logConfigTypesNodeList = $document->getElementsByTagName(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypesData'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypesData'))->getInstance()->{NAME});
         my $logConfigTypesNode = $logConfigTypesNodeList->item(0);
-        my $logConfigTypeNodeVector = 'org::allbinary::data::tree::dom::DomSearchHelper'->getAllNodes('org::allbinary::logic::communication::log::config::type::LogConfigTypeData'->getInstance()->{NAME}, $logConfigTypesNode->getChildNodes());
+        my $logConfigTypeNodeVector = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getAllNodes(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeData'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeData'))->getInstance()->{NAME}, $logConfigTypesNode->getChildNodes());
         my $size = $logConfigTypeNodeVector->size();
         for (my $i = 0; $i < $size; $i++) {
             my $node = $logConfigTypeNodeVector->get($i);
-            my $logType = 'org::allbinary::logic::communication::log::config::type::LogConfigTypes'->getInstance($node);
+            my $logType = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypes'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypes'))->getInstance($node);
             $logKeyVector->add($logType);
         }
         return $logKeyVector;
 }
 
 use java::lang::Object ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::config::type::LogConfigType ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeData ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypesData ();
-use org::allbinary::logic::io::AbFileLocalInputStream ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::java::bool::BooleanUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::logic::communication::log::config::LogConfigData ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::globals::PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigType ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeData ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypesData ();
+# lazy: use org::allbinary::logic::io::AbFileLocalInputStream ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::java::bool::BooleanUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::logic::communication::log::config::LogConfigData ();
 
 1;
 

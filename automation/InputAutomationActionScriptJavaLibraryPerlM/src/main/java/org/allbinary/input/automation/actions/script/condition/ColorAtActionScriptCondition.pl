@@ -23,10 +23,10 @@ our $NAME = "If Color At";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{colorAtActionScriptConditionJPanel} = undef unless exists $self->{colorAtActionScriptConditionJPanel};
     $self->{point} = undef unless exists $self->{point};
-    $self->{colorRangeInterface} = 'org::allbinary::media::image::analysis::ColorRange'->new();
+    $self->{colorRangeInterface} = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ColorRange'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ColorRange'))->new();
 }
 
 sub new {
@@ -43,39 +43,39 @@ sub _new1 {
     _init_fields($self);
         # super(...) made $self above
         $self->{point} = 'java::awt::Point'->new(0, 0);
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'NAME')), $node->getChildNodes());
+        my $actionNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'NAME')), $node->getChildNodes());
         if (defined($actionNode)) {
             my $nodeList = $actionNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $childNode = $nodeList->item($index);
                 if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::LOCATION_X // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'LOCATION_X'))) == 0) {
-                    my $locationX = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
-                    $self->{point}->{x} = ("" . ($locationX));
+                    my $locationX = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
+                    do { my $jo = $self->{point}; $jo->{x} = ("" . ($locationX)) };
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::LOCATION_Y // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'LOCATION_Y'))) == 0) {
-                    my $locationY = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
-                    $self->{point}->{y} = ("" . ($locationY));
+                    my $locationY = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
+                    do { my $jo = $self->{point}; $jo->{y} = ("" . ($locationY)) };
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MIN_RED // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MIN_RED'))) == 0) {
-                    my $string = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $string = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->getColorRangeInterface()->setMinRed(("" . ($string)));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MAX_RED // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MAX_RED'))) == 0) {
-                    my $string = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $string = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->getColorRangeInterface()->setMaxRed(("" . ($string)));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MIN_GREEN // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MIN_GREEN'))) == 0) {
-                    my $string = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $string = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->getColorRangeInterface()->setMinGreen(("" . ($string)));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MAX_GREEN // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MAX_GREEN'))) == 0) {
-                    my $string = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $string = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->getColorRangeInterface()->setMaxGreen(("" . ($string)));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MIN_BLUE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MIN_BLUE'))) == 0) {
-                    my $string = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $string = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->getColorRangeInterface()->setMinBlue(("" . ($string)));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MAX_BLUE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MAX_BLUE'))) == 0) {
-                    my $string = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $string = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->getColorRangeInterface()->setMaxBlue(("" . ($string)));
                 }
             }
         } else {
-            die ("Color At Action Script Condition Node Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Color At Action Script Condition Node Null");
         }
         $self->init();
     return $self;
@@ -96,7 +96,7 @@ sub _new0 {
 sub init {
     my ($self) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
-        $self->{colorAtActionScriptConditionJPanel} = 'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel'->new($self);
+        $self->{colorAtActionScriptConditionJPanel} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel'))->new($self);
 }
 
 
@@ -124,7 +124,7 @@ sub showDialog {
 sub toHashMap {
     my ($self) = @_;
     return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::LOCATION_X // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'LOCATION_X')), ("" . ($self->getPoint()->{x})));
         $hashMap->put(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::LOCATION_Y // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'LOCATION_Y')), ("" . ($self->getPoint()->{y})));
         $hashMap->put(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MIN_RED // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MIN_RED')), ("" . ($self->getColorRangeInterface()->getMinRed())));
@@ -133,7 +133,7 @@ sub toHashMap {
         $hashMap->put(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MAX_GREEN // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MAX_GREEN')), ("" . ($self->getColorRangeInterface()->getMaxGreen())));
         $hashMap->put(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MIN_BLUE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MIN_BLUE')), ("" . ($self->getColorRangeInterface()->getMinBlue())));
         $hashMap->put(($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::MAX_BLUE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'MAX_BLUE')), ("" . ($self->getColorRangeInterface()->getMaxBlue())));
-        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
+        $self->{logUtil}->putF("HashMap: " . (java::lang::Object::jstring($hashMap) // 'null'), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -143,7 +143,7 @@ sub toXmlNode {
     my ($self, $document) = @_;
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         my $node = $self->SUPER::toXmlNode($document);
-        $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'NAME')), $self->toHashMap()));
+        $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNodeWithValueNodes($document, ($org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData', 'NAME')), $self->toHashMap()));
         return $node;
 }
 
@@ -152,9 +152,9 @@ sub toXmlNode {
 sub shouldProcess {
     my ($self, $frame) = @_;
     return $self->SUPER::shouldProcess(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::shouldProcess');
-        my $capturedBufferedImageCacheable = ('org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'->getInstance())->get(("" . ($frame)));
+        my $capturedBufferedImageCacheable = (($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'))->getInstance())->get(("" . ($frame)));
         my $bufferedImage = $capturedBufferedImageCacheable->getBufferedImage();
-        my $automaticCacheInterface = 'org::allbinary::graphics::color::ColorCacheFactory'->getInstance();
+        my $automaticCacheInterface = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::ColorCacheFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::ColorCacheFactory'))->getInstance();
         my $colorInteger = ("" . ($bufferedImage->getRGB($self->getPoint()->{x}, $self->getPoint()->{y})));
         my $colorCacheable = $automaticCacheInterface->get($colorInteger);
         my $color = $colorCacheable->getColor();
@@ -168,7 +168,7 @@ sub shouldProcess {
 sub log {
     my ($self) = @_;
     return $self->SUPER::log(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::log');
-        my $message = java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("getPoint(): ")->append(java::lang::Object::jstring($self->getPoint()))->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE})->append(java::lang::Object::jstring($self->getColorRangeInterface())));
+        my $message = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("getPoint(): ")->append(java::lang::Object::jstring($self->getPoint()))->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE})->append(java::lang::Object::jstring($self->getColorRangeInterface())));
         $self->{logUtil}->putF($message, $self, "log");
 }
 
@@ -191,27 +191,27 @@ use java::lang::Object ();
 # use java::awt::Point ();
 # use java::awt::image::BufferedImage ();
 use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::graphics::color::ColorCacheFactory ();
-use org::allbinary::graphics::color::ColorCacheable ();
-use org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
-use org::allbinary::media::image::analysis::ColorRange ();
-use org::allbinary::media::image::analysis::ColorRangeInterface ();
-use org::allbinary::media::image::cache::BufferedImageFrameCacheable ();
-use org::allbinary::string::CommonSeps ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::graphics::color::ColorCacheFactory ();
+# lazy: use org::allbinary::graphics::color::ColorCacheable ();
+# lazy: use org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
+# lazy: use org::allbinary::media::image::analysis::ColorRange ();
+# lazy: use org::allbinary::media::image::analysis::ColorRangeInterface ();
+# lazy: use org::allbinary::media::image::cache::BufferedImageFrameCacheable ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::input::automation::actions::script::condition::BasicProfileActionScriptCondition ();
 use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionInterface ();
 use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionData ();
-use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel ();
 
 1;
 

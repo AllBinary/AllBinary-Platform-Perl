@@ -145,7 +145,7 @@ sub setOurPrice {
 
 sub getRank {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{rank}) & 0xffffffff));
+        return $self->{rank};
 }
 
 
@@ -197,11 +197,11 @@ sub getDisplayInBrowserContraintsInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::advertisement::image::AdvertisementImageInterface ();
-use org::allbinary::business::advertisement::product::AdvertisementProductInterface ();
-use org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
+# lazy: use org::allbinary::business::advertisement::image::AdvertisementImageInterface ();
+# lazy: use org::allbinary::business::advertisement::product::AdvertisementProductInterface ();
+# lazy: use org::allbinary::business::advertisement::thumbnail::AdvertisementThumbnailInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::Money ();
+# lazy: use org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraintsInterface ();
 use org::allbinary::business::advertisement::AdvertisementInterface ();
 
 1;

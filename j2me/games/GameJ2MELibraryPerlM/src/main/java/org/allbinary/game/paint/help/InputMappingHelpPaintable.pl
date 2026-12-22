@@ -87,21 +87,21 @@ sub updateMeasurement {
             $actionString = java::lang::Object::jstring($stringMaker->append($inputInfo->[$index])->append($self->{commonSeps}->{COLON})->append($self->{commonSeps}->{SPACE})->append($self->{commonSeps}->{SPACE}));
             $updateMyFontProperties->{actionStringArray}->[$index] = $actionString;
             $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
-            $updateMyFontProperties->{keymappingBeginWidthArray}->[$index] = (POSIX::floor(($font->stringWidth(java::lang::Object::jstring($stringMaker->append($updateMyFontProperties->{actionStringArray}->[$index])->append($keyMappings)))) / (2 ** (1))));
-            $updateMyFontProperties->{actionStringDeltaXArray}->[$index] = $font->stringWidth($actionString);
+            do { my $ja = $updateMyFontProperties->{keymappingBeginWidthArray}; my $ji = $index; $ja->[$ji] = (do { use integer; $font->stringWidth(java::lang::Object::jstring($stringMaker->append($updateMyFontProperties->{actionStringArray}->[$index])->append($keyMappings))) >> 1 }) };
+            do { my $ja = $updateMyFontProperties->{actionStringDeltaXArray}; my $ji = $index; $ja->[$ji] = $font->stringWidth($actionString) };
             $size2 = $list->size();
             $updateMyFontProperties->{inputDeltaXArray}->[$index] = [(0) x ($size2)];
             $updateMyFontProperties->{sepArray}->[$index] = [(undef) x ($size2)];
             $updateMyFontProperties->{sepWidthArray}->[$index] = [(0) x ($size2)];
             for (my $index2 = 0; $index2 < $size2; $index2++) {
                 $input = $list->{objectArray}->[$index2];
-                $updateMyFontProperties->{inputDeltaXArray}->[$index]->[$index2] = $font->stringWidth($input->getName());
+                do { my $ja = $updateMyFontProperties->{inputDeltaXArray}->[$index]; my $ji = $index2; $ja->[$ji] = $font->stringWidth($input->getName()) };
                 $updateMyFontProperties->{sepArray}->[$index]->[$index2] = $self->{EMPTY_STRING};
-                if ($index2 + 1 < $list->size()) {
+                if ((((($index2 + 1) & 4294967295) ^ 2147483648) - 2147483648) < $list->size()) {
                     if ($list->size() == 2) {
                         $updateMyFontProperties->{sepArray}->[$index]->[$index2] = $org::allbinary::game::paint::help::InputMappingHelpPaintable::AND;
                     } else {
-                        if ($index2 + 2 == $list->size()) {
+                        if ((((($index2 + 2) & 4294967295) ^ 2147483648) - 2147483648) == $list->size()) {
                             $updateMyFontProperties->{sepArray}->[$index]->[$index2] = $org::allbinary::game::paint::help::InputMappingHelpPaintable::MORE_THAN_TWO_IN_LIST_AND;
                         } else {
                             $updateMyFontProperties->{sepArray}->[$index]->[$index2] = $org::allbinary::game::paint::help::InputMappingHelpPaintable::SEP;
@@ -109,7 +109,7 @@ sub updateMeasurement {
                     }
                 }
                 if ($updateMyFontProperties->{sepArray}->[$index]->[$index2] ne $self->{EMPTY_STRING}) {
-                    $updateMyFontProperties->{sepWidthArray}->[$index]->[$index2] = $font->stringWidth($updateMyFontProperties->{sepArray}->[$index]->[$index2]);
+                    do { my $ja = $updateMyFontProperties->{sepWidthArray}->[$index]; my $ji = $index2; $ja->[$ji] = $font->stringWidth($updateMyFontProperties->{sepArray}->[$index]->[$index2]) };
                 }
             }
         }
@@ -175,11 +175,11 @@ sub get {
         for (my $index = 0; $index < $size; $index++) {
             $key = $keyList->{objectArray}->[$index];
             $stringBuffer->append($key->getName());
-            if ($index + 1 < $keyList->size()) {
+            if ((((($index + 1) & 4294967295) ^ 2147483648) - 2147483648) < $keyList->size()) {
                 if ($keyList->size() == 2) {
                     $stringBuffer->append($org::allbinary::game::paint::help::InputMappingHelpPaintable::AND);
                 } else {
-                    if ($index + 2 == $keyList->size()) {
+                    if ((((($index + 2) & 4294967295) ^ 2147483648) - 2147483648) == $keyList->size()) {
                         $stringBuffer->append($org::allbinary::game::paint::help::InputMappingHelpPaintable::MORE_THAN_TWO_IN_LIST_AND);
                     } else {
                         $stringBuffer->append($org::allbinary::game::paint::help::InputMappingHelpPaintable::SEP);
@@ -197,7 +197,7 @@ sub paint {
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
         $graphics->setColor(int($self->{basicColor}));
-        $graphics->drawString($self->{title}, $halfWidth - $self->{titleBeginWidth}, $self->{updateMyFontProperties}->{charHeight}, $self->{anchor});
+        $graphics->drawString($self->{title}, (((($halfWidth - $self->{titleBeginWidth}) & 4294967295) ^ 2147483648) - 2147483648), $self->{updateMyFontProperties}->{charHeight}, $self->{anchor});
         my $inputInfo = $self->{inputInfo};
         my $size = scalar(@{$inputInfo});
         my $y = 0;
@@ -209,24 +209,24 @@ sub paint {
         my $sep = undef;
         my $beginWidth = 0;
         for (my $index = 0; $index < $size; $index++) {
-            $y = ($index + 3) * $self->{updateMyFontProperties}->{charHeight};
+            $y = ((((((((($index + 3) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{updateMyFontProperties}->{charHeight}) & 4294967295) ^ 2147483648) - 2147483648);
             $deltaX = 0;
             $list = $self->{keyMappingArray}->[$index];
             $size2 = $list->size();
             $beginWidth = $self->{updateMyFontProperties}->{keymappingBeginWidthArray}->[$index];
             $graphics->setColor(int($self->{actionBasicColor}->[$index]));
             $actionString = $self->{updateMyFontProperties}->{actionStringArray}->[$index];
-            $graphics->drawString($actionString, $halfWidth - $beginWidth + $deltaX, $y, $self->{anchor});
-            $deltaX += $self->{updateMyFontProperties}->{actionStringDeltaXArray}->[$index];
+            $graphics->drawString($actionString, (((($halfWidth - $beginWidth + $deltaX) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{anchor});
+            $deltaX = (((($deltaX + ($self->{updateMyFontProperties}->{actionStringDeltaXArray}->[$index])) & 4294967295) ^ 2147483648) - 2147483648);
             for (my $index2 = 0; $index2 < $size2; $index2++) {
                 $input = $list->{objectArray}->[$index2];
                 $graphics->setColor(int($self->{inputBasicColorArray}->[$index]->[$index2]));
-                $graphics->drawString($input->getName(), $halfWidth - $beginWidth + $deltaX, $y, $self->{anchor});
-                $deltaX += $self->{updateMyFontProperties}->{inputDeltaXArray}->[$index]->[$index2];
+                $graphics->drawString($input->getName(), (((($halfWidth - $beginWidth + $deltaX) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{anchor});
+                $deltaX = (((($deltaX + ($self->{updateMyFontProperties}->{inputDeltaXArray}->[$index]->[$index2])) & 4294967295) ^ 2147483648) - 2147483648);
                 $sep = $self->{updateMyFontProperties}->{sepArray}->[$index]->[$index2];
                 $graphics->setColor(int($self->{basicColor}));
-                $graphics->drawString($sep, $halfWidth - $beginWidth + $deltaX, $y, $self->{anchor});
-                $deltaX += $self->{updateMyFontProperties}->{sepWidthArray}->[$index]->[$index2];
+                $graphics->drawString($sep, (((($halfWidth - $beginWidth + $deltaX) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{anchor});
+                $deltaX = (((($deltaX + ($self->{updateMyFontProperties}->{sepWidthArray}->[$index]->[$index2])) & 4294967295) ^ 2147483648) - 2147483648);
             }
         }
 }

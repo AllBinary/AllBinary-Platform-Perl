@@ -43,21 +43,21 @@ sub new {
 sub getNextInstance {
     my ($self, $hashtable, $x, $y, $z) = @_;
     return $self->SUPER::getNextInstance(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::ABHashtable'))) && __PACKAGE__->can('SUPER::getNextInstance');
-        die (($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{NOT_IMPLEMENTED});
 }
 
 
 sub getTotal {
     my ($self) = @_;
     return $self->SUPER::getTotal(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotal');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub getId {
     my ($self) = @_;
     return $self->SUPER::getId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getId');
-        return unpack('l', pack('L', ($self->{id}) & 0xffffffff));
+        return $self->{id};
 }
 
 use java::lang::Object ();

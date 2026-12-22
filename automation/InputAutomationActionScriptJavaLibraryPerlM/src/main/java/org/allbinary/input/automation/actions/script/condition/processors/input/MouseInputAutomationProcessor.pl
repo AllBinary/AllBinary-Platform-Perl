@@ -32,9 +32,9 @@ sub new {
 # throws Exception
 sub process {
     my ($class, $mouseActionScriptInputInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Start - Processing Mouse Input at: ")->append(java::lang::Object::jstring($mouseActionScriptInputInterface->getPoint()))->append(" clicks: ")->appendint(int($mouseActionScriptInputInterface->getButtonClicks()))), "MouseInputAutomationProcessor", $commonStrings->{PROCESS});
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        $logUtil->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Start - Processing Mouse Input at: ")->append(java::lang::Object::jstring($mouseActionScriptInputInterface->getPoint()))->append(" clicks: ")->appendint($mouseActionScriptInputInterface->getButtonClicks())), "MouseInputAutomationProcessor", $commonStrings->{PROCESS});
         my $inputRobotInterface = $mouseActionScriptInputInterface->getInputRobotInterface();
         if ($mouseActionScriptInputInterface->getPoint()->{x} != -1 && $mouseActionScriptInputInterface->getPoint()->{y} != -1) {
             $inputRobotInterface->mouseMove($mouseActionScriptInputInterface->getPoint());
@@ -49,10 +49,10 @@ sub process {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use java::lang::Thread ();
 
 1;

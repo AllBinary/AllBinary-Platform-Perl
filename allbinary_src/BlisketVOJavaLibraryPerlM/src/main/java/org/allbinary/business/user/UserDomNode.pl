@@ -38,12 +38,12 @@ sub new {
 # throws Exception
 sub toXmlNode {
     my ($self, $document) = @_;
-        my $EMPTY_STRING = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         my $hashMap = $self->{dataMappingInterface}->toHashMap();
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED}, $EMPTY_STRING);
-        $hashMap->put('org::allbinary::business::entry::EntryData'->getInstance()->{ENCRYPTION}, $EMPTY_STRING);
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $EMPTY_STRING);
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENCRYPTION}, $EMPTY_STRING);
         $hashMap->put(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD')), $EMPTY_STRING);
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::business::user::UserData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'NAME')), $hashMap);
+        return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::UserData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'NAME')), $hashMap);
 }
 
 
@@ -62,13 +62,13 @@ sub view {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::entry::EntryData ();
-use org::allbinary::data::tables::TableMappingInterface ();
+# lazy: use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::data::tables::TableMappingInterface ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::string::StringUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::business::user::UserData ();
 
 1;

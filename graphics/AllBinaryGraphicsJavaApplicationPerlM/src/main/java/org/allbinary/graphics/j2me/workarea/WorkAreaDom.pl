@@ -39,15 +39,15 @@ sub new {
             my $numberOfworkAreas = $workAreaNodeList->getLength();
             if ($numberOfworkAreas == 1) {
                 my $numberOfNodes = $workAreaNodeList->getLength();
-                my $nameNode = 'org::allbinary::dom::DomHelper'->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::WorkAreaDom::NAME, $workAreaNodeList->item(0)->getChildNodes());
+                my $nameNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::WorkAreaDom::NAME, $workAreaNodeList->item(0)->getChildNodes());
                 my $nameTextNode = $nameNode->getFirstChild();
                 $self->{name} = $nameTextNode->getNodeValue();
             } else {
-                die ("Wrong Number of WorkAreas: " . $numberOfworkAreas);
+                die java::lang::Throwable::jnew('java::lang::Exception', "Wrong Number of WorkAreas: " . $numberOfworkAreas);
             }
-            $self->{canvasNodeList} = 'org::allbinary::dom::DomHelper'->getInstance()->getChildrenWithoutTextNodes($org::allbinary::graphics::j2me::workarea::WorkAreaDom::FRAMES, $workAreaNodeList->item(0)->getChildNodes());
+            $self->{canvasNodeList} = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->getChildrenWithoutTextNodes($org::allbinary::graphics::j2me::workarea::WorkAreaDom::FRAMES, $workAreaNodeList->item(0)->getChildNodes());
         } else {
-            die ("workArea Node Not Found");
+            die java::lang::Throwable::jnew('java::lang::Exception', "workArea Node Not Found");
         }
     return $self;
 }
@@ -65,11 +65,11 @@ sub getCanvasNodes {
 }
 
 use java::lang::Object ();
-use org::allbinary::dom::DomHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::dom::DomHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 
 1;
 

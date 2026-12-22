@@ -61,7 +61,7 @@ sub updateSession {
 use java::lang::Object ();
 use java::util::HashMap ();
 use org::allbinary::business::user::modules::User ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
 
 1;
 

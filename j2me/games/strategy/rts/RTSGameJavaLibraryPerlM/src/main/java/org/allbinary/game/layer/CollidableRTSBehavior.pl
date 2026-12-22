@@ -32,7 +32,7 @@ sub new {
 sub isCollision {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
     return $self->SUPER::isCollision(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::isCollision');
-        my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
+        my $collisionTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionTypeFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionTypeFactory'))->getInstance();
         my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
         if (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{PICKUP})
             ) {
@@ -54,7 +54,7 @@ sub isCollision {
 sub collide {
     my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
     return $self->SUPER::collide(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::collide');
-        my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
+        my $collisionTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollisionTypeFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollisionTypeFactory'))->getInstance();
         my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
         if (java::lang::Object::jsame($collisionType, $collisionTypeFactory->{PICKUP})
             ) {
@@ -74,8 +74,8 @@ sub collideNone {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::collision::CollisionType ();
-use org::allbinary::game::collision::CollisionTypeFactory ();
+# lazy: use org::allbinary::game::collision::CollisionType ();
+# lazy: use org::allbinary::game::collision::CollisionTypeFactory ();
 use org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior ();
 
 1;

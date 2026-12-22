@@ -37,11 +37,11 @@ sub new {
 
 sub getLastSeparatorIndex {
     my ($self, $requestPath) = @_;
-        my $beginIndex = rindex($requestPath, 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+        my $beginIndex = rindex($requestPath, ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
         if ($beginIndex < 0) {
             $beginIndex = rindex($requestPath, "\\");
         }
-        return unpack('l', pack('L', ($beginIndex) & 0xffffffff));
+        return $beginIndex;
 }
 
 
@@ -52,13 +52,13 @@ sub generateFileName {
         if ($beginIndex < 0) {
             return $requestPath;
         } else {
-            return substr($requestPath, $beginIndex + 1);
+            return (($beginIndex + 1) >= 0 && ($beginIndex + 1) <= length($requestPath) ? substr($requestPath, ($beginIndex + 1)) : java::lang::Object::jsubstring($requestPath, ($beginIndex + 1)));
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
 
 1;
 

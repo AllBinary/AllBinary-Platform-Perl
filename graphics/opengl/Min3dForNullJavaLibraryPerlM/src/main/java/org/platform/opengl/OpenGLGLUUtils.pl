@@ -24,19 +24,19 @@ sub getInstance {
 
 sub makeByteBuffer {
     my ($self, $bmp, $flip) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub texImage2D_j8_1 {
     my ($self, $gl, $glVersion, $target, $level, $generateMipMap, $openGLESImage, $border, $flip) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub texImage2D_j8_2 {
     my ($self, $gl, $glVersion, $target, $level, $generateMipMap, $bitmap, $border, $flip) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 sub texImage2D {
@@ -54,9 +54,9 @@ sub texImage2D_j8 {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::nio::ByteBuffer ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::graphics::OpenGLBitmap ();
-use org::allbinary::image::opengles::OpenGLESImage ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use org::allbinary::graphics::OpenGLBitmap ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImage ();
 
 1;
 

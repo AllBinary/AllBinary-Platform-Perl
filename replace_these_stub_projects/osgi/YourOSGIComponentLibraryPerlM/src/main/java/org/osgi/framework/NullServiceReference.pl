@@ -29,24 +29,24 @@ sub new {
 
 sub getProperty {
     my ($self, $key) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
 }
 
 
 sub getPropertyKeys {
     my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getArrayInstance();
 }
 
 
 sub compareTo {
     my ($self, $o) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

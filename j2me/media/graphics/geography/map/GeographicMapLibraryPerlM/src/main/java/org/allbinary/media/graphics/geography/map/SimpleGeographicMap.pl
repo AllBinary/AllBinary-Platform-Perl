@@ -22,14 +22,14 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{id} = undef unless exists $self->{id};
     $self->{name} = undef unless exists $self->{name};
     $self->{cellTypeIdToGeographicMapCellType} = undef unless exists $self->{cellTypeIdToGeographicMapCellType};
     $self->{tiledLayer} = undef unless exists $self->{tiledLayer};
-    $self->{foregroundBasicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{NULL_COLOR};
-    $self->{backgroundBasicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{NULL_COLOR};
-    $self->{geographicMapCellTypeFactory} = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
+    $self->{foregroundBasicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{NULL_COLOR};
+    $self->{backgroundBasicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{NULL_COLOR};
+    $self->{geographicMapCellTypeFactory} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'))->getInstance();
 }
 
 
@@ -85,7 +85,7 @@ sub getCellTypeAt {
 
 sub getCellTypeFromMapCellTypeInt {
     my ($self, $cellTypeId) = @_;
-        return unpack('l', pack('L', ($self->{cellTypeIdToGeographicMapCellType}->[$cellTypeId]) & 0xffffffff));
+        return $self->{cellTypeIdToGeographicMapCellType}->[$cellTypeId];
 }
 
 
@@ -113,11 +113,11 @@ sub setBackgroundBasicColor {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
 
 1;
 

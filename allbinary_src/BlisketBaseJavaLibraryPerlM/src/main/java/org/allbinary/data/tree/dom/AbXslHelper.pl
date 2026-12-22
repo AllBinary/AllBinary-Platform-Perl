@@ -53,10 +53,12 @@ sub translate_j2_3 {
     my ($self, $xsltFilePath, $xmlFilePath) = @_;
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return java::lang::Object::jstring('org::allbinary::data::tree::dom::XslHelper'->getInstance()->translate('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new($xmlFilePath), 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
-        } catch ($e) {
+            return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::XslHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::XslHelper'))->getInstance()->translate('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new($xmlFilePath), 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 sub translate {
@@ -77,9 +79,9 @@ use java::lang::LazyStatic ();
 use java::io::ByteArrayOutputStream ();
 # use javax::xml::transform::stream::StreamResult ();
 # use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::data::tree::dom::XslHelper ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::data::tree::dom::XslHelper ();
 
 1;
 

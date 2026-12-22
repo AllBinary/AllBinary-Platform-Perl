@@ -107,9 +107,11 @@ sub executeUpdate {
     return $self->SUPER::executeUpdate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::executeUpdate');
         try {
             $self->{highScoresFactoryInterface}->fetchHighScores($self->getGameInfo(), $self);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -132,9 +134,11 @@ sub setHighScoresArray {
             $self->{highScoresHelper}->setHighScoresArray($highScoresArray);
             $self->updateCommand($self->{currentCommand});
             $self->setPaintable($self->getHighScoresPaintable());
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -146,7 +150,7 @@ sub updateCommand {
         my $gameCommandsFactory = ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance();
         if ($self->{highScoreCommandsFactory}->isHighScoreCommand($command)) {
             my $index = $self->{highScoreCommandsFactory}->getIndex($command);
-            my $nextIndex = $index + 1;
+            my $nextIndex = (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648);
             my $highScoresArray = $self->{highScoresHelper}->getHighScoresArray();
             if ($nextIndex >= scalar(@{$highScoresArray})) {
                 $nextIndex = 0;

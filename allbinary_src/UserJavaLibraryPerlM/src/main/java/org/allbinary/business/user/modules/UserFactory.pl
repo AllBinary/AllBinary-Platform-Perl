@@ -31,14 +31,14 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $hashMap) = @_;
-        return 'org::allbinary::business::user::modules::User'->new($hashMap);
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::User'} // java::lang::Object::jload('org::allbinary::business::user::modules::User'))->new($hashMap);
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
 use org::allbinary::business::user::UserFactoryInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::modules::User ();
+# lazy: use org::allbinary::business::user::UserInterface ();
+# lazy: use org::allbinary::business::user::modules::User ();
 
 1;
 

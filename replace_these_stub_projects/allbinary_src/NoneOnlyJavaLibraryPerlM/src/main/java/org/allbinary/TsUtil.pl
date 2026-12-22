@@ -37,7 +37,7 @@ sub getInstance {
 
 sub hashCode {
     my ($self, $anyType) = @_;
-        return unpack('l', pack('L', (java::lang::Object::jhash($anyType)) & 0xffffffff));
+        return java::lang::Object::jhash($anyType);
 }
 
 
@@ -57,7 +57,7 @@ sub getRecord {
 
 sub compareTo {
     my ($self, $a, $b) = @_;
-        return unpack('l', pack('L', (($a cmp $b)) & 0xffffffff));
+        return ((((($a cmp $b)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -75,13 +75,13 @@ sub equalsNotstring {
 
 sub toNumberFromChar {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', (ord($value)) & 0xffffffff));
+        return ord($value);
 }
 
 
 sub toNumber {
     my ($self, $value) = @_;
-        return unpack('l', pack('L', ($value) & 0xffffffff));
+        return $value;
 }
 
 

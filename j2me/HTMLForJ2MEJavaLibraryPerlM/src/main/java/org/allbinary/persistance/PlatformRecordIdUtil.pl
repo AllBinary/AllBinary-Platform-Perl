@@ -42,14 +42,14 @@ sub getInstance {
 
 sub getRecordId {
     my ($self, $abeClientInformation, $baseRecordId) = @_;
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($abeClientInformation->toShortString())->append('org::allbinary::string::CommonSeps'->getInstance()->{UNDERSCORE})->append($self->{PLATFORM_SHORT_NAME})->append($baseRecordId));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($abeClientInformation->toShortString())->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{UNDERSCORE})->append($self->{PLATFORM_SHORT_NAME})->append($baseRecordId));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
 
 1;
 

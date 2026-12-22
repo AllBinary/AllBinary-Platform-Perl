@@ -32,7 +32,7 @@ sub new {
 sub _new1 {
     my ($class, $abeClientInformation) = @_;
     my $self = $class->SUPER::new();
-        $self->setHelper('org::allbinary::business::init::db::InitDbHelperFactory'->getInstance($abeClientInformation));
+        $self->setHelper(($java::lang::Object::jloaded{'org::allbinary::business::init::db::InitDbHelperFactory'} // java::lang::Object::jload('org::allbinary::business::init::db::InitDbHelperFactory'))->getInstance($abeClientInformation));
     return $self;
 }
 
@@ -40,15 +40,15 @@ sub _new1 {
 sub _new2 {
     my ($class, $abeClientInformation, $databaseConnectionInfoInterface) = @_;
     my $self = $class->SUPER::new();
-        $self->setHelper('org::allbinary::business::init::db::InitDbHelperFactory'->getInstance($abeClientInformation, $databaseConnectionInfoInterface));
+        $self->setHelper(($java::lang::Object::jloaded{'org::allbinary::business::init::db::InitDbHelperFactory'} // java::lang::Object::jload('org::allbinary::business::init::db::InitDbHelperFactory'))->getInstance($abeClientInformation, $databaseConnectionInfoInterface));
     return $self;
 }
 
 use java::lang::Object ();
-use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
-use org::allbinary::business::init::db::InitDbHelperFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
+# lazy: use org::allbinary::business::init::db::InitDbHelperFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 use org::allbinary::business::installer::InitDb ();
 
 1;

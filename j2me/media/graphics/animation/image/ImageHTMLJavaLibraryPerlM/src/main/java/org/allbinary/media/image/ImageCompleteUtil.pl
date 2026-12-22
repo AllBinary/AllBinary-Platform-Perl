@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(18000);
-    $self->{allTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(120000);
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(18000);
+    $self->{allTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(120000);
 }
 
 sub new {
@@ -53,9 +53,9 @@ sub waitForImage {
 sub isReady {
     my ($self, $image, $name, $timeDelayHelper) = @_;
         my $playnImage = $image;
-        if (!($playnImage->getImage()->isReady()) && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0) {
+        if (!($playnImage->getImage()->isReady()) && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0.0) {
             if ($timeDelayHelper->isTime()) {
-                die ("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . $name);
+                die java::lang::Throwable::jnew('java::lang::Exception', "isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . ($name // 'null'));
             }
             return 0;
         }
@@ -67,9 +67,9 @@ sub isReady {
 sub waitForATime {
     my ($self, $image, $name, $timeDelayHelper) = @_;
         my $playnImage = $image;
-        while (!($playnImage->getImage()->isReady()) && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0) {
+        while (!($playnImage->getImage()->isReady()) && $playnImage->getImage()->width() + $playnImage->getImage()->height() == 0.0) {
             if ($timeDelayHelper->isTime()) {
-                die ("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . $name);
+                die java::lang::Throwable::jnew('java::lang::Exception', "waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: " . ($name // 'null'));
             }
         }
 }
@@ -79,10 +79,10 @@ sub waitForATime {
 sub waitForAll {
     my ($self) = @_;
         $self->{allTimeDelayHelper}->setStartTime();
-        my $hashtable = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->getHashtable();
-        my $objectArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($hashtable);
+        my $hashtable = ($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance()->getHashtable();
+        my $objectArray = ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->getKeysAsArray($hashtable);
         my $size = scalar(@{$objectArray});
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Total: " . $size, $self, "waitForAll");
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Total: " . $size, $self, "waitForAll");
         for (my $index = 0; $index < $size; $index++) {
             $self->waitForATime($hashtable->get($objectArray->[$index]), $objectArray->[$index], $self->{allTimeDelayHelper});
         }
@@ -90,12 +90,12 @@ sub waitForAll {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::HashtableUtil ();
-use org::microemu::device::playn::PlaynImage ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::image::GameFeatureImageCacheFactory ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::HashtableUtil ();
+# lazy: use org::microemu::device::playn::PlaynImage ();
 
 1;
 

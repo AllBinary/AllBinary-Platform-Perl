@@ -48,7 +48,7 @@ sub _new3 {
     _init_fields($self);
         # super(...) made $self above
         $self->{transformInfoInterface} = $transformInfoInterface;
-        $self->{themeVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{themeVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -59,7 +59,7 @@ sub _new4_1 {
     _init_fields($self);
         # super(...) made $self above
         $self->{transformInfoInterface} = $transformInfoInterface;
-        $self->{themeVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{themeVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     return $self;
 }
 
@@ -70,7 +70,7 @@ sub _new4_2 {
     _init_fields($self);
         # super(...) made $self above
         $self->{transformInfoInterface} = $transformInfoInterface;
-        $self->{themeVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{themeVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->addThemes($node);
     return $self;
 }
@@ -82,7 +82,7 @@ sub _new5 {
     _init_fields($self);
         # super(...) made $self above
         $self->{transformInfoInterface} = $transformInfoInterface;
-        $self->{themeVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{themeVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->addThemes($node);
     return $self;
 }
@@ -99,12 +99,12 @@ sub getTransformInfoInterface {
 sub addThemes {
     my ($self, $node) = @_;
     return $self->SUPER::addThemes(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Node'))) && __PACKAGE__->can('SUPER::addThemes');
-        my $themesNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode('org::allbinary::logic::visual::theme::ThemesData'->getInstance()->{NAME}, $node->getChildNodes());
+        my $themesNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemesData'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemesData'))->getInstance()->{NAME}, $node->getChildNodes());
         my $nodeList = $themesNode->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $themeNode = $nodeList->item($index);
-            if ($themeNode->getNodeName()->compareTo('org::allbinary::logic::visual::theme::ThemeData'->getInstance()->{NAME}) == 0) {
-                $self->{themeVector}->add('org::allbinary::logic::visual::theme::ThemeValidation'->new($self, $themeNode));
+            if ($themeNode->getNodeName()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemeData'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemeData'))->getInstance()->{NAME}) == 0) {
+                $self->{themeVector}->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemeValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemeValidation'))->new($self, $themeNode));
             }
         }
 }
@@ -140,7 +140,7 @@ sub toHashMap {
     my ($self) = @_;
     return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
         my $categoryHashMap = $self->SUPER::toHashMap();
-        $categoryHashMap->put('org::allbinary::logic::visual::theme::ThemesData'->getInstance()->{NAME}, $self->{themeVector});
+        $categoryHashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemesData'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemesData'))->getInstance()->{NAME}, $self->{themeVector});
         return $categoryHashMap;
 }
 
@@ -155,19 +155,19 @@ sub toVector {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::business::category::Category ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::visual::theme::ThemeData ();
-use org::allbinary::logic::visual::theme::ThemeValidation ();
-use org::allbinary::logic::visual::theme::ThemesData ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::business::category::CategoryInterface ();
+# lazy: use org::allbinary::business::category::properties::CategoryPropertiesFactoryInterface ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::visual::theme::ThemeData ();
+# lazy: use org::allbinary::logic::visual::theme::ThemeValidation ();
+# lazy: use org::allbinary::logic::visual::theme::ThemesData ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::business::category::store::theme::StoreThemeCategoryInterface ();
 
 1;

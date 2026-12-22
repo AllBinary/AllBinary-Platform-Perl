@@ -22,12 +22,12 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{geographicMapCellPositionArray} = undef unless exists $self->{geographicMapCellPositionArray};
     $self->{geographicMapInterface} = undef unless exists $self->{geographicMapInterface};
     $self->{geographicMapCellPositionFactoryInterface} = undef unless exists $self->{geographicMapCellPositionFactoryInterface};
-    $self->{columns} = undef unless exists $self->{columns};
-    $self->{rows} = undef unless exists $self->{rows};
+    $self->{columns} = 0 unless exists $self->{columns};
+    $self->{rows} = 0 unless exists $self->{rows};
     $self->{tiledLayer} = undef unless exists $self->{tiledLayer};
 }
 
@@ -77,11 +77,13 @@ sub visit {
                     $geographicMapCelPositionFactoryInitVisitorInterface->visit($tiledLayer, $cellPosition);
                 }
             }
-        } catch ($e) {
-            my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-            $self->{logUtil}->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($commonSeps->{BRACKET_OPEN})->appendint($rows)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($columns)->append($commonSeps->{BRACKET_CLOSE})), $self, "visit", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+            $self->{logUtil}->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($commonSeps->{BRACKET_OPEN})->appendint($rows)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($columns)->append($commonSeps->{BRACKET_CLOSE})), $self, "visit", $e);
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -113,20 +115,20 @@ sub createInstance {
 
 sub getColumns {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{columns}) & 0xffffffff));
+        return $self->{columns};
 }
 
 
 sub getRows {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{rows}) & 0xffffffff));
+        return $self->{rows};
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

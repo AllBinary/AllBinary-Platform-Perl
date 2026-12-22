@@ -26,8 +26,8 @@ tie our $actions, 'java::lang::LazyStatic', sub { [unpack("C*", ("" . "Actions: 
 sub _init_fields {
     my ($self) = @_;
     $self->{frame} = undef unless exists $self->{frame};
-    $self->{infoStringBuffer} = 'org::allbinary::logic::string::StringMaker'->new();
-    $self->{actionsStringBuffer} = 'org::allbinary::logic::string::StringMaker'->new();
+    $self->{infoStringBuffer} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+    $self->{actionsStringBuffer} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
 }
 
 
@@ -58,16 +58,16 @@ sub addActions {
 sub addAction {
     my ($self, $action) = @_;
         $self->{actionsStringBuffer}->append($action);
-        $self->{actionsStringBuffer}->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+        $self->{actionsStringBuffer}->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
 }
 
 
 # throws Exception
 sub write {
     my ($self) = @_;
-        my $filePathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $filePathStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $filePathStringBuffer->append(($org::allbinary::input::automation::ImageOutputData::SAVE_PATH // java::lang::Object::jstatic('org::allbinary::input::automation::ImageOutputData', 'SAVE_PATH')));
-        $filePathStringBuffer->append('org::allbinary::logic::java::number::LongUtil'->fillIn(("" . ($self->{frame}))));
+        $filePathStringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::java::number::LongUtil'} // java::lang::Object::jload('org::allbinary::logic::java::number::LongUtil'))->fillIn(("" . ($self->{frame}))));
         $filePathStringBuffer->append(".txt");
         my $filePath = java::lang::Object::jstring($filePathStringBuffer);
         my $fileOutputStream = 'java::io::FileOutputStream'->new('java::io::File'->new($filePath));
@@ -92,12 +92,12 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::File ();
 use java::io::FileOutputStream ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::input::automation::ImageOutputData ();
-use org::allbinary::logic::java::number::LongUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::java::number::LongUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

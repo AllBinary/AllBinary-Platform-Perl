@@ -42,7 +42,7 @@ sub paintFrame {
     my ($self, $graphics, $frame, $x, $y) = @_;
     return $self->SUPER::paintFrame(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintFrame');
         $self->setFrame($frame);
-        $self->{sprite}->setPosition($x + $self->{dx}, $y + $self->{dy});
+        $self->{sprite}->setPosition((((($x + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648));
         $self->SUPER::paint($graphics);
 }
 
@@ -50,7 +50,7 @@ sub paintFrame {
 sub paintXY {
     my ($self, $g, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $self->{sprite}->setPosition($x + $self->{dx}, $y + $self->{dy});
+        $self->{sprite}->setPosition((((($x + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648));
         $self->SUPER::paint($g);
 }
 

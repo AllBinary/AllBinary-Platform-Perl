@@ -49,7 +49,7 @@ sub new {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 
@@ -77,14 +77,14 @@ sub setFrame {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{circularIndexUtil}->getIndex()) & 0xffffffff));
+        return $self->{circularIndexUtil}->getIndex();
 }
 
 
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{totalFrames}) & 0xffffffff));
+        return $self->{totalFrames};
 }
 
 
@@ -105,9 +105,9 @@ sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         my $frame = $self->getFrame();
-        my $currentX = $self->{dx} * $frame;
-        my $currentY = $self->{dy} * $frame;
-        $graphics->drawImage($self->{image}, $x + $currentX, $y + $currentY, $self->{anchor});
+        my $currentX = (((($self->{dx} * $frame) & 4294967295) ^ 2147483648) - 2147483648);
+        my $currentY = (((($self->{dy} * $frame) & 4294967295) ^ 2147483648) - 2147483648);
+        $graphics->drawImage($self->{image}, (((($x + $currentX) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $currentY) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
 }
 
 

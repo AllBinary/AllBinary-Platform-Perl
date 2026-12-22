@@ -464,8 +464,8 @@ sub glVertexPointer {
 }
 
 use java::lang::Object ();
-use com::jogamp::opengl::GL ();
-use com::jogamp::opengl::GL2 ();
+# lazy: use com::jogamp::opengl::GL ();
+# lazy: use com::jogamp::opengl::GL2 ();
 # use java::nio::Buffer ();
 # use java::nio::FloatBuffer ();
 # use java::nio::IntBuffer ();

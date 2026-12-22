@@ -55,7 +55,7 @@ sub setFilePath {
 sub write {
     my ($self, $initData) = @_;
         if ($self->{filePath} eq $self->{stringUtil}->{EMPTY_STRING}) {
-            $self->{filePath} = ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() + ($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH};
+            $self->{filePath} = (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} // 'null');
         }
         try {
             my $tsUtil = ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance();
@@ -69,11 +69,13 @@ sub write {
                 $licenseServerCrypted = $tsUtil->getByteArray(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::WeakCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::WeakCrypt'))->new(3)->encrypt($initData->getServer($index)));
                 $dataOutputStream->writeUTF(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->encode($licenseServerCrypted));
             }
-        } catch ($e) {
-            $self->{logUtil}->put("Command Failed: " . $self->{INITFILENAME}, $self, "write", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put("Command Failed: " . ($self->{INITFILENAME} // 'null'), $self, "write", $e);
             ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance()->delete($self->{filePath}, $self->{INITFILENAME});
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -89,10 +91,10 @@ sub readAgain {
     my ($self, $initializeCounter) = @_;
         my $METHOD_NAME = "readAgain";
         if ($self->{filePath} eq $self->{stringUtil}->{EMPTY_STRING}) {
-            $self->{filePath} = ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() + ($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH};
+            $self->{filePath} = (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} // 'null');
         }
         try {
-            $self->{logUtil}->putF("LicenseInitInfo File: " . $self->{INITFILENAME}, $self, $METHOD_NAME);
+            $self->{logUtil}->putF("LicenseInitInfo File: " . ($self->{INITFILENAME} // 'null'), $self, $METHOD_NAME);
             my $fileStreamFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::io::FileStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::FileStreamFactory'))->getInstance();
             my $iFile = $fileStreamFactory->getFileInputStreamInstance($self->{filePath}, $self->{INITFILENAME});
             if (defined($iFile)) {
@@ -108,20 +110,25 @@ sub readAgain {
                     $decodedByteArray = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->decode($iData->readUTF());
                     $licenseServerDecoded = pack("C*", @{$decodedByteArray});
                     $initInfo->setServer(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::WeakCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::WeakCrypt'))->new(3)->decrypt($licenseServerDecoded), $index);
-                    $self->{logUtil}->putF($NEXT_FILE . $initInfo->getServer($index), $self, $METHOD_NAME);
+                    $self->{logUtil}->putF(($NEXT_FILE // 'null') . ($initInfo->getServer($index) // 'null'), $self, $METHOD_NAME);
                 }
                 return $initInfo;
             } else {
-                die ("Could Not Load License InitInfo: " . $self->{INITFILENAME});
+                die java::lang::Throwable::jnew('java::lang::Exception', "Could Not Load License InitInfo: " . ($self->{INITFILENAME} // 'null'));
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             try {
-                $self->{logUtil}->put("Command Failed: " . $self->{INITFILENAME}, $self, $METHOD_NAME, $e);
-            } catch ($e2) {
-                $self->{logUtil}->put("LicenseInitInfo Read Retry: " . $self->{INITFILENAME}, $self, "readAgain()", $e2);
-            }
-            die ("LicenseInitInfo Read Error: " . $self->{INITFILENAME});
+                $self->{logUtil}->put("Command Failed: " . ($self->{INITFILENAME} // 'null'), $self, $METHOD_NAME, $e);
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e2 = $jexception;
+                $self->{logUtil}->put("LicenseInitInfo Read Retry: " . ($self->{INITFILENAME} // 'null'), $self, "readAgain()", $e2);
+                } else { die $jexception; }
         }
+            die java::lang::Throwable::jnew('java::lang::Exception', "LicenseInitInfo Read Error: " . ($self->{INITFILENAME} // 'null'));
+            } else { die $jexception; }}
 }
 
 

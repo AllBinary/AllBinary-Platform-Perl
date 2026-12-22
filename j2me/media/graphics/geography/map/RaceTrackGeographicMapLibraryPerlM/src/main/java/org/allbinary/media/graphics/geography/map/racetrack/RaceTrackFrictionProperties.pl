@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{ROAD_FRICTION_NOMINATOR} = undef unless exists $self->{ROAD_FRICTION_NOMINATOR};
-    $self->{GROUND_FRICTION_NOMINATOR} = undef unless exists $self->{GROUND_FRICTION_NOMINATOR};
+    $self->{ROAD_FRICTION_NOMINATOR} = 0 unless exists $self->{ROAD_FRICTION_NOMINATOR};
+    $self->{GROUND_FRICTION_NOMINATOR} = 0 unless exists $self->{GROUND_FRICTION_NOMINATOR};
 }
 
 
@@ -31,25 +31,25 @@ sub new {
     my ($class, $roadFriction, $groundFriction) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{ROAD_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $roadFriction;
-        $self->{GROUND_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $groundFriction;
+        $self->{ROAD_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $roadFriction) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{GROUND_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $groundFriction) & 4294967295) ^ 2147483648) - 2147483648);
     return $self;
 }
 
 
 sub getRoadFrictionNominator {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{ROAD_FRICTION_NOMINATOR}) & 0xffffffff));
+        return $self->{ROAD_FRICTION_NOMINATOR};
 }
 
 
 sub getGroundFrictionNominator {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{GROUND_FRICTION_NOMINATOR}) & 0xffffffff));
+        return $self->{GROUND_FRICTION_NOMINATOR};
 }
 
 use java::lang::Object ();
-use org::allbinary::game::physics::friction::FrictionData ();
+# lazy: use org::allbinary::game::physics::friction::FrictionData ();
 
 1;
 

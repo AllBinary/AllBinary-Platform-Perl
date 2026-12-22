@@ -51,7 +51,7 @@ sub getLink {
 
 sub getNumber {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{number}) & 0xffffffff));
+        return $self->{number};
 }
 
 
@@ -61,7 +61,7 @@ sub getTwoDimensionalConstraint {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
+# lazy: use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
 use org::allbinary::business::advertisement::product::AdvertisementProductInterface ();
 
 1;

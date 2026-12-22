@@ -57,9 +57,9 @@ sub collideInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
+# lazy: use org::allbinary::game::layer::CollidableCompositeLayer ();
 use org::allbinary::game::layer::CollidableRTSBehavior ();
-use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
+# lazy: use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
 
 1;
 

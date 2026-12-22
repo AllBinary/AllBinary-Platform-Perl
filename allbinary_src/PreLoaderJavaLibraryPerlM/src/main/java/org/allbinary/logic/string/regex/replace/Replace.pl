@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{j2seUtil} = 'org::allbinary::J2SEUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{j2seUtil} = ($java::lang::Object::jloaded{'org::allbinary::J2SEUtil'} // java::lang::Object::jload('org::allbinary::J2SEUtil'))->getInstance();
     $self->{REPLACERS_} = "Replacers: ";
     $self->{ALL} = "all";
     $self->{FOUND_KEY} = "found key total: ";
@@ -49,7 +49,7 @@ sub _new2_1 {
     my ($class, $key, $value) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{hashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        $self->{hashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $self->{hashMap}->put([$key], [$value]);
     return $self;
 }
@@ -59,7 +59,7 @@ sub _new2_2 {
     my ($class, $keys, $values) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{hashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        $self->{hashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $self->{hashMap}->put($keys, $values);
     return $self;
 }
@@ -82,7 +82,7 @@ sub all {
 
 sub upTo {
     my ($self, $replace, $total) = @_;
-        my $newStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $newStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $totalNumberOfReplaces = 0;
         my $keys = undef;
         my $values = undef;
@@ -100,32 +100,32 @@ sub upTo {
             while ($index < length($replace)) {
                 my $begin = index($replace, $keys->[0], $index);
                 if ($begin != -1) {
-                    $foundTotal++;
-                    if ($foundTotal % 100 == 0) {
-                        print($self->{FOUND_KEY} . $foundTotal, "\n");
+                    $foundTotal = do { use integer; $foundTotal + 1 };
+                    if (do { use integer; $foundTotal % 100 } == 0) {
+                        print(($self->{FOUND_KEY} // 'null') . $foundTotal, "\n");
                     }
                     $nextKey = $keys->[0];
-                    $end = $begin + length($nextKey);
+                    $end = (((($begin + length($nextKey)) & 4294967295) ^ 2147483648) - 2147483648);
                     $newStringBuffer->delete(0, java::lang::Object::jstring_call($newStringBuffer, 'length'));
-                    $newStringBuffer->append(substr($replace, 0, ($begin) - (0)));
+                    $newStringBuffer->append((($begin) <= length($replace) && ($begin) >= 0 ? substr($replace, 0, ($begin)) : java::lang::Object::jsubstring($replace, 0, ($begin))));
                     $newStringBuffer->append($values->[0]);
                     $index = java::lang::Object::jstring_call($newStringBuffer, 'length');
-                    $newStringBuffer->append(substr($replace, $end, (length($replace)) - ($end)));
+                    $newStringBuffer->append((($end) >= 0 && (length($replace)) <= length($replace) && ($end) <= (length($replace)) ? substr($replace, ($end), (length($replace)) - ($end)) : java::lang::Object::jsubstring($replace, ($end), (length($replace)))));
                     $replace = java::lang::Object::jstring($newStringBuffer);
                     if (scalar(@{$keys}) > 1) {
                         $nextSecondKey = $keys->[1];
                         $begin2 = index($replace, $nextSecondKey, $index);
                         if ($begin2 != -1) {
-                            my $end2 = $begin2 + length($nextSecondKey);
+                            my $end2 = (((($begin2 + length($nextSecondKey)) & 4294967295) ^ 2147483648) - 2147483648);
                             $newStringBuffer->delete(0, java::lang::Object::jstring_call($newStringBuffer, 'length'));
-                            $newStringBuffer->append(substr($replace, 0, ($begin2) - (0)));
+                            $newStringBuffer->append((($begin2) <= length($replace) && ($begin2) >= 0 ? substr($replace, 0, ($begin2)) : java::lang::Object::jsubstring($replace, 0, ($begin2))));
                             $newStringBuffer->append($values->[1]);
                             $index = java::lang::Object::jstring_call($newStringBuffer, 'length');
-                            $newStringBuffer->append(substr($replace, $end2, (length($replace)) - ($end2)));
+                            $newStringBuffer->append((($end2) >= 0 && (length($replace)) <= length($replace) && ($end2) <= (length($replace)) ? substr($replace, ($end2), (length($replace)) - ($end2)) : java::lang::Object::jsubstring($replace, ($end2), (length($replace)))));
                             $replace = java::lang::Object::jstring($newStringBuffer);
                         }
                     }
-                    $totalNumberOfReplaces++;
+                    (++$totalNumberOfReplaces > 2147483647 && ($totalNumberOfReplaces = -2147483648));
                     if ($total != (-2147483648) && $totalNumberOfReplaces >= $total) {
                         last;
                     }
@@ -135,7 +135,7 @@ sub upTo {
             }
         }
         if ($totalNumberOfReplaces > 0) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{REPLACE})) {
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{REPLACE})) {
                 $self->{logUtil}->putF("Total Number Of Replaces: " . $totalNumberOfReplaces, $self, $self->{ALL});
             }
         }
@@ -145,7 +145,7 @@ sub upTo {
 
 sub line {
     my ($self, $replace) = @_;
-        my $newStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $newStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $totalNumberOfReplaces = 0;
         my $key = undef;
         my $value = undef;
@@ -160,20 +160,20 @@ sub line {
                 my $begin = index($replace, $key, $index);
                 if ($begin != -1) {
                     print($self->{FOUND_KEY}, "\n");
-                    my $end = index($replace, "\n", $begin + length($key)) + 1;
+                    my $end = index($replace, "\n", (((($begin + length($key)) & 4294967295) ^ 2147483648) - 2147483648)) + 1;
                     if ($end >= 0) {
-                        $newStringBuffer->append(substr($replace, 0, ($begin) - (0)));
+                        $newStringBuffer->append((($begin) <= length($replace) && ($begin) >= 0 ? substr($replace, 0, ($begin)) : java::lang::Object::jsubstring($replace, 0, ($begin))));
                         $index = java::lang::Object::jstring_call($newStringBuffer, 'length');
-                        $newStringBuffer->append(substr($replace, $end, (length($replace)) - ($end)));
+                        $newStringBuffer->append((($end) >= 0 && (length($replace)) <= length($replace) && ($end) <= (length($replace)) ? substr($replace, ($end), (length($replace)) - ($end)) : java::lang::Object::jsubstring($replace, ($end), (length($replace)))));
                         $replace = java::lang::Object::jstring($newStringBuffer);
-                        $totalNumberOfReplaces++;
+                        (++$totalNumberOfReplaces > 2147483647 && ($totalNumberOfReplaces = -2147483648));
                     }
                 } else {
                     last;
                 }
             }
         }
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{REPLACE})) {
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{REPLACE})) {
             $self->{logUtil}->putF("Total Number Of Replaces: " . $totalNumberOfReplaces, $self, $self->{ALL});
         }
         return $replace;
@@ -183,33 +183,35 @@ sub line {
 sub main {
     my ($class, $args) = @_;
         try {
-            my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-            my $appUrlGlobals = 'org::allbinary::globals::AppUrlGlobals'->new();
+            my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
+            my $appUrlGlobals = ($java::lang::Object::jloaded{'org::allbinary::globals::AppUrlGlobals'} // java::lang::Object::jload('org::allbinary::globals::AppUrlGlobals'))->new();
             $appUrlGlobals->setWebappPath("G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools");
-            'org::allbinary::globals::URLGLOBALS'->init($appUrlGlobals);
+            ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->init($appUrlGlobals);
             my $testString = "\"super gun\" big tank \"goodgunriflegun";
             my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz");
-            print("Old String: " . $testString, "\n");
+            print("Old String: " . ($testString // 'null'), "\n");
             $testString = $replace->all($testString);
-            print("New String: " . $testString, "\n");
+            print("New String: " . ($testString // 'null'), "\n");
             my $replaceCat = 'org::allbinary::logic::string::regex::replace::Replace'->new("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", $stringUtil->{EMPTY_STRING});
             $testString = $replaceCat->all($testString);
-            print("New String: " . $testString, "\n");
-        } catch ($e) {
-        }
+            print("New String: " . ($testString // 'null'), "\n");
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::J2SEUtil ();
-use org::allbinary::globals::AppUrlGlobals ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::J2SEUtil ();
+# lazy: use org::allbinary::globals::AppUrlGlobals ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use java::lang::System ();
 
 1;

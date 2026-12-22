@@ -75,7 +75,7 @@ sub initComponents {
         $self->{colorJList} = 'javax::swing::JList'->new();
         $self->setLayout('java::awt::GridLayout'->new(17, 1));
         $self->{lineJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
-        $self->{lineJButton}->setText('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->getStaticName());
+        $self->{lineJButton}->setText(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName());
         $self->{lineJButton}->addMouseListener(do {
             package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66526 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
             
@@ -307,112 +307,112 @@ sub initComponents {
 sub dottedFillRountRectJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::dottedFillRountRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedFillRountRectJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedFillRountRectJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{dottedFillRountRectJButton}->getText());
 }
 
 
 sub dottedFillArcJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::dottedFillArcJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedFillArcJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedFillArcJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{dottedFillArcJButton}->getText());
 }
 
 
 sub dottedFillRectJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::dottedFillRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedFillRectJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedFillRectJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{dottedFillRectJButton}->getText());
 }
 
 
 sub dottedArcJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::dottedArcJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedArcJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedArcJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{dottedArcJButton}->getText());
 }
 
 
 sub dottedRectButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::dottedRectButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedRectButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedRectButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{dottedRectButton}->getText());
 }
 
 
 sub dottedLineJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::dottedLineJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::dottedLineJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{dottedLineJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{dottedLineJButton}->getText());
 }
 
 
 sub fillRoundRectJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::fillRoundRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fillRoundRectJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{fillRoundRectJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{fillRoundRectJButton}->getText());
 }
 
 
 sub fillRectJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::fillRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fillRectJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{fillRectJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{fillRectJButton}->getText());
 }
 
 
 sub fillArcJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::fillArcJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fillArcJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{fillArcJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{fillArcJButton}->getText());
 }
 
 
 sub imageJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::imageJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::imageJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{imageJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{imageJButton}->getText());
 }
 
 
 sub roundRectJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::roundRectJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::roundRectJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{roundRectJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{roundRectJButton}->getText());
 }
 
 
 sub charJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::charJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::charJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{charJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{charJButton}->getText());
 }
 
 
 sub stringJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::stringJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::stringJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{stringJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{stringJButton}->getText());
 }
 
 
 sub arcJButtonMousePressed {
     my ($self, $evt) = @_;
     return $self->SUPER::arcJButtonMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::arcJButtonMousePressed');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{arcJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{arcJButton}->getText());
 }
 
 
 sub rectJButtonMouseClicked {
     my ($self, $evt) = @_;
     return $self->SUPER::rectJButtonMouseClicked(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::rectJButtonMouseClicked');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{rectJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{rectJButton}->getText());
 }
 
 
 sub lineJButtonMouseClicked {
     my ($self, $evt) = @_;
     return $self->SUPER::lineJButtonMouseClicked(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::lineJButtonMouseClicked');
-        'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'->getInstance()->setSelectedTool($self->{lineJButton}->getText());
+        ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::ToolFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::ToolFactory'))->getInstance()->setSelectedTool($self->{lineJButton}->getText());
 }
 
 use java::lang::Object ();
@@ -423,8 +423,8 @@ use java::lang::Object ();
 # use javax::swing::JButton ();
 # use javax::swing::JList ();
 # use javax::swing::JPanel ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
-use org::allbinary::graphics::j2me::workarea::tools::ToolFactory ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::ToolFactory ();
 
 1;
 

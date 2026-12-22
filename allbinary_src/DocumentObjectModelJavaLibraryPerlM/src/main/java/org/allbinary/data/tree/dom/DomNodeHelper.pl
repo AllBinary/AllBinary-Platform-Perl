@@ -31,8 +31,7 @@ sub new {
 sub getFirstChildElement {
     my ($class, $parentNode) = @_;
         my $node = $parentNode->getFirstChild();
-        if (defined($node) && !java::lang::Object::jsame($node->getNodeType(), ($org::w3c::dom::Node::ELEMENT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'ELEMENT_NODE')))
-            ) {
+        if (defined($node) && $node->getNodeType() != ($org::w3c::dom::Node::ELEMENT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'ELEMENT_NODE'))) {
             my $nodeList = $parentNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 $node = $nodeList->item($index);
@@ -51,7 +50,7 @@ sub getTextNodeValue_j1 {
         if (defined($nodeTextNode)) {
             return $nodeTextNode->getNodeValue();
         } else {
-            return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+            return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         }
 }
 
@@ -59,7 +58,7 @@ sub getTextNodeValue_j1 {
 # throws Exception
 sub getTextNodeValue_j2 {
     my ($class, $nodeName, $nodeList) = @_;
-        my $node = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($nodeName, $nodeList);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($nodeName, $nodeList);
         return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($node);
 }
 
@@ -73,12 +72,11 @@ sub getTextNodeValue {
 
 sub getTextNodesValue {
     my ($class, $node) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $nodeList = $node->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $nodeTextNode = $nodeList->item($index);
-            if (java::lang::Object::jsame($nodeTextNode->getNodeType(), ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE')))
-            ) {
+            if ($nodeTextNode->getNodeType() == ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE'))) {
                 if (defined($nodeTextNode)) {
                     $stringBuffer->append($nodeTextNode->getNodeValue());
                 }
@@ -88,11 +86,11 @@ sub getTextNodesValue {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
 
 1;
 

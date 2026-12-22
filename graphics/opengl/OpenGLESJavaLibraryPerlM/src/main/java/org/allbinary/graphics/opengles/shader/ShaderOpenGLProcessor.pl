@@ -46,7 +46,7 @@ sub process3 {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
 use org::allbinary::graphics::opengles::OpenGLProcessor ();
 
 1;

@@ -40,7 +40,7 @@ sub nextFrame {
     my ($self) = @_;
     return $self->SUPER::nextFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextFrame');
         my $indexedAnimationBehavior = ($self->{animationBehaviorP});
-        $indexedAnimationBehavior->{loopIndex}++;
+        (++$indexedAnimationBehavior->{loopIndex} > 2147483647 && ($indexedAnimationBehavior->{loopIndex} = -2147483648));
 }
 
 

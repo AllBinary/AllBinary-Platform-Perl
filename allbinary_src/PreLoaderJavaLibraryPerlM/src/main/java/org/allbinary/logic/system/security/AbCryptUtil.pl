@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{streamUtil} = 'org::allbinary::logic::io::StreamUtil'->getInstance();
+    $self->{streamUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance();
 }
 
 
@@ -47,7 +47,7 @@ sub decrypt {
         my $outputStream = undef;
         try {
             $outputStream = $self->{streamUtil}->get($inputStream, 'java::io::ByteArrayOutputStream'->new(), [(0) x (16384)]);
-            my $abCrypt = 'org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt'->new('org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'->getInstance()->{DESEDE});
+            my $abCrypt = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'))->getInstance()->{DESEDE});
             $abCrypt->init($key);
             return $abCrypt->decrypt($outputStream->toByteArray());
         } catch ($exception) { die $exception; } finally {
@@ -60,9 +60,9 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::ByteArrayOutputStream ();
 use java::io::InputStream ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt ();
-use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::system::security::crypt::jcehelper::AbCrypt ();
+# lazy: use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
 
 1;
 

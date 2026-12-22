@@ -23,9 +23,9 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{UNKNOWN} = 'org::allbinary::logic::system::security::licensing::LicenseType'->new('org::allbinary::string::CommonStrings'->getInstance()->{UNKNOWN});
-    $self->{DEMO} = 'org::allbinary::logic::system::security::licensing::LicenseType'->new("Demo");
-    $self->{NORMAL} = 'org::allbinary::logic::system::security::licensing::LicenseType'->new("Normal");
+    $self->{UNKNOWN} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LicenseType'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LicenseType'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{UNKNOWN});
+    $self->{DEMO} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LicenseType'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LicenseType'))->new("Demo");
+    $self->{NORMAL} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::LicenseType'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::LicenseType'))->new("Normal");
 }
 
 sub new {
@@ -61,8 +61,8 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::security::licensing::LicenseType ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicenseType ();
 
 1;
 

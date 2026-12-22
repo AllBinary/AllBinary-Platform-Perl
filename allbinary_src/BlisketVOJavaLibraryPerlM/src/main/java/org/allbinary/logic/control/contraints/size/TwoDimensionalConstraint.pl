@@ -59,7 +59,7 @@ sub setWidth {
 }
 
 use java::lang::Object ();
-use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::logic::control::contraints::size::TwoDimensionalConstraintInterface ();
 
 1;

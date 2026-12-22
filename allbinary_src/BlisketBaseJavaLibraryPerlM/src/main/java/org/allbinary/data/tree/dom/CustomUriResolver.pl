@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{uriResolverStrings} = 'org::allbinary::data::tree::dom::URIResolverStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{uriResolverStrings} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::URIResolverStrings'} // java::lang::Object::jload('org::allbinary::data::tree::dom::URIResolverStrings'))->getInstance();
     $self->{path} = undef unless exists $self->{path};
     $self->{basicURIResolver} = undef unless exists $self->{basicURIResolver};
 }
@@ -43,12 +43,12 @@ sub new {
 sub resolve {
     my ($self, $href, $base) = @_;
         try {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append($self->{path});
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
             $stringBuffer->append($href);
-            my $fileAbPath = 'org::allbinary::logic::io::path::AbFilePath'->new(java::lang::Object::jstring($stringBuffer));
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{XMLLOGGING})) {
+            my $fileAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbFilePath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbFilePath'))->new(java::lang::Object::jstring($stringBuffer));
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{XMLLOGGING})) {
                 $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($self->{uriResolverStrings}->{ATTEMPT});
                 $stringBuffer->append($href);
@@ -57,15 +57,20 @@ sub resolve {
                 $stringBuffer->append($self->{uriResolverStrings}->{NEW_PATH});
                 $stringBuffer->append(java::lang::Object::jstring($fileAbPath));
                 $stringBuffer->append($self->{uriResolverStrings}->{NOTE});
-                $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'))->getInstance()->{XSLPATH});
                 $stringBuffer->append($self->{uriResolverStrings}->{URL_GLOBAL});
                 $stringBuffer->append($self->{uriResolverStrings}->{REQUIRED_EXTENSION});
                 $stringBuffer->append($self->{basicURIResolver}->getExtension());
             }
-            return 'javax::xml::transform::stream::StreamSource'->new('org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'->getInstance()->{ENCRYPTED_EXTENSION})->getInputStream($fileAbPath));
-        } catch ($e) {
+            return 'javax::xml::transform::stream::StreamSource'->new(($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileReader'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileReader'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'))->getInstance()->{UNCRYPTED_EXTENSION}, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData'))->getInstance()->{ENCRYPTED_EXTENSION})->getInputStream($fileAbPath));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('javax::xml::transform::TransformerException')) { my $e = $jexception;
             die $e;
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            die java::lang::Throwable::jnew('javax::xml::transform::TransformerException', $e);
+            } else { die $jexception; }}
 }
 
 
@@ -79,18 +84,18 @@ use java::lang::Object ();
 # use javax::xml::transform::TransformerException ();
 # use javax::xml::transform::URIResolver ();
 # use javax::xml::transform::stream::StreamSource ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbFilePath ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::crypt::file::CryptFileReader ();
+# lazy: use org::allbinary::logic::io::path::AbFilePath ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::transform::info::template::TransformInfoTemplateData ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
-use org::allbinary::data::tree::dom::URIResolverStrings ();
+# lazy: use org::allbinary::data::tree::dom::URIResolverStrings ();
 
 1;
 

@@ -44,10 +44,12 @@ sub init {
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         try {
             $self->{paintableTable} = $self->createPaintableTable();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "updateRectangle", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -60,9 +62,9 @@ sub createPaintableTable {
         my $paintableTable = [map { [(undef) x ($totalRows)] } 1 .. ($totalColumns)];
         my $cellPositionFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPositionFactory'} // java::lang::Object::jload('org::allbinary::graphics::CellPositionFactory'))->getInstance();
         my $commonButtons = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance();
-        for (my $index = $totalColumns - 1; $index >= 0; $index--) {
-            for (my $rowIndex = $totalRows - 1; $rowIndex >= 0; $rowIndex--) {
-                $self->{paintableTable}->[$index]->[$rowIndex] = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButton'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButton'))->createButton(($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance()->{NONE}, ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonBlankResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonBlankResource'))->getInstance(), $commonButtons->{NORMAL_BUTTON}, $cellPositionFactory->getInstanceColRow($index, $rowIndex), $self->{touchButtonLocationHelper}->getColumnsRemainderHalf(), $self->{touchButtonLocationHelper}->getRowsRemainderHalf());
+        for (my $index = (((($totalColumns - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            for (my $rowIndex = (((($totalRows - 1) & 4294967295) ^ 2147483648) - 2147483648); $rowIndex >= 0; $rowIndex--) {
+                do { my $ja = $self->{paintableTable}->[$index]; my $ji = $rowIndex; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButton'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButton'))->createButton(($java::lang::Object::jloaded{'org::allbinary::input::motion::button::BasicTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::BasicTouchInputFactory'))->getInstance()->{NONE}, ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonBlankResource'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonBlankResource'))->getInstance(), $commonButtons->{NORMAL_BUTTON}, $cellPositionFactory->getInstanceColRow($index, $rowIndex), $self->{touchButtonLocationHelper}->getColumnsRemainderHalf(), $self->{touchButtonLocationHelper}->getRowsRemainderHalf()) };
             }
         }
         return $paintableTable;
@@ -74,8 +76,8 @@ sub paint {
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         my $totalColumns = $self->{touchButtonLocationHelper}->getTotalColumns();
         my $totalRows = $self->{touchButtonLocationHelper}->getTotalRows();
-        for (my $index = $totalColumns - 1; $index >= 0; $index--) {
-            for (my $rowIndex = $totalRows - 1; $rowIndex >= 0; $rowIndex--) {
+        for (my $index = (((($totalColumns - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            for (my $rowIndex = (((($totalRows - 1) & 4294967295) ^ 2147483648) - 2147483648); $rowIndex >= 0; $rowIndex--) {
                 $self->{paintableTable}->[$index]->[$rowIndex]->paint($graphics);
             }
         }

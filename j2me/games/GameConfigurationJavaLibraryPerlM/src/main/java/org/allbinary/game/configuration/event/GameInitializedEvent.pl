@@ -47,7 +47,7 @@ sub setLevel {
 sub getLevel {
     my ($self) = @_;
     return $self->SUPER::getLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLevel');
-        return unpack('l', pack('L', ($self->{level}) & 0xffffffff));
+        return $self->{level};
 }
 
 

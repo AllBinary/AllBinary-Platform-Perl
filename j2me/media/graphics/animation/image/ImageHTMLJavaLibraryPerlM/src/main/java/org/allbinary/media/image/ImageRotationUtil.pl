@@ -40,7 +40,7 @@ sub new {
 # throws Exception
 sub createRotatedImage {
     my ($self, $originalImage, $rotationInDegrees) = @_;
-        my $image = 'org::allbinary::media::image::ImageCreationUtil'->getInstance()->getInstance($originalImage->getWidth(), $originalImage->getHeight());
+        my $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCreationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCreationUtil'))->getInstance()->getInstance($originalImage->getWidth(), $originalImage->getHeight());
         if ($image->isMutable()) {
             my $originalPlayNImage = undef;
             if ($originalImage->isMutable()) {
@@ -53,23 +53,24 @@ sub createRotatedImage {
             my $htmlImage = $image;
             my $canvasImage = $htmlImage->getImage();
             my $canvasSurface = $htmlImage->getCanvasSurface($canvasImage);
-            $canvasSurface->translate($originalPlayNImage->width() / 2, $originalPlayNImage->height() / 2);
+            $canvasSurface->translate($originalPlayNImage->width() / 2.0, $originalPlayNImage->height() / 2.0);
             $canvasSurface->rotate((($rotationInDegrees) * 3.14159265358979 / 180));
-            $canvasSurface->drawImage($originalPlayNImage, -$originalPlayNImage->width() / 2, -$originalPlayNImage->height() / 2);
+            $canvasSurface->drawImage($originalPlayNImage, -$originalPlayNImage->width() / 2.0, -$originalPlayNImage->height() / 2.0);
             return $image;
         } else {
-            die ("Not Mutable");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Not Mutable");
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::microemu::device::playn::PlaynImmutableImage ();
-use org::microemu::device::playn::PlaynMutableImage ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::microemu::device::playn::PlaynImmutableImage ();
+# lazy: use org::microemu::device::playn::PlaynMutableImage ();
 use playn::core::CanvasImage ();
 use playn::core::CanvasSurface ();
-use org::allbinary::media::image::ImageCreationUtil ();
+use playn::core::CoreImage ();
+# lazy: use org::allbinary::media::image::ImageCreationUtil ();
 
 1;
 

@@ -69,7 +69,7 @@ sub toList {
         if ($textLength > $self->{min} && $textLength < $self->{max}) {
         } else {
             my $label = $self->{textFieldItem}->getLabel();
-            my $name = substr($label, 0, (length($label) - 2) - (0));
+            my $name = ((length($label) - 2) <= length($label) && (length($label) - 2) >= 0 ? substr($label, 0, (length($label) - 2)) : java::lang::Object::jsubstring($label, 0, (length($label) - 2)));
             if ($textLength < $self->{min}) {
                 $list->add(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($name)->append(" is to short")));
             } elsif ($textLength > $self->{max}) {

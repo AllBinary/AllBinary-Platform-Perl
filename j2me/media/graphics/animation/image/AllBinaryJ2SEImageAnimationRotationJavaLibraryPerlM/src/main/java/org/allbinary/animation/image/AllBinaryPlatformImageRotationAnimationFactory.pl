@@ -29,8 +29,8 @@ sub new {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
 use org::allbinary::animation::image::AllBinaryJ2SEImageRotationAnimationFactory ();
 
 1;

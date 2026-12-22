@@ -40,49 +40,49 @@ sub new {
     _init_fields($self);
         my $buttonSize = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance()->{STANDARD_BUTTON_SIZE};
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
-        $self->{totalColumns} = POSIX::floor($displayInfo->getLastWidth() / $buttonSize + 0.5);
-        $self->{totalRows} = POSIX::floor($displayInfo->getLastHeight() / $buttonSize + 0.5);
-        $self->{columnsRemainder} = $displayInfo->getLastWidth() % $buttonSize;
-        $self->{columnsRemainderHalf} = (POSIX::floor(($self->{columnsRemainder}) / (2 ** (1))));
-        $self->{rowsRemainder} = $displayInfo->getLastHeight() % $buttonSize;
-        $self->{rowsRemainderHalf} = (POSIX::floor(($self->{rowsRemainder}) / (2 ** (1))));
+        $self->{totalColumns} = POSIX::floor(do { my $jl = $displayInfo->getLastWidth(); my $jr = $buttonSize; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) } + 0.5);
+        $self->{totalRows} = POSIX::floor(do { my $jl = $displayInfo->getLastHeight(); my $jr = $buttonSize; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) } + 0.5);
+        $self->{columnsRemainder} = do { use integer; $displayInfo->getLastWidth() % $buttonSize };
+        $self->{columnsRemainderHalf} = (do { use integer; $self->{columnsRemainder} >> 1 });
+        $self->{rowsRemainder} = do { use integer; $displayInfo->getLastHeight() % $buttonSize };
+        $self->{rowsRemainderHalf} = (do { use integer; $self->{rowsRemainder} >> 1 });
     return $self;
 }
 
 
 sub getTotalColumns {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{totalColumns}) & 0xffffffff));
+        return $self->{totalColumns};
 }
 
 
 sub getTotalRows {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{totalRows}) & 0xffffffff));
+        return $self->{totalRows};
 }
 
 
 sub getColumnsRemainder {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{columnsRemainder}) & 0xffffffff));
+        return $self->{columnsRemainder};
 }
 
 
 sub getRowsRemainder {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{rowsRemainder}) & 0xffffffff));
+        return $self->{rowsRemainder};
 }
 
 
 sub getColumnsRemainderHalf {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{columnsRemainderHalf}) & 0xffffffff));
+        return $self->{columnsRemainderHalf};
 }
 
 
 sub getRowsRemainderHalf {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{rowsRemainderHalf}) & 0xffffffff));
+        return $self->{rowsRemainderHalf};
 }
 
 

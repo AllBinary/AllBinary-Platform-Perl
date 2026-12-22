@@ -46,9 +46,11 @@ sub onPressGameKeyEvent {
                 $self->processInputList();
                 $self->{gameCommandCanvas}->{repaintBehavior}->onChangeRepaint($self->getCanvas());
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{ON_PRESS_GAME_KEY}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -61,9 +63,11 @@ sub onDownGameKeyEvent {
                 $self->processInputList();
                 $self->{gameCommandCanvas}->{repaintBehavior}->onChangeRepaint($self->getCanvas());
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{ON_DOWN_GAME_KEY}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -76,9 +80,11 @@ sub onUpGameKeyEvent {
                 $self->processInputList();
                 $self->{gameCommandCanvas}->{repaintBehavior}->onChangeRepaint($self->getCanvas());
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{ON_UP_GAME_KEY}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -91,9 +97,11 @@ sub onMotionGestureEvent {
                 $self->processInputList();
                 $self->{gameCommandCanvas}->{repaintBehavior}->onChangeRepaint($self->getCanvas());
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onMotionGestureEvent", $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

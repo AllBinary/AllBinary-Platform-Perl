@@ -58,7 +58,7 @@ sub empty {
 sub search {
     my ($self, $obj) = @_;
     return $self->SUPER::search(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::search');
-        return unpack('l', pack('L', ($self->SUPER::search($obj)) & 0xffffffff));
+        return (((($self->SUPER::search($obj)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

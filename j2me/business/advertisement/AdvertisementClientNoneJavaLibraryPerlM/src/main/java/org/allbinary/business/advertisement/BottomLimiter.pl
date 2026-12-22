@@ -60,19 +60,19 @@ sub update {
         } else {
             $self->{deltaY} = $self->{lower};
         }
-        $self->{bottom} = $displayInfo->getLastHeight() - $self->{deltaY};
+        $self->{bottom} = (((($displayInfo->getLastHeight() - $self->{deltaY}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getDeltaY {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{deltaY}) & 0xffffffff));
+        return $self->{deltaY};
 }
 
 
 sub getBottom {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{bottom}) & 0xffffffff));
+        return $self->{bottom};
 }
 
 use java::lang::Object ();

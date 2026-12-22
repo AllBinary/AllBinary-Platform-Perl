@@ -70,7 +70,7 @@ sub setPaymentMethod {
 
 sub setAuthenticated_j0 {
     my ($self) = @_;
-        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
+        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE_STRING});
 }
 
 
@@ -88,7 +88,7 @@ sub setTimeout {
 
 sub setStoreName {
     my ($self, $value) = @_;
-        $self->{session}->setAttribute('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $value);
+        $self->{session}->setAttribute(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}, $value);
 }
 
 
@@ -136,13 +136,13 @@ sub getTimeout {
 
 sub getStoreName {
     my ($self) = @_;
-        return $self->{session}->getAttribute('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
+        return $self->{session}->getAttribute(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME});
 }
 
 
 sub setAuthenticated_j1 {
     my ($self, $value) = @_;
-        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE_STRING});
+        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE_STRING});
 }
 
 sub setAuthenticated {
@@ -178,12 +178,12 @@ use java::lang::Object ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::http::HttpSession ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
 use org::allbinary::business::user::UserData ();
 use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::role::BasicUserRole ();
+# lazy: use org::allbinary::business::user::role::BasicUserRole ();
 use org::allbinary::business::user::role::BasicUserRoleData ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
 use org::allbinary::globals::GLOBALS2 ();
 use org::allbinary::logic::communication::http::request::session::WeblisketSessionData ();
 

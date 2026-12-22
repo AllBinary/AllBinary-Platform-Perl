@@ -51,12 +51,14 @@ sub createForm {
                 $logUtil->putF($commonStrings->{EXCEPTION}, $logUtil, $commonStrings->{EXCEPTION});
                 return 'org::allbinary::graphics::form::PaintableForm'->getNullPaintableForm();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $logUtil, $commonStrings->{EXCEPTION}, $e);
             return 'org::allbinary::graphics::form::PaintableForm'->getNullPaintableForm();
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -88,7 +90,7 @@ sub new {
         $self->{adjustedExtraBorder} = $adjustedExtraBorder;
         $self->{buttonBasicColor} = $foregroundBasicColor;
         $self->{border} = $border;
-        $self->{halfBorder} = (POSIX::floor(($border) / (2 ** (1))));
+        $self->{halfBorder} = (do { use integer; $border >> 1 });
         $self->{paintable} = $formPaintableFactory->getInstanceItemPaintable($self);
     return $self;
 }
@@ -115,7 +117,7 @@ sub init {
         } elsif (java::lang::Object::jsame($formType, $formTypeFactory->{NULL_FORM_TYPE})
             ) {
         } else {
-            die ($formTypeFactory->{UNK});
+            die java::lang::Throwable::jnew('java::lang::Exception', $formTypeFactory->{UNK});
         }
 }
 
@@ -124,7 +126,7 @@ sub paintItemHorizontal {
     my ($self, $graphics, $index, $item, $x, $y) = @_;
     return $self->SUPER::paintItemHorizontal(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintItemHorizontal');
         my $width = $item->getMinimumWidth();
-        return unpack('l', pack('L', ($x + $width + $self->{border}) & 0xffffffff));
+        return (((($x + $width + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -132,7 +134,7 @@ sub paintItemVertical {
     my ($self, $graphics, $index, $item, $x, $y) = @_;
     return $self->SUPER::paintItemVertical(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintItemVertical');
         my $height = $item->getMinimumHeight();
-        return unpack('l', pack('L', ($y + $height + $self->{border}) & 0xffffffff));
+        return (((($y + $height + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -146,28 +148,28 @@ sub paintItemTempHorizontal {
 sub getSelectedIndexForPointHorizontalDx {
     my ($self, $index, $item, $dx, $dy) = @_;
     return $self->SUPER::getSelectedIndexForPointHorizontalDx(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getSelectedIndexForPointHorizontalDx');
-        return unpack('l', pack('L', ($dx - $self->{halfBorder}) & 0xffffffff));
+        return (((($dx - $self->{halfBorder}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getSelectedIndexForPointVerticalDx {
     my ($self, $index, $item, $dx, $dy) = @_;
     return $self->SUPER::getSelectedIndexForPointVerticalDx(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getSelectedIndexForPointVerticalDx');
-        return unpack('l', pack('L', ($dx + $self->getDiffX($item)) & 0xffffffff));
+        return (((($dx + $self->getDiffX($item)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getSelectedIndexForPointTempHorizontalDx {
     my ($self, $index, $item, $dx, $dy) = @_;
     return $self->SUPER::getSelectedIndexForPointTempHorizontalDx(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::getSelectedIndexForPointTempHorizontalDx');
-        return unpack('l', pack('L', ($dx + $self->getDiffX($item)) & 0xffffffff));
+        return (((($dx + $self->getDiffX($item)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub append {
     my ($self, $item) = @_;
     return $self->SUPER::append(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::append');
-        return unpack('l', pack('L', ($self->SUPER::append($item)) & 0xffffffff));
+        return (((($self->SUPER::append($item)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -194,10 +196,10 @@ sub getItemIndex {
             $nextItem = $self->get($index);
             if (java::lang::Object::jsame($nextItem, $item)
             ) {
-                return unpack('l', pack('L', ($index) & 0xffffffff));
+                return $index;
             }
         }
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
@@ -234,7 +236,7 @@ sub getSelectedIndexForPoint {
             $width = $item->getMinimumWidth();
             $height = $item->getMinimumHeight();
             $diffX = $self->{formTypeItemIndexDx}->getDx($index, $item, $dx, $dy);
-            if ($self->{rectangleCollisionUtil}->isInside($diffX, $dy - $self->{halfBorder}, $diffX + $width + $self->{border}, $dy + $height + $self->{halfBorder} + 1, $point->getX(), $point->getY())) {
+            if ($self->{rectangleCollisionUtil}->isInside($diffX, (((($dy - $self->{halfBorder}) & 4294967295) ^ 2147483648) - 2147483648), (((($diffX + $width + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648), (((($dy + $height + $self->{halfBorder} + 1) & 4294967295) ^ 2147483648) - 2147483648), $point->getX(), $point->getY())) {
                 $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($commonLabels->{ITEM_LABEL});
                 $stringBuffer->append($item->getLabel());
@@ -242,27 +244,27 @@ sub getSelectedIndexForPoint {
                 $stringBuffer->append($commonLabels->{INDEX_LABEL});
                 $stringBuffer->appendint($index);
                 $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $org::allbinary::graphics::form::ScrollSelectionForm::GET_SELECTED_INDEX);
-                return unpack('l', pack('L', ($index) & 0xffffffff));
+                return $index;
             }
             if (java::lang::Object::jsame($self->{formType}, $formTypeFactory->{HORIZONTAL_FORM})
             ) {
-                $dx = $dx + $width + $self->{border};
+                $dx = (((($dx + $width + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648);
                 if ($dx > $self->{rectangle}->getMaxX()) {
                     last;
                 }
             } elsif (java::lang::Object::jsame($self->{formType}, $formTypeFactory->{VERTICAL_CENTER_FORM})
             ) {
-                $dy = $dy + $height + $self->{border};
+                $dy = (((($dy + $height + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648);
                 if ($dy > $self->{rectangle}->getMaxY()) {
                     last;
                 }
             } elsif (java::lang::Object::jsame($self->{formType}, $formTypeFactory->{NULL_FORM_TYPE})
             ) {
             } else {
-                die ($formTypeFactory->{UNK});
+                die java::lang::Throwable::jnew('java::lang::Exception', $formTypeFactory->{UNK});
             }
         }
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
@@ -272,30 +274,30 @@ sub processInputKey {
     return $self->SUPER::processInputKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processInputKey');
         my $formTypeFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance();
         if ($self->size() == 0) {
-            return unpack('l', pack('L', (-1) & 0xffffffff));
+            return -1;
         }
         my $index = $self->getSelectedIndex();
         if (java::lang::Object::jsame($self->{formType}, $formTypeFactory->{HORIZONTAL_FORM})
              || java::lang::Object::jsame($self->{formType}, $formTypeFactory->{TEMP_HORIZONTAL_FORM})
             ) {
             if ($gameKeyCode == ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'))) {
-                $index++;
+                (++$index > 2147483647 && ($index = -2147483648));
             } elsif ($gameKeyCode == ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'))) {
-                $index--;
+                (--$index < -2147483648 && ($index = 2147483647));
             }
         } elsif (java::lang::Object::jsame($self->{formType}, $formTypeFactory->{VERTICAL_CENTER_FORM})
             ) {
             if ($gameKeyCode == ($javax::microedition::lcdui::Canvas::DOWN // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'DOWN'))) {
-                $index++;
+                (++$index > 2147483647 && ($index = -2147483648));
             } elsif ($gameKeyCode == ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'))) {
-                $index--;
+                (--$index < -2147483648 && ($index = 2147483647));
             }
         } elsif (java::lang::Object::jsame($self->{formType}, $formTypeFactory->{NULL_FORM_TYPE})
             ) {
         } else {
-            die ($formTypeFactory->{UNK});
+            die java::lang::Throwable::jnew('java::lang::Exception', $formTypeFactory->{UNK});
         }
-        my $max = $self->size() - 1;
+        my $max = (((($self->size() - 1) & 4294967295) ^ 2147483648) - 2147483648);
         if ($index < 0) {
             $self->setSelectedIndex(0);
         } elsif ($index > $max) {
@@ -303,14 +305,14 @@ sub processInputKey {
         } else {
             $self->setSelectedIndex($index);
         }
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub isInForm {
     my ($self, $point) = @_;
     return $self->SUPER::isInForm(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::GPoint'))) && __PACKAGE__->can('SUPER::isInForm');
-        if ($self->{rectangleCollisionUtil}->isInside($self->{x}, $self->{y} - $self->{halfBorder}, $self->{rectangle}->getMaxX() + $self->{border}, $self->{rectangle}->getMaxY() + $self->{border}, $point->getX(), $point->getY())) {
+        if ($self->{rectangleCollisionUtil}->isInside($self->{x}, (((($self->{y} - $self->{halfBorder}) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{rectangle}->getMaxX() + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{rectangle}->getMaxY() + $self->{border}) & 4294967295) ^ 2147483648) - 2147483648), $point->getX(), $point->getY())) {
             $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($point))->append($org::allbinary::graphics::form::ScrollSelectionForm::INSIDE_FORM)), $self, $org::allbinary::graphics::form::ScrollSelectionForm::IS_IN_FORM);
             return 1;
         }
@@ -327,8 +329,8 @@ sub paintItem {
         my $height = $item->getMinimumHeight();
         $graphics->setColor(int($self->getButtonBasicColor()));
         my $adjustedBorder = 3;
-        $graphics->drawRect($x - $self->{halfBorder} - $adjustedBorder, $y - $self->{halfBorder} - $adjustedBorder, $width + $self->{border} + $self->{adjustedExtraBorder}, $height + $self->{border} + $self->{adjustedExtraBorder});
-        return unpack('l', pack('L', ($self->{scrollSelectionFormFormTypeItemIndexPaintable}->paint($graphics, $index, $item, $x, $y)) & 0xffffffff));
+        $graphics->drawRect((((($x - $self->{halfBorder} - $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648), (((($y - $self->{halfBorder} - $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648), (((($width + $self->{border} + $self->{adjustedExtraBorder}) & 4294967295) ^ 2147483648) - 2147483648), (((($height + $self->{border} + $self->{adjustedExtraBorder}) & 4294967295) ^ 2147483648) - 2147483648));
+        return $self->{scrollSelectionFormFormTypeItemIndexPaintable}->paint($graphics, $index, $item, $x, $y);
 }
 
 
@@ -338,7 +340,7 @@ sub paintUnselectedItem {
     return $self->SUPER::paintUnselectedItem(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintUnselectedItem');
         $graphics->setColor(int($self->getButtonBasicColor()));
         $item->paintUnselected($graphics, $x, $y);
-        return unpack('l', pack('L', ($self->{scrollSelectionFormFormTypeItemIndexPaintable}->paint($graphics, $index, $item, $x, $y)) & 0xffffffff));
+        return $self->{scrollSelectionFormFormTypeItemIndexPaintable}->paint($graphics, $index, $item, $x, $y);
 }
 
 
@@ -352,14 +354,14 @@ sub getDiffX {
 sub getDx {
     my ($self) = @_;
     return $self->SUPER::getDx(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDx');
-        return unpack('l', pack('L', ($self->{x}) & 0xffffffff));
+        return $self->{x};
 }
 
 
 sub getDy {
     my ($self) = @_;
     return $self->SUPER::getDy(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDy');
-        return unpack('l', pack('L', ($self->{y}) & 0xffffffff));
+        return $self->{y};
 }
 
 

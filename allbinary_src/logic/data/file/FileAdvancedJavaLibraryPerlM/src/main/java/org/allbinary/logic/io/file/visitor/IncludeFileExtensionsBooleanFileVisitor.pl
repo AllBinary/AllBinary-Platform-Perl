@@ -42,8 +42,8 @@ sub visit_j2 {
     my ($self, $file, $fileNameString) = @_;
         my $fileNameAndExtension = $file->getPath();
         if (length($fileNameAndExtension) > length($fileNameString)) {
-            my $startIndex = length($fileNameAndExtension) - length($fileNameString);
-            my $fileName = substr($fileNameAndExtension, $startIndex);
+            my $startIndex = ((((length($fileNameAndExtension) - length($fileNameString)) & 4294967295) ^ 2147483648) - 2147483648);
+            my $fileName = (($startIndex) >= 0 && ($startIndex) <= length($fileNameAndExtension) ? substr($fileNameAndExtension, ($startIndex)) : java::lang::Object::jsubstring($fileNameAndExtension, ($startIndex)));
             if (($fileName cmp $fileNameString) == 0) {
                 return 1;
             }
@@ -60,8 +60,8 @@ sub visit {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::logic::io::file::visitor::BooleanFileVisitor ();
 
 1;

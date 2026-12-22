@@ -22,14 +22,14 @@ use parent -norequire,'org::allbinary::animation::image::ImageBaseRotationAnimat
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageRotationUtil} = 'org::allbinary::media::image::ImageRotationUtil'->getInstance();
-    $self->{imageModifierUtil} = 'org::allbinary::media::image::ImageModifierUtil'->getInstanceOrCreate();
+    $self->{imageRotationUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageRotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageRotationUtil'))->getInstance();
+    $self->{imageModifierUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageModifierUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageModifierUtil'))->getInstanceOrCreate();
     $self->{originalImage} = undef unless exists $self->{originalImage};
     $self->{twoImages} = [(undef) x (2)];
     $self->{canvasSurfaceArray} = [(undef) x (2)];
     $self->{imageToShow} = undef unless exists $self->{imageToShow};
     $self->{bufferedImageIndex} = 0 unless exists $self->{bufferedImageIndex};
-    $self->{alphaProcessor} = 'org::allbinary::animation::image::AlphaBaseProcessor'->getInstance();
+    $self->{alphaProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::AlphaBaseProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::AlphaBaseProcessor'))->getInstance();
 }
 
 
@@ -41,9 +41,9 @@ sub new {
         $self->{originalImage} = $originalImage;
         $self->{imageToShow} = $image;
         $self->{twoImages}->[0] = $image;
-        $self->{twoImages}->[1] = 'org::allbinary::media::image::ImageCopyUtil'->getInstance()->createImage($image);
-        $self->{canvasSurfaceArray}->[0] = $self->getCanvasSurface($self->{twoImages}->[0]);
-        $self->{canvasSurfaceArray}->[1] = $self->getCanvasSurface($self->{twoImages}->[1]);
+        do { my $ja = $self->{twoImages}; my $ji = 1; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCopyUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCopyUtil'))->getInstance()->createImage($image) };
+        do { my $ja = $self->{canvasSurfaceArray}; my $ji = 0; $ja->[$ji] = $self->getCanvasSurface($self->{twoImages}->[0]) };
+        do { my $ja = $self->{canvasSurfaceArray}; my $ji = 1; $ja->[$ji] = $self->getCanvasSurface($self->{twoImages}->[1]) };
     return $self;
 }
 
@@ -56,7 +56,7 @@ sub getCanvasSurface {
         my $playN = 'playn::core::PlayN'->getInstance();
         my $htmlGraphics = $playN->graphics();
         my $canvas = $htmlGraphics->get($canvasImage);
-        $canvas->translate($self->{originalImage}->getWidth() / 2, $self->{originalImage}->getHeight() / 2);
+        $canvas->translate(int($self->{originalImage}->getWidth() / 2), int($self->{originalImage}->getHeight() / 2));
         return $canvas;
 }
 
@@ -65,8 +65,7 @@ sub setBasicColorP {
     my ($self, $basicColor) = @_;
     return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || !java::lang::Object::jsame(int($self->getBasicColorP()), int($basicColor))
-            ) {
+        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
             $changed = 1;
         }
         $self->SUPER::setBasicColorP($basicColor);
@@ -85,7 +84,7 @@ sub setAlpha {
         }
         $self->SUPER::setAlpha($alpha);
         if ($changed) {
-            $self->{alphaProcessor} = 'org::allbinary::animation::image::AlphaProcessor'->getInstance();
+            $self->{alphaProcessor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::AlphaProcessor'} // java::lang::Object::jload('org::allbinary::animation::image::AlphaProcessor'))->getInstance();
             $self->updateImage();
         }
 }
@@ -112,7 +111,7 @@ sub updateImage {
     return $self->SUPER::updateImage(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateImage');
         my $canvasSurface = $self->{canvasSurfaceArray}->[$self->{bufferedImageIndex}];
         $canvasSurface->save();
-        $self->{imageRotationUtil}->rotateImageCanvasSurfaceClear($self->{originalImage}, $self->{twoImages}->[$self->{bufferedImageIndex}], $canvasSurface, $self->{angleInfo}->getAngle() + 90);
+        $self->{imageRotationUtil}->rotateImageCanvasSurfaceClear($self->{originalImage}, $self->{twoImages}->[$self->{bufferedImageIndex}], $canvasSurface, (((($self->{angleInfo}->getAngle() + 90) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{alphaProcessor}->setAlpha($self->{imageModifierUtil}, $self->{originalImage}, $self->{twoImages}->[$self->{bufferedImageIndex}], $self->{alphaP});
         $self->{imageRotationUtil}->drawImage($self->{originalImage}, $self->{imageToShow}, $canvasSurface);
         $canvasSurface->restore();
@@ -147,23 +146,23 @@ sub paintXY {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::media::image::ImageCopyUtil ();
-use org::allbinary::media::image::ImageModifierUtil ();
-use org::allbinary::media::image::ImageRotationUtil ();
-use org::microemu::device::playn::PlaynMutableImage ();
-use playn::core::Canvas ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::math::AngleInfo ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::media::image::ImageCopyUtil ();
+# lazy: use org::allbinary::media::image::ImageModifierUtil ();
+# lazy: use org::allbinary::media::image::ImageRotationUtil ();
+# lazy: use org::microemu::device::playn::PlaynMutableImage ();
+use playn::core::CoreCanvas ();
 use playn::core::ImageImpl ();
 use playn::core::PlayN ();
 use playn::html::HtmlGraphics ();
 use playn::html::HtmlImage ();
 use org::allbinary::animation::image::ImageBaseRotationAnimation ();
-use org::allbinary::animation::image::AlphaBaseProcessor ();
-use org::allbinary::animation::image::AlphaProcessor ();
+# lazy: use org::allbinary::animation::image::AlphaBaseProcessor ();
+# lazy: use org::allbinary::animation::image::AlphaProcessor ();
 
 1;
 

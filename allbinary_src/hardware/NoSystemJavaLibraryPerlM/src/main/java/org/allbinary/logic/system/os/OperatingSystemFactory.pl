@@ -49,9 +49,11 @@ sub getOperatingSystemInstance {
             my $osString = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("OperatingSystem Info: ")->append(java::lang::Object::jstring($self->{genericOperatingSystem})));
             print($osString, "\n");
             $self->{logUtil}->putF($osString, $self, $commonStrings->{GET_INSTANCE});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-        }
+            } else { die $jexception; }}
         return $self->{genericOperatingSystem};
 }
 

@@ -32,7 +32,7 @@ sub new {
 
 sub put {
     my ($class, $specialMessage, $anyType, $functionName) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->putOE($specialMessage, $anyType, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+        'org::allbinary::logic::communication::log::PreLogUtil'->putOE($specialMessage, $anyType, $functionName, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT});
 }
 
 
@@ -43,26 +43,27 @@ sub putOE {
         if (defined($actualClassName)) {
             $className = $actualClassName;
         }
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($org::allbinary::logic::communication::log::PreLogUtil::LABEL, $message);
+        my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->get($className, $functionName, $specialMessage, $exception);
+        'android::util::Log'->i($org::allbinary::logic::communication::log::PreLogUtil::LABEL, $message);
 }
 
 
 sub putS {
     my ($class, $specialMessage, $className, $functionName) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->putSE($specialMessage, $className, $functionName, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT});
+        'org::allbinary::logic::communication::log::PreLogUtil'->putSE($specialMessage, $className, $functionName, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT});
 }
 
 
 sub putSE {
     my ($class, $specialMessage, $className, $functionName, $exception) = @_;
-        my $message = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance()->get($className, $functionName, $specialMessage, $exception);
-        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($className, $message);
+        my $message = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance()->get($className, $functionName, $specialMessage, $exception);
+        'android::util::Log'->i($className, $message);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
+# use android::util::Log ();
 
 1;
 

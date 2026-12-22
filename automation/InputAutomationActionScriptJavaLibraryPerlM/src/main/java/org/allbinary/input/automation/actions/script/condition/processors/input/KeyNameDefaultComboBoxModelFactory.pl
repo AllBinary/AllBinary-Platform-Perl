@@ -31,7 +31,7 @@ sub new {
 sub getInstance {
     my ($class) = @_;
         my $defaultComboBoxModel = 'javax::swing::DefaultComboBoxModel'->new();
-        my $keyArray = 'org::allbinary::input::KeySingletonFactory'->getArray();
+        my $keyArray = ($java::lang::Object::jloaded{'org::allbinary::input::KeySingletonFactory'} // java::lang::Object::jload('org::allbinary::input::KeySingletonFactory'))->getArray();
         for (my $index = 0; $index < scalar(@{$keyArray}); $index++) {
             my $keyAsString = 'java::awt::event::KeyEvent'->getKeyText($keyArray->[$index]);
             $defaultComboBoxModel->addElement($keyAsString);
@@ -42,7 +42,7 @@ sub getInstance {
 use java::lang::Object ();
 # use java::awt::event::KeyEvent ();
 # use javax::swing::DefaultComboBoxModel ();
-use org::allbinary::input::KeySingletonFactory ();
+# lazy: use org::allbinary::input::KeySingletonFactory ();
 
 1;
 

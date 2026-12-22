@@ -38,14 +38,14 @@ sub new {
 
 sub getAsString {
     my ($self) = @_;
-        my $simpleDataFormat = 'com::google::gwt::i18n::client::DateTimeFormat'->getFormat("yyyy-MM-dd HH:mm:ss.SSS");
+        my $simpleDataFormat = ($java::lang::Object::jloaded{'com::google::gwt::i18n::client::DateTimeFormat'} // java::lang::Object::jload('com::google::gwt::i18n::client::DateTimeFormat'))->getFormat("yyyy-MM-dd HH:mm:ss.SSS");
         my $date = 'java::util::Date'->new();
         return $simpleDataFormat->format($date);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use com::google::gwt::i18n::client::DateTimeFormat ();
+# lazy: use com::google::gwt::i18n::client::DateTimeFormat ();
 use java::util::Date ();
 
 1;

@@ -23,8 +23,8 @@ use parent -norequire,'java::lang::Object','org::allbinary::thread::RunnableInte
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{index} = 0 unless exists $self->{index};
     $self->{running} = 0 unless exists $self->{running};
     $self->{inputAutomationActionInterface} = undef unless exists $self->{inputAutomationActionInterface};
@@ -75,7 +75,7 @@ sub startDataWorkers {
     my ($self) = @_;
         if (!($self->isAnyDataWorkerRunning())) {
             $self->{captureThread} = 'java::lang::Thread'->new($self->getCaptureWorker());
-            $self->{logUtil}->putF("Starting CaptureWorkers - Need more images - Thread State: " . java::lang::Object::jstring($self->{captureThread}->getState()), $self, "startCaptureWorkers");
+            $self->{logUtil}->putF("Starting CaptureWorkers - Need more images - Thread State: " . (java::lang::Object::jstring($self->{captureThread}->getState()) // 'null'), $self, "startCaptureWorkers");
             $self->{captureThread}->start();
         }
 }
@@ -101,7 +101,7 @@ sub stopDataWorkers {
 # throws Exception
 sub process {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -110,19 +110,21 @@ sub run {
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
+            my $timeHelper = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(1000);
             while ($self->isRunning()) {
                 $timeHelper->setStartTimeTNT();
                 $self->process();
-                $self->{index}++;
-                $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT() . " Index: " . $self->{index}, $self, $self->{commonStrings}->{RUN});
+                $self->{index} = do { use integer; $self->{index} + 1 };
+                $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{ELAPSED} // 'null') . $timeHelper->getElapsedTNT() . " Index: " . $self->{index}, $self, $self->{commonStrings}->{RUN});
             }
             $self->stopDataWorkers();
             $self->waitForDataWorkers();
             $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -174,14 +176,14 @@ sub setMotionRectanglesWorker {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::media::image::capture::CaptureWorkerInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::comparison::ImageComparisonWorker ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesWorker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::media::image::capture::CaptureWorkerInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonWorker ();
+# lazy: use org::allbinary::media::image::comparison::motion::MotionRectanglesWorker ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::thread::RunnableInterface ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 use java::lang::Thread ();
 
 1;

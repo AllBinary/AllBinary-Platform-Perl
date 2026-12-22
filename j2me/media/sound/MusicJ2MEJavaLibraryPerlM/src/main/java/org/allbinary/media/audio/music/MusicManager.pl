@@ -11,24 +11,24 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{gameTickTimeDelayHelper} = 'org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance();
-    $self->{playerStateUtil} = 'org::allbinary::media::audio::PlayerStateUtil'->getInstance();
-    $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(0);
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{commonSeps} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
+    $self->{basicArrayListUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance();
+    $self->{gameTickTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance();
+    $self->{playerStateUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::PlayerStateUtil'} // java::lang::Object::jload('org::allbinary::media::audio::PlayerStateUtil'))->getInstance();
+    $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(0);
     $self->{playerListener} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::media::audio::music::MusicManagerPlayerListener'->new($self) };
     $self->{PLAY} = "Play ";
     $self->{SONG} = " for: ";
-    $self->{NEXT_SONG} = 'org::allbinary::string::CommonLabels'->getInstance()->{NEXT} . " Song: ";
+    $self->{NEXT_SONG} = (($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{NEXT} // 'null') . " Song: ";
     $self->{STOPPING} = "Stopping Current Song: ";
     $self->{ENDING} = "Ending Current Song: ";
     $self->{WAITING_FOR_MEDIA_TO_END} = "Waiting for media to end";
     $self->{ALREADY_PLAYING} = "Already Playing: ";
     $self->{ALREADY_ENDED} = "Last Song already ended: ";
     $self->{songList} = undef unless exists $self->{songList};
-    $self->{currentSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
-    $self->{nextSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
+    $self->{currentSongSound} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance();
+    $self->{nextSongSound} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance();
     $self->{reset} = 0 unless exists $self->{reset};
     $self->{noDuration} = 0 unless exists $self->{noDuration};
     $self->{stopped} = 1;
@@ -46,7 +46,7 @@ sub new {
 
 sub startNewSong {
     my ($self) = @_;
-        if (java::lang::Object::jsame($self->{nextSongSound}, 'org::allbinary::media::audio::NoSound'->getInstance())
+        if (java::lang::Object::jsame(do { my $jc = $self->{nextSongSound}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance())
             ) {
             my $randomSongSound = $self->{basicArrayListUtil}->getRandom($self->{songList});
             $self->nextSong($randomSongSound, 0, 0);
@@ -57,7 +57,7 @@ sub startNewSong {
 
 sub nextSong {
     my ($self, $nextSongSound, $leftVolume, $rightVolume) = @_;
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{NEXT_SONG})->append($nextSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{NEXT_SONG})->append($nextSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
         $self->{nextSongSound} = $nextSongSound;
         $self->reset();
         $self->{stopped} = 0;
@@ -84,40 +84,38 @@ sub process {
                 $self->{noDuration} = 0;
                 my $endingCurrentSongSound = $self->{currentSongSound};
                 my $nextSongSound = $self->{nextSongSound};
-                $self->{nextSongSound} = 'org::allbinary::media::audio::NoSound'->getInstance();
-                if (java::lang::Object::jsame($nextSongSound, 'org::allbinary::media::audio::NoSound'->getInstance())
+                $self->{nextSongSound} = ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance();
+                if (java::lang::Object::jsame($nextSongSound, ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance())
             ) {
-                    $self->{currentSongSound} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getRandom($self->{songList});
+                    $self->{currentSongSound} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance()->getRandom($self->{songList});
                 } else {
                     $self->{currentSongSound} = $nextSongSound;
                 }
                 my $startingCurrentSongSound = $self->{currentSongSound};
-                my $duration = int($self->{currentSongSound}->getDuration());
-                $self->{timeDelayHelper}->{delay} = $duration;
+                my $duration = $self->{currentSongSound}->getDuration();
+                $self->{timeDelayHelper}->{delay} = (((($duration) & 4294967295) ^ 2147483648) - 2147483648);
                 if ($duration <= 0) {
                     my $NO_DURATION_FOR = "No Duration for: ";
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($NO_DURATION_FOR)->append($self->{currentSongSound}->getResource())), $self, $self->{commonStrings}->{PROCESS});
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($NO_DURATION_FOR)->append($self->{currentSongSound}->getResource())), $self, $self->{commonStrings}->{PROCESS});
                     $self->{currentSongSound}->getPlayerP()->addPlayerListener($self->{playerListener});
                     $self->{noDuration} = 1;
                 }
-                if (!java::lang::Object::jsame($endingCurrentSongSound, 'org::allbinary::media::audio::NoSound'->getInstance())
+                if (!java::lang::Object::jsame($endingCurrentSongSound, ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance())
             ) {
                     if (java::lang::Object::jsame($endingCurrentSongSound, $startingCurrentSongSound)
-             && java::lang::Object::jsame($endingCurrentSongSound->getPlayerP()->getState(), ($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED')))
-            ) {
-                        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{ALREADY_PLAYING})->append($endingCurrentSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
-                        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{STOPPING})->append($endingCurrentSongSound->getResource())->append($self->{SONG})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
+             && $endingCurrentSongSound->getPlayerP()->getState() == ($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED'))) {
+                        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{ALREADY_PLAYING})->append($endingCurrentSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
+                        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{STOPPING})->append($endingCurrentSongSound->getResource())->append($self->{SONG})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
                         $endingCurrentSongSound->getPlayerP()->stop();
                         $self->waitForStateChange($endingCurrentSongSound, $startingCurrentSongSound);
                     } else {
-                        if (java::lang::Object::jsame($endingCurrentSongSound->getPlayerP()->getState(), ($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED')))
-            ) {
-                            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{STOPPING})->append($endingCurrentSongSound->getResource())->append($self->{SONG})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
+                        if ($endingCurrentSongSound->getPlayerP()->getState() == ($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED'))) {
+                            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{STOPPING})->append($endingCurrentSongSound->getResource())->append($self->{SONG})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
                             $endingCurrentSongSound->getPlayerP()->stop();
                             $self->waitForStateChange($endingCurrentSongSound, $startingCurrentSongSound);
                         } else {
-                            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{ALREADY_ENDED})->append($self->{PLAY})->append($startingCurrentSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
-                            if ('org::allbinary::AvianUtil'->isAvian()) {
+                            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{ALREADY_ENDED})->append($self->{PLAY})->append($startingCurrentSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
+                            if (($java::lang::Object::jloaded{'org::allbinary::AvianUtil'} // java::lang::Object::jload('org::allbinary::AvianUtil'))->isAvian()) {
                                 $endingCurrentSongSound->getPlayerP()->stop();
                                 $startingCurrentSongSound->getPlayerP()->stop();
                             }
@@ -125,30 +123,31 @@ sub process {
                         }
                     }
                 } else {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{PLAY})->append($self->{currentSongSound}->getResource())->append($self->{SONG})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
+                    ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{PLAY})->append($self->{currentSongSound}->getResource())->append($self->{SONG})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
                     $self->{currentSongSound}->getPlayerP()->start();
                 }
             }
-        } catch ($e) {
-            my $resource = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            if (!java::lang::Object::jsame($self->{currentSongSound}, 'org::allbinary::media::audio::NoSound'->getInstance())
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $resource = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+            if (!java::lang::Object::jsame(do { my $jc = $self->{currentSongSound}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance())
             ) {
                 $resource = $self->{currentSongSound}->getResource();
             }
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION_LABEL} . $resource, $self, $self->{commonStrings}->{PROCESS}, $e);
-        }
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(($self->{commonStrings}->{EXCEPTION_LABEL} // 'null') . ($resource // 'null'), $self, $self->{commonStrings}->{PROCESS}, $e);
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub waitForStateChange {
     my ($self, $endingCurrentSongSound, $startingCurrentSongSound) = @_;
-        while (java::lang::Object::jsame($endingCurrentSongSound->getPlayerP()->getState(), ($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED')))
-            ) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($self->{WAITING_FOR_MEDIA_TO_END}, $self, $self->{commonStrings}->{PROCESS});
+        while ($endingCurrentSongSound->getPlayerP()->getState() == ($javax::microedition::media::Player::STARTED // java::lang::Object::jstatic('javax::microedition::media::Player', 'STARTED'))) {
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{WAITING_FOR_MEDIA_TO_END}, $self, $self->{commonStrings}->{PROCESS});
             'java::lang::Thread'->sleep(100);
         }
-        'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{playerStateUtil}->convert($endingCurrentSongSound->getPlayerP()->getState()))->append($self->{commonSeps}->{SPACE})->append($self->{PLAY})->append($startingCurrentSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{playerStateUtil}->convert($endingCurrentSongSound->getPlayerP()->getState()))->append($self->{commonSeps}->{SPACE})->append($self->{PLAY})->append($startingCurrentSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
         $startingCurrentSongSound->getPlayerP()->start();
 }
 
@@ -158,22 +157,24 @@ sub stop {
     my ($self) = @_;
         try {
             my $currentSongSound = $self->{currentSongSound};
-            if (!java::lang::Object::jsame($currentSongSound, 'org::allbinary::media::audio::NoSound'->getInstance())
+            if (!java::lang::Object::jsame($currentSongSound, ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance())
             ) {
                 $self->{stopped} = 1;
-                'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{ENDING})->append($currentSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{ENDING})->append($currentSongSound->getResource())), $self, $self->{commonStrings}->{PROCESS});
                 $currentSongSound->getPlayerP()->stop();
             }
             $self->{timeDelayHelper}->setStartTime(0);
-            'org::allbinary::logic::communication::log::PreLogUtil'->put(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{commonStrings}->{END})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($currentSongSound))), $self, $self->{commonStrings}->{END});
-        } catch ($e) {
-            my $resource = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-            if (!java::lang::Object::jsame($self->{currentSongSound}, 'org::allbinary::media::audio::NoSound'->getInstance())
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{END})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($currentSongSound))), $self, $self->{commonStrings}->{END});
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $resource = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
+            if (!java::lang::Object::jsame(do { my $jc = $self->{currentSongSound}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::media::audio::NoSound'} // java::lang::Object::jload('org::allbinary::media::audio::NoSound'))->getInstance())
             ) {
                 $resource = $self->{currentSongSound}->getResource();
             }
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION_LABEL} . $resource, $self, $self->{commonStrings}->{END}, $e);
-        }
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE(($self->{commonStrings}->{EXCEPTION_LABEL} // 'null') . ($resource // 'null'), $self, $self->{commonStrings}->{END}, $e);
+            } else { die $jexception; }}
 }
 {
     #Handle Media ending for Avian
@@ -204,7 +205,7 @@ sub stop {
 
     sub playerUpdate {
         my ($self, $player, $event, $eventData) = @_;
-            'org::allbinary::logic::communication::log::PreLogUtil'->put($event, $self, $self->{musicManager}->{commonStrings}->{PROCESS});
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($event, $self, $self->{musicManager}->{commonStrings}->{PROCESS});
             if ($event eq ($javax::microedition::media::PlayerListener::END_OF_MEDIA // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'END_OF_MEDIA')) || $event eq ($javax::microedition::media::PlayerListener::STOPPED // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'STOPPED')) || $event eq ($javax::microedition::media::PlayerListener::CLOSED // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'CLOSED'))) {
                 $self->{musicManager}->reset();
             }
@@ -213,24 +214,24 @@ sub stop {
 
 
 use java::lang::Object ();
-use org::allbinary::thread::ARunnable ();
+# lazy: use org::allbinary::thread::ARunnable ();
 use javax::microedition::media::Player ();
 use javax::microedition::media::PlayerListener ();
-use org::allbinary::AvianUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::audio::NoSound ();
-use org::allbinary::media::audio::PlayerStateUtil ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::GameTickTimeDelayHelper ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::AvianUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::audio::NoSound ();
+# lazy: use org::allbinary::media::audio::PlayerStateUtil ();
+# lazy: use org::allbinary::media::audio::Sound ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelper ();
+# lazy: use org::allbinary::time::GameTickTimeDelayHelperFactory ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use java::lang::Thread ();
 
 1;

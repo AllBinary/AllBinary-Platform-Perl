@@ -37,7 +37,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::input::motion::button::TouchButtonBlankResource ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonBlankResource ();
 use org::allbinary::input::motion::button::TouchButtonResource ();
 
 1;

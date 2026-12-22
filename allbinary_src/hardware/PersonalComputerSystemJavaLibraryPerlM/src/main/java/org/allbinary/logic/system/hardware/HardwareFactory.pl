@@ -45,10 +45,12 @@ sub getInstance_j1 {
             } elsif ($os->getName()->indexOf($operatingSystems->{WINDOWS}) >= 0) {
                 return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::windows::WindowsHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::windows::WindowsHardware'))->new();
             }
-            die ("No Hardware Imp for: " . $os->getName());
-        } catch ($e) {
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Hardware Imp for: " . ($os->getName() // 'null'));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 sub getInstance {

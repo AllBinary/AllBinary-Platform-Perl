@@ -38,19 +38,19 @@ sub new {
 # throws Exception
 sub getInstance_j1_1 {
     my ($self, $document) = @_;
-        my $contextConfigurationData = 'org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance();
-        my $contextConfigurationNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode($contextConfigurationData->{NAME}, $document->getChildNodes());
-        return 'org::allbinary::business::context::configuration::ContextConfigurationView'->new($contextConfigurationNode)->getContextConfigurationInterface();
+        my $contextConfigurationData = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationData'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationData'))->getInstance();
+        my $contextConfigurationNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($contextConfigurationData->{NAME}, $document->getChildNodes());
+        return ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationView'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationView'))->new($contextConfigurationNode)->getContextConfigurationInterface();
 }
 
 
 # throws Exception
 sub getInstance_j1_2 {
     my ($self, $contextName) = @_;
-        my $abPath = 'org::allbinary::business::context::configuration::ContextConfigurationPathUtil'->getAbPath($contextName);
-        my $contextConfigurationData = 'org::allbinary::business::context::configuration::ContextConfigurationData'->getInstance();
-        my $documentString = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new($contextConfigurationData->{UNCRYPTED_EXTENSION}, $contextConfigurationData->{ENCRYPTED_EXTENSION})->get($abPath);
-        my $document = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($documentString);
+        my $abPath = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationPathUtil'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationPathUtil'))->getAbPath($contextName);
+        my $contextConfigurationData = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationData'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationData'))->getInstance();
+        my $documentString = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileReader'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileReader'))->new($contextConfigurationData->{UNCRYPTED_EXTENSION}, $contextConfigurationData->{ENCRYPTED_EXTENSION})->get($abPath);
+        my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($documentString);
         return $self->getInstance($document);
 }
 
@@ -69,15 +69,15 @@ sub getInstance_j1 {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::context::configuration::ContextConfigurationData ();
-use org::allbinary::business::context::configuration::ContextConfigurationView ();
-use org::allbinary::business::context::configuration::ContextConfigurationPathUtil ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::logic::control::crypt::file::CryptFileReader ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationData ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationView ();
+# lazy: use org::allbinary::business::context::configuration::ContextConfigurationPathUtil ();
 
 1;
 

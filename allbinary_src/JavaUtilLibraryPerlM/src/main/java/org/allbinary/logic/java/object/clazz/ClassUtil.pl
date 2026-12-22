@@ -41,7 +41,7 @@ sub viewAll_j2_1 {
 sub viewAll_j2_2 {
     my ($class, $myClass, $lineBreak) = @_;
         if (defined($myClass)) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             my $classes = $myClass->getClasses();
             $stringBuffer->append($lineBreak);
             $stringBuffer->append("Class: ");
@@ -58,11 +58,11 @@ sub viewAll_j2_2 {
                 $stringBuffer->append($classes->[$index]->getName());
                 $stringBuffer->append($lineBreak);
             }
-            $stringBuffer->append('org::allbinary::logic::java::anyType::InterfaceUtil'->viewAll($myClass, $lineBreak));
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::java::anyType::InterfaceUtil'} // java::lang::Object::jload('org::allbinary::logic::java::anyType::InterfaceUtil'))->viewAll($myClass, $lineBreak));
             $stringBuffer->append($lineBreak);
-            $stringBuffer->append('org::allbinary::logic::java::anyType::ConstructorUtil'->viewAll($myClass, $lineBreak));
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::java::anyType::ConstructorUtil'} // java::lang::Object::jload('org::allbinary::logic::java::anyType::ConstructorUtil'))->viewAll($myClass, $lineBreak));
             $stringBuffer->append($lineBreak);
-            $stringBuffer->append('org::allbinary::logic::java::anyType::MethodUtil'->viewAll($myClass, $lineBreak));
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::java::anyType::MethodUtil'} // java::lang::Object::jload('org::allbinary::logic::java::anyType::MethodUtil'))->viewAll($myClass, $lineBreak));
             return java::lang::Object::jstring($stringBuffer);
         } else {
             return "Class Null";
@@ -82,10 +82,10 @@ sub viewAll_j2 {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::java::anyType::ConstructorUtil ();
-use org::allbinary::logic::java::anyType::InterfaceUtil ();
-use org::allbinary::logic::java::anyType::MethodUtil ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::java::anyType::ConstructorUtil ();
+# lazy: use org::allbinary::logic::java::anyType::InterfaceUtil ();
+# lazy: use org::allbinary::logic::java::anyType::MethodUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

@@ -32,7 +32,7 @@ sub new {
 sub toHashMap {
     my ($self) = @_;
     return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_BYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'FREE_MEMORY_BYTES')), $self->getFreeMemoryBytesString());
         $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_KILOBYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'FREE_MEMORY_KILOBYTES')), $self->getFreeMemoryKilobytesString());
         $hashMap->put(($org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData::FREE_MEMORY_MEGABYTES // java::lang::Object::jstatic('org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData', 'FREE_MEMORY_MEGABYTES')), $self->getFreeMemoryMegabytesString());
@@ -59,7 +59,7 @@ sub getKey {
 sub toVector {
     my ($self) = @_;
     return $self->SUPER::toVector(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toVector');
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $vector->add($self->getFreeMemoryBytesString());
         $vector->add($self->getFreeMemoryKilobytesString());
         $vector->add($self->getFreeMemoryMegabytesString());
@@ -75,10 +75,10 @@ sub toVector {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
 use org::allbinary::logic::communication::java::vm::stats::JvmStatistics ();
 use org::allbinary::logic::communication::java::vm::stats::JvmStatisticsData ();
 

@@ -51,7 +51,7 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
         my $font = $graphics->getFont();
         $self->{height} = $font->getHeight();
-        if ($self->{dropSize} > $font->getHeight()) {
+        if ((0 + $self->{dropSize}) > $font->getHeight()) {
             $self->{height} = $self->{dropSize};
         }
         if ($org::allbinary::game::part::CountedLayersHudPaintable::XXStringWidth == 0) {
@@ -66,7 +66,7 @@ sub paint {
     my ($self, $graphics) = @_;
         $self->{myFontProcessor}->process($graphics);
         my $lastWidth = $self->{displayInfoSingleton}->getLastWidth();
-        my $widthEdge = $lastWidth - $self->{dropSize};
+        my $widthEdge = (((($lastWidth - $self->{dropSize}) & 4294967295) ^ 2147483648) - 2147483648);
         my $size = scalar(@{$self->{partInterfaceArray}});
         my $count = 0;
         my $y = 0;
@@ -79,19 +79,19 @@ sub paint {
             if ($countedLayerInterfaceFactory->getTotal() > 0) {
                 $pickedUpLayerInterfaceFactoryInterface = $countedLayerInterfaceFactory->getCountedPickedUpLayerInterfaceFactory();
                 $layerInterface = $pickedUpLayerInterfaceFactoryInterface->getIconLayer();
-                $y = 40 + ($count * $self->{height});
+                $y = ((((40 + ((((($count * $self->{height}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
                 $layerInterface->setPosition($widthEdge, $y, $layerInterface->getZP());
                 $layerInterface->paint($graphics);
                 $graphics->setColor($self->{countedTotalStringColor});
                 $countedLayerInterfaceFactory->paint($graphics);
                 $charArray = $countedLayerInterfaceFactory->getTotalString();
-                $graphics->drawChars($charArray, 0, scalar(@{$charArray}), $widthEdge - $countedLayerInterfaceFactory->getXOffset(), $y, 0);
-                $count++;
+                $graphics->drawChars($charArray, 0, scalar(@{$charArray}), (((($widthEdge - $countedLayerInterfaceFactory->getXOffset()) & 4294967295) ^ 2147483648) - 2147483648), $y, 0);
+                (++$count > 2147483647 && ($count = -2147483648));
             }
         }
         if ($count > 0) {
             $graphics->setColor($self->{countedPartsBorder});
-            $graphics->drawRect($lastWidth - ($org::allbinary::game::part::CountedLayersHudPaintable::XXStringWidth + $self->{dropSize}), 40, $org::allbinary::game::part::CountedLayersHudPaintable::XXStringWidth + $self->{dropSize}, ($count * $self->{height}) + 3);
+            $graphics->drawRect($lastWidth - ($org::allbinary::game::part::CountedLayersHudPaintable::XXStringWidth + $self->{dropSize}), 40, $org::allbinary::game::part::CountedLayersHudPaintable::XXStringWidth + $self->{dropSize}, ((((((((($count * $self->{height}) & 4294967295) ^ 2147483648) - 2147483648)) + 3) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 

@@ -31,8 +31,8 @@ sub new {
     my ($class, $storeFrontInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{totalUsersByRoleHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $userEntityInterface = 'org::allbinary::data::tables::user::UserEntityFactory'->getInstance();
+        $self->{totalUsersByRoleHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        my $userEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::UserEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::UserEntityFactory'))->getInstance();
         my $userVector = $userEntityInterface->getCustomers();
         $self->{totalNumberOfUsers} = $userVector->size();
         my $size = $userVector->size();
@@ -71,8 +71,8 @@ sub getNumberOfUsersByRole {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'->getInstance()->{NUMBEROFUSERS}, java::lang::Object::jstring($self->getNumberOfUsers()));
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'))->getInstance()->{NUMBEROFUSERS}, java::lang::Object::jstring($self->getNumberOfUsers()));
         my $setOfUserRoles = $self->{totalUsersByRoleHashMap}->keySet();
         my $nextUserRole = undef;
         my $userRoleArray = $setOfUserRoles->toArray();
@@ -100,16 +100,16 @@ sub getKey {
 use java::lang::Object ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::UserInterface ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::data::tables::user::UserEntityFactory ();
-use org::allbinary::data::tables::user::UserEntityInterface ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::user::UserInterface ();
+# lazy: use org::allbinary::business::user::role::UserRole ();
+# lazy: use org::allbinary::data::tables::user::UserEntityFactory ();
+# lazy: use org::allbinary::data::tables::user::UserEntityInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
 use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData ();
 
 1;
 

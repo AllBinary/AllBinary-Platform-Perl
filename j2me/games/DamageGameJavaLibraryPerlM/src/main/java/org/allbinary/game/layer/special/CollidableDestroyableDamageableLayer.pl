@@ -92,7 +92,7 @@ sub paint {
 sub damage {
     my ($self, $damage, $damageType) = @_;
     return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -100,7 +100,7 @@ sub damage {
 sub getDamage {
     my ($self, $damageType) = @_;
     return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -108,7 +108,7 @@ sub getDamage {
 sub isDestroyed {
     my ($self) = @_;
     return $self->SUPER::isDestroyed(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isDestroyed');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -132,7 +132,7 @@ sub setAllBinaryGameLayerManager {
     return $self->SUPER::setAllBinaryGameLayerManager(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::AllBinaryGameLayerManager'))) && __PACKAGE__->can('SUPER::setAllBinaryGameLayerManager');
         $self->{allBinaryGameLayerManagerP} = $allBinaryGameLayerManager;
         if (!defined($self->{allBinaryGameLayerManagerP})) {
-            die ("RuntimeException");
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
         }
 }
 
@@ -154,28 +154,28 @@ sub setReadyForExplosion {
 sub getInitWidth {
     my ($self) = @_;
     return $self->SUPER::getInitWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInitWidth');
-        return unpack('l', pack('L', ($self->{initWidth}) & 0xffffffff));
+        return $self->{initWidth};
 }
 
 
 sub getInitHeight {
     my ($self) = @_;
     return $self->SUPER::getInitHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInitHeight');
-        return unpack('l', pack('L', ($self->{initHeight}) & 0xffffffff));
+        return $self->{initHeight};
 }
 
 
 sub getInitX {
     my ($self) = @_;
     return $self->SUPER::getInitX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInitX');
-        return unpack('l', pack('L', ($self->{initX}) & 0xffffffff));
+        return $self->{initX};
 }
 
 
 sub getInitY {
     my ($self) = @_;
     return $self->SUPER::getInitY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInitY');
-        return unpack('l', pack('L', ($self->{initY}) & 0xffffffff));
+        return $self->{initY};
 }
 
 

@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::platform::opengl::OpenG
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{gluUtils} = 'org::platform::opengl::OpenGLGLUUtils'->getInstance();
+    $self->{gluUtils} = ($java::lang::Object::jloaded{'org::platform::opengl::OpenGLGLUUtils'} // java::lang::Object::jload('org::platform::opengl::OpenGLGLUUtils'))->getInstance();
 }
 
 
@@ -32,15 +32,15 @@ sub new {
 sub load {
     my ($self, $gl, $target, $level, $image, $border, $flip) = @_;
     return $self->SUPER::load(@_[1..$#_]) if (@_ != 7) && __PACKAGE__->can('SUPER::load');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
-use org::platform::opengl::OpenGLGLUUtils ();
+# lazy: use org::platform::opengl::OpenGLGLUUtils ();
 
 1;
 

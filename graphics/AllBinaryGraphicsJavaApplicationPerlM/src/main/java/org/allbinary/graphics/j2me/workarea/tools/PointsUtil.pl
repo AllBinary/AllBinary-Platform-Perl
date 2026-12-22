@@ -37,15 +37,15 @@ sub getInstance {
 # throws Exception
 sub doTransforms {
     my ($self, $pointVector, $angle, $fulcrumPoint) = @_;
-        return 'org::allbinary::animation::VectorRotationGenerator'->getInstance()->getListAtAngle($fulcrumPoint->getX(), $fulcrumPoint->getY(), $pointVector, 'org::allbinary::math::AngleFactory'->getInstance()->getAt(int($angle)));
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::VectorRotationGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorRotationGenerator'))->getInstance()->getListAtAngle($fulcrumPoint->getX(), $fulcrumPoint->getY(), $pointVector, ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->getAt(int($angle)));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::animation::VectorRotationGenerator ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::animation::VectorRotationGenerator ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::math::AngleFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

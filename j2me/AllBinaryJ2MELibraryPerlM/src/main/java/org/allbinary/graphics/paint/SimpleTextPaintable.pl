@@ -48,7 +48,7 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{topScoresWidth} = (POSIX::floor(($font->stringWidth($self->{text})) / (2 ** (1))));
+        $self->{topScoresWidth} = (do { use integer; $font->stringWidth($self->{text}) >> 1 });
         $self->{fontHeight} = $font->getHeight();
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
@@ -60,7 +60,7 @@ sub paint {
         $self->{myFontProcessor}->process($graphics);
         my $width = $self->{displayInfoSingleton}->getLast()->[$self->{displayInfoSingleton}->{WIDTH}];
         $graphics->setColor(int($self->getBasicColorP()));
-        $graphics->drawString($self->{text}, (POSIX::floor(($width) / (2 ** (1)))) - $self->{topScoresWidth}, $self->{fontHeight}, $self->{anchor});
+        $graphics->drawString($self->{text}, (((((do { use integer; $width >> 1 }) - $self->{topScoresWidth}) & 4294967295) ^ 2147483648) - 2147483648), $self->{fontHeight}, $self->{anchor});
 }
 
 

@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::DisposalUtil
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
 }
 
 sub new {
@@ -63,10 +63,10 @@ sub disposeResource {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::string::CommonStrings ();
-BEGIN { require org::eclipse::swt::graphics::Resource if grep { !ref($_) && -f "$_/org/eclipse/swt/graphics/Resource.pm" } @INC; }
-use org::microemu::device::swt::SwtMutableImage ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::eclipse::swt::graphics::Resource ();
+# lazy: use org::microemu::device::swt::SwtMutableImage ();
 use java::lang::System ();
 
 1;

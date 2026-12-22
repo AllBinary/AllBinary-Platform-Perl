@@ -33,15 +33,15 @@ sub new {
 sub init {
     my ($self, $rectangle) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::Rectangle'))) && __PACKAGE__->can('SUPER::init');
-        $self->SUPER::init($rectangle, 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->{TEMP_HORIZONTAL_FORM});
+        $self->SUPER::init($rectangle, ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance()->{TEMP_HORIZONTAL_FORM});
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::form::FormTypeFactory ();
-use org::allbinary::graphics::form::ItemPaintableFactory ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::form::FormTypeFactory ();
+# lazy: use org::allbinary::graphics::form::ItemPaintableFactory ();
 use org::allbinary::graphics::form::ScrollCurrentSelectionForm ();
 
 1;

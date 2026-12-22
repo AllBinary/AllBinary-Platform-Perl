@@ -52,13 +52,15 @@ sub getInstance_j2 {
             } elsif ($tsUtil->compareTo($algorithm, $self->{DESEDE}) == 0) {
                 return 'javax::crypto::spec::DESedeKeySpec'->new($keyData);
             } else {
-                die ("RuntimeException");
+                die java::lang::Throwable::jnew('java::lang::RuntimeException');
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-            die ("RuntimeException");
-        }
+            die java::lang::Throwable::jnew('java::lang::RuntimeException');
+            } else { die $jexception; }}
 }
 
 sub getInstance {

@@ -32,7 +32,7 @@ sub new {
 sub isValid {
     my ($self) = @_;
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
-        my $billingAddressesEntity = 'org::allbinary::data::tables::user::address::billing::BillingAddressesEntity'->new($self->getWeblisketSession()->getUserName());
+        my $billingAddressesEntity = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::address::billing::BillingAddressesEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::address::billing::BillingAddressesEntity'))->new($self->getWeblisketSession()->getUserName());
         $self->{streetAddresses} = $billingAddressesEntity->get();
         if (!defined($self->{streetAddresses})) {
             return 0;
@@ -73,11 +73,11 @@ sub getTransformInfoInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tables::user::address::billing::BillingAddressesEntity ();
+# lazy: use org::allbinary::data::tables::user::address::billing::BillingAddressesEntity ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::generic::address::billing::BillingAddressesView ();
 
 1;

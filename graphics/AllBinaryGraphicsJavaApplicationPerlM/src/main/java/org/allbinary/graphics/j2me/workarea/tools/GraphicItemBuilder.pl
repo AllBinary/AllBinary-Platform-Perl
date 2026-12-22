@@ -32,17 +32,17 @@ sub new {
 sub getInstance {
     my ($class, $node) = @_;
         my $graphicItemName = $node->getNodeName();
-        if (($graphicItemName cmp 'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'->getInstance()->{LINES}) == 0) {
-            return 'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'->new($node);
+        if (($graphicItemName cmp ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->{LINES}) == 0) {
+            return ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->new($node);
         } else {
-            die ("Graphic Item Does Not Exist: " . $graphicItemName);
+            die java::lang::Throwable::jnew('java::lang::Exception', "Graphic Item Does Not Exist: " . ($graphicItemName // 'null'));
         }
 }
 
 use java::lang::Object ();
-use org::w3c::dom::Node ();
-use org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil ();
-use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil ();
+# lazy: use org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem ();
 
 1;
 

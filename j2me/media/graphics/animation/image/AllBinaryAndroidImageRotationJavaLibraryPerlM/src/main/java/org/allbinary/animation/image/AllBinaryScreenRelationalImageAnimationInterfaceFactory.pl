@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $image, $animationBehaviorFactory) = @_;
-    my $self = $class->SUPER::new($image, 'org::allbinary::logic::math::PrimitiveIntUtil'->getArrayInstance(), 0, 0, 0, 0, $animationBehaviorFactory);
+    my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), 0, 0, 0, 0, $animationBehaviorFactory);
     _init_fields($self);
         # super(...) made $self above
         if (!java::lang::Object::jsame($self->{lastImage}, ($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')))
@@ -36,8 +36,8 @@ sub new {
             my $androidImageInterface = $self->{lastImage};
             $androidImageInterface->getBitmap()->recycle();
         }
-        my $scale = 'org::allbinary::graphics::displayable::ScreenRelationalUtil'->getInstance()->getScaleImage($image);
-        $self->{lastImage} = 'org::allbinary::media::image::ImageScaleUtil'->getInstance()->createImage('org::allbinary::image::GameFeatureImageCacheFactory'->getInstance(), $self->getImage(), $scale, $scale, 0);
+        my $scale = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::ScreenRelationalUtil'} // java::lang::Object::jload('org::allbinary::graphics::displayable::ScreenRelationalUtil'))->getInstance()->getScaleImage($image);
+        $self->{lastImage} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageScaleUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageScaleUtil'))->getInstance()->createImage(($java::lang::Object::jloaded{'org::allbinary::image::GameFeatureImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::GameFeatureImageCacheFactory'))->getInstance(), $self->getImage(), $scale, $scale, 0);
     return $self;
 }
 
@@ -46,21 +46,21 @@ sub new {
 sub getInstance {
     my ($self, $instanceId) = @_;
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getInstance');
-        return 'org::allbinary::animation::image::ImageAnimation'->new($self->{lastImage}, $self->{animationBehaviorFactory}->getOrCreateInstance());
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::image::ImageAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::ImageAnimation'))->new($self->{lastImage}, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::graphics::displayable::ScreenRelationalUtil ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::media::image::ImageScaleUtil ();
-use org::microemu::android::device::AndroidImageInterface ();
+# lazy: use org::allbinary::image::GameFeatureImageCacheFactory ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehaviorFactory ();
+# lazy: use org::allbinary::graphics::displayable::ScreenRelationalUtil ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::media::image::ImageScaleUtil ();
+# lazy: use org::microemu::android::device::AndroidImageInterface ();
 use org::allbinary::animation::image::BaseImageAnimationFactory ();
-use org::allbinary::animation::image::ImageAnimation ();
+# lazy: use org::allbinary::animation::image::ImageAnimation ();
 
 1;
 

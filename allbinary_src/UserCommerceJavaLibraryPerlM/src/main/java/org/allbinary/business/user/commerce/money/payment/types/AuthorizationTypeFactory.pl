@@ -23,13 +23,13 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::us
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NONE} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("None");
-    $self->{VOICE} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Voice");
-    $self->{RETINAL} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Retinal");
-    $self->{IMAGE} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Image");
-    $self->{DNA} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("DNA");
-    $self->{PRINT} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Print");
-    $self->{CHIP} = 'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'->new("Chip");
+    $self->{NONE} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'))->new("None");
+    $self->{VOICE} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'))->new("Voice");
+    $self->{RETINAL} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'))->new("Retinal");
+    $self->{IMAGE} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'))->new("Image");
+    $self->{DNA} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'))->new("DNA");
+    $self->{PRINT} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'))->new("Print");
+    $self->{CHIP} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::AuthorizationType'))->new("Chip");
 }
 
 sub new {
@@ -47,7 +47,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::business::user::commerce::money::payment::types::AuthorizationType ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::AuthorizationType ();
 
 1;
 

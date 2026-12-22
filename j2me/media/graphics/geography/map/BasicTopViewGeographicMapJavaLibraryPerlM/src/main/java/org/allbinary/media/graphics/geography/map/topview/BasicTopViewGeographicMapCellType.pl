@@ -22,16 +22,16 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{name} = undef unless exists $self->{name};
-    $self->{cost} = undef unless exists $self->{cost};
+    $self->{cost} = 0 unless exists $self->{cost};
     $self->{types} = undef unless exists $self->{types};
 }
 
 
 sub createType {
     my ($class, $name, $type, $cost) = @_;
-        my $types = 'org::allbinary::util::BasicArrayListS'->new(1);
+        my $types = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1);
         $types->add($type);
         return 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($name, $types, $cost);
 }
@@ -48,8 +48,8 @@ sub new {
         for (my $index = 0; $index < $size; $index++) {
             $typeAsInteger = ($types->get($index));
             $type = int($typeAsInteger);
-            if (!defined('org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance()->getGeographicMapCellTypeArray()->[$type])) {
-                'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new($name, $type, $cost, 0);
+            if (!defined(($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'))->getInstance()->getGeographicMapCellTypeArray()->[$type])) {
+                ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new($name, $type, $cost, 0);
             } else {
             }
             $typeArray->[$index] = $type;
@@ -87,23 +87,23 @@ sub getTypes {
 
 sub toString {
     my ($self) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringMaker = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $size = scalar(@{$self->{types}});
         for (my $index = 0; $index < $size; $index++) {
-            $stringMaker->appendint($self->{types}->[$index])->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA});
+            $stringMaker->appendint($self->{types}->[$index])->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COMMA});
         }
         return java::lang::Object::jstring($stringMaker);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
 
 1;
 

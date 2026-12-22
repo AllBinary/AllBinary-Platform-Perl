@@ -60,10 +60,10 @@ sub paint {
         $self->{myFontProcessor}->process($graphics);
         $self->{colorFillPaintable}->paint($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
-        my $beginWidth = (POSIX::floor(($graphics->getFont()->stringWidth($self->{TITLE})) / (2 ** (1))));
+        my $beginWidth = (do { use integer; $graphics->getFont()->stringWidth($self->{TITLE}) >> 1 });
         $graphics->setColor($self->{foregroundColor});
-        $graphics->drawString($self->{TITLE}, $halfWidth - $beginWidth, $self->{fontHeight}, $self->{anchor});
-        $self->{drawStringUtil}->drawCenterStrings($graphics, $self->{instructions}, $self->{displayInfo}->getLastWidth(), $self->{fontHeight}, $halfWidth, 3 * $self->{fontHeight});
+        $graphics->drawString($self->{TITLE}, (((($halfWidth - $beginWidth) & 4294967295) ^ 2147483648) - 2147483648), $self->{fontHeight}, $self->{anchor});
+        $self->{drawStringUtil}->drawCenterStrings($graphics, $self->{instructions}, $self->{displayInfo}->getLastWidth(), $self->{fontHeight}, $halfWidth, ((((3 * $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648));
         $self->SUPER::paint($graphics);
 }
 

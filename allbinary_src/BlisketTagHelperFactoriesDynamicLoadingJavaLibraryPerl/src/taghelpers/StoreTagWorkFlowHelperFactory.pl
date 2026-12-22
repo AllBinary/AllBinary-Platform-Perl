@@ -40,7 +40,7 @@ use java::lang::Object ();
 use java::util::HashMap ();
 # use javax::servlet::jsp::PageContext ();
 use admin::taghelpers::HelperFactory ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 use admin::taghelpers::TagHelperFactoryInterface ();
 
 1;

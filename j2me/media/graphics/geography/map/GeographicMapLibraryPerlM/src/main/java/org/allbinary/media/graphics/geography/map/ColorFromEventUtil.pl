@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graph
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{YELLOW} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{YELLOW};
+    $self->{YELLOW} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{YELLOW};
     $self->{COLOR_INT} = int($self->{YELLOW});
 }
 
@@ -55,9 +55,9 @@ sub getForegroundColor {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 
 1;
 

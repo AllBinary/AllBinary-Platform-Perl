@@ -20,8 +20,8 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
 our $NAME = "USER_CONFIGURATION_NAME";
-tie our $UNCRYPTED_EXTENSION, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance()->{UNCRYPTED_EXTENSION} };
-tie our $ENCRYPTED_EXTENSION, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance()->{ENCRYPTED_EXTENSION} };
+tie our $UNCRYPTED_EXTENSION, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::CommonDataFileStrings'} // java::lang::Object::jload('org::allbinary::logic::io::file::CommonDataFileStrings'))->getInstance()->{UNCRYPTED_EXTENSION} };
+tie our $ENCRYPTED_EXTENSION, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::CommonDataFileStrings'} // java::lang::Object::jload('org::allbinary::logic::io::file::CommonDataFileStrings'))->getInstance()->{ENCRYPTED_EXTENSION} };
 
 
 sub new {
@@ -32,7 +32,7 @@ sub new {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::CommonDataFileStrings ();
+# lazy: use org::allbinary::logic::io::file::CommonDataFileStrings ();
 
 1;
 

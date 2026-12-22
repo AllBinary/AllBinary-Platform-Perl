@@ -31,7 +31,7 @@ sub new {
 sub getKey {
     my ($class, $anyType) = @_;
         my $gameKeyEvent = $anyType;
-        return unpack('l', pack('L', ($gameKeyEvent->getKey()) & 0xffffffff));
+        return $gameKeyEvent->getKey();
 }
 
 use java::lang::Object ();

@@ -28,49 +28,61 @@ sub millisForHourLocal {
 
 sub isNight_returnsTrue_for_hours_less_than_6 {
     my ($self) = @_;
-        # Otherwise - statement - ForEachStmt
-
+        for my $h (@{java::lang::Object::jforeach([0, 1, 2, 3, 4, 5])}) {
+            my $util = 'org::allbinary::time::TestableTimeTypeUtil'->new($h);
+            ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertTrue($util->isNight(), "Expected night for hour=" . $h);
+        }
 }
 
 
 sub isNight_returnsTrue_for_hours_greater_than_18 {
     my ($self) = @_;
-        # Otherwise - statement - ForEachStmt
-
+        for my $h (@{java::lang::Object::jforeach([19, 20, 21, 22, 23])}) {
+            my $util = 'org::allbinary::time::TestableTimeTypeUtil'->new($h);
+            ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertTrue($util->isNight(), "Expected night for hour=" . $h);
+        }
 }
 
 
 sub isNight_returnsFalse_for_boundary_hours_6_and_18 {
     my ($self) = @_;
-        # Otherwise - statement - ForEachStmt
-
+        for my $h (@{java::lang::Object::jforeach([6, 18])}) {
+            my $util = 'org::allbinary::time::TestableTimeTypeUtil'->new($h);
+            ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertFalse($util->isNight(), "Expected day for boundary hour=" . $h);
+        }
 }
 
 
 sub getNightOrDay_returns_expected_label {
     my ($self) = @_;
         my $nightUtil = 'org::allbinary::time::TestableTimeTypeUtil'->new(0);
-        'org::junit::jupiter::api::Assertions'->assertEquals($nightUtil->{NIGHT}, $nightUtil->getNightOrDay());
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals($nightUtil->{NIGHT}, $nightUtil->getNightOrDay());
         my $dayUtil = 'org::allbinary::time::TestableTimeTypeUtil'->new(12);
-        'org::junit::jupiter::api::Assertions'->assertEquals($dayUtil->{DAY}, $dayUtil->getNightOrDay());
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals($dayUtil->{DAY}, $dayUtil->getNightOrDay());
 }
 
 
 sub getHourOfDay_long_converts_epoch_to_local_hour {
     my ($self) = @_;
         my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        # Otherwise - statement - ForEachStmt
-
+        for my $h (@{java::lang::Object::jforeach([0, 6, 12, 18, 23])}) {
+            my $millis = 'org::allbinary::time::TimeTypeTest'->millisForHourLocal($h);
+            ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals($h, $util->getHourOfDay($millis), "Hour mismatch for h=" . $h);
+        }
 }
 
 
 sub isNight_long_expected_ranges {
     my ($self) = @_;
         my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        # Otherwise - statement - ForEachStmt
-
-        # Otherwise - statement - ForEachStmt
-
+        for my $h (@{java::lang::Object::jforeach([0, 1, 2, 3, 4, 5, 19, 20, 21, 22, 23])}) {
+            my $millis = 'org::allbinary::time::TimeTypeTest'->millisForHourLocal($h);
+            ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertTrue($util->isNight($millis), "Expected night for hour=" . $h);
+        }
+        for my $h (@{java::lang::Object::jforeach([6, 7, 12, 18])}) {
+            my $millis = 'org::allbinary::time::TimeTypeTest'->millisForHourLocal($h);
+            ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertFalse($util->isNight($millis), "Expected day for hour=" . $h);
+        }
 }
 
 
@@ -79,24 +91,27 @@ sub getNightOrDay_long_consistency {
         my $util = 'org::allbinary::time::TimeTypeUtil'->new();
         my $nightMillis = 'org::allbinary::time::TimeTypeTest'->millisForHourLocal(0);
         my $dayMillis = 'org::allbinary::time::TimeTypeTest'->millisForHourLocal(12);
-        'org::junit::jupiter::api::Assertions'->assertEquals($util->{NIGHT}, $util->getNightOrDay($nightMillis));
-        'org::junit::jupiter::api::Assertions'->assertEquals($util->{DAY}, $util->getNightOrDay($dayMillis));
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals($util->{NIGHT}, $util->getNightOrDay($nightMillis));
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals($util->{DAY}, $util->getNightOrDay($dayMillis));
 }
 
 
 sub boundaries_day_for_long_based_api {
     my ($self) = @_;
         my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        # Otherwise - statement - ForEachStmt
-
+        for my $h (@{java::lang::Object::jforeach([6, 18])}) {
+            my $millis = 'org::allbinary::time::TimeTypeTest'->millisForHourLocal($h);
+            ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertFalse($util->isNight($millis));
+            ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals($util->{DAY}, $util->getNightOrDay($millis));
+        }
 }
 
 
 sub constants_accessible_and_stable {
     my ($self) = @_;
         my $util = 'org::allbinary::time::TimeTypeUtil'->new();
-        'org::junit::jupiter::api::Assertions'->assertEquals("Night", $util->{NIGHT});
-        'org::junit::jupiter::api::Assertions'->assertEquals("Day", $util->{DAY});
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals("Night", $util->{NIGHT});
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertEquals("Day", $util->{DAY});
 }
 
 
@@ -104,7 +119,7 @@ sub getInstance_returns_same_singleton {
     my ($self) = @_;
         my $a = java::lang::Object::jstatic('org::allbinary::time::TimeTypeTest', 'TimeTypeUtil')->getInstance();
         my $b = java::lang::Object::jstatic('org::allbinary::time::TimeTypeTest', 'TimeTypeUtil')->getInstance();
-        'org::junit::jupiter::api::Assertions'->assertSame($a, $b);
+        ($java::lang::Object::jloaded{'org::junit::jupiter::api::Assertions'} // java::lang::Object::jload('org::junit::jupiter::api::Assertions'))->assertSame($a, $b);
 }
 {
     package org::allbinary::time::TestableTimeTypeUtil;
@@ -117,7 +132,7 @@ sub getInstance_returns_same_singleton {
 
     sub _init_fields {
         my ($self) = @_;
-        $self->{hour} = undef unless exists $self->{hour};
+        $self->{hour} = 0 unless exists $self->{hour};
     }
     
 
@@ -133,16 +148,16 @@ sub getInstance_returns_same_singleton {
     sub getHourOfDay {
         my ($self) = @_;
         return $self->SUPER::getHourOfDay(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHourOfDay');
-            return unpack('l', pack('L', ($self->{hour}) & 0xffffffff));
+            return $self->{hour};
     }
     }
 
 
 use java::lang::Object ();
 use java::util::Calendar ();
-use org::junit::jupiter::api::Assertions ();
-use org::junit::jupiter::api::DisplayName ();
-use org::junit::jupiter::api::Test ();
+# lazy: use org::junit::jupiter::api::Assertions ();
+# lazy: use org::junit::jupiter::api::DisplayName ();
+# lazy: use org::junit::jupiter::api::Test ();
 
 1;
 

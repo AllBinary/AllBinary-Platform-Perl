@@ -23,22 +23,22 @@ use parent -norequire,'org::allbinary::game::input::RTSPlayerGameInput','org::al
 sub _init_fields {
     my ($self) = @_;
     $self->{isDragging} = 0;
-    $self->{gameStateFactory} = 'org::allbinary::game::state::GameStateFactory'->getInstance();
-    $self->{rectangleCollisionUtil} = 'org::allbinary::math::RectangleCollisionUtil'->getInstance();
-    $self->{touchMotionGestureFactory} = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
+    $self->{gameStateFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::state::GameStateFactory'} // java::lang::Object::jload('org::allbinary::game::state::GameStateFactory'))->getInstance();
+    $self->{rectangleCollisionUtil} = ($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionUtil'))->getInstance();
+    $self->{touchMotionGestureFactory} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::TouchMotionGestureFactory'))->getInstance();
     $self->{PRESSED} = $self->{touchMotionGestureFactory}->{PRESSED};
     $self->{RELEASED} = $self->{touchMotionGestureFactory}->{RELEASED};
     $self->{touchButtonsBuilderFactory} = undef unless exists $self->{touchButtonsBuilderFactory};
     $self->{notYoursGameNotificationEvent} = undef unless exists $self->{notYoursGameNotificationEvent};
-    $self->{selectedRtsLayer} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
-    $self->{startPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
-    $self->{endPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
+    $self->{selectedRtsLayer} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance();
+    $self->{startPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
+    $self->{endPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
     $self->{POSSIBLE} = "Possible: ";
     $self->{AT} = "At: ";
     $self->{METHOD} = "makeSelection";
     $self->{ADDING} = "Adding: ";
-    $self->{SPACE} = 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE};
-    $self->{multiSelectPaintable} = 'org::allbinary::game::layer::MultiSelectPaintable'->new();
+    $self->{SPACE} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE};
+    $self->{multiSelectPaintable} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::MultiSelectPaintable'} // java::lang::Object::jload('org::allbinary::game::layer::MultiSelectPaintable'))->new();
 }
 
 
@@ -48,9 +48,9 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{touchButtonsBuilderFactory} = $touchButtonsBuilderFactory;
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        $self->{notYoursGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NOT_YOURS}, 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->addListenerInterface($self);
+        my $basicColorFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
+        $self->{notYoursGameNotificationEvent} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::hud::event::GameNotificationEvent'} // java::lang::Object::jload('org::allbinary::game::layer::hud::event::GameNotificationEvent'))->new($self, ($java::lang::Object::jloaded{'org::allbinary::game::layer::RTSGameStrings'} // java::lang::Object::jload('org::allbinary::game::layer::RTSGameStrings'))->getInstance()->{NOT_YOURS}, ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(2), $basicColorFactory->{PINK}, ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE});
+        ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'))->getInstance()->addListenerInterface($self);
     return $self;
 }
 
@@ -69,7 +69,7 @@ sub setAllBinaryGameLayerManager {
 sub processDraggingMotionInput {
     my ($self, $layerManager) = @_;
     return $self->SUPER::processDraggingMotionInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processDraggingMotionInput');
-        my $motionGestureEvent = $self->getMotionGestureInputList()->get($self->getMotionGestureInputList()->size() - 1);
+        my $motionGestureEvent = $self->getMotionGestureInputList()->get((((($self->getMotionGestureInputList()->size() - 1) & 4294967295) ^ 2147483648) - 2147483648));
         my $motionGestureInput = $motionGestureEvent->getMotionGesture();
         my $rtsFormInput = $self->getSelectedRtsFormInput();
         if (java::lang::Object::jsame($motionGestureInput, $self->{PRESSED})
@@ -93,7 +93,7 @@ sub processDraggingMotionInput {
                 $self->select($motionGestureEvent);
             }
             $rtsFormInput->setStickyItemSelected(0);
-            $rtsFormInput->setSelectedStickyItem('org::allbinary::graphics::form::item::ABCustomItem'->getNullInstance());
+            $rtsFormInput->setSelectedStickyItem(($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::ABCustomItem'} // java::lang::Object::jload('org::allbinary::graphics::form::item::ABCustomItem'))->getNullInstance());
             $rtsFormInput->setSelectedStickyItemIndex(-1);
             return 1;
         }
@@ -117,7 +117,7 @@ sub makeSelection {
             $rectY2 = $rectY1;
             $rectY1 = $self->{endPoint}->getY();
         }
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{AT});
         $stringBuffer->appendint($rectX1);
         $stringBuffer->append($self->{SPACE});
@@ -128,7 +128,7 @@ sub makeSelection {
         $stringBuffer->appendint($rectY2);
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD});
         my $rtsLayer = undef;
-        for (my $index = $rtsLayerList->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($rtsLayerList->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $rtsLayer = $rtsLayerList->get($index);
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
             my $viewPosition = $rtsLayer->getViewPosition();
@@ -136,21 +136,21 @@ sub makeSelection {
             $stringBuffer->append($rtsLayer->getName());
             $stringBuffer->append($self->{SPACE});
             $stringBuffer->append($self->{AT});
-            $stringBuffer->appendint(int(($viewPosition->getX() + $rtsLayer->getHalfWidth())));
+            $stringBuffer->appendint(((((($viewPosition->getX() + $rtsLayer->getHalfWidth()) & 4294967295) ^ 2147483648) - 2147483648)));
             $stringBuffer->append($self->{SPACE});
-            $stringBuffer->appendint(int(($viewPosition->getY() + $rtsLayer->getHalfHeight())));
+            $stringBuffer->appendint(((((($viewPosition->getY() + $rtsLayer->getHalfHeight()) & 4294967295) ^ 2147483648) - 2147483648)));
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{METHOD});
-            if ($self->{rectangleCollisionUtil}->isInside($rectX1, $rectY1, $rectX2, $rectY2, $viewPosition->getX() + $rtsLayer->getHalfWidth(), $viewPosition->getY() + $rtsLayer->getHalfHeight())) {
-                $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->{ADDING})->append($rtsLayer->getName())), $self, $self->{METHOD});
+            if ($self->{rectangleCollisionUtil}->isInside($rectX1, $rectY1, $rectX2, $rectY2, (((($viewPosition->getX() + $rtsLayer->getHalfWidth()) & 4294967295) ^ 2147483648) - 2147483648), (((($viewPosition->getY() + $rtsLayer->getHalfHeight()) & 4294967295) ^ 2147483648) - 2147483648))) {
+                $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{ADDING})->append($rtsLayer->getName())), $self, $self->{METHOD});
                 $rtsLayer->select();
                 $self->getSelectedBuildingPlayerGameInput()->addSelectedRTSLayer($rtsLayer);
             }
         }
         my $gameLayer = $self->getSelectedBuildingPlayerGameInput()->getLastSelectedRtsLayer();
-        if (!java::lang::Object::jsame($gameLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+        if (!java::lang::Object::jsame($gameLayer, ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance())
             ) {
             my $lastRTSLayer = $gameLayer;
-            if (!java::lang::Object::jsame($lastRTSLayer->getScrollSelectionForm(), 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionForm())
+            if (!java::lang::Object::jsame($lastRTSLayer->getScrollSelectionForm(), ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionForm'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionForm'))->getNullScrollSelectionForm())
             ) {
                 $self->updateForm($lastRTSLayer->getScrollSelectionForm(), $lastRTSLayer->getRTSFormInput());
                 $self->setSelectedRtsLayer($lastRTSLayer);
@@ -164,7 +164,7 @@ sub makeSelection {
 sub processSelectionBoxMotionInput {
     my ($self, $layerManager) = @_;
     return $self->SUPER::processSelectionBoxMotionInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processSelectionBoxMotionInput');
-        for (my $index = $self->getMotionGestureInputList()->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->getMotionGestureInputList()->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $motionGestureEvent = $self->getMotionGestureInputList()->get($index);
             my $motionGestureInput = $motionGestureEvent->getMotionGesture();
             my $point = $motionGestureEvent->getCurrentPoint();
@@ -176,8 +176,8 @@ sub processSelectionBoxMotionInput {
             ) {
                 $self->{endPoint} = $point;
                 $self->makeSelection();
-                $self->{startPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
-                $self->{endPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
+                $self->{startPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
+                $self->{endPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
             } else {
                 $self->{endPoint} = $point;
             }
@@ -205,10 +205,10 @@ sub processMotionInput {
 sub setSelectedRtsFormInput {
     my ($self, $selectedRtsFormInput) = @_;
     return $self->SUPER::setSelectedRtsFormInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::input::form::RTSFormInput'))) && __PACKAGE__->can('SUPER::setSelectedRtsFormInput');
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($selectedRtsFormInput))), $self, "setSelectedRtsFormInput");
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($selectedRtsFormInput))), $self, "setSelectedRtsFormInput");
         $self->SUPER::setSelectedRtsFormInput($selectedRtsFormInput);
-        $self->setSelectedRtsLayer('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
+        $self->setSelectedRtsLayer(($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance());
 }
 
 
@@ -216,16 +216,16 @@ sub updateFormForLayer {
     my ($self, $rtsLayer) = @_;
     return $self->SUPER::updateFormForLayer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::RTSLayer'))) && __PACKAGE__->can('SUPER::updateFormForLayer');
         my $scrollSelectionForm = $rtsLayer->getScrollSelectionForm();
-        if (!java::lang::Object::jsame($scrollSelectionForm, 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionForm())
-             && java::lang::Object::jsame($self->getRtsPlayerLayerInterface()->getGroupInterface()->[0], $rtsLayer->getGroupInterface()->[0])
+        if (!java::lang::Object::jsame($scrollSelectionForm, ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScrollSelectionForm'} // java::lang::Object::jload('org::allbinary::graphics::form::ScrollSelectionForm'))->getNullScrollSelectionForm())
+             && java::lang::Object::jsame(do { my $jc = $self->getRtsPlayerLayerInterface()->getGroupInterface()->[0]; $jc }, $rtsLayer->getGroupInterface()->[0])
             ) {
             $self->updateForm($scrollSelectionForm, $rtsLayer->getRTSFormInput());
-            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
+            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer(($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance());
             $self->setSelectedRtsLayer($rtsLayer);
         } else {
             $self->getRtsPlayerLayerInterface()->setCurrentScrollSelectionForm($self->getRtsPlayerLayerInterface()->getBuildingScrollSelectionForm());
             $self->setSelectedRtsFormInput($self->getRtsPlayerLayerInterface()->getRTSFormInput());
-            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
+            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer(($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance());
         }
 }
 
@@ -242,29 +242,29 @@ sub updateForm {
 sub setSelectedRTSLayer {
     my ($self, $rtSLayer, $geographicMapCellPosition) = @_;
     return $self->SUPER::setSelectedRTSLayer(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::setSelectedRTSLayer');
-        if (!java::lang::Object::jsame($rtSLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
-             && !java::lang::Object::jsame($self->getRtsPlayerLayerInterface()->getGroupInterface()->[0], $rtSLayer->getGroupInterface()->[0])
+        if (!java::lang::Object::jsame($rtSLayer, ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance())
+             && !java::lang::Object::jsame(do { my $jc = $self->getRtsPlayerLayerInterface()->getGroupInterface()->[0]; $jc }, $rtSLayer->getGroupInterface()->[0])
             ) {
-            $self->getRtsPlayerLayerInterface()->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{notYoursGameNotificationEvent});
+            $self->getRtsPlayerLayerInterface()->add(($java::lang::Object::jloaded{'org::allbinary::media::audio::ErrorSound'} // java::lang::Object::jload('org::allbinary::media::audio::ErrorSound'))->getInstance());
+            ($java::lang::Object::jloaded{'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::hud::event::GameNotificationEventHandler'))->getInstance()->fireEvent($self->{notYoursGameNotificationEvent});
             return;
         }
         my $gameCanvas = $self->getGameCanvas();
-        if (!java::lang::Object::jsame($rtSLayer, 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance())
+        if (!java::lang::Object::jsame($rtSLayer, ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance())
             ) {
-            $self->getRtsPlayerLayerInterface()->add('org::allbinary::media::audio::SelectBuildingSound'->getInstance());
+            $self->getRtsPlayerLayerInterface()->add(($java::lang::Object::jloaded{'org::allbinary::media::audio::SelectBuildingSound'} // java::lang::Object::jload('org::allbinary::media::audio::SelectBuildingSound'))->getInstance());
             my $rtsLayer = $rtSLayer;
             $rtsLayer->select();
             $self->updateFormForLayer($rtsLayer);
             if (java::lang::Object::jsame($gameCanvas->getGameState(), $self->{gameStateFactory}->{PLAYING_GAME_STATE})
             ) {
                 if ($rtsLayer->isSelfUpgradeable()) {
-                    $gameCanvas->updateCurrentTouchInputFactory('org::allbinary::input::motion::button::RTSTouchButtonsBuilder'->new());
+                    $gameCanvas->updateCurrentTouchInputFactory(($java::lang::Object::jloaded{'org::allbinary::input::motion::button::RTSTouchButtonsBuilder'} // java::lang::Object::jload('org::allbinary::input::motion::button::RTSTouchButtonsBuilder'))->new());
                 } else {
-                    $gameCanvas->updateCurrentTouchInputFactory('org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder'->new());
+                    $gameCanvas->updateCurrentTouchInputFactory(($java::lang::Object::jloaded{'org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder'} // java::lang::Object::jload('org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder'))->new());
                 }
             } else {
-                my $endLevelTouchButtonsBuilder = 'org::allbinary::input::motion::button::EndLevelTouchButtonsBuilder'->new();
+                my $endLevelTouchButtonsBuilder = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::EndLevelTouchButtonsBuilder'} // java::lang::Object::jload('org::allbinary::input::motion::button::EndLevelTouchButtonsBuilder'))->new();
                 if (defined($self->{touchButtonsBuilderFactory})) {
                     $endLevelTouchButtonsBuilder->add($self->{touchButtonsBuilderFactory}->getInstance());
                 }
@@ -274,12 +274,12 @@ sub setSelectedRTSLayer {
             $self->{logUtil}->putF("Set Player Default Form", $self, "setSelectedRTSLayer");
             $self->getRtsPlayerLayerInterface()->setCurrentScrollSelectionForm($self->getRtsPlayerLayerInterface()->getBuildingScrollSelectionForm());
             $self->setSelectedRtsFormInput($self->getRtsPlayerLayerInterface()->getRTSFormInput());
-            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
+            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer(($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance());
             if (java::lang::Object::jsame($gameCanvas->getGameState(), $self->{gameStateFactory}->{PLAYING_GAME_STATE})
             ) {
-                $gameCanvas->updateCurrentTouchInputFactory('org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder'->new());
+                $gameCanvas->updateCurrentTouchInputFactory(($java::lang::Object::jloaded{'org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder'} // java::lang::Object::jload('org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder'))->new());
             } else {
-                my $endLevelNoBuildingSelectedTouchButtonsBuilder = 'org::allbinary::input::motion::button::EndLevelNoBuildingSelectedTouchButtonsBuilder'->new();
+                my $endLevelNoBuildingSelectedTouchButtonsBuilder = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::EndLevelNoBuildingSelectedTouchButtonsBuilder'} // java::lang::Object::jload('org::allbinary::input::motion::button::EndLevelNoBuildingSelectedTouchButtonsBuilder'))->new();
                 if (defined($self->{touchButtonsBuilderFactory})) {
                     $endLevelNoBuildingSelectedTouchButtonsBuilder->add($self->{touchButtonsBuilderFactory}->getInstance());
                 }
@@ -306,7 +306,7 @@ sub updatePaintable {
             my $rtsLayer = $list->get(0);
             $self->getRTSLayerInfoPaintable()->updateRTSLayerInfoSelection($rtsLayer->createHudPaintable());
         } else {
-            $self->getRTSLayerInfoPaintable()->updateRTSLayerInfoInit('org::allbinary::graphics::paint::NullInitUpdatePaintable'->getInstance());
+            $self->getRTSLayerInfoPaintable()->updateRTSLayerInfoInit(($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullInitUpdatePaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullInitUpdatePaintable'))->getInstance());
         }
 }
 
@@ -315,10 +315,10 @@ sub paint {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paint($graphics);
-        if (!java::lang::Object::jsame($self->{startPoint}, 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO})
-             && !java::lang::Object::jsame($self->{endPoint}, 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO})
+        if (!java::lang::Object::jsame(do { my $jc = $self->{startPoint}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO})
+             && !java::lang::Object::jsame(do { my $jc = $self->{endPoint}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO})
             ) {
-            $graphics->setColor(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}));
+            $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}));
             my $rectX1 = $self->{startPoint}->getX();
             my $rectY1 = $self->{startPoint}->getY();
             my $rectX2 = $self->{endPoint}->getX();
@@ -331,7 +331,7 @@ sub paint {
                 $rectY2 = $rectY1;
                 $rectY1 = $self->{endPoint}->getY();
             }
-            $graphics->drawRect($rectX1, $rectY1, $rectX2 - $rectX1, $rectY2 - $rectY1);
+            $graphics->drawRect($rectX1, $rectY1, (((($rectX2 - $rectX1) & 4294967295) ^ 2147483648) - 2147483648), (((($rectY2 - $rectY1) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
@@ -363,51 +363,51 @@ sub setSelectedRtsLayer {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::layer::MultiSelectPaintable ();
-use org::allbinary::game::layer::RTSGameStrings ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSLayerInfoPaintable ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::state::GameStateFactory ();
-use org::allbinary::input::motion::button::EndLevelNoBuildingSelectedTouchButtonsBuilder ();
-use org::allbinary::input::motion::button::EndLevelTouchButtonsBuilder ();
-use org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder ();
-use org::allbinary::input::motion::button::RTSTouchButtonsBuilder ();
-use org::allbinary::media::audio::SelectBuildingSound ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
-use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::paint::NullInitUpdatePaintable ();
-use org::allbinary::input::motion::button::TouchButtonsBuilderFactory ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::game::input::form::RTSFormInput ();
+# lazy: use org::allbinary::game::layer::MultiSelectPaintable ();
+# lazy: use org::allbinary::game::layer::RTSGameStrings ();
+# lazy: use org::allbinary::game::layer::RTSLayer ();
+# lazy: use org::allbinary::game::layer::RTSLayerInfoPaintable ();
+# lazy: use org::allbinary::game::layer::RTSPlayerLayerInterface ();
+# lazy: use org::allbinary::game::state::GameStateFactory ();
+# lazy: use org::allbinary::input::motion::button::EndLevelNoBuildingSelectedTouchButtonsBuilder ();
+# lazy: use org::allbinary::input::motion::button::EndLevelTouchButtonsBuilder ();
+# lazy: use org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder ();
+# lazy: use org::allbinary::input::motion::button::RTSTouchButtonsBuilder ();
+# lazy: use org::allbinary::media::audio::SelectBuildingSound ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
+# lazy: use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+# lazy: use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
+# lazy: use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::graphics::paint::NullInitUpdatePaintable ();
+# lazy: use org::allbinary::input::motion::button::TouchButtonsBuilderFactory ();
+# lazy: use org::allbinary::input::motion::gesture::MotionGestureInput ();
+# lazy: use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
 use org::allbinary::input::motion::gesture::observer::BaseMotionGestureEventListener ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::RectangleCollisionUtil ();
-use org::allbinary::media::audio::ErrorSound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
+# lazy: use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::math::RectangleCollisionUtil ();
+# lazy: use org::allbinary::media::audio::ErrorSound ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::input::RTSPlayerGameInput ();
 
 1;

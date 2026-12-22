@@ -54,8 +54,8 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{updateMaxWidth} = $font->getSize() * 5;
-        $self->{offset} = $font->stringWidth($self->{TIME_STRING}) + ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultStringWidth($font, 3);
+        $self->{updateMaxWidth} = (((($font->getSize() * 5) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{offset} = (((($font->stringWidth($self->{TIME_STRING}) + ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultStringWidth($font, 3)) & 4294967295) ^ 2147483648) - 2147483648);
         $self->SUPER::updateMeasurement($graphics);
 }
 

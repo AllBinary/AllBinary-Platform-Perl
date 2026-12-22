@@ -21,18 +21,18 @@ no warnings 'experimental::try';
 use parent -norequire,'javax::microedition::lcdui::Image','org::allbinary::image::opengles::OpenGLSurfaceChangedInterface';
 
 tie our $NULL_OPENGL_IMAGE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLESImage'->new(($javax::microedition::lcdui::NullImage::NULL_IMAGE // java::lang::Object::jstatic('javax::microedition::lcdui::NullImage', 'NULL_IMAGE')), ($org::allbinary::platform::graphics::PlatformBitmapBaseFactory::NULL_PLATFORM_BITMAP_BASE_FACTORY // java::lang::Object::jstatic('org::allbinary::platform::graphics::PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY')), ($org::allbinary::platform::opengles::PlatformTextureBaseFactory::NULL_PLATFORM_TEXTURE_BASE_FACTORY // java::lang::Object::jstatic('org::allbinary::platform::opengles::PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY'))) };
-tie our $texture2dList, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListD'->new() };
+tie our $texture2dList, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new() };
 our $TYPE = 4;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{textureFactory} = undef unless exists $self->{textureFactory};
     $self->{openGLBitmap} = undef unless exists $self->{openGLBitmap};
-    $self->{imageProcessor} = 'org::allbinary::image::opengles::OpenGLESImageProcessor'->getInstance();
-    $self->{openGLESImageTranslate} = 'org::allbinary::image::opengles::OpenGLESImageTranslate'->getInstance();
-    $self->{openGLESImageProperties} = 'org::allbinary::image::opengles::OpenGLESImageProperties'->new();
+    $self->{imageProcessor} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESImageProcessor'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESImageProcessor'))->getInstance();
+    $self->{openGLESImageTranslate} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESImageTranslate'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESImageTranslate'))->getInstance();
+    $self->{openGLESImageProperties} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESImageProperties'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESImageProperties'))->new();
 }
 
 
@@ -43,8 +43,8 @@ sub new {
         # super(...) made $self above
         $self->{openGLBitmap} = $bitmapFactory->createBitmap($image);
         $self->{textureFactory} = $textureFactory;
-        'org::allbinary::image::opengles::OpenGLImageCacheFactory'->getInstance()->init($self);
-        $self->{platformImage} = 'javax::microedition::lcdui::OpenGLESPostLoadPlatformImage'->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLImageCacheFactory'))->getInstance()->init($self);
+        $self->{platformImage} = ($java::lang::Object::jloaded{'javax::microedition::lcdui::OpenGLESPostLoadPlatformImage'} // java::lang::Object::jload('javax::microedition::lcdui::OpenGLESPostLoadPlatformImage'))->getInstance();
     return $self;
 }
 
@@ -52,14 +52,14 @@ sub new {
 sub getHeight {
     my ($self) = @_;
     return $self->SUPER::getHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHeight');
-        return unpack('l', pack('L', (int(($self->{openGLBitmap}->getHeight() * $self->{openGLESImageProperties}->{scaleY2}))) & 0xffffffff));
+        return int(($self->{openGLBitmap}->getHeight() * $self->{openGLESImageProperties}->{scaleY2}));
 }
 
 
 sub getWidth {
     my ($self) = @_;
     return $self->SUPER::getWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getWidth');
-        return unpack('l', pack('L', (int(($self->{openGLBitmap}->getWidth() * $self->{openGLESImageProperties}->{scaleX2}))) & 0xffffffff));
+        return int(($self->{openGLBitmap}->getWidth() * $self->{openGLESImageProperties}->{scaleX2}));
 }
 
 
@@ -67,7 +67,7 @@ sub getWidth {
 sub set {
     my ($self, $gl) = @_;
     return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -109,39 +109,39 @@ sub draw {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ($org::allbinary::image::opengles::OpenGLESImage::TYPE) & 0xffffffff));
+        return $org::allbinary::image::opengles::OpenGLESImage::TYPE;
 }
 
 
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $graphicsStrings = 'org::allbinary::graphics::GraphicsStrings'->getInstance();
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->getName())->append(java::lang::Object::jstring($self))->append($graphicsStrings->{OPACITY})->appendfloat($self->{openGLESImageProperties}->{alphaf}));
+        my $graphicsStrings = ($java::lang::Object::jloaded{'org::allbinary::graphics::GraphicsStrings'} // java::lang::Object::jload('org::allbinary::graphics::GraphicsStrings'))->getInstance();
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->getName())->append($self->SUPER::toString())->append($graphicsStrings->{OPACITY})->appendfloat($self->{openGLESImageProperties}->{alphaf}));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL ();
+# lazy: use javax::microedition::khronos::opengles::GL ();
 use javax::microedition::khronos::opengles::GL10 ();
 use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
-use javax::microedition::lcdui::OpenGLESPostLoadPlatformImage ();
+# lazy: use javax::microedition::lcdui::OpenGLESPostLoadPlatformImage ();
 use javax::microedition::lcdui::PostLoadImageProcessor ();
-use org::allbinary::graphics::GraphicsStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::platform::graphics::PlatformBitmapBase ();
+# lazy: use org::allbinary::graphics::GraphicsStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::platform::graphics::PlatformBitmapBase ();
 use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
 use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::image::opengles::OpenGLSurfaceChangedInterface ();
-use org::allbinary::image::opengles::OpenGLESImageProcessor ();
-use org::allbinary::image::opengles::OpenGLESImageTranslate ();
-use org::allbinary::image::opengles::OpenGLESImageProperties ();
-use org::allbinary::image::opengles::OpenGLImageCacheFactory ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImageProcessor ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImageTranslate ();
+# lazy: use org::allbinary::image::opengles::OpenGLESImageProperties ();
+# lazy: use org::allbinary::image::opengles::OpenGLImageCacheFactory ();
 
 1;
 

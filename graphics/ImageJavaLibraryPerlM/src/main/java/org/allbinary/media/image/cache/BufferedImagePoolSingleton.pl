@@ -27,17 +27,19 @@ sub _static_initializer1 {
     our $_static_initialized1;
     return if $_static_initialized1;
     $_static_initialized1 = 1;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         my $STATIC_BLOCK = "Static Block";
         my $instance = "BufferedImagePoolSingleton";
         try {
             $logUtil->putF($commonStrings->{START}, $instance, $STATIC_BLOCK);
-            $org::allbinary::media::image::cache::BufferedImagePoolSingleton::poolInterface = 'org::allbinary::logic::util::cache::PoolInterfaceFactory'->getInstance('org::allbinary::media::image::cache::BufferedImageCacheableFactory'->new(), 'org::allbinary::logic::util::cache::PoolTypeFactory'->getInstance()->{VECTOR_POOL}, 'org::allbinary::logic::util::cache::CachePolicyFactory'->getInstance()->{MAX_TIME_THOUSAND_MAX});
+            $org::allbinary::media::image::cache::BufferedImagePoolSingleton::poolInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::PoolInterfaceFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::PoolInterfaceFactory'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::media::image::cache::BufferedImageCacheableFactory'} // java::lang::Object::jload('org::allbinary::media::image::cache::BufferedImageCacheableFactory'))->new(), ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::PoolTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::PoolTypeFactory'))->getInstance()->{VECTOR_POOL}, ($java::lang::Object::jloaded{'org::allbinary::logic::util::cache::CachePolicyFactory'} // java::lang::Object::jload('org::allbinary::logic::util::cache::CachePolicyFactory'))->getInstance()->{MAX_TIME_THOUSAND_MAX});
             $logUtil->putF($commonStrings->{END}, $instance, $STATIC_BLOCK);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $logUtil->put($commonStrings->{EXCEPTION}, $instance, $STATIC_BLOCK, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -55,13 +57,13 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::cache::CachePolicyFactory ();
-use org::allbinary::logic::util::cache::PoolInterface ();
-use org::allbinary::logic::util::cache::PoolInterfaceFactory ();
-use org::allbinary::logic::util::cache::PoolTypeFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::cache::BufferedImageCacheableFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::cache::CachePolicyFactory ();
+# lazy: use org::allbinary::logic::util::cache::PoolInterface ();
+# lazy: use org::allbinary::logic::util::cache::PoolInterfaceFactory ();
+# lazy: use org::allbinary::logic::util::cache::PoolTypeFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::image::cache::BufferedImageCacheableFactory ();
 
 1;
 

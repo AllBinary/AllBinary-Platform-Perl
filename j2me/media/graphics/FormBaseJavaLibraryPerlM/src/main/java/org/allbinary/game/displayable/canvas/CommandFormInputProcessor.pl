@@ -56,7 +56,7 @@ sub processInput {
             return 1;
         } elsif ($key == ($javax::microedition::lcdui::Canvas::FIRE // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'FIRE'))) {
             ($java::lang::Object::jloaded{'org::allbinary::media::audio::PrimaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::PrimaryPlayerQueueFactory'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::media::audio::SelectSound'} // java::lang::Object::jload('org::allbinary::media::audio::SelectSound'))->getInstance());
-            return unpack('l', pack('L', ($self->processCommand()) & 0xffffffff));
+            return $self->processCommand();
         }
         return 0;
 }
@@ -78,7 +78,7 @@ sub processCommand {
         }
         if (java::lang::Object::jsame($command, ($java::lang::Object::jloaded{'org::allbinary::game::commands::GameCommandsFactory'} // java::lang::Object::jload('org::allbinary::game::commands::GameCommandsFactory'))->getInstance()->{QUIT_COMMAND})
             ) {
-            return unpack('l', pack('L', (-1) & 0xffffffff));
+            return -1;
         } else {
             return 1;
         }
@@ -108,12 +108,14 @@ sub processInputList {
             if ($size > 0 || $motionInputsIndex >= 0) {
                 return 1;
             } else {
-                return unpack('l', pack('L', (-1) & 0xffffffff));
+                return -1;
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{PROCESS_INPUT}, $e);
-            return unpack('l', pack('L', (-1) & 0xffffffff));
-        }
+            return -1;
+            } else { die $jexception; }}
 }
 
 
@@ -121,13 +123,13 @@ sub processInputList {
 sub processMotionInputs {
     my ($self) = @_;
     return $self->SUPER::processMotionInputs(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processMotionInputs');
-        my $lastIndex = $self->{motionGestureEventList}->size() - 1;
+        my $lastIndex = (((($self->{motionGestureEventList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648);
         if ($lastIndex >= 0) {
             my $motionGestureEvent = $self->{motionGestureEventList}->{objectArray}->[$lastIndex];
             $self->processMotionInput($motionGestureEvent);
         }
         $self->{motionGestureEventList}->clear();
-        return unpack('l', pack('L', ($lastIndex) & 0xffffffff));
+        return $lastIndex;
 }
 
 

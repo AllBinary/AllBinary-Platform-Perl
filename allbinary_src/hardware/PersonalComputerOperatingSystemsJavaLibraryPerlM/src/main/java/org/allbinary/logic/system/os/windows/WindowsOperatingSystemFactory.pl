@@ -63,17 +63,19 @@ sub getOperatingSystemInstance {
                 if ($operatingSystems->isUnknownSpecificOSAllowed()) {
                     $operatingSystemInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::windows::WindowsOS'} // java::lang::Object::jload('org::allbinary::logic::system::os::windows::WindowsOS'))->new();
                 } else {
-                    die ("Specific Windows OS Not Supported: " . $osName);
+                    die java::lang::Throwable::jnew('java::lang::Exception', "Specific Windows OS Not Supported: " . ($osName // 'null'));
                 }
             }
             return $operatingSystemInterface;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{FACTORYERROR})) {
                 my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
                 $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
             }
             return ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

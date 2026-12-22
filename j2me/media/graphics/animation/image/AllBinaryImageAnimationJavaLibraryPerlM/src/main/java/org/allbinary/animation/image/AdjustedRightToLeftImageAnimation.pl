@@ -49,7 +49,7 @@ sub init {
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $self->SUPER::paintXY($graphics, $x + $self->{dx}, $y + $self->{dy});
+        $self->SUPER::paintXY($graphics, (((($x + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();

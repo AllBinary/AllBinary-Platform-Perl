@@ -53,7 +53,7 @@ sub _new2 {
         $self->{name} = $name;
         $self->{jPanel} = $jPanel;
         my $url = ref($self)->getResource("/help/Help.hs");
-        $self->{helpSet} = 'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance()->getHelpSet($url);
+        $self->{helpSet} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::help::JavaHelpUtil'} // java::lang::Object::jload('org::allbinary::logic::java::help::JavaHelpUtil'))->getInstance()->getHelpSet($url);
     return $self;
 }
 
@@ -82,7 +82,7 @@ use java::lang::Object ();
 # use java::net::URL ();
 # use javax::help::HelpSet ();
 # use javax::swing::JPanel ();
-use org::allbinary::logic::java::help::JavaHelpUtil ();
+# lazy: use org::allbinary::logic::java::help::JavaHelpUtil ();
 use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
 
 1;

@@ -41,7 +41,7 @@ sub remove {
     return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
         my $size = $self->{buffers}->size();
         if ($size > 0) {
-            return $self->{buffers}->removeAt($size - 1);
+            return $self->{buffers}->removeAt((((($size - 1) & 4294967295) ^ 2147483648) - 2147483648));
         } else {
             return $self->{cacheableInterfaceFactoryInterface}->getInstance($key);
         }

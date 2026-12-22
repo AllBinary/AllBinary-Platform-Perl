@@ -91,7 +91,7 @@ sub appendProcessors {
         $self->{createLayerManagerEvent}->setLayerInterface($layerInterface);
         $self->{layerManagerEventHandler}->fireEvent($self->{createLayerManagerEvent});
         my $layerProcessorInterface = undef;
-        for (my $index = scalar(@{$self->{basicLayerProcessorArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{basicLayerProcessorArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $layerProcessorInterface = $self->{basicLayerProcessorArray}->[$index];
             if ($layerProcessorInterface->isProcessorLayer($layerInterface)) {
                 $layerProcessorInterface->getLayerManager()->append($layerInterface);
@@ -107,7 +107,7 @@ sub remove {
         $self->{deleteLayerManagerEvent}->setLayerInterface($layerInterface);
         $self->{layerManagerEventHandler}->fireDeleteEvent($self->{deleteLayerManagerEvent});
         my $layerProcessorInterface = undef;
-        for (my $index = scalar(@{$self->{basicLayerProcessorArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{basicLayerProcessorArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $layerProcessorInterface = $self->{basicLayerProcessorArray}->[$index];
             $layerProcessorInterface->getLayerManager()->remove($layerInterface);
         }

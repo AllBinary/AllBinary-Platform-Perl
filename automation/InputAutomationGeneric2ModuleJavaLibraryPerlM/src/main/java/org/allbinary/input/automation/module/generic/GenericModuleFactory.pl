@@ -19,12 +19,12 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::input::automation::module::AbstractInputAutomationFactory';
 
-tie our $NAME, 'java::lang::LazyStatic', sub { "Generic" . ($org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'MODULE_NAME_END')) };
+tie our $NAME, 'java::lang::LazyStatic', sub { "Generic" . (($org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'MODULE_NAME_END')) // 'null') };
 
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new($NAME, 'org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel'->new());
+    my $self = $class->SUPER::new($NAME, ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel'))->new());
         # super(...) made $self above
     return $self;
 }
@@ -35,22 +35,22 @@ sub getInstance {
     my ($self) = @_;
     return $self->SUPER::getInstance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInstance');
         my $genericProfile = ($self->getConfigurationJPanel())->getSelectedGenericProfile();
-        my $inputAutomationActionInterface = 'org::allbinary::input::automation::module::generic::GenericInputAutomationAction'->new();
-        return 'org::allbinary::input::automation::module::generic::GenericInputAutomationWorker'->new($inputAutomationActionInterface, $genericProfile, 'org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints'->new(), 'org::allbinary::input::automation::module::generic::constraints::NoImageComparatorConstraints'->new());
+        my $inputAutomationActionInterface = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::GenericInputAutomationAction'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::GenericInputAutomationAction'))->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::GenericInputAutomationWorker'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::GenericInputAutomationWorker'))->new($inputAutomationActionInterface, $genericProfile, ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints'))->new(), ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::constraints::NoImageComparatorConstraints'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::constraints::NoImageComparatorConstraints'))->new());
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use org::allbinary::input::automation::module::AbstractInputAutomationFactory ();
-use org::allbinary::input::automation::module::InputAutomationActionInterface ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationActionInterface ();
 use org::allbinary::input::automation::module::InputAutomationModuleData ();
-use org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel ();
-use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
-use org::allbinary::input::automation::module::generic::constraints::NoImageComparatorConstraints ();
-use org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints ();
-use org::allbinary::thread::RunnableInterface ();
-use org::allbinary::input::automation::module::generic::GenericInputAutomationAction ();
-use org::allbinary::input::automation::module::generic::GenericInputAutomationWorker ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel ();
+# lazy: use org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile ();
+# lazy: use org::allbinary::input::automation::module::generic::constraints::NoImageComparatorConstraints ();
+# lazy: use org::allbinary::input::automation::module::generic::constraints::NoMotionRectangleConstraints ();
+# lazy: use org::allbinary::thread::RunnableInterface ();
+# lazy: use org::allbinary::input::automation::module::generic::GenericInputAutomationAction ();
+# lazy: use org::allbinary::input::automation::module::generic::GenericInputAutomationWorker ();
 
 1;
 

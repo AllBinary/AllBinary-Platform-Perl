@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::commu
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logFormatUtil} = 'org::allbinary::logic::communication::log::LogFormatUtil'->getInstance();
+    $self->{logFormatUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFormatUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFormatUtil'))->getInstance();
     $self->{LABEL} = "org.allbinary";
     $self->{LOG_SUCCESS} = "org.allbinary: ";
 }
@@ -71,12 +71,12 @@ sub put {
         my $className = $self->{LABEL};
         $className = ref($anyType);
         my $message = $self->{logFormatUtil}->get($className, $functionName, $specialMessage, $exception);
-        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($self->{LABEL}, $self->{LOG_SUCCESS} . $message);
+        ($org::allbinary::logic::communication::log::android::util // java::lang::Object::jstatic('org::allbinary::logic::communication::log::android', 'util'))->{Log}->i($self->{LABEL}, ($self->{LOG_SUCCESS} // 'null') . ($message // 'null'));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogFormatUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogFormatUtil ();
 
 1;
 

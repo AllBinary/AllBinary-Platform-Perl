@@ -72,7 +72,7 @@ sub _new1 {
     my ($class, $storeHashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $storeFrontData = 'org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance();
+        my $storeFrontData = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance();
         $self->{name} = $storeHashMap->get($storeFrontData->{NAME});
         $self->{userName} = $storeHashMap->get(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')));
         $self->{basketName} = $storeHashMap->get($storeFrontData->{NAME});
@@ -99,22 +99,22 @@ sub _new1 {
         $self->{testFtpPath} = $storeHashMap->get($storeFrontData->{TESTFTPPATH});
         $self->{testFtpUserName} = $storeHashMap->get($storeFrontData->{TESTFTPUSERNAME});
         $self->{testFtpPassword} = $storeHashMap->get($storeFrontData->{TESTFTPPASSWORD});
-        $self->{timeCreated} = $storeHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{TIMECREATED});
-        $self->{lastModified} = $storeHashMap->get('org::allbinary::business::entry::EntryData'->getInstance()->{LASTMODIFIED});
+        $self->{timeCreated} = $storeHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED});
+        $self->{lastModified} = $storeHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED});
     return $self;
 }
 
 
 sub getTestHtmlPath {
     my ($self) = @_;
-        return 'org::allbinary::globals::URLGLOBALS'->getTestHtmlPath() + $self->getCurrentHostNamePath();
+        return (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getTestHtmlPath() // 'null') . ($self->getCurrentHostNamePath() // 'null');
 }
 
 
 sub getCurrentHostName {
     my ($self) = @_;
         my $location = undef;
-        if ('org::allbinary::globals::URLGLOBALS'->isTestingMode()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->isTestingMode()) {
             $location = $self->getTestHostName();
         } else {
             $location = $self->getHostName();
@@ -126,7 +126,7 @@ sub getCurrentHostName {
 sub getCurrentHostNamePath {
     my ($self) = @_;
         my $location = undef;
-        if ('org::allbinary::globals::URLGLOBALS'->isTestingMode()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->isTestingMode()) {
             $location = $self->getTestHostNamePath();
         } else {
             $location = $self->getHostNamePath();
@@ -138,7 +138,7 @@ sub getCurrentHostNamePath {
 sub getCurrentHomeHostName {
     my ($self) = @_;
         my $location = undef;
-        if ('org::allbinary::globals::URLGLOBALS'->isTestingMode()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->isTestingMode()) {
             $location = $self->getTestHomeHostName();
         } else {
             $location = $self->getHomeHostName();
@@ -150,7 +150,7 @@ sub getCurrentHomeHostName {
 sub getCurrentHomeHostNamePath {
     my ($self) = @_;
         my $location = undef;
-        if ('org::allbinary::globals::URLGLOBALS'->isTestingMode()) {
+        if (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->isTestingMode()) {
             $location = $self->getTestHomeHostNamePath();
         } else {
             $location = $self->getHomeHostNamePath();
@@ -247,12 +247,14 @@ sub getInventoryControl {
 sub getSubStores {
     my ($self) = @_;
         try {
-            my $tokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new('org::allbinary::string::CommonSeps'->getInstance()->{SEMICOLON});
-            my $subStoreVector = $tokenizer->getTokensFromString($self->{subStores}, 'org::allbinary::util::BasicArrayListD'->new());
+            my $tokenizer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::tokens::Tokenizer'} // java::lang::Object::jload('org::allbinary::logic::string::tokens::Tokenizer'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SEMICOLON});
+            my $subStoreVector = $tokenizer->getTokensFromString($self->{subStores}, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
             return $subStoreVector;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -329,14 +331,14 @@ sub getLastModified {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::entry::EntryData ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::entry::EntryData ();
 use org::allbinary::business::user::UserData ();
-use org::allbinary::logic::string::tokens::Tokenizer ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::string::tokens::Tokenizer ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
 use org::allbinary::business::context::modules::storefronts::BasicStoreFrontInterface ();
 
 1;

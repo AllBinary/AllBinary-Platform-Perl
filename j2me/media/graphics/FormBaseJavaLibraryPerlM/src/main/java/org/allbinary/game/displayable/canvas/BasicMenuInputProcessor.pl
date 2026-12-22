@@ -68,7 +68,7 @@ sub getCanvas {
 sub processInputList {
     my ($self) = @_;
     return $self->SUPER::processInputList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processInputList');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 use java::lang::Object ();

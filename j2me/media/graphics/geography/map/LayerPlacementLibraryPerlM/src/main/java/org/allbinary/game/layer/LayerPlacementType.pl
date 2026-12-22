@@ -37,7 +37,7 @@ sub new {
 
 sub getType {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{type}) & 0xffffffff));
+        return $self->{type};
 }
 
 

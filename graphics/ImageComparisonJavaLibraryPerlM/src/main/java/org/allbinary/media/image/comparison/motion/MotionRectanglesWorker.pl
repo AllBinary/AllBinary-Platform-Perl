@@ -22,9 +22,9 @@ use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHa
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageComparisonInfoVector} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{imageComparisonInfoVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
     $self->{motionRectangleConstraintsInterface} = undef unless exists $self->{motionRectangleConstraintsInterface};
     $self->{index} = 0 unless exists $self->{index};
     $self->{running} = 0 unless exists $self->{running};
@@ -75,50 +75,52 @@ sub run {
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{RUN});
             $self->setRunning(1);
-            my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new(1000);
+            my $timeHelper = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(1000);
             $timeHelper->setStartTimeTNT();
             my $imageComparisonResultsEvent = $self->{imageComparisonInfoVector}->get(0);
             my $imageComparisonInfo = $imageComparisonResultsEvent->getImageComparisonResult();
             $self->{logUtil}->putF(java::lang::Object::jstring($imageComparisonInfo), $self, $self->{commonStrings}->{RUN});
-            my $allMotionRectangles = 'org::allbinary::media::image::comparison::motion::AllMotionRectangles'->new($imageComparisonInfo);
-            'org::allbinary::media::image::comparison::motion::AllMotionRectanglesResultsCacheSingleton'->getInstance()->add('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'->new($allMotionRectangles, $imageComparisonInfo->getFrameTwo()));
-            my $consolidatedMotionRectangles = 'org::allbinary::media::image::comparison::motion::ConsolidateMotionRectangles'->new($allMotionRectangles);
-            'org::allbinary::media::image::comparison::motion::ConsolidatedMotionRectanglesResultsCacheSingleton'->getInstance()->add('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'->new($consolidatedMotionRectangles, $imageComparisonInfo->getFrameTwo()));
-            my $constrainedMotionRectangles = 'org::allbinary::media::image::comparison::motion::ConstrainedMotionRectangles'->new($self->{motionRectangleConstraintsInterface}, $consolidatedMotionRectangles);
+            my $allMotionRectangles = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::AllMotionRectangles'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::AllMotionRectangles'))->new($imageComparisonInfo);
+            ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::AllMotionRectanglesResultsCacheSingleton'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::AllMotionRectanglesResultsCacheSingleton'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'))->new($allMotionRectangles, $imageComparisonInfo->getFrameTwo()));
+            my $consolidatedMotionRectangles = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::ConsolidateMotionRectangles'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::ConsolidateMotionRectangles'))->new($allMotionRectangles);
+            ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::ConsolidatedMotionRectanglesResultsCacheSingleton'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::ConsolidatedMotionRectanglesResultsCacheSingleton'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'))->new($consolidatedMotionRectangles, $imageComparisonInfo->getFrameTwo()));
+            my $constrainedMotionRectangles = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::ConstrainedMotionRectangles'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::ConstrainedMotionRectangles'))->new($self->{motionRectangleConstraintsInterface}, $consolidatedMotionRectangles);
             $constrainedMotionRectangles->applyMotionRectangleConstraints($consolidatedMotionRectangles);
-            'org::allbinary::media::image::comparison::motion::ConstrainedMotionRectanglesResultsCacheSingleton'->getInstance()->add('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'->new($constrainedMotionRectangles, $imageComparisonInfo->getFrameTwo()));
-            $self->fireEvent('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsEvent'->new($self, $imageComparisonInfo->getFrameTwo(), $constrainedMotionRectangles));
+            ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::ConstrainedMotionRectanglesResultsCacheSingleton'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::ConstrainedMotionRectanglesResultsCacheSingleton'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable'))->new($constrainedMotionRectangles, $imageComparisonInfo->getFrameTwo()));
+            $self->fireEvent(($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::motion::MotionRectanglesResultsEvent'} // java::lang::Object::jload('org::allbinary::media::image::comparison::motion::MotionRectanglesResultsEvent'))->new($self, $imageComparisonInfo->getFrameTwo(), $constrainedMotionRectangles));
             $self->{imageComparisonInfoVector}->remove($imageComparisonResultsEvent);
-            $self->{index}++;
-            $self->{logUtil}->putF('org::allbinary::string::CommonLabels'->getInstance()->{ELAPSED} + $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
+            $self->{index} = do { use integer; $self->{index} + 1 };
+            $self->{logUtil}->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{ELAPSED} // 'null') . $timeHelper->getElapsedTNT(), $self, $self->{commonStrings}->{RUN});
             $self->setRunning(0);
             $self->{logUtil}->putF($self->{commonStrings}->{END}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
 use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-use org::allbinary::media::image::comparison::ImageComparisonResult ();
-use org::allbinary::media::image::comparison::ImageComparisonResultsEvent ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResult ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparisonResultsEvent ();
 use org::allbinary::media::image::comparison::ImageComparisonResultsListener ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::media::image::comparison::motion::AllMotionRectangles ();
-use org::allbinary::media::image::comparison::motion::AllMotionRectanglesResultsCacheSingleton ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable ();
-use org::allbinary::media::image::comparison::motion::ConsolidateMotionRectangles ();
-use org::allbinary::media::image::comparison::motion::ConsolidatedMotionRectanglesResultsCacheSingleton ();
-use org::allbinary::media::image::comparison::motion::ConstrainedMotionRectangles ();
-use org::allbinary::media::image::comparison::motion::ConstrainedMotionRectanglesResultsCacheSingleton ();
-use org::allbinary::media::image::comparison::motion::MotionRectanglesResultsEvent ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::media::image::comparison::motion::AllMotionRectangles ();
+# lazy: use org::allbinary::media::image::comparison::motion::AllMotionRectanglesResultsCacheSingleton ();
+# lazy: use org::allbinary::media::image::comparison::motion::MotionRectanglesResultsFrameCacheable ();
+# lazy: use org::allbinary::media::image::comparison::motion::ConsolidateMotionRectangles ();
+# lazy: use org::allbinary::media::image::comparison::motion::ConsolidatedMotionRectanglesResultsCacheSingleton ();
+# lazy: use org::allbinary::media::image::comparison::motion::ConstrainedMotionRectangles ();
+# lazy: use org::allbinary::media::image::comparison::motion::ConstrainedMotionRectanglesResultsCacheSingleton ();
+# lazy: use org::allbinary::media::image::comparison::motion::MotionRectanglesResultsEvent ();
 
 1;
 

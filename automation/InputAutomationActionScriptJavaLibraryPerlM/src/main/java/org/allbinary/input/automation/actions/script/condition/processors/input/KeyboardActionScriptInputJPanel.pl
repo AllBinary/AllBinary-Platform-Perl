@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{keyActionScriptInputInterface} = undef unless exists $self->{keyActionScriptInputInterface};
     $self->{addKeyJLabel} = undef unless exists $self->{addKeyJLabel};
     $self->{delayBetweenJLabel} = undef unless exists $self->{delayBetweenJLabel};
@@ -61,8 +61,8 @@ sub new {
         $defaultComboBoxModel->addElement(($org::allbinary::input::automation::robot::TempInputRobotNames::DX_NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::TempInputRobotNames', 'DX_NAME')));
         $defaultComboBoxModel->addElement(($org::allbinary::input::automation::robot::InputRobot::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::InputRobot', 'NAME')));
         $self->{inputAutomationTypeJComboBox}->setModel($defaultComboBoxModel);
-        $self->{keyNameJComboBox}->setModel('org::allbinary::input::automation::actions::script::condition::processors::input::KeyNameDefaultComboBoxModelFactory'->getInstance());
-        $self->{keyIntegerJComboBox}->setModel('org::allbinary::input::automation::actions::script::condition::processors::input::KeyCharDefaultComboBoxModelFactory'->getInstance());
+        $self->{keyNameJComboBox}->setModel(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::processors::input::KeyNameDefaultComboBoxModelFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::processors::input::KeyNameDefaultComboBoxModelFactory'))->getInstance());
+        $self->{keyIntegerJComboBox}->setModel(($java::lang::Object::jloaded{'org::allbinary::input::automation::actions::script::condition::processors::input::KeyCharDefaultComboBoxModelFactory'} // java::lang::Object::jload('org::allbinary::input::automation::actions::script::condition::processors::input::KeyCharDefaultComboBoxModelFactory'))->getInstance());
         if ($self->{keyActionScriptInputInterface}->isNormal()) {
             $self->{normalJRadioButton}->setSelected(1);
             $self->{pressJRadioButton}->setSelected(0);
@@ -99,8 +99,8 @@ sub updateInputType {
     return $self->SUPER::updateInputType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateInputType');
         my $comboBoxModel = $self->{inputAutomationTypeJComboBox}->getModel();
         my $selectedItem = $comboBoxModel->getSelectedItem();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem))) {
-            $self->{keyActionScriptInputInterface}->setInputRobotInterface('org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get($selectedItem));
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($selectedItem))) {
+            $self->{keyActionScriptInputInterface}->setInputRobotInterface(($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->get($selectedItem));
         }
 }
 
@@ -110,8 +110,8 @@ sub getSelectedKey {
     return $self->SUPER::getSelectedKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedKey');
         my $comboBoxModel = $self->{keyNameJComboBox}->getModel();
         my $selectedItem = $comboBoxModel->getSelectedItem();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($selectedItem))) {
-            return 'org::allbinary::input::KeySingletonFactory'->getHashtable()->get($selectedItem);
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($selectedItem))) {
+            return ($java::lang::Object::jloaded{'org::allbinary::input::KeySingletonFactory'} // java::lang::Object::jload('org::allbinary::input::KeySingletonFactory'))->getHashtable()->get($selectedItem);
         }
         return undef;
 }
@@ -190,13 +190,13 @@ sub initComponents {
             }
             my $anonymous = 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196'->can('new') ? 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196'->new() : bless({}, 'org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196'); $anonymous->{jouter} = $self; $anonymous
         });
-        $self->{timeJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{timeJTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{holdTimeJLabel}->setText("Hold Time (ms):");
         $self->{inputTypeJLabel}->setText("Input Type:");
-        $self->{delayJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{delayJTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{delayBetweenJLabel}->setText("Delay Between Keys (ms):");
         $self->{testJLabel}->setText("Text:");
-        $self->{textJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+        $self->{textJTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{pressJRadioButton}->setText("Press");
         $self->{pressJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{pressJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
@@ -323,8 +323,8 @@ sub prependText {
     my ($self, $integer) = @_;
     return $self->SUPER::prependText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::prependText');
         if (defined($integer)) {
-            my $newKey = "&#" . ("" . ($integer)) . ";";
-            $self->{textJTextField}->setText($newKey . $self->{textJTextField}->getText());
+            my $newKey = "&#" . (("" . ($integer)) // 'null') . ";";
+            $self->{textJTextField}->setText(($newKey // 'null') . ($self->{textJTextField}->getText() // 'null'));
         }
 }
 
@@ -341,7 +341,7 @@ sub sequenceJRadioButtonActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::sequenceJRadioButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::sequenceJRadioButtonActionPerformed');
         if ($self->{sequenceJRadioButton}->isSelected()) {
-            $self->{delayJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ONE});
+            $self->{delayJTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ONE});
             $self->{simultaneousJRadioButton}->setSelected(0);
         }
 }
@@ -351,7 +351,7 @@ sub simultaneousJRadioButtonActionPerformed {
     my ($self, $evt) = @_;
     return $self->SUPER::simultaneousJRadioButtonActionPerformed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::simultaneousJRadioButtonActionPerformed');
         if ($self->{simultaneousJRadioButton}->isSelected()) {
-            $self->{delayJTextField}->setText('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+            $self->{delayJTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
             $self->{sequenceJRadioButton}->setSelected(0);
         }
 }
@@ -372,9 +372,11 @@ sub okJButtonActionPerformed {
         try {
             $self->update();
             $self->getKeyActionJDialog()->setVisible(0);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "okButtonActionPerformed", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -422,14 +424,14 @@ sub pressJRadioButtonActionPerformed {
 use java::lang::Object ();
 # use javax::swing::DefaultComboBoxModel ();
 # use javax::swing::ComboBoxModel ();
-use org::allbinary::input::KeySingletonFactory ();
+# lazy: use org::allbinary::input::KeySingletonFactory ();
 use org::allbinary::input::automation::robot::InputRobot ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotFactory ();
 use org::allbinary::input::automation::robot::TempInputRobotNames ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::Insets ();
 # use java::awt::event::ActionEvent ();
@@ -445,8 +447,8 @@ use org::allbinary::string::CommonStrings ();
 # use javax::swing::JTextField ();
 # use javax::swing::LayoutStyle ();
 # use javax::swing::SwingConstants ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::KeyNameDefaultComboBoxModelFactory ();
-use org::allbinary::input::automation::actions::script::condition::processors::input::KeyCharDefaultComboBoxModelFactory ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::processors::input::KeyNameDefaultComboBoxModelFactory ();
+# lazy: use org::allbinary::input::automation::actions::script::condition::processors::input::KeyCharDefaultComboBoxModelFactory ();
 
 1;
 

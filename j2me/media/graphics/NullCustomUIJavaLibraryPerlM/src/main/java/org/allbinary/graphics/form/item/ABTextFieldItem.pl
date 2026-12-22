@@ -59,7 +59,7 @@ sub setFocus {
 sub getFontHeight {
     my ($self) = @_;
     return $self->SUPER::getFontHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFontHeight');
-        return unpack('l', pack('L', ($self->{font}->getHeight()) & 0xffffffff));
+        return $self->{font}->getHeight();
 }
 
 

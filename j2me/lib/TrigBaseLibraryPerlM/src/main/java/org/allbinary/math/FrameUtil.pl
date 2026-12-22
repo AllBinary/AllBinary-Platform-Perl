@@ -37,14 +37,14 @@ sub new {
 
 sub getFrameForAngle {
     my ($self, $angle, $angleIncrement) = @_;
-        return unpack('l', pack('L', (int($self->adjustAngleToFrameAngle($angle) / $angleIncrement)) & 0xffffffff));
+        return ((((int($self->adjustAngleToFrameAngle($angle) / $angleIncrement)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getFrameAngle {
     my ($self, $frame, $angleIncrement) = @_;
-        my $frameAngle = $angleIncrement * $frame - 90;
-        return unpack('l', pack('L', ($self->adjustAngleToFrameAngle($frameAngle)) & 0xffffffff));
+        my $frameAngle = (((((((($angleIncrement * $frame) & 4294967295) ^ 2147483648) - 2147483648) - 90) & 4294967295) ^ 2147483648) - 2147483648);
+        return $self->adjustAngleToFrameAngle($frameAngle);
 }
 
 
@@ -52,18 +52,18 @@ sub adjustAngleToFrameAngle {
     my ($self, $currentAngle) = @_;
         my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
         if ($currentAngle > 359) {
-            $currentAngle = ($currentAngle - $angleFactory->{TOTAL_ANGLE});
+            $currentAngle = ((((($currentAngle - $angleFactory->{TOTAL_ANGLE}) & 4294967295) ^ 2147483648) - 2147483648));
             while ($currentAngle > 359) {
-                $currentAngle = ($currentAngle - $angleFactory->{TOTAL_ANGLE});
+                $currentAngle = ((((($currentAngle - $angleFactory->{TOTAL_ANGLE}) & 4294967295) ^ 2147483648) - 2147483648));
             }
         }
         if ($currentAngle < 0) {
-            $currentAngle = ($currentAngle + $angleFactory->{TOTAL_ANGLE});
+            $currentAngle = ((((($currentAngle + $angleFactory->{TOTAL_ANGLE}) & 4294967295) ^ 2147483648) - 2147483648));
             while ($currentAngle < 0) {
-                $currentAngle = ($currentAngle + $angleFactory->{TOTAL_ANGLE});
+                $currentAngle = ((((($currentAngle + $angleFactory->{TOTAL_ANGLE}) & 4294967295) ^ 2147483648) - 2147483648));
             }
         }
-        return unpack('l', pack('L', ($currentAngle) & 0xffffffff));
+        return $currentAngle;
 }
 
 use java::lang::Object ();

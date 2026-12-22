@@ -79,7 +79,7 @@ sub setBackgroundBasicColor {
     my ($self, $backgroundBasicColor) = @_;
     return $self->SUPER::setBackgroundBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBackgroundBasicColor');
         $self->{backgroundBasicColor} = $backgroundBasicColor;
-        ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance()->{INVERT_PAINT} = int($self->{backgroundBasicColor});
+        do { my $jo = ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance(); $jo->{INVERT_PAINT} = int($self->{backgroundBasicColor}) };
 }
 
 
@@ -94,7 +94,7 @@ sub setForegroundBasicColor {
     my ($self, $foregroundBasicColor) = @_;
     return $self->SUPER::setForegroundBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setForegroundBasicColor');
         $self->{foregroundBasicColor} = $foregroundBasicColor;
-        ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance()->{PAINT} = int($self->{foregroundBasicColor});
+        do { my $jo = ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance(); $jo->{PAINT} = int($self->{foregroundBasicColor}) };
 }
 
 

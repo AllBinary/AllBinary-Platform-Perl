@@ -39,21 +39,21 @@ sub new {
 sub getX {
     my ($self) = @_;
     return $self->SUPER::getX(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX');
-        return unpack('l', pack('L', ($self->{layer}->getXP() + $self->SUPER::getX()) & 0xffffffff));
+        return (((($self->{layer}->getXP() + $self->SUPER::getX()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getY {
     my ($self) = @_;
     return $self->SUPER::getY(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY');
-        return unpack('l', pack('L', ($self->{layer}->getYP() + $self->SUPER::getY()) & 0xffffffff));
+        return (((($self->{layer}->getYP() + $self->SUPER::getY()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getZ {
     my ($self) = @_;
     return $self->SUPER::getZ(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ');
-        return unpack('l', pack('L', ($self->{layer}->getZP() + $self->SUPER::getZ()) & 0xffffffff));
+        return (((($self->{layer}->getZP() + $self->SUPER::getZ()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

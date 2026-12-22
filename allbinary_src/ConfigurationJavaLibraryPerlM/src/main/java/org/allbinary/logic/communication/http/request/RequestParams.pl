@@ -23,8 +23,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{map} = undef unless exists $self->{map};
     $self->{KEY} = "Key: ";
     $self->{VALUE} = " Value: ";
@@ -90,7 +90,7 @@ sub toXmlNode {
     my ($self, $document) = @_;
         try {
             my $node = $document->createElement(($org::allbinary::logic::communication::http::request::RequestData::REQUEST // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::RequestData', 'REQUEST')));
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             my $keys = $self->{map}->keySet();
             my $keyArray = $keys->toArray();
             my $size = scalar(@{$keyArray});
@@ -103,24 +103,26 @@ sub toXmlNode {
                 $stringBuffer->append($self->{VALUE});
                 $stringBuffer->append($values->[0]);
                 $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "toXmlNode(document)");
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, ($org::allbinary::logic::communication::http::request::RequestData::PARAMETER // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::RequestData', 'PARAMETER')), ("" . $key), ("" . $values->[0])));
+                $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::communication::http::request::RequestData::PARAMETER // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::RequestData', 'PARAMETER')), ("" . $key), ("" . $values->[0])));
             }
             return $node;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "toXmlNode(document)", $e);
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $keys = $self->{map}->keySet();
         my $keyArray = $keys->toArray();
         my $size = scalar(@{$keyArray});
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         for (my $i = 0; $i < $size; $i++) {
             my $key = $keyArray->[$i];
             my $values = $self->{map}->get($key);
@@ -141,13 +143,13 @@ use java::util::HashMap ();
 use java::util::Set ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::logic::communication::http::request::RequestData ();
 
 1;

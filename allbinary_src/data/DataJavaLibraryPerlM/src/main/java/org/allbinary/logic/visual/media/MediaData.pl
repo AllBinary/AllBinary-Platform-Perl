@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $hashMap, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
+tie our $hashMap, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap() };
 
 sub _init_fields {
     my ($self) = @_;
@@ -34,8 +34,8 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{name} = $a_Name;
-        $self->{extension} = "." . $self->{name};
-        $self->{type} = 'org::allbinary::logic::visual::media::MediaTypeData'->getInstance()->{NOT_RESIZABLE_MEDIA};
+        $self->{extension} = "." . ($self->{name} // 'null');
+        $self->{type} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaTypeData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaTypeData'))->getInstance()->{NOT_RESIZABLE_MEDIA};
         $org::allbinary::logic::visual::media::MediaData::hashMap->put($a_Name, $self);
     return $self;
 }
@@ -61,8 +61,8 @@ sub getExtension {
 
 sub isConvertableTo {
     my ($self, $mediaData) = @_;
-        if (java::lang::Object::jsame($self, 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{GIF})
-             && java::lang::Object::jsame($mediaData, 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG})
+        if (java::lang::Object::jsame($self, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaDataFactory'))->getInstance()->{GIF})
+             && java::lang::Object::jsame($mediaData, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaDataFactory'))->getInstance()->{JPG})
             ) {
             return 1;
         }
@@ -83,14 +83,14 @@ sub get {
         if (defined($mediaData)) {
             return $mediaData;
         } else {
-            die ("No Such MediaData");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No Such MediaData");
         }
 }
 
 
 sub getDefault {
     my ($class) = @_;
-        return 'org::allbinary::logic::visual::media::MediaDataFactory'->getInstance()->{JPG};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaDataFactory'))->getInstance()->{JPG};
 }
 
 
@@ -102,9 +102,9 @@ sub toHashMap {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::HashMap ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::visual::media::MediaTypeData ();
-use org::allbinary::logic::visual::media::MediaDataFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::visual::media::MediaTypeData ();
+# lazy: use org::allbinary::logic::visual::media::MediaDataFactory ();
 
 1;
 

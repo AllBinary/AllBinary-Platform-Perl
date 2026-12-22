@@ -61,14 +61,14 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
         $self->{charHeight} = $font->getHeight();
-        $self->{aboutBeginWidth} = (POSIX::floor(($font->stringWidth($self->{ABOUT})) / (2 ** (1))));
+        $self->{aboutBeginWidth} = (do { use integer; $font->stringWidth($self->{ABOUT}) >> 1 });
         my $infoSize = scalar(@{$self->{info}});
         for (my $index = 0; $index < $infoSize; $index++) {
-            $self->{infoBeginWidth}->[$index] = (POSIX::floor(($font->stringWidth($self->{info}->[$index])) / (2 ** (1))));
+            do { my $ja = $self->{infoBeginWidth}; my $ji = $index; $ja->[$ji] = (do { use integer; $font->stringWidth($self->{info}->[$index]) >> 1 }) };
         }
         my $size = scalar(@{$self->{developers}});
         for (my $index = 0; $index < $size; $index++) {
-            $self->{developersBeginWidth}->[$index] = (POSIX::floor(($font->stringWidth($self->{developers}->[$index])) / (2 ** (1))));
+            do { my $ja = $self->{developersBeginWidth}; my $ji = $index; $ja->[$ji] = (do { use integer; $font->stringWidth($self->{developers}->[$index]) >> 1 }) };
         }
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
@@ -86,14 +86,14 @@ sub paint {
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfoSingleton}->getLastHalfWidth();
-        $graphics->drawString($self->{ABOUT}, $halfWidth - $self->{aboutBeginWidth}, 2 * $self->{charHeight}, $self->{anchor});
+        $graphics->drawString($self->{ABOUT}, (((($halfWidth - $self->{aboutBeginWidth}) & 4294967295) ^ 2147483648) - 2147483648), ((((2 * $self->{charHeight}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         my $infoSize = scalar(@{$self->{info}});
         for (my $index = 0; $index < $infoSize; $index++) {
-            $graphics->drawString($self->{info}->[$index], $halfWidth - $self->{infoBeginWidth}->[$index], (4 + $index) * $self->{charHeight}, $self->{anchor});
+            $graphics->drawString($self->{info}->[$index], (((($halfWidth - $self->{infoBeginWidth}->[$index]) & 4294967295) ^ 2147483648) - 2147483648), (((((((((4 + $index) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{charHeight}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         }
         my $size = scalar(@{$self->{developers}});
         for (my $index = 0; $index < $size; $index++) {
-            $graphics->drawString($self->{developers}->[$index], $halfWidth - $self->{developersBeginWidth}->[$index], (5 + $infoSize + $index) * $self->{charHeight}, $self->{anchor});
+            $graphics->drawString($self->{developers}->[$index], (((($halfWidth - $self->{developersBeginWidth}->[$index]) & 4294967295) ^ 2147483648) - 2147483648), (((((((((5 + $infoSize + $index) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{charHeight}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         }
 }
 

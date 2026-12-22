@@ -58,15 +58,15 @@ sub _new3 {
 
 sub init {
     my ($self, $paymentMethod) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $UNDERSCORE = "_";
-        $hashMap->put('org::allbinary::string::CommonSeps'->getInstance()->{SPACE}, $UNDERSCORE);
-        $hashMap->put('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP}, $UNDERSCORE);
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE}, $UNDERSCORE);
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP}, $UNDERSCORE);
         $hashMap->put("-", $UNDERSCORE);
-        my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new($hashMap);
+        my $replace = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new($hashMap);
         $self->{name} = $replace->all($paymentMethod);
         $self->{value} = $paymentMethod;
-        'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'->getInstance()->add($self);
+        ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil'))->getInstance()->add($self);
 }
 
 
@@ -86,7 +86,7 @@ sub getValue {
 sub getPaymentGatewayInterfaceFactoryInterface {
     my ($self) = @_;
         if (!defined($self->{paymentGatewayInterfaceFactoryInterface})) {
-            die ("PaymentGatewayInterfaceFactoryInterface is Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "PaymentGatewayInterfaceFactoryInterface is Null");
         }
         return $self->{paymentGatewayInterfaceFactoryInterface};
 }
@@ -96,7 +96,7 @@ sub getPaymentGatewayInterfaceFactoryInterface {
 sub getPaymentGatewayDomNodeFactoryInterface {
     my ($self) = @_;
         if (!defined($self->{paymentGatewayDomNodeFactoryInterface})) {
-            die ("PaymentGatewayDomNodeFactoryInterface is Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "PaymentGatewayDomNodeFactoryInterface is Null");
         }
         return $self->{paymentGatewayDomNodeFactoryInterface};
 }
@@ -110,7 +110,7 @@ sub getKey {
 
 sub toVector {
     my ($self) = @_;
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $vector->add($self->{name});
         $vector->add($self->{value});
         return $vector;
@@ -119,7 +119,7 @@ sub toVector {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))), $self->{name});
         $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'VALUE'))), $self->{value});
         return $hashMap;
@@ -133,16 +133,16 @@ sub toString {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterfaceFactoryInterface ();
-use org::allbinary::business::user::commerce::money::payment::gateway::modules::gateway::PaymentGatewayDomNodeFactoryInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::regex::replace::Replace ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayInterfaceFactoryInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::gateway::modules::gateway::PaymentGatewayDomNodeFactoryInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::regex::replace::Replace ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::business::user::commerce::money::payment::types::BasicPaymentTypeUtil ();
 
 1;
 

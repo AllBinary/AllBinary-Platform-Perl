@@ -44,18 +44,20 @@ sub end {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
             $self->endActual();
             $self->{paintable} = $self->{GAUGE_PAINTABLE};
-            'org::allbinary::image::ImageCacheFactory'->getInstance()->runTask();
-            'org::allbinary::image::ImageCacheFactory'->getInstance()->progressEnded();
-        } catch ($e) {
+            ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->runTask();
+            ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->progressEnded();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{END_METHOD_NAME});
-        }
+            } else { die $jexception; }}
 }
 
 
 sub inGame {
     my ($self) = @_;
     return $self->SUPER::inGame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::inGame');
-        $self->{inGameProcessor} = 'org::allbinary::canvas::Processor'->getInstance();
+        $self->{inGameProcessor} = ($java::lang::Object::jloaded{'org::allbinary::canvas::Processor'} // java::lang::Object::jload('org::allbinary::canvas::Processor'))->getInstance();
 }
 
 
@@ -63,7 +65,7 @@ sub endFromInitialLazyLoadingComplete {
     my ($self) = @_;
     return $self->SUPER::endFromInitialLazyLoadingComplete(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::endFromInitialLazyLoadingComplete');
         $self->SUPER::endFromInitialLazyLoadingComplete();
-        $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+        $self->{paintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
 }
 
 
@@ -77,10 +79,10 @@ sub endIfPaintedSinceStart {
 }
 
 use java::lang::Object ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::image::ImageCacheFactory ();
+# lazy: use org::allbinary::canvas::Processor ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::paint::NullPaintable ();
+# lazy: use org::allbinary::image::ImageCacheFactory ();
 use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
 
 1;

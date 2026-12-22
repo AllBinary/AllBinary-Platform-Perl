@@ -372,10 +372,10 @@ sub isSessionValid {
 }
 
 use java::util::HashMap ();
-use org::allbinary::business::user::modules::configuration::UserConfigurationInterface ();
-use org::allbinary::business::user::role::UserRole ();
+# lazy: use org::allbinary::business::user::modules::configuration::UserConfigurationInterface ();
+# lazy: use org::allbinary::business::user::role::UserRole ();
 use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
 use org::allbinary::logic::control::validate::ValidationInterface ();
 
 1;

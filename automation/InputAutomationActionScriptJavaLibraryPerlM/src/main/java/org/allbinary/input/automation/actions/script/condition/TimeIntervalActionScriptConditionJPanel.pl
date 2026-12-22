@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{timeIntervalActionScriptConditionInterface} = undef unless exists $self->{timeIntervalActionScriptConditionInterface};
     $self->{jLabel1} = undef unless exists $self->{jLabel1};
     $self->{jLabel2} = undef unless exists $self->{jLabel2};
@@ -58,7 +58,7 @@ sub set {
 sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
-        $self->{timeIntervalActionScriptConditionInterface}->getTimeDelayHelper()->{delay} = ("" . ($self->getTimeIntervalJTextField()->getText()));
+        do { my $jo = $self->{timeIntervalActionScriptConditionInterface}->getTimeDelayHelper(); $jo->{delay} = ("" . ($self->getTimeIntervalJTextField()->getText())) };
         $self->{timeIntervalActionScriptConditionInterface}->log();
 }
 
@@ -156,8 +156,8 @@ sub timeIntervalActionJButtonActionPerformed {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 # use java::awt::Dimension ();
 # use java::awt::event::ActionEvent ();
 # use java::awt::event::ActionListener ();

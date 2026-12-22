@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::logic::visual::dhtml::html::input::HtmlLe
 
 sub new {
     my ($class, $before, $name, $value, $after) = @_;
-    my $self = $class->SUPER::new($before, 'org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'->getInstance()->{PASSWORD}, $name, $value, $after);
+    my $self = $class->SUPER::new($before, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::input::HtmlInputData'))->getInstance()->{PASSWORD}, $name, $value, $after);
         # super(...) made $self above
         $self->setSize(32);
         $self->setMaxLength(128);
@@ -32,7 +32,7 @@ sub new {
 
 use java::lang::Object ();
 use org::allbinary::logic::visual::dhtml::html::input::HtmlLengthInput ();
-use org::allbinary::logic::visual::dhtml::html::input::HtmlInputData ();
+# lazy: use org::allbinary::logic::visual::dhtml::html::input::HtmlInputData ();
 
 1;
 

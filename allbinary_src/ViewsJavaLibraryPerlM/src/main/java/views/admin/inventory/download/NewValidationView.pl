@@ -23,10 +23,10 @@ use parent -norequire,'views::admin::inventory::download::DownloadableInventoryI
 
 sub new {
     my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+    my $self = $class->SUPER::new($transformInfoInterface, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
         # super(...) made $self above
-        $self->{itemInterface} = 'org::allbinary::business::user::commerce::inventory::item::BasicItem'->new();
-        $self->{downloadableItem} = 'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem'->new($self->{itemInterface}->getId());
+        $self->{itemInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItem'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItem'))->new();
+        $self->{downloadableItem} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem'))->new($self->{itemInterface}->getId());
     return $self;
 }
 
@@ -36,9 +36,11 @@ sub isValid {
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             return 1;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -71,14 +73,14 @@ sub getTransformInfoInterface {
 }
 
 use java::lang::Object ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItem ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItem ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::admin::inventory::download::DownloadableInventoryItemView ();
 
 1;

@@ -73,13 +73,16 @@ sub removeListener {
 sub fireEventForInteger {
     my ($self, $eventObject) = @_;
     return $self->SUPER::fireEventForInteger(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::fireEventForInteger');
-        for (my $index = $self->{list}->size(); --$index >= 0; ) {
+        for (my $index = $self->{list}->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             try {
                 my $playerGameInput = $self->{list}->{objectArray}->[$index];
                 $playerGameInput->onUpKeyEvent($eventObject);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
         my $index = 0;
         my $eventListenerInterface = undef;
@@ -87,10 +90,13 @@ sub fireEventForInteger {
             try {
                 $eventListenerInterface = $self->{eventListenerInterfaceList}->get($index);
                 $self->processForInteger($eventObject, $eventListenerInterface);
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::EventStrings'} // java::lang::Object::jload('org::allbinary::logic::util::event::EventStrings'))->getInstance()->{FIRE_EVENT}, $e);
-            }
-            $index++;
+                } else { die $jexception; }
+        }
+            (++$index > 2147483647 && ($index = -2147483648));
         }
 }
 
@@ -116,9 +122,12 @@ sub toString {
                 my $eventListenerInterface = $self->{list}->get($index);
                 $stringBuffer->append($org::allbinary::game::input::event::UpKeyEventHandlerBase::LISTENER_LABEL);
                 $stringBuffer->append(java::lang::Object::jstring($eventListenerInterface));
-            } catch ($e) {
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{TOSTRING}, $e);
-            }
+                } else { die $jexception; }
+        }
         }
         return java::lang::Object::jstring($stringBuffer);
 }

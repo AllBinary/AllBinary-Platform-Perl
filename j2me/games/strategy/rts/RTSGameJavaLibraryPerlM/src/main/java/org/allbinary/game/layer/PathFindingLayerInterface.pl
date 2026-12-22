@@ -84,7 +84,7 @@ use org::allbinary::game::combat::destroy::DestroyableInterface ();
 use org::allbinary::game::identification::GroupInterfaceCompositeInterface ();
 use org::allbinary::game::input::GameKeyEventSourceInterface ();
 use org::allbinary::game::layer::waypoint::WaypointLayerInterface ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

@@ -29,7 +29,7 @@ sub _init_fields {
     $self->{STAIRS_UP_CELL_TYPE} = undef unless exists $self->{STAIRS_UP_CELL_TYPE};
     $self->{STAIRS_DOWN_CELL_TYPE} = undef unless exists $self->{STAIRS_DOWN_CELL_TYPE};
     $self->{OTHER_CELL_TYPE} = undef unless exists $self->{OTHER_CELL_TYPE};
-    $self->{maxTileId} = undef unless exists $self->{maxTileId};
+    $self->{maxTileId} = 0 unless exists $self->{maxTileId};
 }
 
 
@@ -37,25 +37,25 @@ sub new {
     my ($class, $tileTypeToTileIdsMap, $maxTileId) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
         $self->{maxTileId} = $maxTileId;
-        my $basicTopViewGeographicMapStrings = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings'->getInstance();
+        my $basicTopViewGeographicMapStrings = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings'))->getInstance();
         my $geographicMapCellTypeFactory = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
         my $geographicMapCellTypeArray = $geographicMapCellTypeFactory->getGeographicMapCellTypeArray();
         my $type = 0;
         if (!defined($geographicMapCellTypeArray->[$type])) {
-            'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new('org::allbinary::string::CommonStrings'->getInstance()->{UNKNOWN}, $type, 999, 0);
+            ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{UNKNOWN}, $type, 999, 0);
         } else {
         }
-        my $BLOCK_CELL_TYPE = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->createType($basicTopViewGeographicMapStrings->{DEFAULT}, 1, 1);
+        my $BLOCK_CELL_TYPE = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->createType($basicTopViewGeographicMapStrings->{DEFAULT}, 1, 1);
         my $OFF_MAP_CELL_TYPE = $BLOCK_CELL_TYPE;
         my $FLOOR_CELL_TYPE = $BLOCK_CELL_TYPE;
         my $DOOR_CELL_TYPE = $BLOCK_CELL_TYPE;
         my $STAIRS_UP_CELL_TYPE = $BLOCK_CELL_TYPE;
         my $STAIRS_DOWN_CELL_TYPE = $BLOCK_CELL_TYPE;
         my $OTHER_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $keyArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($tileTypeToTileIdsMap);
+        my $keyArray = ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->getKeysAsArray($tileTypeToTileIdsMap);
         my $size = scalar(@{$keyArray});
         my $idsWithTypeList = undef;
         my $key = undef;
@@ -64,25 +64,25 @@ sub new {
             $key = $keyArray->[$index];
             $idsWithTypeList = $tileTypeToTileIdsMap->get($key);
             if (($key eq $basicTopViewGeographicMapStrings->{WALL})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{WALL}, $idsWithTypeList, 1000);
+                $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{WALL}, $idsWithTypeList, 1000);
                 $BLOCK_CELL_TYPE = $basicPlatormGeographicMapCellType;
             } elsif (($key eq $basicTopViewGeographicMapStrings->{OFF_MAP})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{OFF_MAP}, $idsWithTypeList, 1001);
+                $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{OFF_MAP}, $idsWithTypeList, 1001);
                 $OFF_MAP_CELL_TYPE = $basicPlatormGeographicMapCellType;
             } elsif (($key eq $basicTopViewGeographicMapStrings->{FLOOR})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{FLOOR}, $idsWithTypeList, 1);
+                $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{FLOOR}, $idsWithTypeList, 1);
                 $FLOOR_CELL_TYPE = $basicPlatormGeographicMapCellType;
             } elsif (($key eq $basicTopViewGeographicMapStrings->{DOOR})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{DOOR}, $idsWithTypeList, 1);
+                $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{DOOR}, $idsWithTypeList, 1);
                 $DOOR_CELL_TYPE = $basicPlatormGeographicMapCellType;
             } elsif (($key eq $basicTopViewGeographicMapStrings->{STAIRS_UP})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{STAIRS_UP}, $idsWithTypeList, 1);
+                $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{STAIRS_UP}, $idsWithTypeList, 1);
                 $STAIRS_UP_CELL_TYPE = $basicPlatormGeographicMapCellType;
             } elsif (($key eq $basicTopViewGeographicMapStrings->{STAIRS_DOWN})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{STAIRS_DOWN}, $idsWithTypeList, 1);
+                $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{STAIRS_DOWN}, $idsWithTypeList, 1);
                 $STAIRS_DOWN_CELL_TYPE = $basicPlatormGeographicMapCellType;
             } elsif (($key eq $basicTopViewGeographicMapStrings->{OTHER})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{OTHER}, $idsWithTypeList, 1);
+                $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{OTHER}, $idsWithTypeList, 1);
                 $OTHER_CELL_TYPE = $basicPlatormGeographicMapCellType;
             }
         }
@@ -93,14 +93,14 @@ sub new {
         $self->{STAIRS_UP_CELL_TYPE} = $STAIRS_UP_CELL_TYPE;
         $self->{STAIRS_DOWN_CELL_TYPE} = $STAIRS_DOWN_CELL_TYPE;
         $self->{OTHER_CELL_TYPE} = $OTHER_CELL_TYPE;
-        $type = $self->{maxTileId} - 1;
+        $type = (((($self->{maxTileId} - 1) & 4294967295) ^ 2147483648) - 2147483648);
         if (!defined($geographicMapCellTypeArray->[$type])) {
-            'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new($commonStrings->{START}, $type, 1, 0);
+            ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new($commonStrings->{START}, $type, 1, 0);
         } else {
         }
-        $type = $self->{maxTileId} - 2;
+        $type = (((($self->{maxTileId} - 2) & 4294967295) ^ 2147483648) - 2147483648);
         if (!defined($geographicMapCellTypeArray->[$type])) {
-            'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new($commonStrings->{START}, $type, 1, 0);
+            ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new($commonStrings->{START}, $type, 1, 0);
         } else {
         }
     return $self;
@@ -110,21 +110,21 @@ sub new {
 sub getStartType {
     my ($self) = @_;
     return $self->SUPER::getStartType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartType');
-        return unpack('l', pack('L', ($self->{maxTileId} - 1) & 0xffffffff));
+        return (((($self->{maxTileId} - 1) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getEndType {
     my ($self) = @_;
     return $self->SUPER::getEndType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEndType');
-        return unpack('l', pack('L', ($self->{maxTileId} - 2) & 0xffffffff));
+        return (((($self->{maxTileId} - 2) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getEmptyType {
     my ($self) = @_;
     return $self->SUPER::getEmptyType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEmptyType');
-        return unpack('l', pack('L', ($self->{FLOOR_CELL_TYPE}->getTypes()->[0]) & 0xffffffff));
+        return (((($self->{FLOOR_CELL_TYPE}->getTypes()->[0]) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -141,20 +141,20 @@ sub isPath {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        return java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("key: WALL/BLOCK_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{BLOCK_CELL_TYPE}))->append("key: FLOOR_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{FLOOR_CELL_TYPE}))->append("key: OTHER_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{OTHER_CELL_TYPE}))->append("key: OFF_MAP_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{OFF_MAP_CELL_TYPE}))->append("key: DOOR_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{DOOR_CELL_TYPE}))->append("key: STAIRS_DOWN_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{STAIRS_DOWN_CELL_TYPE}))->append("key: STAIRS_UP_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{STAIRS_UP_CELL_TYPE})));
+        return java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("key: WALL/BLOCK_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{BLOCK_CELL_TYPE}))->append("key: FLOOR_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{FLOOR_CELL_TYPE}))->append("key: OTHER_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{OTHER_CELL_TYPE}))->append("key: OFF_MAP_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{OFF_MAP_CELL_TYPE}))->append("key: DOOR_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{DOOR_CELL_TYPE}))->append("key: STAIRS_DOWN_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{STAIRS_DOWN_CELL_TYPE}))->append("key: STAIRS_UP_CELL_TYPE: ")->append(java::lang::Object::jstring($self->{STAIRS_UP_CELL_TYPE})));
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
 use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::HashtableUtil ();
-use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings ();
-use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::HashtableUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType ();
 
 1;
 

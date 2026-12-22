@@ -11,7 +11,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::Thre
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NULL_PRIORITY_RUNNABLE} = 'org::allbinary::thread::NullPriorityRunnable'->new();
+    $self->{NULL_PRIORITY_RUNNABLE} = ($java::lang::Object::jloaded{'org::allbinary::thread::NullPriorityRunnable'} // java::lang::Object::jload('org::allbinary::thread::NullPriorityRunnable'))->new();
 }
 
 sub new {
@@ -52,7 +52,7 @@ sub processThread {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::thread::NullPriorityRunnable ();
+# lazy: use org::allbinary::thread::NullPriorityRunnable ();
 
 1;
 

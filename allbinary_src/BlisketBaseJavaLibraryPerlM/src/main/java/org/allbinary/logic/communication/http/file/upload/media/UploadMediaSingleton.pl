@@ -23,8 +23,8 @@ our $uploadMedia = undef;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{readerFileTypesHashMap} = undef unless exists $self->{readerFileTypesHashMap};
     $self->{writerFileTypesHashMap} = undef unless exists $self->{writerFileTypesHashMap};
 }
@@ -34,9 +34,9 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{readerFileTypesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $self->{writerFileTypesHashMap} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $hashMap = 'org::allbinary::logic::visual::media::MediaData'->toHashMap();
+        $self->{readerFileTypesHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $self->{writerFileTypesHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaData'))->toHashMap();
         my $set = $hashMap->keySet();
         my $mediaDataNameArray = $set->toArray();
         my $size = scalar(@{$mediaDataNameArray});
@@ -45,8 +45,8 @@ sub new {
             my $mediaData = $hashMap->get($mediaDataName);
             $self->{readerFileTypesHashMap}->put($mediaData->getName(), $mediaData->getType());
         }
-        my $mediaIOUtil = 'org::allbinary::logic::visual::media::MediaIOUtil'->getInstance();
-        my $RESIZABLE_MEDIA = 'org::allbinary::logic::visual::media::MediaTypeData'->getInstance()->{RESIZABLE_MEDIA};
+        my $mediaIOUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaIOUtil'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaIOUtil'))->getInstance();
+        my $RESIZABLE_MEDIA = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::media::MediaTypeData'} // java::lang::Object::jload('org::allbinary::logic::visual::media::MediaTypeData'))->getInstance()->{RESIZABLE_MEDIA};
         my $readerFileTypes = $mediaIOUtil->getReaderFormatNames();
         for (my $index = 0; $index < scalar(@{$readerFileTypes}); $index++) {
             $self->{readerFileTypesHashMap}->put($readerFileTypes->[$index], $RESIZABLE_MEDIA);
@@ -55,8 +55,8 @@ sub new {
         for (my $index = 0; $index < scalar(@{$writerFileTypes}); $index++) {
             $self->{writerFileTypesHashMap}->put($writerFileTypes->[$index], $RESIZABLE_MEDIA);
         }
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTPREQUEST})) {
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Supported Media Readers: ");
             $stringBuffer->append(java::lang::Object::jstring($self->{readerFileTypesHashMap}));
             $stringBuffer->append(" Writers: ");
@@ -136,14 +136,14 @@ sub isMedia {
 use java::lang::Object ();
 use java::util::HashMap ();
 use java::util::Set ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::media::MediaData ();
-use org::allbinary::logic::visual::media::MediaIOUtil ();
-use org::allbinary::logic::visual::media::MediaTypeData ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::media::MediaData ();
+# lazy: use org::allbinary::logic::visual::media::MediaIOUtil ();
+# lazy: use org::allbinary::logic::visual::media::MediaTypeData ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

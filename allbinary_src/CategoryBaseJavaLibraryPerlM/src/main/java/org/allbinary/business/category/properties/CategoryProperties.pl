@@ -23,7 +23,7 @@ our $MAXDEPTH = 100;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{category} = undef unless exists $self->{category};
 }
 
@@ -56,7 +56,7 @@ sub _new1_2 {
     my ($class, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{category} = 'org::allbinary::business::category::CategoryUtil'->getNameFromNode($node);
+        $self->{category} = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryUtil'} // java::lang::Object::jload('org::allbinary::business::category::CategoryUtil'))->getNameFromNode($node);
     return $self;
 }
 
@@ -65,7 +65,7 @@ sub _new1_3 {
     my ($class, $categoryPropertiesHashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{category} = ("" . $categoryPropertiesHashMap->get('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}));
+        $self->{category} = ("" . $categoryPropertiesHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}));
     return $self;
 }
 
@@ -97,9 +97,9 @@ sub getValue {
 # throws Exception
 sub getPath {
     my ($self, $categoryHierarchyInterface) = @_;
-        my $abPathData = 'org::allbinary::logic::io::path::AbPathData'->getInstance();
-        my $pathStringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
+        my $abPathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
+        my $pathStringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $nextParentCategoryInterface = $categoryHierarchyInterface->getParent();
         if (!java::lang::Object::jsame($self, $nextParentCategoryInterface->getProperties())
             ) {
@@ -119,9 +119,9 @@ sub getPath {
                     last;
                 }
                 $nextParentCategoryInterface = $nextParentCategoryInterface->getHierarchy()->getParent();
-                $depthIndex++;
+                (++$depthIndex > 2147483647 && ($depthIndex = -2147483648));
                 if ($depthIndex > $org::allbinary::business::category::properties::CategoryProperties::MAXDEPTH) {
-                    die ("Probably Major Error");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "Probably Major Error");
                 }
             }
         }
@@ -132,23 +132,23 @@ sub getPath {
             $pathStringBuffer->append($list->get($index));
         }
         $pathStringBuffer->append($abPathData->{SEPARATOR});
-        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{CATEGORY})) {
-            $self->{logUtil}->putF("path = " . java::lang::Object::jstring($pathStringBuffer), $self, "getPath");
+        if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
+            $self->{logUtil}->putF("path = " . (java::lang::Object::jstring($pathStringBuffer) // 'null'), $self, "getPath");
         }
-        return 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($pathStringBuffer), 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING});
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($pathStringBuffer), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
 }
 
 
 sub getFileName {
     my ($self) = @_;
-        return $self->getValue() + 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} + 'org::allbinary::business::category::CategoryData'->getInstance()->{UNCRYPTED_EXTENSION};
+        return ($self->getValue() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP} // 'null') . (($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{UNCRYPTED_EXTENSION} // 'null');
 }
 
 
 # throws Exception
 sub getWebAppPath {
     my ($self) = @_;
-        die ("Not Root");
+        die java::lang::Throwable::jnew('java::lang::Exception', "Not Root");
 }
 
 
@@ -161,7 +161,7 @@ sub setValue {
 sub isValid {
     my ($self) = @_;
         my $returnBoolean = 0;
-        if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isValidRequired($self->{category}, 1, ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')))) {
+        if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isValidRequired($self->{category}, 1, ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING')))) {
             $returnBoolean = 1;
         }
         return $returnBoolean;
@@ -170,15 +170,15 @@ sub isValid {
 
 sub toHashMap {
     my ($self) = @_;
-        my $categoryHashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $categoryHashMap->put('org::allbinary::business::category::CategoryData'->getInstance()->{NAME}, $self->{category});
+        my $categoryHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $categoryHashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}, $self->{category});
         return $categoryHashMap;
 }
 
 
 sub toVector {
     my ($self) = @_;
-        my $categoryVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $categoryVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $categoryVector->add($self->{category});
         return $categoryVector;
 }
@@ -206,23 +206,23 @@ sub validationInfo {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::business::category::CategoryData ();
-use org::allbinary::business::category::CategoryInterface ();
-use org::allbinary::business::category::CategoryUtil ();
-use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::business::category::CategoryData ();
+# lazy: use org::allbinary::business::category::CategoryInterface ();
+# lazy: use org::allbinary::business::category::CategoryUtil ();
+# lazy: use org::allbinary::business::category::hierarchy::CategoryHierarchyInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::logic::communication::sql::AbSqlData ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::business::category::properties::CategoryPropertiesInterface ();
 

@@ -48,7 +48,7 @@ sub clear {
     return $self->SUPER::clear(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clear');
         my $groupList = undef;
         my $size = $self->{list}->size();
-        for (my $index = $size - 1; $index >= 0; $index--) {
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $groupList = $self->{list}->{objectArray}->[$index];
             $groupList->clear();
         }
@@ -59,22 +59,22 @@ sub getGroupSizeFromInterface {
     my ($self, $groupInterfaceCompositeInterface) = @_;
     return $self->SUPER::getGroupSizeFromInterface(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::identification::GroupInterfaceCompositeInterface'))) && __PACKAGE__->can('SUPER::getGroupSizeFromInterface');
         my $groupInterfaceArray = $groupInterfaceCompositeInterface->getGroupInterface();
-        return unpack('l', pack('L', ($self->getGroupSize($groupInterfaceArray->[0])) & 0xffffffff));
+        return $self->getGroupSize($groupInterfaceArray->[0]);
 }
 
 
 sub getGroupSize {
     my ($self, $groupInterface) = @_;
     return $self->SUPER::getGroupSize(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::identification::Group'))) && __PACKAGE__->can('SUPER::getGroupSize');
-        my $id = int($groupInterface->getGroupId());
-        return unpack('l', pack('L', ($self->getGroupSizeById($id)) & 0xffffffff));
+        my $id = $groupInterface->getGroupId();
+        return $self->getGroupSizeById($id);
 }
 
 
 sub getList {
     my ($self, $groupInterface) = @_;
     return $self->SUPER::getList(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::identification::Group'))) && __PACKAGE__->can('SUPER::getList');
-        my $id = int($groupInterface->getGroupId());
+        my $id = $groupInterface->getGroupId();
         return $self->getListById($id);
 }
 
@@ -92,16 +92,16 @@ sub getGroupSizeById {
     return $self->SUPER::getGroupSizeById(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getGroupSizeById');
         my $groupList = $self->{list}->{objectArray}->[$groupId];
         my $size = $groupList->size();
-        return unpack('l', pack('L', ($size) & 0xffffffff));
+        return $size;
 }
 
 
 sub areAllOtherGroupsEmpty {
     my ($self, $groupInterface) = @_;
     return $self->SUPER::areAllOtherGroupsEmpty(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::identification::Group'))) && __PACKAGE__->can('SUPER::areAllOtherGroupsEmpty');
-        my $id = int($groupInterface->getGroupId());
+        my $id = $groupInterface->getGroupId();
         my $size = $self->{list}->size();
-        for (my $index = $size - 1; $index >= 0; $index--) {
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             if ($id != $index) {
                 my $groupSize = $self->getGroupSizeById($index);
                 if ($groupSize != 0) {
@@ -121,12 +121,12 @@ sub isIdInList {
         my $groupInterfaceArray = undef;
         my $groupInterface = undef;
         my $groupId = 0;
-        for (my $index = $size - 1; $index >= 0; $index--) {
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $groupInterfaceArray = $excludeGroupList->{objectArray}->[$index];
             my $size2 = scalar(@{$groupInterfaceArray});
             for (my $index2 = 0; $index2 < $size2; $index2++) {
                 $groupInterface = $groupInterfaceArray->[$index2];
-                $groupId = int($groupInterface->getGroupId());
+                $groupId = $groupInterface->getGroupId();
                 if ($groupId == $id) {
                     return 1;
                 }
@@ -140,7 +140,7 @@ sub areAllOtherGroupsLessThan {
     my ($self, $excludeGroupList, $maxSize) = @_;
     return $self->SUPER::areAllOtherGroupsLessThan(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::areAllOtherGroupsLessThan');
         my $size = $self->{list}->size();
-        for (my $index = $size - 1; $index >= 0; $index--) {
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             if (!($self->isIdInList($index, $excludeGroupList))) {
                 my $groupSize = $self->getGroupSizeById($index);
                 if ($groupSize >= $maxSize) {
@@ -155,7 +155,7 @@ sub areAllOtherGroupsLessThan {
 sub init {
     my ($self, $total) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::init');
-        while ($self->{list}->size() <= $total + 1) {
+        while ($self->{list}->size() <= (((($total + 1) & 4294967295) ^ 2147483648) - 2147483648)) {
             $self->{list}->add(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
         }
 }
@@ -216,7 +216,7 @@ sub log {
         my $SPACE = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE};
         my $TOTAL_LABEL = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL};
         my $size = $self->{list}->size();
-        for (my $index = $size - 1; $index >= 0; $index--) {
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $groupList = $self->{list}->{objectArray}->[$index];
             $stringBuffer->append($GROUP);
             $stringBuffer->appendint($index);

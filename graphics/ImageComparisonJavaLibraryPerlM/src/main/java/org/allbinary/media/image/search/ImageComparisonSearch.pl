@@ -22,14 +22,14 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{isSameHeight} = 0 unless exists $self->{isSameHeight};
     $self->{isSameWidth} = 0 unless exists $self->{isSameWidth};
     $self->{pixelsThatMatch} = 0 unless exists $self->{pixelsThatMatch};
     $self->{pixelsIgnored} = 0 unless exists $self->{pixelsIgnored};
-    $self->{imageHeight} = undef unless exists $self->{imageHeight};
-    $self->{imageWidth} = undef unless exists $self->{imageWidth};
+    $self->{imageHeight} = 0 unless exists $self->{imageHeight};
+    $self->{imageWidth} = 0 unless exists $self->{imageWidth};
     $self->{tolerance} = 0 unless exists $self->{tolerance};
     $self->{nonMatchingPixelVector} = undef unless exists $self->{nonMatchingPixelVector};
     $self->{bufferedImages} = undef unless exists $self->{bufferedImages};
@@ -41,7 +41,7 @@ sub new {
     my ($class, $bufferedImage, $bufferedImage2, $tolerance) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{nonMatchingPixelVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{nonMatchingPixelVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->setBufferedImages([(undef) x (2)]);
         $self->getBufferedImages()->[0] = $bufferedImage;
         $self->getBufferedImages()->[1] = $bufferedImage2;
@@ -50,7 +50,7 @@ sub new {
         if (!java::lang::Object::jsame($bufferedImage->getHeight(), $bufferedImage2->getHeight())
             ) {
             $self->{isSameHeight} = 0;
-            if ($self->{imageHeight} > $bufferedImage2->getHeight()) {
+            if ((0 + $self->{imageHeight}) > $bufferedImage2->getHeight()) {
                 $self->{imageHeight} = $bufferedImage2->getHeight();
             }
         } else {
@@ -59,17 +59,17 @@ sub new {
         if (!java::lang::Object::jsame($bufferedImage->getWidth(), $bufferedImage2->getWidth())
             ) {
             $self->{isSameWidth} = 0;
-            if ($self->{imageWidth} > $bufferedImage2->getWidth()) {
+            if ((0 + $self->{imageWidth}) > $bufferedImage2->getWidth()) {
                 $self->{imageWidth} = $bufferedImage2->getWidth();
             }
         } else {
             $self->{isSameWidth} = 1;
         }
         if (!($self->{isSameWidth}) || !($self->{isSameHeight})) {
-            my $imageUtil = 'org::allbinary::media::image::ImageUtil'->getInstance();
+            my $imageUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
             $self->{logUtil}->putF("Images were not the same size? Most likely a resolution change.", $self, $self->{commonStrings}->{CONSTRUCTOR});
-            $self->{logUtil}->putF("1: " . $imageUtil->toString($bufferedImage), $self, $self->{commonStrings}->{CONSTRUCTOR});
-            $self->{logUtil}->putF("2: " . $imageUtil->toString($bufferedImage2), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            $self->{logUtil}->putF("1: " . ($imageUtil->toString($bufferedImage) // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
+            $self->{logUtil}->putF("2: " . ($imageUtil->toString($bufferedImage2) // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }
     return $self;
 }
@@ -78,7 +78,7 @@ sub new {
 sub getMatchingPercent {
     my ($self) = @_;
         if ($self->{matchingPercent} == -1) {
-            $self->{matchingPercent} = $self->{pixelsThatMatch} / ($self->{imageWidth} * $self->{imageHeight});
+            $self->{matchingPercent} = do { my $jl = $self->{pixelsThatMatch}; my $jr = ((((($self->{imageWidth} * $self->{imageHeight}) & 4294967295) ^ 2147483648) - 2147483648)); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
         }
         return $self->{matchingPercent};
 }
@@ -98,7 +98,7 @@ sub getNonMatchingPixelVector {
 
 sub toString {
     my ($self) = @_;
-        return "ImageComparisonInfo: " . " Number Of Matching Pixels: " . $self->{pixelsThatMatch} . "\nNumber Of Non-Matching Pixels: " . $self->getNonMatchingPixelVector()->size() . "\nNumber Of Pixels Ignored: " . $self->{pixelsIgnored} . "\nMatching Percentage: " . $self->getMatchingPercent();
+        return "ImageComparisonInfo: " . " Number Of Matching Pixels: " . (0 + $self->{pixelsThatMatch}) . "\nNumber Of Non-Matching Pixels: " . $self->getNonMatchingPixelVector()->size() . "\nNumber Of Pixels Ignored: " . (0 + $self->{pixelsIgnored}) . "\nMatching Percentage: " . java::lang::Object::jfloat_text($self->getMatchingPercent());
 }
 
 
@@ -116,7 +116,7 @@ sub setBufferedImages {
 
 sub getTolerance {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{tolerance}) & 0xffffffff));
+        return $self->{tolerance};
 }
 
 
@@ -127,13 +127,13 @@ sub setTolerance {
 
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::comparison::pixel::PixelDelta ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::media::image::comparison::pixel::PixelDelta ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

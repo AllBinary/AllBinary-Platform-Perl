@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::io::f
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -44,13 +44,13 @@ sub new {
 # throws Exception
 sub getAll {
     my ($self, $vector, $isReturnOnFailure) = @_;
-        my $fileLockVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $fileLockVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $file = $vector->get($index);
             my $fileLock = $self->getLock($file);
             if (defined($fileLock)) {
-                $self->{logUtil}->putF("File Lock Obtained: " . $file->getAbsolutePath(), $self, "getAll");
+                $self->{logUtil}->putF("File Lock Obtained: " . ($file->getAbsolutePath() // 'null'), $self, "getAll");
                 $fileLockVector->add($fileLock);
             } elsif ($isReturnOnFailure) {
                 $self->{logUtil}->putF("Total Locks Obtained: " . $fileLockVector->size(), $self, "getAll");
@@ -74,7 +74,7 @@ sub getAllOrNone {
     my ($self, $vector) = @_;
         my $fileLockVector = $self->getAll($vector, 1);
         if ($vector->size() != $fileLockVector->size()) {
-            return 'org::allbinary::util::BasicArrayListD'->new();
+            return ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         } else {
             return $fileLockVector;
         }
@@ -85,11 +85,13 @@ sub getAllOrNone {
 sub getLock_j1_1 {
     my ($self, $file) = @_;
         try {
-            return $self->getLock('org::allbinary::logic::io::AbFileOutputStream'->createFromAbFileAppend($file, 1));
-        } catch ($e) {
+            return $self->getLock(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileOutputStream'))->createFromAbFileAppend($file, 1));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Exception returns null", $self, "getLock", $e);
             return undef;
-        } finally {
+            } else { die $jexception; }} finally {
         }
 }
 
@@ -100,12 +102,14 @@ sub getLock_j1_2 {
         try {
             my $fileLock = $self->getLock($fileOutputStream->getChannel());
             return $fileLock;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Exception returns null", $self, "getLock", $e);
             return undef;
-        } finally {
+            } else { die $jexception; }} finally {
             $self->{logUtil}->putF("Finally - Closing FileOutputStream", $self, "getLock");
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($fileOutputStream);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($fileOutputStream);
         }
 }
 
@@ -116,10 +120,12 @@ sub getLock_j1_3 {
         try {
             my $fileLock = $fileChannel->tryLock();
             return $fileLock;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Exception returns null", $self, "getLock", $e);
             return undef;
-        } finally {
+            } else { die $jexception; }} finally {
             $self->{logUtil}->putF("Finally - Closing FileChannel", $self, "getLock");
             $fileChannel->close();
         }
@@ -142,12 +148,12 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 # use java::nio::channels::FileChannel ();
 # use java::nio::channels::FileLock ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::AbFileOutputStream ();
-use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::AbFileOutputStream ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
 
 1;
 

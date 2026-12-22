@@ -64,10 +64,10 @@ sub new {
 sub initHWH {
     my ($self) = @_;
     return $self->SUPER::initHWH(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initHWH');
-        $self->{animationFactoryInitializationVisitor}->{dx} = -(POSIX::floor(($self->{animationFactoryInitializationVisitor}->{width}) / (2 ** (2))));
-        $self->{animationFactoryInitializationVisitor}->{dy} = -(POSIX::floor(($self->{animationFactoryInitializationVisitor}->{height}) / (2 ** (2))));
+        $self->{animationFactoryInitializationVisitor}->{dx} = ((((-((do { use integer; $self->{animationFactoryInitializationVisitor}->{width} >> 2 }))) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{animationFactoryInitializationVisitor}->{dy} = ((((-((do { use integer; $self->{animationFactoryInitializationVisitor}->{height} >> 2 }))) & 4294967295) ^ 2147483648) - 2147483648);
         if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {
-            $self->{animationFactoryInitializationVisitor}->{dx} += 3;
+            do { my $jo = $self->{animationFactoryInitializationVisitor}; $jo->{dx} = (((($jo->{dx} + (3)) & 4294967295) ^ 2147483648) - 2147483648) };
         }
 }
 

@@ -26,8 +26,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::S
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{graphicsStrings} = 'org::allbinary::graphics::GraphicsStrings'->getInstance();
-    $self->{shapeTypeFactory} = 'org::allbinary::animation::ShapeTypeFactory'->getInstance();
+    $self->{graphicsStrings} = ($java::lang::Object::jloaded{'org::allbinary::graphics::GraphicsStrings'} // java::lang::Object::jload('org::allbinary::graphics::GraphicsStrings'))->getInstance();
+    $self->{shapeTypeFactory} = ($java::lang::Object::jloaded{'org::allbinary::animation::ShapeTypeFactory'} // java::lang::Object::jload('org::allbinary::animation::ShapeTypeFactory'))->getInstance();
     $self->{KEY_SVG} = "svg";
     $self->{KEY_X1} = "x1";
     $self->{KEY_Y1} = "y1";
@@ -36,13 +36,13 @@ sub _init_fields {
     $self->{KEY_CX} = "cx";
     $self->{KEY_CY} = "cy";
     $self->{KEY_R} = "r";
-    $self->{KEY_X} = 'org::allbinary::math::PositionStrings'->getInstance()->{X};
-    $self->{KEY_Y} = 'org::allbinary::math::PositionStrings'->getInstance()->{Y};
+    $self->{KEY_X} = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{X};
+    $self->{KEY_Y} = ($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{Y};
     $self->{ERROR_PARSE_SVG_JSON} = "Unable to parse SVG JSON";
     $self->{ERROR_MISSING_KEY_PREFIX} = "Missing key: ";
     $self->{ERROR_INVALID_NUMBER_PREFIX} = "Invalid number for key: ";
     $self->{ERROR_EXPECTED_OBJECT_PREFIX} = "Expected object for: ";
-    $self->{EMPTY_POINTS} = 'org::allbinary::logic::math::PrimitiveIntUtil'->getTwoDimensionalArrayInstance();
+    $self->{EMPTY_POINTS} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getTwoDimensionalArrayInstance();
     $self->{SHAPE_SEPARATOR} = [1000, 1000];
     $self->{CIRCLE_SEGMENTS} = 16;
 }
@@ -68,10 +68,10 @@ sub load {
             return $self->{EMPTY_POINTS};
         }
         try {
-            my $root = 'org::json::me::JSONObject'->new($svgAsJson);
+            my $root = ($java::lang::Object::jloaded{'org::json::me::JSONObject'} // java::lang::Object::jload('org::json::me::JSONObject'))->new($svgAsJson);
             my $svgValue = $root->opt($self->{KEY_SVG});
             my $svg = (!defined($svgValue) ? $root : $self->asObject($svgValue, $self->{KEY_SVG}));
-            my $pointVector = 'org::allbinary::util::BasicArrayListD'->new();
+            my $pointVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             my $objectArray = $svg->keysAsArray();
             my $size = scalar(@{$objectArray});
             for (my $index = 0; $index < $size; $index++) {
@@ -86,9 +86,11 @@ sub load {
                 }
             }
             return $self->toPoints($pointVector);
-        } catch ($e) {
-            die ($self->{ERROR_PARSE_SVG_JSON}, $e);
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::json::me::JSONException')) { my $e = $jexception;
+            die java::lang::Throwable::jnew('java::lang::IllegalArgumentException', $self->{ERROR_PARSE_SVG_JSON}, $e);
+            } else { die $jexception; }}
 }
 
 
@@ -156,9 +158,9 @@ sub addRectangle {
         my $width = $self->readInt($rectangle, $self->{graphicsStrings}->{WIDTH});
         my $height = $self->readInt($rectangle, $self->{graphicsStrings}->{HEIGHT});
         $self->addPoint($pointVector, $x, $y);
-        $self->addPoint($pointVector, $x + $width, $y);
-        $self->addPoint($pointVector, $x + $width, $y + $height);
-        $self->addPoint($pointVector, $x, $y + $height);
+        $self->addPoint($pointVector, (((($x + $width) & 4294967295) ^ 2147483648) - 2147483648), $y);
+        $self->addPoint($pointVector, (((($x + $width) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $height) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->addPoint($pointVector, $x, (((($y + $height) & 4294967295) ^ 2147483648) - 2147483648));
         $self->addPoint($pointVector, $x, $y);
         $self->addSeparator($pointVector);
 }
@@ -181,9 +183,9 @@ sub readInt_j2 {
     my ($self, $anyType, $key) = @_;
         my $value = $anyType->get($key);
         if (!defined($value)) {
-            die ($self->{ERROR_MISSING_KEY_PREFIX} . $key);
+            die java::lang::Throwable::jnew('java::lang::IllegalArgumentException', ($self->{ERROR_MISSING_KEY_PREFIX} // 'null') . ($key // 'null'));
         }
-        return unpack('l', pack('L', ($self->toInt($value, $key)) & 0xffffffff));
+        return $self->toInt($value, $key);
 }
 
 
@@ -192,12 +194,14 @@ sub readInt_j3 {
         try {
             if ($anyType->has($key)) {
                 my $value = $anyType->get($key);
-                return unpack('l', pack('L', ($self->toInt($value, $key)) & 0xffffffff));
+                return $self->toInt($value, $key);
             }
-        } catch ($e) {
-            print(STDERR $e, "\n");
-        }
-        return unpack('l', pack('L', ($defaultValue) & 0xffffffff));
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            java::lang::Throwable::jwrap($e)->printStackTrace();
+            } else { die $jexception; }}
+        return $defaultValue;
 }
 
 sub readInt {
@@ -211,12 +215,12 @@ sub readInt {
 sub toInt {
     my ($self, $value, $key) = @_;
         if ((Scalar::Util::blessed($value) && $value->isa('org::allbinary::animation::Number'))) {
-            return unpack('l', pack('L', (int(POSIX::floor(($value) + 0.5))) & 0xffffffff));
+            return int(POSIX::floor(($value) + 0.5));
         }
         if ((Scalar::Util::blessed($value) && $value->isa('String'))) {
-            return unpack('l', pack('L', (int(POSIX::floor(($value + 0) + 0.5))) & 0xffffffff));
+            return int(POSIX::floor(($value + 0) + 0.5));
         }
-        die ($self->{ERROR_INVALID_NUMBER_PREFIX} . $key);
+        die java::lang::Throwable::jnew('java::lang::IllegalArgumentException', ($self->{ERROR_INVALID_NUMBER_PREFIX} // 'null') . ($key // 'null'));
 }
 
 
@@ -225,7 +229,7 @@ sub asObject {
         if ((Scalar::Util::blessed($value) && $value->isa('org::json::me::JSONObject'))) {
             return $value;
         }
-        die ($self->{ERROR_EXPECTED_OBJECT_PREFIX} . $name);
+        die java::lang::Throwable::jnew('java::lang::IllegalArgumentException', ($self->{ERROR_EXPECTED_OBJECT_PREFIX} // 'null') . ($name // 'null'));
 }
 
 
@@ -248,13 +252,13 @@ sub main {
     my ($class, $args) = @_;
         my $svgAsJson = "{\"svg\": {\n" . "    \"rect\": {\n" . "        \"width\": 20,\n" . "        \"fill\": \"#008c00\",\n" . "        \"height\": 20\n" . "    },\n" . "    \"xmlns\": \"http://www.w3.org/2000/svg\",\n" . "    \"width\": 20,\n" . "    \"height\": 20\n" . "}}\n";
         my $points = 'org::allbinary::animation::SVGAsJSONSimpleLoader'->getInstance()->load($svgAsJson);
-        my $stringBuilder = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuilder = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $size = scalar(@{$points});
         for (my $index = 0; $index < $size; $index++) {
             my $size2 = scalar(@{$points->[$index]});
             for (my $index2 = 0; $index2 < $size2; $index2++) {
                 $stringBuilder->appendint(int($points->[$index]->[$index2]));
-                $stringBuilder->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA});
+                $stringBuilder->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COMMA});
             }
         }
         print(java::lang::Object::jstring($stringBuilder), "\n");
@@ -262,17 +266,17 @@ sub main {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::GraphicsStrings ();
-use org::allbinary::logic::math::PrimitiveIntUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::json::me::JSONArray ();
-use org::json::me::JSONException ();
-use org::json::me::JSONObject ();
-use org::allbinary::animation::ShapeTypeFactory ();
+# lazy: use org::allbinary::graphics::GraphicsStrings ();
+# lazy: use org::allbinary::logic::math::PrimitiveIntUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::math::PositionStrings ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::json::me::JSONArray ();
+# lazy: use org::json::me::JSONException ();
+# lazy: use org::json::me::JSONObject ();
+# lazy: use org::allbinary::animation::ShapeTypeFactory ();
 use java::lang::System ();
 
 1;

@@ -23,8 +23,8 @@ our $TYPE_ID = 11;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicItemData} = 'org::allbinary::business::user::commerce::inventory::item::BasicItemData'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{basicItemData} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemData'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemData'))->getInstance();
     $self->{request} = undef unless exists $self->{request};
     $self->{id} = undef unless exists $self->{id};
     $self->{itemInterface} = undef unless exists $self->{itemInterface};
@@ -64,7 +64,7 @@ sub _new2 {
 sub getTypeId {
     my ($self) = @_;
     return $self->SUPER::getTypeId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTypeId');
-        return unpack('l', pack('L', ($views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID) & 0xffffffff));
+        return (((($views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -72,7 +72,7 @@ sub getTypeId {
 sub getFormData {
     my ($self) = @_;
     return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFormData');
-        $self->setRequestHashMap('org::allbinary::logic::communication::http::request::MultipartRequestParams'->new($self->{request})->toHashMap());
+        $self->setRequestHashMap(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::MultipartRequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::MultipartRequestParams'))->new($self->{request})->toHashMap());
         $self->{id} = $self->getRequestHashMap()->get($self->{basicItemData}->{ID});
 }
 
@@ -80,11 +80,11 @@ sub getFormData {
 sub addDomNodeInterfaces {
     my ($self) = @_;
     return $self->SUPER::addDomNodeInterfaces(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::addDomNodeInterfaces');
-        my $vector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         if (defined($self->{downloadableItem})) {
-            $vector->add('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemView'->new($self->{downloadableItem}));
+            $vector->add(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemView'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemView'))->new($self->{downloadableItem}));
         }
-        $self->addDomNodeInterface('org::allbinary::business::user::commerce::inventory::item::BasicItemView'->new($self->{itemInterface}, $vector));
+        $self->addDomNodeInterface(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemView'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemView'))->new($self->{itemInterface}, $vector));
 }
 
 
@@ -95,12 +95,14 @@ sub view {
         try {
             $self->addDomNodeInterfaces();
             return $self->SUPER::view();
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{VIEWERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEWERROR})) {
                 $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "view()", $e);
             }
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -110,17 +112,17 @@ sub processFile {
     return $self->SUPER::processFile(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::apache::commons::fileupload::FileItem'))) && __PACKAGE__->can('SUPER::processFile');
         my $fileName = $fileItem->getName();
         my $fullPath = $self->getItemFilePath();
-        my $itemResourceFile = 'org::allbinary::logic::io::file::AbFile'->createAbFile($fullPath);
+        my $itemResourceFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($fullPath);
         $itemResourceFile->mkdir();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($fullPath);
         $stringBuffer->append($fileName);
-        $self->{logUtil}->putF("FileName: " . $fileName, $self, "processFile()");
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($stringBuffer));
+        $self->{logUtil}->putF("FileName: " . ($fileName // 'null'), $self, "processFile()");
+        my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(java::lang::Object::jstring($stringBuffer));
         $self->{logUtil}->putF($file->getPath(), $self, "processFiles()");
         $file->createNewFile();
         my $byteArray = $fileItem->get();
-        'org::allbinary::logic::io::file::FileUtil'->getInstance()->write('java::io::ByteArrayInputStream'->new($byteArray), $file);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileUtil'))->getInstance()->write('java::io::ByteArrayInputStream'->new($byteArray), $file);
 }
 
 
@@ -130,23 +132,23 @@ sub unzip {
     return $self->SUPER::unzip(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::apache::commons::fileupload::FileItem'))) && __PACKAGE__->can('SUPER::unzip');
         my $fileName = $fileItem->getName();
         my $fullPath = $self->getItemFilePath();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($fullPath);
         $stringBuffer->append($fileName);
-        $self->{logUtil}->putF("FileName: " . $fileName, $self, "unzip()");
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFile(java::lang::Object::jstring($stringBuffer));
+        $self->{logUtil}->putF("FileName: " . ($fileName // 'null'), $self, "unzip()");
+        my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile(java::lang::Object::jstring($stringBuffer));
         $self->{logUtil}->putF($file->getPath(), $self, "unzip()");
-        'org::allbinary::logic::io::file::zip::ZipFileUtil'->getInstance()->unzip($fullPath, $file, $fileName);
+        ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::zip::ZipFileUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::zip::ZipFileUtil'))->getInstance()->unzip($fullPath, $file, $fileName);
 }
 
 
 sub getItemFilePath {
     my ($self) = @_;
     return $self->SUPER::getItemFilePath(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getItemFilePath');
-        my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getWeblisketSession()->getStoreName());
-        my $filePathData = 'org::allbinary::logic::io::file::FilePathData'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getWebappPath());
+        my $storeFrontInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->getWeblisketSession()->getStoreName());
+        my $filePathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FilePathData'} // java::lang::Object::jload('org::allbinary::logic::io::file::FilePathData'))->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath());
         $stringBuffer->append($storeFrontInterface->getCurrentHostNamePath());
         $stringBuffer->append($self->{itemInterface}->getCategory());
         $stringBuffer->appendchar($filePathData->{SEPARATORCHAR});
@@ -181,30 +183,30 @@ sub getDownloadableItem {
 use java::lang::Object ();
 use java::io::ByteArrayInputStream ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::http::HttpServletRequest ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
-use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
-use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem ();
-use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemView ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::request::MultipartRequestParams ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemData ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::BasicItemView ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::ItemInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemView ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::http::request::MultipartRequestParams ();
 use org::allbinary::logic::communication::http::request::RequestMapInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::FilePathData ();
-use org::allbinary::logic::io::file::FileUtil ();
-use org::allbinary::logic::io::file::zip::ZipFileUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::apache::commons::fileupload::FileItem ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::FilePathData ();
+# lazy: use org::allbinary::logic::io::file::FileUtil ();
+# lazy: use org::allbinary::logic::io::file::zip::ZipFileUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::apache::commons::fileupload::FileItem ();
 use views::business::context::modules::storefront::HttpStoreComponentView ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 
 1;

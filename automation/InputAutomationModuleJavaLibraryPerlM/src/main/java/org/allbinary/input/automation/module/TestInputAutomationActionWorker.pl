@@ -23,8 +23,8 @@ use parent -norequire,'org::allbinary::input::automation::module::AbstractInputA
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{sleep} = undef unless exists $self->{sleep};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{sleep} = 0 unless exists $self->{sleep};
 }
 
 
@@ -52,7 +52,7 @@ sub process {
     my ($self) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::process');
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
-        my $hashtable = 'org::allbinary::input::automation::robot::InputRobotFactory'->getInstance()->get();
+        my $hashtable = ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::InputRobotFactory'} // java::lang::Object::jload('org::allbinary::input::automation::robot::InputRobotFactory'))->getInstance()->get();
         my $set = $hashtable->keySet();
         my $inputTypeNameArray = $set->toArray();
         my $size = scalar(@{$inputTypeNameArray});
@@ -67,12 +67,12 @@ sub process {
 
 use java::lang::Object ();
 use java::util::Set ();
-use org::allbinary::input::automation::robot::InputRobotFactory ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface ();
-use org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotFactory ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::media::image::comparison::ImageComparatorConstraintsInterface ();
+# lazy: use org::allbinary::media::image::comparison::motion::MotionRectangleConstraintsInterface ();
+# lazy: use org::allbinary::util::ABHashtable ();
 use org::allbinary::input::automation::module::AbstractInputAutomationWorker ();
 use java::lang::Thread ();
 

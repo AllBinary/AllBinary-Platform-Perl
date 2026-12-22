@@ -71,7 +71,7 @@ sub getInstance {
         my $movieIndexedAnimationInterface = ($java::lang::Object::jloaded{'org::allbinary::animation::image::sprite::SpriteIndexedAnimation'} // java::lang::Object::jload('org::allbinary::animation::image::sprite::SpriteIndexedAnimation'))->new($sprite, $self->{spriteMovieImage}, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorUtil'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorUtil'))->getInstance()->{ZERO_ARRAY}, $self->{animationBehaviorFactory}->getOrCreateInstance());
         my $player = $self->{soundInterface}->getPlayerP();
         if (!defined($player)) {
-            die ("Sound Was not Initialized");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Sound Was not Initialized");
         }
         return ($java::lang::Object::jloaded{'org::allbinary::animation::caption::CaptionIndexedAnimation'} // java::lang::Object::jload('org::allbinary::animation::caption::CaptionIndexedAnimation'))->new($animationInterface, $movieIndexedAnimationInterface, $player, $self->{captionDx}, $self->{captionDy}, $self->{dx}, $self->{dy}, $self->{time}, $self->{animationBehaviorFactory}->getOrCreateInstance());
 }

@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::java:
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{PRETEND_EXCEPTION} = ("Not Really An Exception");
+    $self->{PRETEND_EXCEPTION} = java::lang::Throwable::jnew('java::lang::Exception', "Not Really An Exception");
     $self->{NONE} = "No Stack Trace";
 }
 

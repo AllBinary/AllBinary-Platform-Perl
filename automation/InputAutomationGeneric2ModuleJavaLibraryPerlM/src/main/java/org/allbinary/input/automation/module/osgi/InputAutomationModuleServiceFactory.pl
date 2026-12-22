@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::osgi::framework::ServiceFactory
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{inputAutomationModuleInterfaceArray} = undef unless exists $self->{inputAutomationModuleInterfaceArray};
 }
 
@@ -60,13 +60,13 @@ sub setInputAutomationModuleInterfaceArray {
 }
 
 use java::lang::Object ();
-use org::osgi::framework::Bundle ();
+# lazy: use org::osgi::framework::Bundle ();
 use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceRegistration ();
+# lazy: use org::osgi::framework::ServiceRegistration ();
 use bundle::input::automation::module::InputAutomationModuleService ();
-use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::automation::module::InputAutomationModuleFactoryInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

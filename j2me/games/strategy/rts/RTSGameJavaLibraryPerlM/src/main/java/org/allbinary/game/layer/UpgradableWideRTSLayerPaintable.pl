@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::game::layer::RTSLayerCompositePaintable';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{cost} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+    $self->{cost} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -39,7 +39,7 @@ sub update {
     my ($self, $rtsLayer) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::update');
         $self->SUPER::update($rtsLayer);
-        $self->setCost(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append($self->getUpgradeCost())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->getDownGradeCost())));
+        $self->setCost(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->getUpgradeCost())->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE})->append($self->getDownGradeCost())));
 }
 
 
@@ -64,10 +64,10 @@ sub getCost {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 use org::allbinary::game::layer::RTSLayerCompositePaintable ();
 
 1;

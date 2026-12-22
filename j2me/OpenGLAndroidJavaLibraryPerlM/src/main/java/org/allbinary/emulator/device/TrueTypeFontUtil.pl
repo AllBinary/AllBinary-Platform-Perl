@@ -25,8 +25,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::emulator::de
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{preResourceImageUtil} = ($java::lang::Object::jloaded{'org::allbinary::image::PreResourceImageUtil'} // java::lang::Object::jload('org::allbinary::image::PreResourceImageUtil'))->getInstance();
     $self->{realFontSize} = 18;
     $self->{fontImage} = ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE'));
 }
@@ -51,17 +51,19 @@ sub saveFontAtlasAsFile {
     my ($self) = @_;
     return $self->SUPER::saveFontAtlasAsFile(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::saveFontAtlasAsFile');
         try {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            my $file = 'org::allbinary::data::resource::ResourceUtil'->getInstance()->getContext()->getFilesDir();
-            my $path = $file->getAbsolutePath() + 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{FONT_ATLAS};
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            my $file = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getContext()->getFilesDir();
+            my $path = ($file->getAbsolutePath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{FONT_ATLAS} // 'null');
             $self->{logUtil}->putF($path, $self, $commonStrings->{CONSTRUCTOR});
             my $fos = 'java::io::FileOutputStream'->new($path);
             my $bitmap = ($self->{fontImage}->{openGLBitmap}->getImage())->getBitmap();
             $bitmap->compress(($android::graphics::Bitmap::CompressFormat // java::lang::Object::jstatic('android::graphics::Bitmap', 'CompressFormat'))->{PNG}, 100, $fos);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{EXCEPTION}, $e);
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{EXCEPTION}, $e);
+            } else { die $jexception; }}
 }
 
 
@@ -70,63 +72,63 @@ sub getFontBitmapGL {
     return $self->SUPER::getFontBitmapGL(@_[1..$#_]) if (@_ != 5 || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::getFontBitmapGL');
         if (java::lang::Object::jsame($self->{fontImage}, ($org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'NULL_OPENGL_IMAGE')))
             ) {
-            my $cellsPerRow2 = $self->{CELLS_PER_ROW} * 2;
-            my $cellsPerRow3 = $self->{CELLS_PER_ROW} * 3;
-            my $cellsPerRow4 = $self->{CELLS_PER_ROW} * 4;
-            my $cellsPerRow5 = $self->{CELLS_PER_ROW} * 5;
-            my $cellsPerRow6 = $self->{CELLS_PER_ROW} * 6;
-            my $cellsPerRow7 = $self->{CELLS_PER_ROW} * 7;
+            my $cellsPerRow2 = (((($self->{CELLS_PER_ROW} * 2) & 4294967295) ^ 2147483648) - 2147483648);
+            my $cellsPerRow3 = (((($self->{CELLS_PER_ROW} * 3) & 4294967295) ^ 2147483648) - 2147483648);
+            my $cellsPerRow4 = (((($self->{CELLS_PER_ROW} * 4) & 4294967295) ^ 2147483648) - 2147483648);
+            my $cellsPerRow5 = (((($self->{CELLS_PER_ROW} * 5) & 4294967295) ^ 2147483648) - 2147483648);
+            my $cellsPerRow6 = (((($self->{CELLS_PER_ROW} * 6) & 4294967295) ^ 2147483648) - 2147483648);
+            my $cellsPerRow7 = (((($self->{CELLS_PER_ROW} * 7) & 4294967295) ^ 2147483648) - 2147483648);
             my $typeface = ($android::graphics::Typeface::DEFAULT // java::lang::Object::jstatic('android::graphics::Typeface', 'DEFAULT'));
-            my $textureSize = $self->getAsTextureSize($self->{CELLS_PER_ROW} * $cellSize);
+            my $textureSize = $self->getAsTextureSize((((($self->{CELLS_PER_ROW} * $cellSize) & 4294967295) ^ 2147483648) - 2147483648));
             my $bitmap = 'android::graphics::Bitmap'->createBitmap($textureSize, $textureSize, ($android::graphics::Bitmap::Config // java::lang::Object::jstatic('android::graphics::Bitmap', 'Config'))->{ARGB_8888});
             my $canvas = 'android::graphics::Canvas'->new($bitmap);
             my $paint = 'android::graphics::Paint'->new();
             $paint->setTypeface($typeface);
             $paint->setTextSize($self->{realFontSize});
-            $paint->setAlpha(int($basicColor->{alpha}));
+            $paint->setAlpha($basicColor->{alpha});
             $paint->setColor(int($basicColor));
             my $biggestHeight = 0;
             my $bounds = 'android::graphics::Rect'->new();
             my $x = 0;
             my $y = 0;
             for (my $index = 0; $index < $self->{size}; $index++) {
-                $self->{characterArray}->[0] = java::lang::Object::jchar_at($self->{pattern}, $index);
+                do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = java::lang::Object::jchar_at($self->{pattern}, $index) };
                 $paint->getTextBounds($self->{characterArray}, 0, 1, $bounds);
                 $self->{_characterWidth}->[$index] = $bounds->{right};
                 if ($bounds->{bottom} - $bounds->{top} > $biggestHeight) {
                     $biggestHeight = $bounds->{bottom} - $bounds->{top};
                 }
-                $x = ($index % $self->{CELLS_PER_ROW}) * $cellSize;
-                $x += (POSIX::floor(($cellSize) / (2 ** (1))));
-                $x -= (POSIX::floor(($self->{_characterWidth}->[$index]) / (2 ** (1))));
+                $x = (((((do { use integer; $index % $self->{CELLS_PER_ROW} }) * $cellSize) & 4294967295) ^ 2147483648) - 2147483648);
+                $x = (((($x + ((do { use integer; $cellSize >> 1 }))) & 4294967295) ^ 2147483648) - 2147483648);
+                $x = (((($x - ((POSIX::floor(($self->{_characterWidth}->[$index]) / (2 ** (1)))))) & 4294967295) ^ 2147483648) - 2147483648);
                 $y = 0;
                 if ($index >= $self->{CELLS_PER_ROW}) {
-                    $y += $cellSize;
+                    $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($index >= $cellsPerRow2) {
-                    $y += $cellSize;
+                    $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($index >= $cellsPerRow3) {
-                    $y += $cellSize;
+                    $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($index >= $cellsPerRow4) {
-                    $y += $cellSize;
+                    $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($index >= $cellsPerRow5) {
-                    $y += $cellSize;
+                    $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($index >= $cellsPerRow6) {
-                    $y += $cellSize;
+                    $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($index >= $cellsPerRow7) {
-                    $y += $cellSize;
+                    $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
-                $y += $cellSize;
-                $y -= (POSIX::floor(($cellSize) / (2 ** (2))));
+                $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
+                $y = (((($y - ((do { use integer; $cellSize >> 2 }))) & 4294967295) ^ 2147483648) - 2147483648);
                 $canvas->drawText($self->{characterArray}, 0, 1, $x - 3.0, $y - 6.0, $paint);
             }
             $canvas->save();
-            my $image = 'org::microemu::android::device::AndroidImmutableImage'->create($bitmap);
+            my $image = ($java::lang::Object::jloaded{'org::microemu::android::device::AndroidImmutableImage'} // java::lang::Object::jload('org::microemu::android::device::AndroidImmutableImage'))->create($bitmap);
             $self->{fontImage} = $self->{preResourceImageUtil}->encapsulate($image);
             return $self->{fontImage};
         } else {
@@ -145,7 +147,7 @@ sub getFontWidths {
         $paint->setARGB(255, 255, 255, 255);
         my $bounds = 'android::graphics::Rect'->new();
         for (my $index = 0; $index < $self->{size}; $index++) {
-            $self->{characterArray}->[0] = java::lang::Object::jchar_at($self->{pattern}, $index);
+            do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = java::lang::Object::jchar_at($self->{pattern}, $index) };
             $paint->getTextBounds($self->{characterArray}, 0, 1, $bounds);
             if ($index < $self->{lastCapIndex}) {
                 if ($self->{characterArray}->[0] eq "1") {
@@ -185,7 +187,7 @@ sub getFontWidths {
                 }
             }
         }
-        $self->{_characterWidth}->[0] = (POSIX::floor(($fontSize) / (2 ** (1)))) - 2;
+        $self->{_characterWidth}->[0] = (((((do { use integer; $fontSize >> 1 }) - 2) & 4294967295) ^ 2147483648) - 2147483648);
         return $self->{_characterWidth};
 }
 
@@ -193,23 +195,23 @@ use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::io::File ();
 use java::io::FileOutputStream ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::lcdui::Image ();
 # use android::graphics::Bitmap ();
 # use android::graphics::Canvas ();
 # use android::graphics::Paint ();
 # use android::graphics::Rect ();
 # use android::graphics::Typeface ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::image::PreResourceImageUtil ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::displayable::CanvasStrings ();
+# lazy: use org::allbinary::image::PreResourceImageUtil ();
 use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::microemu::android::device::AndroidImageInterface ();
-use org::microemu::android::device::AndroidImmutableImage ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::microemu::android::device::AndroidImageInterface ();
+# lazy: use org::microemu::android::device::AndroidImmutableImage ();
 use org::allbinary::emulator::device::TrueTypeFontUtilBase ();
 
 1;

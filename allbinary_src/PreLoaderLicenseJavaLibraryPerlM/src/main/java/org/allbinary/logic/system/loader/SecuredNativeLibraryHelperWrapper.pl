@@ -40,13 +40,13 @@ sub new {
 sub unlock {
     my ($self, $abeClientInformation) = @_;
     return $self->SUPER::unlock(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::system::security::licensing::AbeClientInformationInterface'))) && __PACKAGE__->can('SUPER::unlock');
-        return $self->{securedNativeLibraryInterface}->unlock('org::allbinary::logic::system::security::AbKeys'->getInstance()->getKey($abeClientInformation, $self->{securedNativeLibraryInterface}->getName()));
+        return $self->{securedNativeLibraryInterface}->unlock(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::AbKeys'} // java::lang::Object::jload('org::allbinary::logic::system::security::AbKeys'))->getInstance()->getKey($abeClientInformation, $self->{securedNativeLibraryInterface}->getName()));
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::system::security::AbKeys ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::system::security::AbKeys ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
 use org::allbinary::logic::system::loader::NativeLibraryHelperWrapper ();
 
 1;

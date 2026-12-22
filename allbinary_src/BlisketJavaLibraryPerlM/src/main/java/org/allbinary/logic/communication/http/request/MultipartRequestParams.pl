@@ -22,7 +22,7 @@ use parent -norequire,'org::allbinary::logic::communication::http::request::Requ
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{special} = 0;
 }
 
@@ -71,10 +71,10 @@ sub processMultipartRequest {
     my ($self, $request) = @_;
     return $self->SUPER::processMultipartRequest(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::processMultipartRequest');
         try {
-            my $specialRequest = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-            my $multipartRequestList = 'org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory'->getInstance()->getFileItemStreamList($request);
+            my $specialRequest = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+            my $multipartRequestList = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory'))->getInstance()->getFileItemStreamList($request);
             if (defined($multipartRequestList)) {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTPREQUEST})) {
                     $self->{logUtil}->putF("FileItem List Size: " . $multipartRequestList->size(), $self, "processMultipartRequest()");
                 }
                 my $fileItemArray = $multipartRequestList->toArray();
@@ -82,24 +82,32 @@ sub processMultipartRequest {
                 for (my $index = 0; $index < $size; $index++) {
                     my $fileItem = $fileItemArray->[$index];
                     my $name = $fileItem->getName();
-                    if ('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($name)) {
+                    if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($name)) {
                         $specialRequest->put($fileItem->getFieldName(), $fileItem->getString());
                     } else {
                         $specialRequest->put($fileItem->getFieldName(), $fileItem);
                     }
                 }
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
-                    $self->{logUtil}->putF("Special Request Data: " . java::lang::Object::jstring($specialRequest), $self, "processMultipartRequest()");
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTPREQUEST})) {
+                    $self->{logUtil}->putF("Special Request Data: " . (java::lang::Object::jstring($specialRequest) // 'null'), $self, "processMultipartRequest()");
                 }
                 $self->setSpecial();
                 $self->setMap($specialRequest);
             }
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{HTTPREQUEST})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::apache::commons::fileupload::FileUploadBase::InvalidContentTypeException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTPREQUEST})) {
                 $self->{logUtil}->putF("Using Normal RequestParams", $self, "processMultipartRequest()");
             }
             $self->SUPER::setMap($request->getParameterMap());
-        }
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{HTTPREQUESTERROR})) {
+                $self->{logUtil}->putF("Should Not Occur", $self, "processMultipartRequest()");
+            }
+            $self->SUPER::setMap($request->getParameterMap());
+            } else { die $jexception; }}
 }
 
 
@@ -119,13 +127,13 @@ use java::util::HashMap ();
 # use java::util::List ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::apache::commons::fileupload::FileItem ();
-use org::apache::commons::fileupload::FileUploadBase ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::http::file::upload::AbFileUploadFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::apache::commons::fileupload::FileItem ();
+# lazy: use org::apache::commons::fileupload::FileUploadBase ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use org::allbinary::logic::communication::http::request::RequestParams ();
 

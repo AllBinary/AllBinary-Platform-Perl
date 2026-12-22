@@ -23,7 +23,7 @@ use parent -norequire,'org::allbinary::animation::image::sprite::HackRotationSpr
 
 sub new {
     my ($class, $sprite, $image, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($sprite, $image, ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int((($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE} / $sprite->getRawFrameCount())) + 32768) % 65536 - 32768)), $animationBehavior);
+    my $self = $class->SUPER::new($sprite, $image, ($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(((int((((((int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE} / $sprite->getRawFrameCount())) & 4294967295) ^ 2147483648) - 2147483648))) + 32768) % 65536 - 32768)), $animationBehavior);
         # super(...) made $self above
         $self->{angleInfo}->adjustAngle($self->{sprite}->getFrame());
     return $self;
@@ -79,7 +79,7 @@ sub adjustFrameToAngle {
 sub adjustFrame {
     my ($self, $angle) = @_;
     return $self->SUPER::adjustFrame(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::adjustFrame');
-        $self->setFrame($self->{frameUtil}->getFrameForAngle($angle, int($self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement())));
+        $self->setFrame($self->{frameUtil}->getFrameForAngle($angle, $self->{angleInfo}->getAngleIncrementInfo()->getAngleIncrement()));
 }
 
 use java::lang::Object ();

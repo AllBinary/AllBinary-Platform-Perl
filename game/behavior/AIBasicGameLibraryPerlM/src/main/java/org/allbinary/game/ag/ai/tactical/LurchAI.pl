@@ -47,19 +47,19 @@ sub processAI {
         }
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $x = $ownerLayerInterface->getXP();
-        if ($ownerLayerInterface->getXP() - $self->{currentSpeed} <= 0) {
+        if ((((($ownerLayerInterface->getXP() - $self->{currentSpeed}) & 4294967295) ^ 2147483648) - 2147483648) <= 0) {
             $self->reverse();
             $self->drop();
         }
-        if ($ownerLayerInterface->getX2() + $self->{currentSpeed} > ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastWidth()) {
+        if ((((($ownerLayerInterface->getX2() + $self->{currentSpeed}) & 4294967295) ^ 2147483648) - 2147483648) > ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastWidth()) {
             $self->reverse();
             $self->accelerate();
             $self->drop();
         }
         if ($self->{currentRelativeAngle} == 0) {
-            $x += $self->{currentSpeed};
+            $x = (((($x + ($self->{currentSpeed})) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($self->{currentRelativeAngle} == 180) {
-            $x -= $self->{currentSpeed};
+            $x = (((($x - ($self->{currentSpeed})) & 4294967295) ^ 2147483648) - 2147483648);
         }
         $ownerLayerInterface->setPosition($x, $ownerLayerInterface->getYP(), $ownerLayerInterface->getZP());
         if ($self->{currentRelativeAngle} == 0) {
@@ -85,7 +85,7 @@ sub accelerate {
     my ($self) = @_;
     return $self->SUPER::accelerate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::accelerate');
         if ($self->{currentSpeed} < 20) {
-            $self->{currentSpeed}++;
+            (++$self->{currentSpeed} > 2147483647 && ($self->{currentSpeed} = -2147483648));
         }
 }
 
@@ -95,10 +95,10 @@ sub drop {
     return $self->SUPER::drop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::drop');
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
         my $y = $ownerLayerInterface->getYP();
-        if ($ownerLayerInterface->getY2() + $ownerLayerInterface->getHeight() > ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastHeight()) {
+        if ((((($ownerLayerInterface->getY2() + $ownerLayerInterface->getHeight()) & 4294967295) ^ 2147483648) - 2147483648) > ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->getLastHeight()) {
             $y = 0;
         } else {
-            $y += $ownerLayerInterface->getHeight() + 1;
+            $y = (((($y + ((((($ownerLayerInterface->getHeight() + 1) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         }
         $ownerLayerInterface->setPosition($ownerLayerInterface->getXP(), $y, $ownerLayerInterface->getZP());
 }

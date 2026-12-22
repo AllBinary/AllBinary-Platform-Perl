@@ -30,11 +30,11 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $geographicMapInterface) = @_;
-        return 'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'->new($geographicMapInterface);
+        return ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'))->new($geographicMapInterface);
 }
 
 use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
 
 1;
 

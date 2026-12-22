@@ -14,9 +14,9 @@ use parent -norequire,'org::allbinary::logic::communication::sql::AbSqlBean';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{sqlCommandLog} = 'org::allbinary::logic::string::StringMaker'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{sqlCommandLog} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
     $self->{GRANT_ALL} = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON ";
     $self->{DOT_STAR} = ".*";
     $self->{TO} = " TO ";
@@ -74,17 +74,19 @@ sub getHostName {
         try {
             my $addr = 'java::net::InetAddress'->getLocalHost();
             return $addr->getHostName();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{FAILED}, $self, $self->{GET_HOST_NAME}, $e);
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
 # throws Exception
 sub addDbUser_j4 {
     my ($self, $hostName, $db, $userName, $password) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{GRANT_ALL});
         $stringBuffer->append($db);
         $stringBuffer->append($self->{DOT_STAR});
@@ -111,10 +113,12 @@ sub addDbUser_j3 {
                 $self->addDbUser($hostName, $db, $userName, $password);
             }
             return 1;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{UNABLE_TO_CREATE_USER} . $userName, $self, $self->{METHOD_ADD_USER}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put(($self->{UNABLE_TO_CREATE_USER} // 'null') . ($userName // 'null'), $self, $self->{METHOD_ADD_USER}, $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 sub addDbUser {
@@ -130,24 +134,26 @@ sub addDb {
     my ($self, $db) = @_;
     return $self->SUPER::addDb(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::addDb');
         try {
-            my $sqlStatement = $self->{sqlStrings}->{CREATE_DATABASE} . $db;
+            my $sqlStatement = ($self->{sqlStrings}->{CREATE_DATABASE} // 'null') . ($db // 'null');
             $self->{sqlCommandLog}->append($sqlStatement);
             $self->{sqlCommandLog}->append($self->{commonSeps}->{NEW_LINE});
             $self->SUPER::executeSQLStatement($sqlStatement);
             return 1;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{UNABLE_TO_CREATE_DATABASE} . $db, $self, $self->{METHOD_ADD_DB}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put(($self->{UNABLE_TO_CREATE_DATABASE} // 'null') . ($db // 'null'), $self, $self->{METHOD_ADD_DB}, $e);
             return 0;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 # use java::net::InetAddress ();
-use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
-use org::allbinary::business::init::db::DbConnectionInfo ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::business::init::db::DatabaseConnectionInfoInterface ();
+# lazy: use org::allbinary::business::init::db::DbConnectionInfo ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::logic::communication::sql::AbSqlBean ();
 
 1;

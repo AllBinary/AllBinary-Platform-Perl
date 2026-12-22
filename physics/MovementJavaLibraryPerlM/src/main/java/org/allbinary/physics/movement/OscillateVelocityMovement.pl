@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $speedBasicDecimal, $oscillateMin, $oscillateMax) = @_;
-    my $self = $class->SUPER::new($speedBasicDecimal, ($java::lang::Object::jloaded{'org::allbinary::game::physics::velocity::VelocityProperties'} // java::lang::Object::jload('org::allbinary::game::physics::velocity::VelocityProperties'))->new(int($speedBasicDecimal->getUnscaled()), int($speedBasicDecimal->getUnscaled())));
+    my $self = $class->SUPER::new($speedBasicDecimal, ($java::lang::Object::jloaded{'org::allbinary::game::physics::velocity::VelocityProperties'} // java::lang::Object::jload('org::allbinary::game::physics::velocity::VelocityProperties'))->new((((($speedBasicDecimal->getUnscaled()) & 4294967295) ^ 2147483648) - 2147483648), (((($speedBasicDecimal->getUnscaled()) & 4294967295) ^ 2147483648) - 2147483648)));
     _init_fields($self);
         # super(...) made $self above
         $self->{oscillateMin} = $oscillateMin;
@@ -51,10 +51,10 @@ sub process {
             $self->{oscillatePositive} = 0;
         }
         if ($self->{oscillatePositive}) {
-            $self->{oscillate}++;
+            (++$self->{oscillate} > 2147483647 && ($self->{oscillate} = -2147483648));
             $self->getVelocityProperties()->getVelocityXBasicDecimalP()->addint(2000);
         } else {
-            $self->{oscillate}--;
+            (--$self->{oscillate} < -2147483648 && ($self->{oscillate} = 2147483647));
             $self->getVelocityProperties()->getVelocityXBasicDecimalP()->subtractint(2000);
         }
 }

@@ -30,37 +30,37 @@ sub new {
 
 sub getPathLevel {
     my ($class, $categoryPath) = @_;
-        my $count = 'org::apache::commons::lang3::StringUtils'->countMatches(java::lang::Object::jstring($categoryPath), 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR});
-        return unpack('l', pack('L', ($count) & 0xffffffff));
+        my $count = ($java::lang::Object::jloaded{'org::apache::commons::lang3::StringUtils'} // java::lang::Object::jload('org::apache::commons::lang3::StringUtils'))->countMatches(java::lang::Object::jstring($categoryPath), ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR});
+        return $count;
 }
 
 
 sub getNameFromNode {
     my ($class, $node) = @_;
         my $attributes = $node->getAttributes();
-        my $attrNode = $attributes->getNamedItem('org::allbinary::business::category::CategoryData'->getInstance()->{LABEL});
+        my $attrNode = $attributes->getNamedItem(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{LABEL});
         if (defined($attrNode)) {
             return $attrNode->getValue();
         } else {
-            my $labelNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNodeNoThrow('org::allbinary::business::category::CategoryData'->getInstance()->{LABEL}, $node->getChildNodes());
+            my $labelNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{LABEL}, $node->getChildNodes());
             if (defined($labelNode)) {
-                return 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($labelNode);
+                return ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($labelNode);
             }
         }
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 use java::lang::Object ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::apache::commons::lang3::StringUtils ();
-use org::w3c::dom::Attr ();
-use org::w3c::dom::NamedNodeMap ();
-use org::w3c::dom::Node ();
-use org::allbinary::business::category::CategoryData ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::apache::commons::lang3::StringUtils ();
+# lazy: use org::w3c::dom::Attr ();
+# lazy: use org::w3c::dom::NamedNodeMap ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::business::category::CategoryData ();
 
 1;
 

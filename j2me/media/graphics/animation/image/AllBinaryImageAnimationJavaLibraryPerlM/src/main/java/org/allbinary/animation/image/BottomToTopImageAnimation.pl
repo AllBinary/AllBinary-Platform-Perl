@@ -33,7 +33,7 @@ sub new {
     my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
-        $self->setFrame($self->getSize() - 1);
+        $self->setFrame((((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648));
     return $self;
 }
 
@@ -65,15 +65,15 @@ sub setFrame {
 sub update {
     my ($self) = @_;
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
-        $self->{startHeight} = $self->getDrawHeight() * $self->getFrame() / $self->getSize();
-        $self->{currentHeight} = $self->getDrawHeight() - $self->{startHeight};
+        $self->{startHeight} = ((((int((((($self->getDrawHeight() * $self->getFrame()) & 4294967295) ^ 2147483648) - 2147483648) / $self->getSize())) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{currentHeight} = (((($self->getDrawHeight() - $self->{startHeight}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $graphics->drawRegion($self->getImage(), $self->getStartX(), $self->{startHeight}, $self->getDrawWidth(), $self->{currentHeight}, ($javax::microedition::lcdui::game::Sprite::TRANS_NONE // java::lang::Object::jstatic('javax::microedition::lcdui::game::Sprite', 'TRANS_NONE')), $x, $y + $self->{startHeight}, $self->{anchor});
+        $graphics->drawRegion($self->getImage(), $self->getStartX(), $self->{startHeight}, $self->getDrawWidth(), $self->{currentHeight}, ($javax::microedition::lcdui::game::Sprite::TRANS_NONE // java::lang::Object::jstatic('javax::microedition::lcdui::game::Sprite', 'TRANS_NONE')), $x, (((($y + $self->{startHeight}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
 }
 
 use java::lang::Object ();

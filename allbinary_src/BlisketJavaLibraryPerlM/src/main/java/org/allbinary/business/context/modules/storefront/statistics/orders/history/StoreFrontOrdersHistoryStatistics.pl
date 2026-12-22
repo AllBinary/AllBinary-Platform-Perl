@@ -34,18 +34,18 @@ sub new {
     my ($class, $storeFrontInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{subTotalMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        $self->{shippingCostMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        $self->{taxesMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        $self->{totalMoney} = 'org::allbinary::business::user::commerce::money::Money'->new();
-        my $orderHistoryEntityInterface = 'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'->getInstance();
+        $self->{subTotalMoney} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
+        $self->{shippingCostMoney} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
+        $self->{taxesMoney} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
+        $self->{totalMoney} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
+        my $orderHistoryEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory'))->getInstance();
         my $orderHistoryInterfaceVector = $orderHistoryEntityInterface->getStoreOrders($storeFrontInterface);
         my $numberOfOrders = 0;
         my $orderHistoryInterface = undef;
         my $size = $orderHistoryInterfaceVector->size();
         for (my $index = 0; $index < $size; $index++) {
             $orderHistoryInterface = $orderHistoryInterfaceVector->get($index);
-            $numberOfOrders = $numberOfOrders + 1;
+            $numberOfOrders = do { use integer; $numberOfOrders + 1 };
             $self->{subTotalMoney}->add($orderHistoryInterface->getSubTotal());
             $self->{shippingCostMoney}->add($orderHistoryInterface->getShippingCost());
             $self->{taxesMoney}->add($orderHistoryInterface->getTaxes());
@@ -88,8 +88,8 @@ sub getTotal {
 
 sub toHashMap {
     my ($self) = @_;
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        my $storeFrontOrdersHistoryStatisticsData = 'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'->getInstance();
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        my $storeFrontOrdersHistoryStatisticsData = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'))->getInstance();
         $hashMap->put($storeFrontOrdersHistoryStatisticsData->{NUMBEROFORDERS}, java::lang::Object::jstring($self->getNumberOfOrders()));
         $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SUBTOTAL}, java::lang::Object::jstring($self->getSubTotal()));
         $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SHIPPINGCOST}, java::lang::Object::jstring($self->getShippingCost()));
@@ -112,16 +112,16 @@ sub getKey {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::inventory::order::OrderHistoryInterface ();
-use org::allbinary::business::user::commerce::money::Money ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory ();
-use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityInterface ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderHistoryInterface ();
+# lazy: use org::allbinary::business::user::commerce::money::Money ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityFactory ();
+# lazy: use org::allbinary::data::tables::user::commerce::inventory::order::OrderHistoryEntityInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
 use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsInterface ();
-use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData ();
+# lazy: use org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData ();
 
 1;
 

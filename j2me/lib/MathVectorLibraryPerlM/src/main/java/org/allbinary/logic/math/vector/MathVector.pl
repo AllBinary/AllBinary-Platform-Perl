@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::math::vector:
 sub _init_fields {
     my ($self) = @_;
     $self->{magnitudeBasicDecimal} = undef unless exists $self->{magnitudeBasicDecimal};
-    $self->{direction} = undef unless exists $self->{direction};
+    $self->{direction} = 0 unless exists $self->{direction};
     $self->{resultBasicDecimal} = undef unless exists $self->{resultBasicDecimal};
 }
 
@@ -46,7 +46,7 @@ sub getMagnitude {
 
 sub getDirection {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{direction}) & 0xffffffff));
+        return $self->{direction};
 }
 
 
@@ -56,7 +56,7 @@ sub getResult {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
 use org::allbinary::logic::math::vector::MathVectorInterface ();
 
 1;

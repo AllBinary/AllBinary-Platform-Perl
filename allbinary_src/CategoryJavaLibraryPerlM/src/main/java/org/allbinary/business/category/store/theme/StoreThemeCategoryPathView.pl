@@ -39,7 +39,7 @@ sub toXmlNode {
         my $size = scalar(@{$themeArray});
         for (my $i = 0; $i < $size; $i++) {
             my $themeValidation = $themeArray->[$i];
-            my $domNodeInterface = 'org::allbinary::logic::visual::theme::ThemePropertiesView'->new($themeValidation);
+            my $domNodeInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemePropertiesView'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemePropertiesView'))->new($themeValidation);
             $node->appendChild($domNodeInterface->toXmlNode($document));
         }
         return $node;
@@ -48,11 +48,11 @@ sub toXmlNode {
 use java::lang::Object ();
 use org::allbinary::business::category::CategoryView ();
 use org::allbinary::data::tree::dom::DomNodeInterface ();
-use org::allbinary::logic::visual::theme::ThemeInterface ();
-use org::allbinary::logic::visual::theme::ThemePropertiesView ();
-use org::allbinary::logic::visual::theme::ThemeValidation ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::theme::ThemeInterface ();
+# lazy: use org::allbinary::logic::visual::theme::ThemePropertiesView ();
+# lazy: use org::allbinary::logic::visual::theme::ThemeValidation ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 
 1;
 

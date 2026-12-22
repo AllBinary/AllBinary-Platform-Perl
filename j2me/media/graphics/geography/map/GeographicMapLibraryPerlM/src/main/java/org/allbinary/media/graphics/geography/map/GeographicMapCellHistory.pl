@@ -24,17 +24,17 @@ our $NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = [(undef) x (0)];
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{booleanFactory} = 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{booleanFactory} = ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance();
     $self->{list} = undef unless exists $self->{list};
     $self->{visitedList} = undef unless exists $self->{visitedList};
     $self->{MISSED_INFO} = "Missed";
-    $self->{animation} = 'org::allbinary::animation::text::TextAnimation'->new($self->{MISSED_INFO}, 'org::allbinary::animation::AnimationBehavior'->getInstance());
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
+    $self->{animation} = ($java::lang::Object::jloaded{'org::allbinary::animation::text::TextAnimation'} // java::lang::Object::jload('org::allbinary::animation::text::TextAnimation'))->new($self->{MISSED_INFO}, ($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
+    $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{totalVisited} = 0 unless exists $self->{totalVisited};
     $self->{halfWidth} = 0;
     $self->{fontHeight} = 0;
-    $self->{RED} = int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED});
+    $self->{RED} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED});
 }
 
 
@@ -42,8 +42,8 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{visitedList} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{list} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        $self->{visitedList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->init();
     return $self;
 }
@@ -53,25 +53,25 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
         my $font = $graphics->getFont();
         $self->{fontHeight} = $font->getHeight();
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
 
 sub getTotalVisited {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{totalVisited}) & 0xffffffff));
+        return $self->{totalVisited};
 }
 
 
 sub getTotalNotVisited {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->getSize() - $self->{totalVisited}) & 0xffffffff));
+        return (((($self->getSize() - $self->{totalVisited}) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getSize {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{list}->size()) & 0xffffffff));
+        return $self->{list}->size();
 }
 
 
@@ -113,8 +113,8 @@ sub getAfterIfNotLast {
     my ($self, $geographicMapCellPosition) = @_;
         my $localList = $self->{list};
         my $index = $localList->indexOf($geographicMapCellPosition);
-        if ($localList->size() > $index + 1) {
-            return $localList->get($index + 1);
+        if ($localList->size() > (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+            return $localList->get((((($index + 1) & 4294967295) ^ 2147483648) - 2147483648));
         }
         return $geographicMapCellPosition;
 }
@@ -146,7 +146,7 @@ sub getFirstUnvisitedIndex {
             $value = $self->{visitedList}->get($index);
             if (java::lang::Object::jsame($value, $self->{booleanFactory}->{FALSE})
             ) {
-                return unpack('l', pack('L', ($index) & 0xffffffff));
+                return $index;
             }
         }
         return 0;
@@ -155,7 +155,7 @@ sub getFirstUnvisitedIndex {
 
 sub getInPathButNotTracked {
     my ($self, $pathList) = @_;
-        my $inPathButNotTrackedList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $inPathButNotTrackedList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $localList = $self->{list};
         my $size = $pathList->size();
         my $geographicMapCellPosition = undef;
@@ -194,7 +194,7 @@ sub visit {
             if (!java::lang::Object::jsame($value, $TRUE)
             ) {
                 $self->{visitedList}->set($index, $TRUE);
-                $self->{totalVisited}++;
+                (++$self->{totalVisited} > 2147483647 && ($self->{totalVisited} = -2147483648));
                 return 1;
             }
         } else {
@@ -206,7 +206,7 @@ sub visit {
 # throws Exception
 sub isAllVisited {
     my ($self) = @_;
-        if ($self->{totalVisited} == $self->getSize() - 1) {
+        if ((0 + $self->{totalVisited}) == (((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
             return 1;
         } else {
             return 0;
@@ -217,7 +217,7 @@ sub isAllVisited {
 # throws Exception
 sub isAllVisited2 {
     my ($self) = @_;
-        if ($self->{totalVisited} == $self->getSize()) {
+        if ((0 + $self->{totalVisited}) == $self->getSize()) {
             return 1;
         } else {
             return 0;
@@ -229,9 +229,9 @@ sub isAllVisited2 {
 sub isPortionVisited {
     my ($self, $basicDecimal) = @_;
         my $size = $self->getSize();
-        my $numberRequired = int(($size << $basicDecimal->getScaledFactor()) / int($basicDecimal->getUnscaled()));
-        my $numberNotVisited = $self->getSize() - 1 - $self->{totalVisited};
-        if ($size - $numberNotVisited > $numberRequired) {
+        my $numberRequired = ((((int(((((($size << (($basicDecimal->getScaledFactor()) & 31)) & 4294967295) ^ 2147483648) - 2147483648)) / (((($basicDecimal->getUnscaled()) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        my $numberNotVisited = (((($self->getSize() - 1 - $self->{totalVisited}) & 4294967295) ^ 2147483648) - 2147483648);
+        if ((((($size - $numberNotVisited) & 4294967295) ^ 2147483648) - 2147483648) > $numberRequired) {
             return 1;
         } else {
             return 0;
@@ -245,7 +245,7 @@ sub reset {
         my $localVisitedList = $self->{visitedList};
         my $localFalseBoolean = $self->{booleanFactory}->{FALSE};
         my $size = $localVisitedList->size();
-        for (my $index = $size - 1; $index >= 0; $index--) {
+        for (my $index = (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $localVisitedList->set($index, $localFalseBoolean);
         }
         $self->{totalVisited} = 0;
@@ -254,13 +254,13 @@ sub reset {
 
 sub paintNotVisitedRelativeToPoint {
     my ($self, $graphics, $tiledLayer, $point) = @_;
-        my $x = $point->getX() - $tiledLayer->getXP();
-        my $y = $point->getY() - $tiledLayer->getYP();
+        my $x = (((($point->getX() - $tiledLayer->getXP()) & 4294967295) ^ 2147483648) - 2147483648);
+        my $y = (((($point->getY() - $tiledLayer->getYP()) & 4294967295) ^ 2147483648) - 2147483648);
         if ($self->{halfWidth} == 0) {
-            $self->{halfWidth} = (POSIX::floor(($graphics->getFont()->stringWidth($self->{MISSED_INFO})) / (2 ** (1))));
+            $self->{halfWidth} = (do { use integer; $graphics->getFont()->stringWidth($self->{MISSED_INFO}) >> 1 });
         }
-        my $height = 2 * $self->{fontHeight};
-        $self->{animation}->paintXY($graphics, $x + $self->{halfWidth}, $y + ($height));
+        my $height = ((((2 * $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{animation}->paintXY($graphics, (((($x + $self->{halfWidth}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + ($height)) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
@@ -273,17 +273,19 @@ sub paintNotVisited {
             my $size = $localVisitedList->size();
             my $geographicMapCellPosition = undef;
             my $isCellVisitedBoolean = undef;
-            for (my $index = $size; --$index >= 0; ) {
+            for (my $index = $size; (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
                 $geographicMapCellPosition = $self->{list}->get($index);
                 $isCellVisitedBoolean = $localVisitedList->get($index);
                 if (!($isCellVisitedBoolean)) {
                     $self->paintNotVisitedRelativeToPoint($graphics, $geographicMapInterface->getAllBinaryTiledLayer(), $geographicMapCellPosition->getPoint());
                 }
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "paintNotVisited", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -295,23 +297,23 @@ sub init {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehavior ();
-use org::allbinary::animation::text::TextAnimation ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::font::MyFontProcessor ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::animation::AnimationBehavior ();
+# lazy: use org::allbinary::animation::text::TextAnimation ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::graphics::font::MyFontProcessor ();
 use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::graphics::font::UpdateMyFontProcessor ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
 
 1;
 

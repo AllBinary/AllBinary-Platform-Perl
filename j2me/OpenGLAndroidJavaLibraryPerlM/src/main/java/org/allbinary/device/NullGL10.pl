@@ -350,7 +350,7 @@ sub glGetIntegerv {
 
 sub glGetString {
     my ($self, $name) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
 }
 
 
@@ -856,7 +856,7 @@ use javax::microedition::khronos::opengles::GL10 ();
 # use java::nio::Buffer ();
 # use java::nio::FloatBuffer ();
 # use java::nio::IntBuffer ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

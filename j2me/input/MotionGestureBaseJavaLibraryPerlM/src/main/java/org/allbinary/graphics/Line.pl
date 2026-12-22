@@ -43,7 +43,7 @@ sub new {
 
 sub getGradient {
     my ($self) = @_;
-        return $self->getDeltaY() / $self->getDeltaX();
+        return do { my $jl = $self->getDeltaY(); my $jr = $self->getDeltaX(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
 }
 
 

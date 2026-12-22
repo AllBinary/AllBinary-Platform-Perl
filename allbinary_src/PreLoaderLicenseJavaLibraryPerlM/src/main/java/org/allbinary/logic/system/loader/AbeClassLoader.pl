@@ -19,15 +19,15 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::ClassLoader';
 
-tie our $classes, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap() };
-our $PATH;
+tie our $classes, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap() };
+our $PATH = undef;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{abCryptUtil} = 'org::allbinary::logic::system::security::AbCryptUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{abCryptUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::AbCryptUtil'} // java::lang::Object::jload('org::allbinary::logic::system::security::AbCryptUtil'))->getInstance();
     $self->{LOAD_CLASS} = "loadClass";
-    $self->{ENCRYPTED_EXTENSION} = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP} . "abc";
+    $self->{ENCRYPTED_EXTENSION} = (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP} // 'null') . "abc";
     $self->{key} = undef unless exists $self->{key};
 }
 
@@ -38,7 +38,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{key} = $key;
-        $org::allbinary::logic::system::loader::AbeClassLoader::PATH = 'org::allbinary::globals::URLGLOBALS'->getWebappPath() . "WEB-INF/classes/";
+        $org::allbinary::logic::system::loader::AbeClassLoader::PATH = (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath() // 'null') . "WEB-INF/classes/";
     return $self;
 }
 
@@ -61,7 +61,7 @@ sub loadClass_j1 {
 sub loadClass_j2 {
     my ($self, $name, $resolve) = @_;
         my $loadedWith = "findLoadedClass1";
-        my $logBuffer = 'org::allbinary::logic::communication::log::LogBuffer'->new();
+        my $logBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogBuffer'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogBuffer'))->new();
         try {
             my $myClass = $self->findLoadedClass1($name);
             if (!defined($myClass)) {
@@ -71,30 +71,41 @@ sub loadClass_j2 {
                     if (defined($normalClass)) {
                         return $normalClass;
                     }
-                } catch ($e) {
-                    $logBuffer->add('org::allbinary::logic::communication::log::LogFactory'->getInstance("Failed to Load Class: " . $name . "\nwith: " . $loadedWith, $self, $self->{LOAD_CLASS}, $e));
-                }
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::ClassNotFoundException')) { my $e = $jexception;
+                    $logBuffer->add(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFactory'))->getInstance("Failed to Load Class: " . ($name // 'null') . "\nwith: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS}, $e));
+                    }
+                    elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                    $logBuffer->add(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFactory'))->getInstance("Failed to Load Class: " . ($name // 'null') . "\nwith: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS}, $e));
+                    }
+                    elsif ($jexception->isa('java::lang::NoClassDefFoundError')) { my $e = $jexception;
+                    $logBuffer->add(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFactory'))->getInstanceF("NoClassDefFoundError Failed Loaded Class: " . ($name // 'null') . "\nwith: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS}));
+                    } else { die $jexception; }
+            }
                 my $classBytes = $self->loadClassBytesFromFile($name);
                 if (!defined($classBytes)) {
-                    die ("My Bytes not loaded for: " . $name . "\nwith: " . "loadClassBytes");
+                    die java::lang::Throwable::jnew('java::lang::ClassNotFoundException', "My Bytes not loaded for: " . ($name // 'null') . "\nwith: " . "loadClassBytes");
                 }
                 $myClass = $self->defineClass($name, $classBytes, 0, scalar(@{$classBytes}));
                 if (!defined($myClass)) {
-                    die ("My Class Not Defineable for: " . $name . "\nwith: " . "loadClassBytes");
+                    die java::lang::Throwable::jnew('java::lang::ClassNotFoundException', "My Class Not Defineable for: " . ($name // 'null') . "\nwith: " . "loadClassBytes");
                 }
                 $org::allbinary::logic::system::loader::AbeClassLoader::classes->put($name, $myClass);
             } else {
-                $logBuffer->add('org::allbinary::logic::communication::log::LogFactory'->getInstanceF("Already Loaded: " . $name . "\nwith: " . $loadedWith, $self, $self->{LOAD_CLASS}));
+                $logBuffer->add(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogFactory'))->getInstanceF("Already Loaded: " . ($name // 'null') . "\nwith: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS}));
             }
             $self->resolveClass($myClass);
             return $myClass;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADERERROR})) {
                 $logBuffer->logAll();
-                $self->{logUtil}->put("Failure loading: " . $name . "\nwith: " . $loadedWith, $self, $self->{LOAD_CLASS}, $e);
+                $self->{logUtil}->put("Failure loading: " . ($name // 'null') . "\nwith: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 sub loadClass {
@@ -110,18 +121,32 @@ sub loadClassBytesFromFile {
     my ($self, $name) = @_;
     return $self->SUPER::loadClassBytesFromFile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::loadClassBytesFromFile');
         my $in = undef;
-        my $cname = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+        my $cname = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         try {
-            $cname = $org::allbinary::logic::system::loader::AbeClassLoader::PATH . join('org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATORCHAR}, split(quotemeta("."), $name, -1)) . $self->{ENCRYPTED_EXTENSION};
+            $cname = ($org::allbinary::logic::system::loader::AbeClassLoader::PATH // 'null') . (join(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATORCHAR}, split(quotemeta("."), $name, -1)) // 'null') . ($self->{ENCRYPTED_EXTENSION} // 'null');
             $in = 'java::io::FileInputStream'->new($cname);
             my $decrypted = $self->{abCryptUtil}->decrypt($in, $self->{key});
             return $decrypted;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
-                $self->{logUtil}->put("(Before LogBuffer Output) Failure loading Encrypted: " . $name . " File: " . $cname, "AbeClassLoader", "loadClassBytes", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::io::IOException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADERERROR})) {
+                $self->{logUtil}->put("(Before LogBuffer Output) Failure loading Encrypted: " . ($name // 'null') . " File: " . ($cname // 'null'), "AbeClassLoader", "loadClassBytes", $e);
             }
-            'org::allbinary::logic::io::StreamUtil'->getInstance()->close($in);
-        }
+            ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($in);
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $loadedWith = "loadClassBytes";
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADERERROR})) {
+                $self->{logUtil}->put("(Before LogBuffer Output) Failed to Loaded Class: " . ($name // 'null') . " File: " . ($cname // 'null') . "\nwith: " . ($loadedWith // 'null'), $self, "loadClassBytes", $e);
+            }
+            }
+            elsif ($jexception->isa('java::lang::NoClassDefFoundError')) { my $e = $jexception;
+            my $loadedWith = "loadClassBytes";
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADERERROR})) {
+                $self->{logUtil}->putF("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " . ($name // 'null') . " File: " . ($cname // 'null') . "\nwith: " . ($loadedWith // 'null'), $self, "loadClassBytes");
+            }
+            } else { die $jexception; }}
         return undef;
 }
 
@@ -140,34 +165,49 @@ sub oldLoadClass {
                     if (defined($normalClass)) {
                         return $normalClass;
                     }
-                } catch ($e) {
-                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADER})) {
-                        $self->{logUtil}->putF("Failed Loaded Class: " . $name . " with: " . $loadedWith, $self, $self->{LOAD_CLASS});
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::ClassNotFoundException')) { my $e = $jexception;
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADER})) {
+                        $self->{logUtil}->putF("Failed Loaded Class: " . ($name // 'null') . " with: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS});
                     }
-                }
+                    }
+                    elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADER})) {
+                        $self->{logUtil}->putF("Failed Loaded Class: " . ($name // 'null') . " with: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS});
+                    }
+                    }
+                    elsif ($jexception->isa('java::lang::NoClassDefFoundError')) { my $e = $jexception;
+                    if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADER})) {
+                        $self->{logUtil}->putF("Failed Loaded Class: " . ($name // 'null') . " with: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS});
+                    }
+                    } else { die $jexception; }
+            }
                 $loadedWith = "loadClassBytes";
                 my $classBytes = $self->loadClassBytesFromFile($name);
                 if (!defined($classBytes)) {
-                    die ("Bytes not loaded for: " . $name);
+                    die java::lang::Throwable::jnew('java::lang::ClassNotFoundException', "Bytes not loaded for: " . ($name // 'null'));
                 }
                 $myClass = $self->defineClass($name, $classBytes, 0, scalar(@{$classBytes}));
                 if (!defined($myClass)) {
-                    die ("Class Not Defineable for: " . $name);
+                    die java::lang::Throwable::jnew('java::lang::ClassNotFoundException', "Class Not Defineable for: " . ($name // 'null'));
                 }
                 $org::allbinary::logic::system::loader::AbeClassLoader::classes->put($name, $myClass);
             } else {
-                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADER})) {
-                    $self->{logUtil}->putF("Already Loaded: " . $name . " with: " . $loadedWith, $self, $self->{LOAD_CLASS});
+                if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADER})) {
+                    $self->{logUtil}->putF("Already Loaded: " . ($name // 'null') . " with: " . ($loadedWith // 'null'), $self, $self->{LOAD_CLASS});
                 }
             }
             $self->resolveClass($myClass);
             return $myClass;
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{LOADERERROR})) {
-                $self->{logUtil}->put("Failure loading: " . $name, "AbeClassLoader", $self->{LOAD_CLASS}, $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{LOADERERROR})) {
+                $self->{logUtil}->put("Failure loading: " . ($name // 'null'), "AbeClassLoader", $self->{LOAD_CLASS}, $e);
             }
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -175,16 +215,16 @@ use java::lang::LazyStatic ();
 use java::io::FileInputStream ();
 # use java::io::IOException ();
 # use java::util::Map ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogBuffer ();
-use org::allbinary::logic::communication::log::LogFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::io::StreamUtil ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::system::security::AbCryptUtil ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogBuffer ();
+# lazy: use org::allbinary::logic::communication::log::LogFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::io::StreamUtil ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::system::security::AbCryptUtil ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
 use java::lang::ClassLoader ();
 

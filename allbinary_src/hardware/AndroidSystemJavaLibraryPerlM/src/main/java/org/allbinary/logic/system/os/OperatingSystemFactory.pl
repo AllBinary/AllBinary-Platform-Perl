@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::syste
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{genericOperatingSystem} = ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
     $self->{hasDetected} = 0;
 }
@@ -45,40 +45,42 @@ sub new {
 
 sub getOperatingSystemInstance {
     my ($self) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         try {
-            my $systemProperties = 'org::allbinary::logic::system::os::SystemProperties'->getInstance();
+            my $systemProperties = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::SystemProperties'} // java::lang::Object::jload('org::allbinary::logic::system::os::SystemProperties'))->getInstance();
             my $osName = $systemProperties->getName();
             if (!($self->{hasDetected})) {
                 $self->{hasDetected} = 1;
-                if (index($osName, 'org::allbinary::logic::system::os::OperatingSystems'->getInstance()->{ANDROID}) >= 0) {
+                if (index($osName, ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystems'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystems'))->getInstance()->{ANDROID}) >= 0) {
                     $self->{logUtil}->putF("Found a Android OS", $self, $commonStrings->{GET_INSTANCE});
-                    $self->{genericOperatingSystem} = 'org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
-                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Operating System Info: ")->append(java::lang::Object::jstring($self->{genericOperatingSystem}))), $self, $commonStrings->{GET_INSTANCE});
-                } elsif (index($osName, 'org::allbinary::logic::system::os::OperatingSystems'->getInstance()->{HARMONY}) >= 0) {
+                    $self->{genericOperatingSystem} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
+                    $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Operating System Info: ")->append(java::lang::Object::jstring($self->{genericOperatingSystem}))), $self, $commonStrings->{GET_INSTANCE});
+                } elsif (index($osName, ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystems'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystems'))->getInstance()->{HARMONY}) >= 0) {
                     $self->{logUtil}->putF("Found a Harmony OS", $self, $commonStrings->{GET_INSTANCE});
-                    $self->{genericOperatingSystem} = 'org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory'->getInstance()->getOperatingSystemInstance();
-                    $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Operating System Info: ")->append(java::lang::Object::jstring($self->{genericOperatingSystem}))), $self, $commonStrings->{GET_INSTANCE});
+                    $self->{genericOperatingSystem} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory'} // java::lang::Object::jload('org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory'))->getInstance()->getOperatingSystemInstance();
+                    $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Operating System Info: ")->append(java::lang::Object::jstring($self->{genericOperatingSystem}))), $self, $commonStrings->{GET_INSTANCE});
                 } else {
-                    die (java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("OS Not Supported: ")->append($osName)));
+                    die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("OS Not Supported: ")->append($osName)));
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{genericOperatingSystem} = ($org::allbinary::logic::system::os::NoOperatingSystem::NO_OPERATING_SYSTEM // java::lang::Object::jstatic('org::allbinary::logic::system::os::NoOperatingSystem', 'NO_OPERATING_SYSTEM'));
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{GET_INSTANCE}, $e);
-        }
+            } else { die $jexception; }}
         return $self->{genericOperatingSystem};
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::os::android::AndroidOperatingSystemFactory ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::logic::system::os::NoOperatingSystem ();
-use org::allbinary::logic::system::os::SystemProperties ();
-use org::allbinary::logic::system::os::OperatingSystems ();
+# lazy: use org::allbinary::logic::system::os::SystemProperties ();
+# lazy: use org::allbinary::logic::system::os::OperatingSystems ();
 
 1;
 

@@ -39,17 +39,17 @@ sub processAI {
         my $halfWidth = $ownerLayerInterface->getHalfWidth();
         my $halfHeight = $ownerLayerInterface->getHalfHeight();
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
-        if ($x > $displayInfo->getLastWidth() - $halfWidth) {
-            $ownerLayerInterface->setPosition($halfWidth + 1, $y, $ownerLayerInterface->getZP());
+        if ($x > (((($displayInfo->getLastWidth() - $halfWidth) & 4294967295) ^ 2147483648) - 2147483648)) {
+            $ownerLayerInterface->setPosition((((($halfWidth + 1) & 4294967295) ^ 2147483648) - 2147483648), $y, $ownerLayerInterface->getZP());
         }
-        if ($y > $displayInfo->getLastHeight() - $halfHeight) {
-            $ownerLayerInterface->setPosition($x, $halfHeight + 1, $ownerLayerInterface->getZP());
+        if ($y > (((($displayInfo->getLastHeight() - $halfHeight) & 4294967295) ^ 2147483648) - 2147483648)) {
+            $ownerLayerInterface->setPosition($x, (((($halfHeight + 1) & 4294967295) ^ 2147483648) - 2147483648), $ownerLayerInterface->getZP());
         }
-        if ($x < -$halfWidth) {
-            $ownerLayerInterface->setPosition($displayInfo->getLastWidth() - $halfWidth, $y, $ownerLayerInterface->getZP());
+        if ($x < ((((-($halfWidth)) & 4294967295) ^ 2147483648) - 2147483648)) {
+            $ownerLayerInterface->setPosition((((($displayInfo->getLastWidth() - $halfWidth) & 4294967295) ^ 2147483648) - 2147483648), $y, $ownerLayerInterface->getZP());
         }
-        if ($y < -$halfHeight) {
-            $ownerLayerInterface->setPosition($x, $displayInfo->getLastHeight() - $halfHeight, $ownerLayerInterface->getZP());
+        if ($y < ((((-($halfHeight)) & 4294967295) ^ 2147483648) - 2147483648)) {
+            $ownerLayerInterface->setPosition($x, (((($displayInfo->getLastHeight() - $halfHeight) & 4294967295) ^ 2147483648) - 2147483648), $ownerLayerInterface->getZP());
         }
 }
 

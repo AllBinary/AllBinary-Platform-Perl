@@ -36,8 +36,8 @@ sub accept {
         }
         my $s = $f->getName();
         my $i = rindex($s, ".");
-        if ($i > 0 && $i < length($s) - 1) {
-            my $ext = lc(substr($s, $i + 1));
+        if ($i > 0 && $i < ((((length($s) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
+            my $ext = lc((($i + 1) >= 0 && ($i + 1) <= length($s) ? substr($s, ($i + 1)) : java::lang::Object::jsubstring($s, ($i + 1))));
             if (($ext eq "jpg") || ($ext eq "jpeg")) {
                 return 1;
             }

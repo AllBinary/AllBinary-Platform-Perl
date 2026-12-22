@@ -65,7 +65,7 @@ sub _new1_2 {
     my ($class, $usDollarStr) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        if (defined($usDollarStr) && 'org::allbinary::logic::string::StringValidationUtil'->getInstance()->isNumber($usDollarStr)) {
+        if (defined($usDollarStr) && ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($usDollarStr)) {
             $self->{units} = $self->convertUsdToUnits($usDollarStr);
         }
     return $self;
@@ -147,14 +147,14 @@ sub multiply_j1 {
 
 sub convertUnitsTo {
     my ($self, $currency) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if (($currency cmp $self->{DEFAULT_CURRENCY}) == 0) {
             my $dollar = int($self->{units}) / 100;
-            my $cents = int($self->{units}) - ($dollar * 100);
+            my $cents = int($self->{units}) - (do { use integer; $dollar * 100 });
             $stringBuffer->append(java::lang::Object::jstring($dollar));
-            $stringBuffer->append('org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP});
             if ($cents < 10) {
-                $stringBuffer->append('org::allbinary::string::CommonPhoneStrings'->getInstance()->{ZERO});
+                $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
             }
             $stringBuffer->append(java::lang::Object::jstring($cents));
         }
@@ -165,19 +165,19 @@ sub convertUnitsTo {
 sub convertUsdToUnits {
     my ($self, $usDollarStr) = @_;
         my $localUnit = 0;
-        my $index = index($usDollarStr, 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{EXTENSION_SEP});
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
+        my $index = index($usDollarStr, ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP});
+        my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         my $dollarStr = $stringUtil->{EMPTY_STRING};
         my $centsStr = $stringUtil->{EMPTY_STRING};
         if ($index < 1) {
             $dollarStr = ("" . $usDollarStr);
             $centsStr = "00";
         } else {
-            $dollarStr = ("" . substr($usDollarStr, 0, ($index) - (0)));
-            $centsStr = ("" . substr($usDollarStr, $index + 1));
+            $dollarStr = ("" . (($index) <= length($usDollarStr) && ($index) >= 0 ? substr($usDollarStr, 0, ($index)) : java::lang::Object::jsubstring($usDollarStr, 0, ($index))));
+            $centsStr = ("" . (($index + 1) >= 0 && ($index + 1) <= length($usDollarStr) ? substr($usDollarStr, ($index + 1)) : java::lang::Object::jsubstring($usDollarStr, ($index + 1))));
         }
         $localUnit = int(int($dollarStr) * 100);
-        $localUnit += int($centsStr);
+        $localUnit = do { use integer; $localUnit + (int($centsStr)) };
         return $localUnit;
 }
 
@@ -200,11 +200,11 @@ sub toString {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::StringValidationUtil ();
-use org::allbinary::string::CommonPhoneStrings ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::string::CommonPhoneStrings ();
 
 1;
 

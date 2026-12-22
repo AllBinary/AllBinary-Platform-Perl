@@ -33,7 +33,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::testgamedemo::R ();
+# lazy: use org::allbinary::game::testgamedemo::R ();
 
 1;
 

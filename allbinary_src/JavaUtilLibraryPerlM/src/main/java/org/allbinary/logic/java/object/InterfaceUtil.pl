@@ -30,7 +30,7 @@ sub new {
 
 sub viewAll {
     my ($class, $myClass, $lineBreak) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $interfaces = $myClass->getInterfaces();
         $stringBuffer->append($lineBreak);
         $stringBuffer->append("Interfaces: ");
@@ -95,7 +95,7 @@ sub isImplemented_j2 {
 
 sub isImplementedView {
     my ($class, $clazz, $anyType) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         my $classes = ref($anyType)->getInterfaces();
         $stringBuffer->append("isImplementedView: \n");
         for (my $index = 0; $index < scalar(@{$classes}); $index++) {
@@ -103,14 +103,14 @@ sub isImplementedView {
             $stringBuffer->append(" should be = ");
             $stringBuffer->append($classes->[$index]->getName());
             $stringBuffer->append($classes->[$index]->getName());
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE});
+            $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE});
         }
         return java::lang::Object::jstring($stringBuffer);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 
 1;
 

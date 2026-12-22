@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $angleInfo, $currentPoints, $basicColor, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement()), $animationBehavior);
+    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(((((int(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement())) & 4294967295) ^ 2147483648) - 2147483648)), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->setPoints($currentPoints);
@@ -41,14 +41,14 @@ sub new {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{circularIndexUtil}->getIndex()) & 0xffffffff));
+        return $self->{circularIndexUtil}->getIndex();
 }
 
 
@@ -76,7 +76,7 @@ sub previousFrame {
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', (scalar(@{$self->{currentPoints}})) & 0xffffffff));
+        return scalar(@{$self->{currentPoints}});
 }
 
 
@@ -104,21 +104,23 @@ sub paintXY {
             my $point = undef;
             my $currentPointsFrame = $self->{currentPoints}->[$self->{circularIndexUtil}->getIndex()];
             my $size = scalar(@{$currentPointsFrame});
-            my $index = $size - 2;
-            while (--$index >= 0) {
+            my $index = (((($size - 2) & 4294967295) ^ 2147483648) - 2147483648);
+            while ((--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0) {
                 $nextPoint = $currentPointsFrame->[$index];
                 $point = $currentPointsFrame->[$index + 1];
                 $nextPointX = $nextPoint->[0];
                 $nextPointY = $nextPoint->[1];
                 if ($nextPointX != 1000) {
-                    $graphics->drawLine($point->[0] + $x, $point->[1] + $y, $nextPointX + $x, $nextPointY + $y);
+                    $graphics->drawLine((((($point->[0] + $x) & 4294967295) ^ 2147483648) - 2147483648), (((($point->[1] + $y) & 4294967295) ^ 2147483648) - 2147483648), (((($nextPointX + $x) & 4294967295) ^ 2147483648) - 2147483648), (((($nextPointY + $y) & 4294967295) ^ 2147483648) - 2147483648));
                 } else {
-                    $index--;
+                    (--$index < -2147483648 && ($index = 2147483647));
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "paintVectors", $e);
-        }
+            } else { die $jexception; }}
 }
 
 

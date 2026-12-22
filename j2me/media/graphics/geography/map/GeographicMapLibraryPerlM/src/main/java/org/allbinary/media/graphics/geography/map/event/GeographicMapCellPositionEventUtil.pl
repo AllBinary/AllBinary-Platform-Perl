@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{geographicMapCellPositionEvent} = undef unless exists $self->{geographicMapCellPositionEvent};
-    $self->{geographicMapCellPositionEventHandler} = 'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler'->getInstance();
+    $self->{geographicMapCellPositionEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler'))->getInstance();
 }
 
 
@@ -31,7 +31,7 @@ sub new {
     my ($class, $anyType) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{geographicMapCellPositionEvent} = 'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent'->new($anyType, 'org::allbinary::graphics::CellPositionFactory'->getInstance()->{NONE});
+        $self->{geographicMapCellPositionEvent} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent'))->new($anyType, ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPositionFactory'} // java::lang::Object::jload('org::allbinary::graphics::CellPositionFactory'))->getInstance()->{NONE});
     return $self;
 }
 
@@ -52,10 +52,10 @@ sub remove {
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::CellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionTracking ();
-use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler ();
-use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent ();
+# lazy: use org::allbinary::graphics::CellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionTracking ();
+# lazy: use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler ();
+# lazy: use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent ();
 
 1;
 

@@ -113,9 +113,11 @@ sub onDisplayChangeEvent {
                 $scrollSelectionForm->init($rectangle, $formType);
             }
             $self->{overlayPaintable}->init();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -146,8 +148,11 @@ sub getCustomCommands {
                     $commandList->add($gameCommandsFactory->{DISPLAY_LOAD_FORM});
                     $commandList->add(($org::allbinary::game::displayable::canvas::GameInputMappingCanvas::DISPLAY // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::GameInputMappingCanvas', 'DISPLAY')));
                 }
-            } catch ($e) {
-            }
+            } catch ($jexception) {
+                $jexception = java::lang::Throwable::jwrap($jexception);
+                if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+                } else { die $jexception; }
+        }
             $commandList->add($gameCommandsFactory->{DISPLAY_ABOUT});
             my $commandArray = $commandList->toArray();
             return $commandArray;
@@ -233,7 +238,7 @@ sub close {
 sub getSourceId {
     my ($self) = @_;
     return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
-        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::DemoCanvas::id) & 0xffffffff));
+        return (((($org::allbinary::game::displayable::canvas::DemoCanvas::id) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -296,9 +301,11 @@ sub addGameKeyEvent {
                     $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{ADD_KEY_EVENT});
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{ADD_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -314,9 +321,11 @@ sub removeGameKeyEvent {
             } else {
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{NO_KEY})->appendint($keyCode)), $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put("Key Event Error", $self, $self->{gameInputStrings}->{REMOVE_KEY_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -423,7 +432,7 @@ sub processGameOver {
 sub demoStateChange {
     my ($self) = @_;
     return $self->SUPER::demoStateChange(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::demoStateChange');
-        my $newState = $self->{state} + 1;
+        my $newState = (((($self->{state} + 1) & 4294967295) ^ 2147483648) - 2147483648);
         if ($newState > 2) {
             $newState = 0;
         } elsif ($newState == 2) {
@@ -469,7 +478,7 @@ sub updateDemoState {
 sub getNextRandom {
     my ($self) = @_;
     return $self->SUPER::getNextRandom(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNextRandom');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -477,7 +486,7 @@ sub getNextRandom {
 sub createGameLayerManager {
     my ($self, $randomValue) = @_;
     return $self->SUPER::createGameLayerManager(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createGameLayerManager');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -485,7 +494,7 @@ sub createGameLayerManager {
 sub createRunnable {
     my ($self, $randomLevel) = @_;
     return $self->SUPER::createRunnable(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::createRunnable');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -514,8 +523,7 @@ sub start {
         $self->{canvasThread} = $self->{threadFactoryUtil}->getInstanceGameCanvasRunnable($gameCanvas);
         $self->{gameCanvas}->setThread($self->{canvasThread});
         $self->{threadFactoryUtil}->start($self->{canvasThread});
-        if (java::lang::Object::jsame($self->getWait(), ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance()->{WAIT})
-            ) {
+        if ($self->getWait() == ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NullWaitGameRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NullWaitGameRunnable'))->getInstance()->{WAIT}) {
             $self->setWait($self->getTempWait());
         }
 }
@@ -524,8 +532,7 @@ sub start {
 sub preDemoProcess {
     my ($self) = @_;
     return $self->SUPER::preDemoProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::preDemoProcess');
-        if (!($self->{gameCanvas}->isInitialized()) || java::lang::Object::jsame($self->{gameCanvas}->getTitle(), ($org::allbinary::game::displayable::canvas::NullGameCanvas::NO_GAME // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvas', 'NO_GAME')))
-            ) {
+        if (!($self->{gameCanvas}->isInitialized()) || $self->{gameCanvas}->getTitle() eq ($org::allbinary::game::displayable::canvas::NullGameCanvas::NO_GAME // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvas', 'NO_GAME'))) {
             if (($java::lang::Object::jloaded{'org::allbinary::media::audio::AllBinaryMediaManager'} // java::lang::Object::jload('org::allbinary::media::audio::AllBinaryMediaManager'))->update()) {
                 if (!(($java::lang::Object::jloaded{'org::allbinary::media::audio::PrimaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::PrimaryPlayerQueueFactory'))->getInstance()->process())) {
                     ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance()->process();
@@ -549,7 +556,7 @@ sub process {
                 $self->{timeDelayHelper}->setStartTimeTNT();
             }
             my $demoGameMidlet = $self->getCustomCommandListener();
-            if (!java::lang::Object::jsame($self->{gameCanvas}, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
+            if (!java::lang::Object::jsame(do { my $jc = $self->{gameCanvas}; $jc }, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
              && $self->{gameCanvas}->isGameOver()) {
                 $self->stopGameDemo();
                 my $randomLevel = $self->getNextRandom();
@@ -557,7 +564,7 @@ sub process {
                 $gameInfo->setCurrentLevel($randomLevel);
                 $self->{gameCanvas}->setGameOver(0);
                 $self->start();
-            } elsif (java::lang::Object::jsame($self->{gameCanvas}, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
+            } elsif (java::lang::Object::jsame(do { my $jc = $self->{gameCanvas}; $jc }, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
              && $demoGameMidlet->isReady()) {
                 if (!($self->{demoGameRunnable}->isRunning())) {
                     $self->startDemoGame();
@@ -583,7 +590,7 @@ sub startDemoGame {
 sub stopGameDemo {
     my ($self) = @_;
     return $self->SUPER::stopGameDemo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::stopGameDemo');
-        if (!java::lang::Object::jsame($self->{gameCanvas}, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
+        if (!java::lang::Object::jsame(do { my $jc = $self->{gameCanvas}; $jc }, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
             ) {
             $self->{logUtil}->putF("Set Running False", $self, "stopGameDemo");
             $self->{gameCanvas}->setRunning(0);
@@ -598,9 +605,8 @@ sub showGamePaintable {
         my $METHOD_NAME = "showGamePaintable";
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{commonStrings}->{START}, $self, $METHOD_NAME);
         my $isDefault = ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML();
-        if (!java::lang::Object::jsame($self->{gameCanvas}, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
-             && ($self->{gameCanvas}->isRunning() || $isDefault || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) && !((java::lang::Object::jsame($self->{gameCanvas}->getType(), ($org::allbinary::game::displayable::canvas::NullGameCanvas::TYPE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvas', 'TYPE')))
-            ))) {
+        if (!java::lang::Object::jsame(do { my $jc = $self->{gameCanvas}; $jc }, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
+             && ($self->{gameCanvas}->isRunning() || $isDefault || ($org::allbinary::game::layer::SWTUtil::isSWT // java::lang::Object::jstatic('org::allbinary::game::layer::SWTUtil', 'isSWT'))) && !(($self->{gameCanvas}->getType() == ($org::allbinary::game::displayable::canvas::NullGameCanvas::TYPE // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvas', 'TYPE'))))) {
             $self->{gameRunnable} = $self->{gameCanvas}->{gameRunnable};
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Showing Game", $self, $METHOD_NAME);
             $self->setPaintableInterface($self->{gameCanvas});
@@ -656,7 +662,7 @@ sub run {
             $self->initPostPaint();
             $self->updateDemoState();
             if ($features->isDefault($openGLFeatureFactory->{OPENGL_AS_GAME_THREAD})) {
-                while (java::lang::Object::jsame($self->{gameCanvas}, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
+                while (java::lang::Object::jsame(do { my $jc = $self->{gameCanvas}; $jc }, 'org::allbinary::game::displayable::canvas::NullGameCanvas'->getInstance())
              || !($self->{gameCanvas}->isInitialized())) {
                     $self->{loopTimeHelper}->setStartTimeTNT();
                     $self->processGame();
@@ -674,15 +680,25 @@ sub run {
                 $currentDisplayableFactory->setRunnable($demoGameRunnable);
                 $currentDisplayableFactory->setMyCanvas($self);
             } else {
-                while ($self->isRunning()) {
-                    $self->run3();
-                }
-                $self->end();
+                $self->runCanvasLoop();
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
         $self->{logUtil}->putF($self->{commonStrings}->{END_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
+}
+
+
+# throws Exception
+sub runCanvasLoop {
+    my ($self) = @_;
+    return $self->SUPER::runCanvasLoop(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::runCanvasLoop');
+        while ($self->isRunning()) {
+            $self->run3();
+        }
+        $self->end();
 }
 
 
@@ -711,9 +727,11 @@ sub setRunning {
                     $self->end();
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{SET_RUNNING}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -772,7 +790,7 @@ sub isDemoLoading {
 sub getState {
     my ($self) = @_;
     return $self->SUPER::getState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getState');
-        return unpack('l', pack('L', ($self->{state}) & 0xffffffff));
+        return $self->{state};
 }
 
 
@@ -914,7 +932,7 @@ sub setTempWait {
 sub getTempWait {
     my ($self) = @_;
     return $self->SUPER::getTempWait(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTempWait');
-        return unpack('l', pack('L', ($self->{tempWait}) & 0xffffffff));
+        return $self->{tempWait};
 }
 
 
@@ -948,7 +966,7 @@ sub getGameInitializationInterfaceFactoryInterface {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::DemoCanvas::TYPE) & 0xffffffff));
+        return (((($org::allbinary::game::displayable::canvas::DemoCanvas::TYPE) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

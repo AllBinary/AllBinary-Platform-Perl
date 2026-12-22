@@ -58,6 +58,7 @@ sub process {
                 $allBinaryLayerManager->remove($layerInterface);
                 $destroyedEvent = $destroyEventCircularStaticPool->getInstanceForLayer($layerInterface);
                 $destroyedEventHandler->fireEvent($destroyedEvent);
+                $layerInterface->release();
             } else {
                 my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             }

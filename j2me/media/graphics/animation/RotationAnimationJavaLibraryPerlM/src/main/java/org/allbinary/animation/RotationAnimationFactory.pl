@@ -30,7 +30,7 @@ sub _init_fields {
 sub createFactory {
     my ($class) = @_;
         my $totalAngle = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
-        return 'org::allbinary::animation::RotationAnimationFactory'->new($totalAngle, ((int(($totalAngle / ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->getGameControlFidelity())) + 32768) % 65536 - 32768));
+        return 'org::allbinary::animation::RotationAnimationFactory'->new($totalAngle, ((int((((((int($totalAngle / ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->getGameControlFidelity())) & 4294967295) ^ 2147483648) - 2147483648))) + 32768) % 65536 - 32768));
 }
 
 

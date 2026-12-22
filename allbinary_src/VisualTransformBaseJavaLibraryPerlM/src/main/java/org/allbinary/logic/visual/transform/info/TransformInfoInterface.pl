@@ -197,9 +197,9 @@ sub isChild {
 
 use java::util::HashMap ();
 use org::allbinary::data::tables::TableMappingInterface ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
+# lazy: use org::w3c::dom::Document ();
 
 1;
 

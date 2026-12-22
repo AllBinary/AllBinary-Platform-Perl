@@ -50,8 +50,7 @@ sub processAI {
         my $directionFactory = ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance();
         if (java::lang::Object::jsame($direction, $directionFactory->{LEFT})
             ) {
-            if (!java::lang::Object::jsame($self->{lastKeyDirection}, $self->{keyDirection})
-             || !($self->{isFollowLimitedByTerrain})) {
+            if ($self->{lastKeyDirection} != $self->{keyDirection} || !($self->{isFollowLimitedByTerrain})) {
                 $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT')));
             }
             $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));
@@ -60,8 +59,7 @@ sub processAI {
             $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
         } elsif (java::lang::Object::jsame($direction, $directionFactory->{RIGHT})
             ) {
-            if (!java::lang::Object::jsame($self->{lastKeyDirection}, $self->{keyDirection})
-             || !($self->{isFollowLimitedByTerrain})) {
+            if ($self->{lastKeyDirection} != $self->{keyDirection} || !($self->{isFollowLimitedByTerrain})) {
                 $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT')));
             }
             $self->{keyDirection} = ($javax::microedition::lcdui::Canvas::RIGHT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'RIGHT'));
@@ -89,8 +87,8 @@ sub setFiringDirectionForTargetIfInRange {
             $lastTrackingLayerInterface = $lastTrackingEvent->getLayerInterface();
             my $x = $lastTrackingLayerInterface->getXP();
             my $y = $lastTrackingLayerInterface->getYP();
-            my $yDistance = $ownerLayerInterface->getYP() - $y - $ownerLayerInterface->getHeight();
-            my $xDistance = $ownerLayerInterface->getXP() - $x - $ownerLayerInterface->getWidth();
+            my $yDistance = (((($ownerLayerInterface->getYP() - $y - $ownerLayerInterface->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
+            my $xDistance = (((($ownerLayerInterface->getXP() - $x - $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
             my $absXDistance = abs($xDistance);
             my $absYDistance = abs($yDistance);
             if ($absYDistance <= 100) {
@@ -134,7 +132,7 @@ sub onMovement {
 sub getFiringDistance {
     my ($self) = @_;
     return $self->SUPER::getFiringDistance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFiringDistance');
-        return unpack('l', pack('L', ($self->{firingDistance}) & 0xffffffff));
+        return $self->{firingDistance};
 }
 
 

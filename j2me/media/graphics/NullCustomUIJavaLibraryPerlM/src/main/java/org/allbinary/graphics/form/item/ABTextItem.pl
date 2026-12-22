@@ -39,14 +39,14 @@ sub getLabelStringComponent {
 sub getMinimumWidth {
     my ($self) = @_;
     return $self->SUPER::getMinimumWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinimumWidth');
-        return unpack('l', pack('L', ($self->SUPER::getMinimumWidth()) & 0xffffffff));
+        return (((($self->SUPER::getMinimumWidth()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getMinimumHeight {
     my ($self) = @_;
     return $self->SUPER::getMinimumHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getMinimumHeight');
-        return unpack('l', pack('L', ($self->SUPER::getMinimumHeight()) & 0xffffffff));
+        return (((($self->SUPER::getMinimumHeight()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

@@ -45,11 +45,11 @@ sub paint {
         my $list = $self->{touchButtonFactory}->getList();
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->{foregroundBasicColor}, $self->{foregroundColor});
         my $touchButton = undef;
-        for (my $index = $list->size(); --$index >= 0; ) {
+        for (my $index = $list->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $touchButton = $list->{objectArray}->[$index];
             $touchButton->paint($graphics);
         }
-        for (my $index = $list->size(); --$index >= 0; ) {
+        for (my $index = $list->size(); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $touchButton = $list->{objectArray}->[$index];
             $touchButton->paintHint($graphics);
         }

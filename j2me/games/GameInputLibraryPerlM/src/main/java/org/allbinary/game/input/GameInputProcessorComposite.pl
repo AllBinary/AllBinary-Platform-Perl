@@ -45,9 +45,11 @@ sub update {
         try {
             my $list = $self->getGameKeyEventList();
             $self->{gameInputProcessorInterface}->onInput($list);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 

@@ -50,7 +50,7 @@ sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
         my $indexedAnimation = $self->{animationInterfaceArray}->[$self->{circularIndexUtil}->getIndex()];
-        return unpack('l', pack('L', ($indexedAnimation->getFrame()) & 0xffffffff));
+        return $indexedAnimation->getFrame();
 }
 
 
@@ -58,7 +58,7 @@ sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
         my $indexedAnimation = $self->{animationInterfaceArray}->[$self->{circularIndexUtil}->getIndex()];
-        return unpack('l', pack('L', ($indexedAnimation->getSize()) & 0xffffffff));
+        return $indexedAnimation->getSize();
 }
 
 
@@ -157,7 +157,7 @@ sub setAnimationInterfaceArray {
 sub set {
     my ($self, $gl) = @_;
     return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
-        for (my $index = scalar(@{$self->{animationInterfaceArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationInterfaceArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationInterfaceArray}->[$index]->set($gl);
         }
 }

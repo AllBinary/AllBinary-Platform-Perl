@@ -55,7 +55,7 @@ sub visit_j1 {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
 use org::allbinary::logic::util::visitor::VisitorInterface ();
 
 1;

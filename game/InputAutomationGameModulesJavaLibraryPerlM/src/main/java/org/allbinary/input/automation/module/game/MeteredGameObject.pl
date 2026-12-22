@@ -45,8 +45,8 @@ sub new {
         $self->setY($y);
         $self->setSize($maxX - $minX);
         for (my $index = 0; $index < scalar(@{$bufferedImage}); $index++) {
-            my $nominator = 'org::allbinary::input::automation::module::game::GraphicsAnalysisUtil'->getNominator($bufferedImage->[$index], $self->getMinX(), $self->getMaxX(), $self->getY());
-            $self->getRatios()->[$index] = $nominator / $self->getSize();
+            my $nominator = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::game::GraphicsAnalysisUtil'} // java::lang::Object::jload('org::allbinary::input::automation::module::game::GraphicsAnalysisUtil'))->getNominator($bufferedImage->[$index], $self->getMinX(), $self->getMaxX(), $self->getY());
+            do { my $ja = $self->getRatios(); my $ji = $index; $ja->[$ji] = $nominator / $self->getSize() };
         }
         if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] > 0.93) {
             $self->setGood(1);
@@ -94,13 +94,13 @@ sub getRatios {
 
 sub toString {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $commonSeps = ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance();
         $stringBuffer->append($commonSeps->{NEW_LINE});
         $stringBuffer->append($self->{RATIOS_LABEL});
         for (my $index = 0; $index < scalar(@{$self->getRatios()}); $index++) {
             $stringBuffer->append(java::lang::Object::jstring($self->getRatios()->[$index]));
-            if ($index < scalar(@{$self->getRatios()}) - 1) {
+            if ($index < ((((scalar(@{$self->getRatios()}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                 $stringBuffer->append($commonSeps->{COMMA_SEP});
             }
         }
@@ -169,10 +169,10 @@ sub setSize {
 
 use java::lang::Object ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::string::CommonSeps ();
 use org::allbinary::input::automation::module::game::MeteredGameObjectInterface ();
-use org::allbinary::input::automation::module::game::GraphicsAnalysisUtil ();
+# lazy: use org::allbinary::input::automation::module::game::GraphicsAnalysisUtil ();
 
 1;
 

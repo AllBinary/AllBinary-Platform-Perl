@@ -32,17 +32,17 @@ sub _init_fields {
 # throws Exception
 sub createFactory {
     my ($class, $image, $animationBehaviorFactory) = @_;
-        my $totalAngle = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
-        my $angleIncrement = ($totalAngle / ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->getGameControlFidelity());
-        return 'org::allbinary::animation::image::PooledImageArrayRotationAnimationFactory'->new($image, $image->getWidth(), $image->getHeight(), -(POSIX::floor(($image->getWidth()) / (2 ** (2)))), -(POSIX::floor(($image->getHeight()) / (2 ** (2)))), $angleIncrement, $animationBehaviorFactory);
+        my $totalAngle = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
+        my $angleIncrement = (((((int($totalAngle / ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->getGameControlFidelity())) & 4294967295) ^ 2147483648) - 2147483648));
+        return 'org::allbinary::animation::image::PooledImageArrayRotationAnimationFactory'->new($image, $image->getWidth(), $image->getHeight(), ((((-((do { use integer; $image->getWidth() >> 2 }))) & 4294967295) ^ 2147483648) - 2147483648), ((((-((do { use integer; $image->getHeight() >> 2 }))) & 4294967295) ^ 2147483648) - 2147483648), $angleIncrement, $animationBehaviorFactory);
 }
 
 
 # throws Exception
 sub createDXY {
     my ($class, $image, $dx, $dy, $animationBehaviorFactory) = @_;
-        my $totalAngle = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
-        my $angleIncrement = ($totalAngle / ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->getGameControlFidelity());
+        my $totalAngle = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
+        my $angleIncrement = (((((int($totalAngle / ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->getGameControlFidelity())) & 4294967295) ^ 2147483648) - 2147483648));
         return 'org::allbinary::animation::image::PooledImageArrayRotationAnimationFactory'->new($image, $image->getWidth(), $image->getHeight(), $dx, $dy, $angleIncrement, $animationBehaviorFactory);
 }
 
@@ -52,7 +52,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{animationBehaviorFactory} = $animationBehaviorFactory;
-        my $totalAngle = int(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE});
+        my $totalAngle = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
         my $imageArray = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageToRotationImageArrayUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageToRotationImageArrayUtil'))->getInstance()->generate($image, $angleIncrement, $totalAngle);
         $self->{allBinaryImageRotationAnimationInfo} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::ImageArrayRotationAnimationInfo'} // java::lang::Object::jload('org::allbinary::animation::image::ImageArrayRotationAnimationInfo'))->new($imageArray, $angleIncrement, $totalAngle, $dx, $dy);
     return $self;

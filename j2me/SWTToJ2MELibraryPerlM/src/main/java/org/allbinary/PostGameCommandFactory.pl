@@ -36,13 +36,13 @@ sub getInstance {
 
 sub addCommands {
     my ($self, $canvas) = @_;
-        'org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory'->getInstance()->addCommands($canvas);
+        ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory'))->getInstance()->addCommands($canvas);
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory ();
-use org::allbinary::graphics::displayable::MyCanvas ();
+# lazy: use org::allbinary::game::configuration::feature::MultiPlayerGameFeatureFactory ();
+# lazy: use org::allbinary::graphics::displayable::MyCanvas ();
 
 1;
 

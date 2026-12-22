@@ -30,68 +30,68 @@ sub new {
 # throws Exception
 sub set {
     my ($self, $gl) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub initFont {
     my ($self, $gl, $width, $height) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub update {
     my ($self, $gl, $width, $height) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub drawChar {
     my ($self, $gl, $graphics, $character, $x, $y, $anchor) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub drawChars {
     my ($self, $gl, $graphics, $data, $offset, $length, $x, $y, $anchor) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub drawString {
     my ($self, $gl, $graphics, $string, $x, $y, $anchor) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub drawSubstring {
     my ($self, $gl, $graphics, $string, $offset, $len, $x, $y, $anchor) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub charWidth {
     my ($self, $ch) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub charsWidth {
     my ($self, $ch, $offset, $length) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub stringWidth_j1 {
     my ($self, $string) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub stringWidth_j3 {
     my ($self, $string, $offset, $len) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 sub stringWidth {
@@ -102,9 +102,9 @@ sub stringWidth {
 }
 
 use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::khronos::opengles::GL10 ();
+# lazy: use javax::microedition::lcdui::Font ();
+# lazy: use javax::microedition::lcdui::Graphics ();
 
 1;
 

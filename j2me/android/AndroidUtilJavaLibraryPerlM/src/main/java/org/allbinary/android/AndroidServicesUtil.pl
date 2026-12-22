@@ -23,8 +23,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::android::And
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{resourceUtil} = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{resourceUtil} = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance();
     $self->{SERVICE_LIMIT_MAX} = 1000;
     $self->{IS_SERVICE_RUNNING} = "isServiceRunning";
     $self->{SERVICE_NOT_FOUND_RUNNING} = "Service not found Running: ";
@@ -60,7 +60,7 @@ sub isServiceRunning {
                 return 1;
             }
         }
-        $self->{logUtil}->putF($self->{SERVICE_NOT_FOUND_RUNNING} . $name, $self, $self->{IS_SERVICE_RUNNING});
+        $self->{logUtil}->putF(($self->{SERVICE_NOT_FOUND_RUNNING} // 'null') . ($name // 'null'), $self, $self->{IS_SERVICE_RUNNING});
         return 0;
 }
 
@@ -71,8 +71,8 @@ use java::lang::LazyStatic ();
 # use android::app::ActivityManager ();
 # use android::content::ComponentName ();
 # use android::content::Context ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::data::resource::ResourceUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 
 1;
 

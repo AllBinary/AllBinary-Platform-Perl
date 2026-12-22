@@ -51,8 +51,8 @@ sub createImage {
         my $sprite = undef;
         my $scaledImage = undef;
         if ($scaleWidth != 0 && $scaleHeight != 0) {
-            my $scaleX = ($scaleWidth) / ($width);
-            my $scaleY = ($scaleHeight) / ($height);
+            my $scaleX = do { my $jl = ($scaleWidth); my $jr = ($width); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+            my $scaleY = do { my $jl = ($scaleHeight); my $jr = ($height); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
             if (($scaleX == 1.0 && $scaleY == 1.0) || ($scaleX == 0.0 || $scaleY == 0.0)) {
                 $scaledImage = $self->{openGLUtil}->addImage($image);
                 $sprite = $spriteFactory->createSprite($scaledImage, $width, $height);
@@ -61,11 +61,11 @@ sub createImage {
                     my $width2 = $self->{j2seMath}->round(($scaleWidth) - 0.5);
                     my $height2 = $self->{j2seMath}->round(($scaleHeight) - 0.5);
                     my $multiplesOf16Width = int($width2 / 16);
-                    my $by16Width = $multiplesOf16Width * 16;
-                    $scaleX = ($by16Width) / $width;
+                    my $by16Width = (((($multiplesOf16Width * 16) & 4294967295) ^ 2147483648) - 2147483648);
+                    $scaleX = do { my $jl = ($by16Width); my $jr = $width; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
                     my $multiplesOf16Height = int($height2 / 16);
-                    my $by16Height = $multiplesOf16Height * 16;
-                    $scaleY = ($by16Height) / $height;
+                    my $by16Height = (((($multiplesOf16Height * 16) & 4294967295) ^ 2147483648) - 2147483648);
+                    $scaleY = do { my $jl = ($by16Height); my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
                     if ($scaleWidth < $width) {
                         $scaleX = $scaleX * 2.35;
                     }
@@ -74,7 +74,7 @@ sub createImage {
                     }
                 }
                 $scaledImage = $self->{imageScaleUtil}->createImage2($self->{imageCache}, $image, $scaleX, 1.0, $scaleY, 1.0, 1);
-                $sprite = $spriteFactory->createSprite($scaledImage, int(($width * $scaleX)), int(($height * $scaleY)));
+                $sprite = $spriteFactory->createSprite($scaledImage, java::lang::Object::jd2i(($width * $scaleX)), java::lang::Object::jd2i(($height * $scaleY)));
             }
         } else {
             $scaledImage = $self->{openGLUtil}->addImage($image);

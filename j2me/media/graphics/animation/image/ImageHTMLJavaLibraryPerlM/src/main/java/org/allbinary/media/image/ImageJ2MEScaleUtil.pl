@@ -39,7 +39,7 @@ sub new {
 sub scaleArray {
     my ($self, $images, $width, $height) = @_;
         my $scaledImages = [(undef) x (scalar(@{$images}))];
-        for (my $index = scalar(@{$images}); --$index >= 0; ) {
+        for (my $index = scalar(@{$images}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $scaledImages->[$index] = $self->scale($images->[$index], $width, $height);
         }
         return $scaledImages;
@@ -54,7 +54,7 @@ sub scale {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Image ();
 
 1;
 

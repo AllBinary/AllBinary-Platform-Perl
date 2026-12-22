@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{vector} = 'org::allbinary::logic::system::security::licensing::BasicArrayListD'->new();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{vector} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::BasicArrayListD'))->new();
 }
 
 
@@ -31,12 +31,12 @@ sub new {
     my ($class, $options) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->setFilePath(($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo', 'PATH')) + 'org::allbinary::globals::PATH_GLOBALS'->getInstance()->{INIT_PATH});
+        ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance()->setFilePath((($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo', 'PATH')) // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} // 'null'));
         for (my $index = 1; $index < scalar(@{$options}); $index++) {
             $self->{vector}->add($options->[$index]);
         }
         if (scalar(@{$options}) < 2) {
-            my $file = 'java::io::File'->new(($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo', 'PATH')) . "testlicenseservers.txt");
+            my $file = 'java::io::File'->new((($org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo::PATH // java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo', 'PATH')) // 'null') . "testlicenseservers.txt");
             my $reader = 'java::io::FileReader'->new($file);
             my $lineNumberReader = 'java::io::LineNumberReader'->new($reader);
             while ($lineNumberReader->ready()) {
@@ -49,9 +49,9 @@ sub new {
 
 sub test {
     my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         try {
-            my $list = 'org::allbinary::logic::system::security::licensing::BasicArrayListD'->new();
+            my $list = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::BasicArrayListD'))->new();
             my $TESTING = "Testing with new licence:<br/>";
             my $PROCESSING = "Processing: <br/>";
             my $END = "<br/>End<br/>";
@@ -61,28 +61,33 @@ sub test {
                 $stringBuffer->append($TESTING);
                 my $serverName = $self->{vector}->get($index);
                 try {
-                    my $licenseInitInfo = 'org::allbinary::business::init::LicenseInitInfo'->new();
+                    my $licenseInitInfo = ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfo'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfo'))->new();
                     $licenseInitInfo->addServer($serverName);
-                    'org::allbinary::business::init::LicenseInitInfoUtil'->getInstance()->write($licenseInitInfo);
+                    ($java::lang::Object::jloaded{'org::allbinary::business::init::LicenseInitInfoUtil'} // java::lang::Object::jload('org::allbinary::business::init::LicenseInitInfoUtil'))->getInstance()->write($licenseInitInfo);
                     my $abeClientInformation = java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::LicenseClientAndServerTest', 'AbeClientInformationInterfaceFactory')->getInstance();
-                    my $xmlRpcAbeLicenseClient = 'org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient'->new($abeClientInformation);
+                    my $xmlRpcAbeLicenseClient = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient'))->new($abeClientInformation);
                     my $abeLicenseInterface = $xmlRpcAbeLicenseClient->get(undef);
                     if (defined($abeLicenseInterface)) {
                         $stringBuffer->append($PROCESSING);
                         $stringBuffer->append(java::lang::Object::jstring($abeLicenseInterface));
                     }
                     $stringBuffer->append($END);
-                    $self->{logUtil}->putF($RESULT . java::lang::Object::jstring($stringBuffer), $self, "test");
+                    $self->{logUtil}->putF(($RESULT // 'null') . (java::lang::Object::jstring($stringBuffer) // 'null'), $self, "test");
                     $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-                } catch ($e) {
+                } catch ($jexception) {
+                    $jexception = java::lang::Throwable::jwrap($jexception);
+                    if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
                     $list->add($serverName);
-                    $self->{logUtil}->put("Test Error: " . java::lang::Object::jstring($stringBuffer), $self, "test", $e);
-                }
+                    $self->{logUtil}->put("Test Error: " . (java::lang::Object::jstring($stringBuffer) // 'null'), $self, "test", $e);
+                    } else { die $jexception; }
             }
-            $self->{logUtil}->putF("Total Servers Failed: " . $list->size() . " Failed Servers: " . java::lang::Object::jstring($list), $self, "test");
-        } catch ($e) {
-            $self->{logUtil}->put("Test Error: " . java::lang::Object::jstring($stringBuffer), $self, "test", $e);
-        }
+            }
+            $self->{logUtil}->putF("Total Servers Failed: " . $list->size() . " Failed Servers: " . (java::lang::Object::jstring($list) // 'null'), $self, "test");
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            $self->{logUtil}->put("Test Error: " . (java::lang::Object::jstring($stringBuffer) // 'null'), $self, "test", $e);
+            } else { die $jexception; }}
 }
 
 
@@ -91,24 +96,26 @@ sub main {
         try {
             my $licensingTest = 'org::allbinary::logic::system::security::licensing::LicenseClientAndServerTest'->new($args);
             $licensingTest->test();
-        } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            $logUtil->put('org::allbinary::string::CommonStrings'->getInstance()->{EXCEPTION}, "main()", "main()", $e);
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            $logUtil->put(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{EXCEPTION}, "main()", "main()", $e);
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
 use java::io::File ();
 # use java::io::FileReader ();
 # use java::io::LineNumberReader ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::business::init::LicenseInitInfo ();
-use org::allbinary::business::init::LicenseInitInfoUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient ();
-use org::allbinary::globals::PATH_GLOBALS ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::business::init::LicenseInitInfo ();
+# lazy: use org::allbinary::business::init::LicenseInitInfoUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient ();
+# lazy: use org::allbinary::globals::PATH_GLOBALS ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::allbinary::logic::system::security::licensing::PrintLicenseInitInfo ();
 
 1;

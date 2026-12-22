@@ -37,7 +37,7 @@ sub getInstance {
 # throws Exception
 sub create {
     my ($self, $path) = @_;
-        my $file = 'org::allbinary::logic::io::file::AbFile'->createAbFileFromAbPath($path);
+        my $file = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($path);
         if (!($file->isFile())) {
             $file->createNewFile();
         }
@@ -45,8 +45,8 @@ sub create {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
 
 1;
 

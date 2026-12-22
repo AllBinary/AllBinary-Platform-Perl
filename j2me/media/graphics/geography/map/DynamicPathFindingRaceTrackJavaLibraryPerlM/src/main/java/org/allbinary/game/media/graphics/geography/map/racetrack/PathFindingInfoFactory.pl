@@ -39,7 +39,7 @@ sub getInstance {
 
 sub initMax {
     my ($class, $max) = @_;
-        $org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory::instance = 'org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory'->new('org::allbinary::game::media::graphics::geography::map::racetrack::SimplePathFinderGraphVisitorFactory'->new(1, 1, 2147483647), $max);
+        $org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory::instance = 'org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory'->new(($java::lang::Object::jloaded{'org::allbinary::game::media::graphics::geography::map::racetrack::SimplePathFinderGraphVisitorFactory'} // java::lang::Object::jload('org::allbinary::game::media::graphics::geography::map::racetrack::SimplePathFinderGraphVisitorFactory'))->new(1, 1, 2147483647), $max);
 }
 
 
@@ -47,11 +47,11 @@ sub new {
     my ($class, $pathFinderGraphVisitorFactoryInterface, $max) = @_;
     my $self = $class->SUPER::new();
     _init_fields($self);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Using Dynamic Path Finding", $self, $commonStrings->{GET_INSTANCE});
-        $self->{basicGeographicMapPathFinder} = 'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapPathFinder'->new($max);
-        $self->{pathFindingInfo} = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactory'->new($max), 'org::allbinary::util::BasicArrayListS'->new(1), 'org::allbinary::util::BasicArrayListS'->new(1));
-        $self->{basicGeographicMapGraph} = 'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapGraph'->new($self->{pathFindingInfo}->getPathFindingNodeCostInfoFactoryInterface());
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Using Dynamic Path Finding", $self, $commonStrings->{GET_INSTANCE});
+        $self->{basicGeographicMapPathFinder} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapPathFinder'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapPathFinder'))->new($max);
+        $self->{pathFindingInfo} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'))->new(($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactory'))->new($max), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1));
+        $self->{basicGeographicMapGraph} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapGraph'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapGraph'))->new($self->{pathFindingInfo}->getPathFindingNodeCostInfoFactoryInterface());
         $self->{pathFinderGraphVisitorFactoryInterface} = $pathFinderGraphVisitorFactoryInterface;
     return $self;
 }
@@ -61,8 +61,8 @@ sub new {
 sub getInstancePathFindingInfo {
     my ($self, $geographicMapInterface, $mapArray) = @_;
     return $self->SUPER::getInstancePathFindingInfo(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::getInstancePathFindingInfo');
-        my $pathFindingInfo = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'->new($self->{pathFindingInfo}->getPathFindingNodeCostInfoFactoryInterface(), 'org::allbinary::util::BasicArrayListS'->new(1), 'org::allbinary::util::BasicArrayListS'->new(1));
-        'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'->getInstance()->init();
+        my $pathFindingInfo = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'))->new($self->{pathFindingInfo}->getPathFindingNodeCostInfoFactoryInterface(), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1));
+        ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'))->getInstance()->init();
         $self->init($geographicMapInterface, $pathFindingInfo, $mapArray);
         $self->{basicGeographicMapPathFinder}->init($geographicMapInterface, $self->{basicGeographicMapGraph}, $self->{pathFinderGraphVisitorFactoryInterface}->getInstance($geographicMapInterface));
         $pathFindingInfo->setPathFinder($self->{basicGeographicMapPathFinder});
@@ -85,11 +85,11 @@ sub buildPathFindingNodesForCellPosition {
     return $self->SUPER::buildPathFindingNodesForCellPosition(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::buildPathFindingNodesForCellPosition');
         my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
         my $cellTypeId = $mapArray->[$cellPosition->getRow()]->[$cellPosition->getColumn()];
-        my $geographicMapCellType = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance()->get($geographicMapInterface->getCellTypeFromMapCellTypeInt($cellTypeId));
+        my $geographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'))->getInstance()->get($geographicMapInterface->getCellTypeFromMapCellTypeInt($cellTypeId));
         my $raceTrackGeographicMapCellType = $geographicMapCellType;
         my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
         my $pathFindingNodeCostInfoFactoryInterface = $pathFindingInfo->getPathFindingNodeCostInfoFactoryInterface();
-        my $basicGeographicMapUtil = 'org::allbinary::media::graphics::geography::map::BasicGeographicMapUtil'->getInstance();
+        my $basicGeographicMapUtil = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::BasicGeographicMapUtil'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::BasicGeographicMapUtil'))->getInstance();
         my $row = 0;
         my $column = 0;
         my $goingToGeographicMapCellPosition = undef;
@@ -124,26 +124,26 @@ sub buildPathFindingNodes {
 }
 
 use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
 use org::allbinary::media::graphics::geography::map::racetrack::BasePathFindingInfoFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase ();
-use org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapGraph ();
-use org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapPathFinder ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorFactoryBase ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactory ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::game::media::graphics::geography::map::racetrack::SimplePathFinderGraphVisitorFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapGraph ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapPathFinder ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorFactoryBase ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactory ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::game::media::graphics::geography::map::racetrack::SimplePathFinderGraphVisitorFactory ();
 
 1;
 

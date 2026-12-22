@@ -32,19 +32,21 @@ sub new {
 sub get {
     my ($class, $document, $errorText) = @_;
         try {
-            my $node = $document->createElement('org::allbinary::business::error::ErrorData'->getInstance()->{NAME});
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, 'org::allbinary::business::error::ErrorData'->getInstance()->{TEXT}, $errorText));
+            my $node = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::business::error::ErrorData'} // java::lang::Object::jload('org::allbinary::business::error::ErrorData'))->getInstance()->{NAME});
+            $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::business::error::ErrorData'} // java::lang::Object::jload('org::allbinary::business::error::ErrorData'))->getInstance()->{TEXT}, $errorText));
             return $node;
-        } catch ($e) {
-            die ("Error Node Creation Failure");
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            die java::lang::Throwable::jnew('java::lang::Exception', "Error Node Creation Failure");
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::business::error::ErrorData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::business::error::ErrorData ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
 
 1;
 

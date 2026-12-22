@@ -65,34 +65,34 @@ sub paint {
         my $height = $self->{displayInfoSingleton}->getLastHeight();
         $graphics->setColor(int($self->getBasicColorP()));
         my $heading = $self->{highScores}->getHeading();
-        my $topScoresWidth = (POSIX::floor(($graphics->getFont()->stringWidth($heading)) / (2 ** (1))));
+        my $topScoresWidth = (do { use integer; $graphics->getFont()->stringWidth($heading) >> 1 });
         my $charHeight = $self->{charHeight};
-        $graphics->drawString($heading, (POSIX::floor(($width) / (2 ** (1)))) - $topScoresWidth, $charHeight, $self->{anchor});
-        $graphics->drawString($self->{highScores}->getColumnOneHeading(), 10, $charHeight * 3, $self->{anchor});
+        $graphics->drawString($heading, (((((do { use integer; $width >> 1 }) - $topScoresWidth) & 4294967295) ^ 2147483648) - 2147483648), $charHeight, $self->{anchor});
+        $graphics->drawString($self->{highScores}->getColumnOneHeading(), 10, (((($charHeight * 3) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         my $columnTwoHeading = $self->{highScores}->getColumnTwoHeading();
         my $columnTwoHeadingWidth = $graphics->getFont()->stringWidth($columnTwoHeading);
-        $graphics->drawString($columnTwoHeading, $width - 10 - $columnTwoHeadingWidth, $charHeight * 3, $self->{anchor});
+        $graphics->drawString($columnTwoHeading, (((($width - 10 - $columnTwoHeadingWidth) & 4294967295) ^ 2147483648) - 2147483648), (((($charHeight * 3) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         my $index = 4;
         my $largestSecondColumnWidth = $columnTwoHeadingWidth;
         my $list = $self->{highScores}->getList();
         my $size = $list->size();
         my $vectorIndex = 0;
         my $highScore = undef;
-        while ($vectorIndex < $size && $charHeight * $index < $height - ($charHeight * 2)) {
+        while ($vectorIndex < $size && (((($charHeight * $index) & 4294967295) ^ 2147483648) - 2147483648) < (((($height - ((((($charHeight * 2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)) {
             $highScore = $list->{objectArray}->[$vectorIndex];
             my $nextScoreWidth = $graphics->getFont()->stringWidth($highScore->getScoreString());
             if ($nextScoreWidth > $largestSecondColumnWidth) {
                 $largestSecondColumnWidth = $nextScoreWidth;
             }
-            $vectorIndex++;
+            (++$vectorIndex > 2147483647 && ($vectorIndex = -2147483648));
         }
         $vectorIndex = 0;
-        while ($vectorIndex < $size && $charHeight * $index < $height - ($charHeight * 2)) {
+        while ($vectorIndex < $size && (((($charHeight * $index) & 4294967295) ^ 2147483648) - 2147483648) < (((($height - ((((($charHeight * 2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648)) {
             $highScore = $list->{objectArray}->[$vectorIndex];
-            $graphics->drawString($highScore->getName(), 10, $charHeight * $index, $self->{anchor});
-            $graphics->drawString($highScore->getScoreString(), $width - 10 - $largestSecondColumnWidth, $charHeight * $index, $self->{anchor});
-            $index++;
-            $vectorIndex++;
+            $graphics->drawString($highScore->getName(), 10, (((($charHeight * $index) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
+            $graphics->drawString($highScore->getScoreString(), (((($width - 10 - $largestSecondColumnWidth) & 4294967295) ^ 2147483648) - 2147483648), (((($charHeight * $index) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
+            (++$index > 2147483647 && ($index = -2147483648));
+            (++$vectorIndex > 2147483647 && ($vectorIndex = -2147483648));
         }
 }
 

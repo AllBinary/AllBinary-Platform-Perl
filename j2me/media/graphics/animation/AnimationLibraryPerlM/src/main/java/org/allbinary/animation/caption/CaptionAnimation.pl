@@ -55,16 +55,16 @@ sub nextFrame {
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $self->{animationInterface}->paintXY($graphics, $x + $self->{captionDx}, $y + $self->{captionDy});
-        $self->{overlayAnimationInterface}->paintXY($graphics, $x + $self->{captionDx} + $self->{dx}, $y + $self->{captionDy} + $self->{dy});
+        $self->{animationInterface}->paintXY($graphics, (((($x + $self->{captionDx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{captionDy}) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->{overlayAnimationInterface}->paintXY($graphics, (((($x + $self->{captionDx} + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{captionDy} + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub paintThreedXYZ {
     my ($self, $graphics, $x, $y, $z) = @_;
     return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
-        $self->{animationInterface}->paintThreedXYZ($graphics, $x + $self->{captionDx}, $y + $self->{captionDy}, $z);
-        $self->{overlayAnimationInterface}->paintThreedXYZ($graphics, $x + $self->{captionDx} + $self->{dx}, $y + $self->{captionDy} + $self->{dy}, $z);
+        $self->{animationInterface}->paintThreedXYZ($graphics, (((($x + $self->{captionDx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{captionDy}) & 4294967295) ^ 2147483648) - 2147483648), $z);
+        $self->{overlayAnimationInterface}->paintThreedXYZ($graphics, (((($x + $self->{captionDx} + $self->{dx}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{captionDy} + $self->{dy}) & 4294967295) ^ 2147483648) - 2147483648), $z);
 }
 
 use java::lang::Object ();

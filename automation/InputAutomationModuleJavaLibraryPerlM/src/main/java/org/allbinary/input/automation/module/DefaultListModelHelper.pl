@@ -31,7 +31,7 @@ sub new {
     my ($class) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{vector} = 'org::allbinary::util::BasicArrayListD'->new();
+        $self->{vector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->{defaultListModel} = 'javax::swing::DefaultListModel'->new();
     return $self;
 }
@@ -66,11 +66,11 @@ sub remove {
 }
 
 use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::swing::DefaultListModel ();
 # use javax::swing::ListModel ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
 
 1;
 

@@ -37,10 +37,12 @@ sub new {
             $self->{algorithm} = $algorithm;
             $self->{key} = $key->getBytes();
             $self->init();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, "AbCrypt(alg,key)", $e);
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE($commonStrings->{EXCEPTION}, $self, "AbCrypt(alg,key)", $e);
+            } else { die $jexception; }}
     return $self;
 }
 
@@ -48,16 +50,18 @@ sub new {
 sub init {
     my ($self) = @_;
         try {
-            my $sunJce = 'com::sun::crypto::provider::SunJCE'->new();
+            my $sunJce = ($java::lang::Object::jloaded{'com::sun::crypto::provider::SunJCE'} // java::lang::Object::jload('com::sun::crypto::provider::SunJCE'))->new();
             'java::security::Security'->addProvider($sunJce);
-            my $keySpec = 'org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'->getInstance()->getInstance($self->{algorithm}, $self->{key});
+            my $keySpec = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory'))->getInstance()->getInstance($self->{algorithm}, $self->{key});
             my $keyFactory = 'javax::crypto::SecretKeyFactory'->getInstance($self->{algorithm});
             $self->{secretKey} = $keyFactory->generateSecret($keySpec);
             $self->{cipher} = 'javax::crypto::Cipher'->getInstance($self->{algorithm});
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("init Failed", $self, $commonStrings->{INIT}, $e);
-        }
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("init Failed", $self, $commonStrings->{INIT}, $e);
+            } else { die $jexception; }}
 }
 
 
@@ -67,8 +71,8 @@ sub encrypt {
             $self->{cipher}->init(($javax::crypto::Cipher::ENCRYPT_MODE // java::lang::Object::jstatic('javax::crypto::Cipher', 'ENCRYPT_MODE')), $self->{secretKey});
             my $ivArray = $self->{secretKey}->getEncoded();
             my $encrypted = $self->{cipher}->doFinal($array);
-            my $result = [(0) x (scalar(@{$ivArray}) + scalar(@{$encrypted}))];
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("ivArray Length: " . scalar(@{$ivArray}), $self, "encrypt");
+            my $result = [(0) x (((((scalar(@{$ivArray}) + scalar(@{$encrypted})) & 4294967295) ^ 2147483648) - 2147483648))];
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("ivArray Length: " . scalar(@{$ivArray}), $self, "encrypt");
             for (my $index = 0; $index < scalar(@{$ivArray}); $index++) {
                 $result->[$index] = $ivArray->[$index];
             }
@@ -76,10 +80,12 @@ sub encrypt {
                 $result->[$index + scalar(@{$ivArray})] = $encrypted->[$index];
             }
             return $result;
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("Encrypt Failed", $self, "encrypt", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("Encrypt Failed", $self, "encrypt", $e);
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -91,17 +97,19 @@ sub decrypt {
             for (my $index = 0; $index < 8; $index++) {
                 $ivArray->[$index] = $array->[$index];
             }
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("ivArray Length: " . scalar(@{$ivArray}), $self, "encrypt");
-            my $result = [(0) x (scalar(@{$array}) - scalar(@{$ivArray}))];
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("ivArray Length: " . scalar(@{$ivArray}), $self, "encrypt");
+            my $result = [(0) x (((((scalar(@{$array}) - scalar(@{$ivArray})) & 4294967295) ^ 2147483648) - 2147483648))];
             for (my $index = scalar(@{$ivArray}); $index < scalar(@{$array}); $index++) {
                 $result->[$index - scalar(@{$ivArray})] = $array->[$index];
             }
             my $decrypted = $self->{cipher}->doFinal($result);
             return $result;
-        } catch ($e) {
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE("decrypt Failed", $self, "decrypt", $e);
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->putOE("decrypt Failed", $self, "decrypt", $e);
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
@@ -112,10 +120,10 @@ use java::lang::Object ();
 # use javax::crypto::SecretKey ();
 # use javax::crypto::SecretKeyFactory ();
 use org::allbinary::init::crypt::jcehelper::CryptInterface ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonStrings ();
-use com::sun::crypto::provider::SunJCE ();
-use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use com::sun::crypto::provider::SunJCE ();
+# lazy: use org::allbinary::logic::system::security::crypt::jcehelper::KeySpecFactory ();
 
 1;
 

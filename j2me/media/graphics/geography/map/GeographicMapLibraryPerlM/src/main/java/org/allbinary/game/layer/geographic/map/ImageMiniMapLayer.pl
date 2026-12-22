@@ -42,7 +42,7 @@ sub init {
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::init');
         my $aWidth = $self->{allBinaryTiledLayer}->getWidth();
         my $aHeight = $self->{allBinaryTiledLayer}->getHeight();
-        $self->{image} = 'org::allbinary::image::PaintableToImageUtil'->getImage($self->{allBinaryTiledLayer}, $aWidth, $aHeight);
+        $self->{image} = ($java::lang::Object::jloaded{'org::allbinary::image::PaintableToImageUtil'} // java::lang::Object::jload('org::allbinary::image::PaintableToImageUtil'))->getImage($self->{allBinaryTiledLayer}, $aWidth, $aHeight);
 }
 
 
@@ -54,13 +54,13 @@ sub paint {
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use javax::microedition::lcdui::NullImage ();
 use org::allbinary::graphics::Anchor ();
-use org::allbinary::image::PaintableToImageUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::view::ViewPositionBase ();
+# lazy: use org::allbinary::image::PaintableToImageUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::view::ViewPositionBase ();
 use org::allbinary::game::layer::geographic::map::MiniMapLayer ();
 
 1;

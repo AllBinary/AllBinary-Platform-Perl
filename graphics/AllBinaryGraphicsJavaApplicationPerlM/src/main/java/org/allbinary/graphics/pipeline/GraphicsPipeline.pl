@@ -35,23 +35,23 @@ sub new {
 sub rotateTheta {
     my ($self, $aTheta) = @_;
     return $self->SUPER::rotateTheta(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::rotateTheta');
-        my $newVector = 'org::allbinary::util::BasicArrayListD'->new();
+        my $newVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $self->{pointBasicArrayList}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $secondPoint = $self->{pointBasicArrayList}->get($index);
             my $secondX = ($secondPoint->getX() * cos($aTheta)) - ($secondPoint->getY() * sin($aTheta));
             my $secondY = ($secondPoint->getX() * sin($aTheta)) + ($secondPoint->getY() * cos($aTheta));
-            my $point = 'org::allbinary::graphics::PointFactory'->getInstance()->createXY((int($secondX)), (int($secondY)));
+            my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY((java::lang::Object::jd2i($secondX)), (java::lang::Object::jd2i($secondY)));
             $newVector->add($point);
         }
         $self->{pointBasicArrayList} = $newVector;
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::graphics::pipeline::BasicGraphicsPipeline ();
 
 1;

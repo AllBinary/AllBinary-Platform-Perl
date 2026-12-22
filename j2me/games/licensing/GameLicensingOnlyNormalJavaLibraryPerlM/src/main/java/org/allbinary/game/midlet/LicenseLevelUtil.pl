@@ -36,7 +36,7 @@ sub getInstance {
 
 sub getMaxLevel {
     my ($self, $maxLevel, $demoLevel) = @_;
-        return unpack('l', pack('L', ($maxLevel) & 0xffffffff));
+        return $maxLevel;
 }
 
 use java::lang::Object ();

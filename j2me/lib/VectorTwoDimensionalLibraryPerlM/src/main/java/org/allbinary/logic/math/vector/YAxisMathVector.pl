@@ -41,11 +41,11 @@ sub calculate {
     my ($self) = @_;
     return $self->SUPER::calculate(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::calculate');
         my $result = java::lang::Object::jstatic('org::allbinary::logic::math::vector::YAxisMathVector', 'YAxisMathVectorUtil')->calculate($self->getMagnitude()->getUnscaled(), $self->getDirection());
-        $self->{resultBasicDecimal} = 'org::allbinary::logic::math::BasicDecimal'->new($result);
+        $self->{resultBasicDecimal} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::BasicDecimal'} // java::lang::Object::jload('org::allbinary::logic::math::BasicDecimal'))->new($result);
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::math::BasicDecimal ();
+# lazy: use org::allbinary::logic::math::BasicDecimal ();
 use org::allbinary::logic::math::vector::MathVector ();
 
 1;

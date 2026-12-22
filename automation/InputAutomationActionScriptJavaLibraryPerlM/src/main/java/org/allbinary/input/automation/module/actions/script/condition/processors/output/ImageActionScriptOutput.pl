@@ -23,7 +23,7 @@ our $NAME = "Captures";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
     $self->{saved} = 0;
     $self->{display} = 0;
     $self->{imageTypes} = undef unless exists $self->{imageTypes};
@@ -44,28 +44,28 @@ sub _new1 {
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        my $actionNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'NAME')), $node->getChildNodes());
+        my $actionNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'NAME')), $node->getChildNodes());
         if (defined($actionNode)) {
             my $nodeList = $actionNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $childNode = $nodeList->item($index);
                 if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::SAVE // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'SAVE'))) == 0) {
-                    my $booleanString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $booleanString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setSaved($booleanString);
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::DISPLAY // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'DISPLAY'))) == 0) {
-                    my $booleanString = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($childNode);
+                    my $booleanString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setSaved($booleanString);
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPES // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'TYPES'))) == 0) {
-                    $self->setImageTypes('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'->new($childNode));
+                    $self->setImageTypes(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'))->new($childNode));
                 } else {
-                    die ("Action Script Output Unknown Node");
+                    die java::lang::Throwable::jnew('java::lang::Exception', "Action Script Output Unknown Node");
                 }
             }
         } else {
-            die ("Action Script Output Node Null");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Action Script Output Node Null");
         }
         $self->setAllowsChildren(0);
-        $self->{actionScriptOutputJPanel} = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel'->new($self);
+        $self->{actionScriptOutputJPanel} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel'))->new($self);
     return $self;
 }
 
@@ -75,9 +75,9 @@ sub _new0 {
     my $self = $class->SUPER::new($NAME);
     _init_fields($self);
         # super(...) made $self above
-        $self->setImageTypes('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'->new());
+        $self->setImageTypes(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'))->new());
         $self->setAllowsChildren(0);
-        $self->{actionScriptOutputJPanel} = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel'->new($self);
+        $self->{actionScriptOutputJPanel} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel'))->new($self);
     return $self;
 }
 
@@ -92,10 +92,10 @@ sub getActionScriptOutputJPanel {
 sub toHashMap {
     my ($self) = @_;
     return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
-        my $hashMap = 'org::allbinary::logic::StdUtil'->getInstance()->createHashMap();
-        $hashMap->put(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::DISPLAY // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'DISPLAY')), ("" . ($self->isDisplay())));
-        $hashMap->put(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::SAVE // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'SAVE')), ("" . ($self->isSaved())));
-        $self->{logUtil}->putF("HashMap: " . java::lang::Object::jstring($hashMap), $self, "toHashMap()");
+        my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
+        $hashMap->put(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::DISPLAY // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'DISPLAY')), ("" . (($self->isDisplay() ? "true" : "false"))));
+        $hashMap->put(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::SAVE // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'SAVE')), ("" . (($self->isSaved() ? "true" : "false"))));
+        $self->{logUtil}->putF("HashMap: " . (java::lang::Object::jstring($hashMap) // 'null'), $self, "toHashMap()");
         return $hashMap;
 }
 
@@ -105,7 +105,7 @@ sub toXmlNode {
     my ($self, $document) = @_;
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
         my $node = $self->SUPER::toXmlNode($document);
-        my $newNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, ($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'NAME')), $self->toHashMap());
+        my $newNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNodeWithValueNodes($document, ($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'NAME')), $self->toHashMap());
         $newNode->appendChild($self->getImageTypes()->toXmlNode($document));
         $node->appendChild($newNode);
         return $node;
@@ -116,7 +116,7 @@ sub toXmlNode {
 sub process {
     my ($self, $frame) = @_;
     return $self->SUPER::process(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::process');
-        'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputProcessor'->process($self, $frame);
+        ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputProcessor'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputProcessor'))->process($self, $frame);
 }
 
 
@@ -158,7 +158,7 @@ sub setDisplay {
 sub future_toString {
     my ($self) = @_;
     return $self->SUPER::future_toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::future_toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append(" Is Save: ");
         $stringBuffer->appendboolean($self->isSaved());
         $stringBuffer->append(" Is Display: ");
@@ -191,21 +191,21 @@ sub setImageTypes {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::ModDomHelper ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::ModDomHelper ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::input::automation::module::actions::script::condition::processors::output::BasicProfileActionScriptOutput ();
 use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputInterface ();
 use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel ();
-use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputProcessor ();
+# lazy: use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes ();
+# lazy: use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel ();
+# lazy: use org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputProcessor ();
 
 1;
 

@@ -39,7 +39,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         if (($java::io::File::separatorChar // java::lang::Object::jstatic('java::io::File', 'separatorChar')) eq "\\") {
-            $self->{PATH_START} = ($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator')) . ($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator'));
+            $self->{PATH_START} = (($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator')) // 'null') . (($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator')) // 'null');
         }
     return $self;
 }

@@ -35,8 +35,8 @@ sub _static_initializer1 {
     our $_static_initialized1;
     return if $_static_initialized1;
     $_static_initialized1 = 1;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $sep = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $sep = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR};
         $stringBuffer->append($sep);
         $stringBuffer->append("generic");
         $stringBuffer->append($sep);
@@ -50,36 +50,36 @@ sub new {
     my ($class, $abeClientInformation, $storeFrontInterface) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $sep = 'org::allbinary::logic::io::path::AbPathData'->getInstance()->{SEPARATOR};
-        $stringBuffer->append('org::allbinary::globals::URLGLOBALS'->getMainPath());
-        $stringBuffer->append('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'->getInstance()->{XSLPATH});
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        my $sep = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR};
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath());
+        $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::FREEBLISKET_PATH_GLOBALS'))->getInstance()->{XSLPATH});
         $stringBuffer->append($storeFrontInterface->getName());
         $stringBuffer->append($sep);
         $stringBuffer->append($org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory::SHIPPINGMETHODSFILEPATHSTRING);
-        my $abPath = 'org::allbinary::logic::io::path::AbPath'->new(java::lang::Object::jstring($stringBuffer), $org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory::SHIPPINGMETHODSFILENAME);
-        my $data = 'org::allbinary::logic::control::crypt::file::CryptFileReader'->new('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{UNCRYPTED_EXTENSION}, 'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'->getInstance()->{ENCRYPTED_EXTENSION})->get($abPath);
-        $self->{document} = 'org::allbinary::data::tree::dom::document::DomDocumentHelper'->create($data);
-        $self->{shippingVector} = 'org::allbinary::util::BasicArrayListD'->new();
+        my $abPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(java::lang::Object::jstring($stringBuffer), $org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory::SHIPPINGMETHODSFILENAME);
+        my $data = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileReader'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileReader'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{UNCRYPTED_EXTENSION}, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{ENCRYPTED_EXTENSION})->get($abPath);
+        $self->{document} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($data);
+        $self->{shippingVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $nodeList = $self->{document}->getElementsByTagName(($org::allbinary::business::user::commerce::shipping::ShippingMethodsData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodsData', 'NAME')));
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $node = $nodeList->item($index);
             my $shippingMethodNodeChildren = $node->getChildNodes();
-            my $shippingMethodNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'NAME')), $shippingMethodNodeChildren);
-            my $classNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $shippingMethodNameNode->getChildNodes());
-            my $shippingMethodClassName = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($classNameNode);
-            my $shippingMethodInterface = 'org::allbinary::logic::system::loader::AbeFactory'->getInstance()->getInstance($abeClientInformation, $shippingMethodClassName);
+            my $shippingMethodNameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'NAME')), $shippingMethodNodeChildren);
+            my $classNameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::DynamicObjectData::NAME // java::lang::Object::jstatic('org::allbinary::business::DynamicObjectData', 'NAME')), $shippingMethodNameNode->getChildNodes());
+            my $shippingMethodClassName = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($classNameNode);
+            my $shippingMethodInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::AbeFactory'} // java::lang::Object::jload('org::allbinary::logic::system::loader::AbeFactory'))->getInstance()->getInstance($abeClientInformation, $shippingMethodClassName);
             $self->{shippingVector}->add($shippingMethodInterface);
-            my $defaultShippingMethodNameNode = 'org::allbinary::data::tree::dom::DomSearchHelper'->getNode(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::DEFAULT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'DEFAULT')), $shippingMethodNameNode->getChildNodes());
-            my $defaultShippingMethodNameNodeValue = 'org::allbinary::data::tree::dom::DomNodeHelper'->getTextNodeValue($defaultShippingMethodNameNode);
+            my $defaultShippingMethodNameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::commerce::shipping::ShippingMethodData::DEFAULT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'DEFAULT')), $shippingMethodNameNode->getChildNodes());
+            my $defaultShippingMethodNameNodeValue = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($defaultShippingMethodNameNode);
             if (defined($defaultShippingMethodNameNodeValue) && ($defaultShippingMethodNameNodeValue cmp ($org::allbinary::business::user::commerce::shipping::ShippingMethodData::DEFAULT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::shipping::ShippingMethodData', 'DEFAULT'))) == 0) {
                 $self->{defaultShippingMethodInterface} = $shippingMethodInterface;
             }
         }
         if ($self->{shippingVector}->size() < 1) {
-            $self->{defaultShippingMethodInterface} = 'org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModuleView'->new();
+            $self->{defaultShippingMethodInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModuleView'} // java::lang::Object::jload('org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModuleView'))->new();
             $self->{shippingVector}->add($self->{defaultShippingMethodInterface});
-            $self->{shippingVector}->add('org::allbinary::business::user::commerce::shipping::modules::NoShippingModuleView'->new());
+            $self->{shippingVector}->add(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::shipping::modules::NoShippingModuleView'} // java::lang::Object::jload('org::allbinary::business::user::commerce::shipping::modules::NoShippingModuleView'))->new());
         }
     return $self;
 }
@@ -99,29 +99,29 @@ sub getDefaultInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::business::DynamicObjectData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModuleView ();
-use org::allbinary::business::user::commerce::shipping::modules::NoShippingModuleView ();
-use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
-use org::allbinary::data::tree::dom::DomNodeHelper ();
-use org::allbinary::data::tree::dom::DomSearchHelper ();
-use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
-use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
-use org::allbinary::globals::URLGLOBALS ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::control::crypt::file::CryptFileReader ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::io::path::AbPathData ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::loader::AbeFactory ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::user::commerce::shipping::modules::BasicWeightShippingModuleView ();
+# lazy: use org::allbinary::business::user::commerce::shipping::modules::NoShippingModuleView ();
+# lazy: use org::allbinary::business::user::commerce::shipping::modules::ShippingInterface ();
+# lazy: use org::allbinary::data::tree::dom::DomNodeHelper ();
+# lazy: use org::allbinary::data::tree::dom::DomSearchHelper ();
+# lazy: use org::allbinary::data::tree::dom::document::DomDocumentHelper ();
+# lazy: use org::allbinary::globals::FREEBLISKET_PATH_GLOBALS ();
+# lazy: use org::allbinary::globals::URLGLOBALS ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::control::crypt::file::CryptFileReader ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::io::path::AbPathData ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::loader::AbeFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
+# lazy: use org::w3c::dom::NodeList ();
 use org::allbinary::business::user::commerce::shipping::ShippingMethodsData ();
 use org::allbinary::business::user::commerce::shipping::ShippingMethodData ();
 

@@ -22,12 +22,12 @@ use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{mathUtil} = 'org::allbinary::logic::math::MathUtil'->getInstance();
-    $self->{openPriorityQueue} = 'org::allbinary::util::ABPriorityQueue'->new();
-    $self->{closedSet} = 'org::allbinary::util::ABHashSet'->new();
-    $self->{geographicMapInterface} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{basicArrayListUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance();
+    $self->{mathUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
+    $self->{openPriorityQueue} = ($java::lang::Object::jloaded{'org::allbinary::util::ABPriorityQueue'} // java::lang::Object::jload('org::allbinary::util::ABPriorityQueue'))->new();
+    $self->{closedSet} = ($java::lang::Object::jloaded{'org::allbinary::util::ABHashSet'} // java::lang::Object::jload('org::allbinary::util::ABHashSet'))->new();
+    $self->{geographicMapInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
     $self->{costArray} = ($org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost::NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost', 'NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY'));
 }
 
@@ -54,7 +54,7 @@ sub init {
             for (my $row = 0; $row < $sizeY; $row++) {
                 my $geographicMapCellType = $geographicMapInterface->getCellTypeAt($basicGeographicMapCellPositionFactory->getAt($column, $row));
                 my $raceTrackGeographicMapCellType = $geographicMapCellType;
-                $node = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, $basicGeographicMapCellPositionFactory->getAt($column, $row), 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo'->new(int($raceTrackGeographicMapCellType->getTravelCost()), -1));
+                $node = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost'->new(($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT}, $basicGeographicMapCellPositionFactory->getAt($column, $row), ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo'))->new($raceTrackGeographicMapCellType->getTravelCost(), -1));
                 $self->{costArray}->[$column]->[$row] = $node;
             }
         }
@@ -66,11 +66,13 @@ sub searchTotalPath {
     return $self->SUPER::searchTotalPath(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::searchTotalPath');
         try {
             return $self->search($startPathFindingNodeList->get(0), $endPathFindingNodeList->get(0));
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "search", $e);
             return $self->{basicArrayListUtil}->getImmutableInstance();
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -79,7 +81,7 @@ sub searchTotalPathN {
     my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $totalPaths, $multipassState) = @_;
     return $self->SUPER::searchTotalPathN(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::searchTotalPathN');
         if ($multipassState->{step} == 0) {
-            $multipassState->{step}++;
+            (++$multipassState->{step} > 2147483647 && ($multipassState->{step} = -2147483648));
         } elsif ($multipassState->{step} == 1) {
             $self->searchStart($startPathFindingNodeList->get(0), $endPathFindingNodeList->get(0), $multipassState);
         } elsif ($multipassState->{step} == 2) {
@@ -94,7 +96,7 @@ sub search {
     my ($self, $startPathFindingNode, $endPathFindingNode) = @_;
     return $self->SUPER::search(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::search');
         my $list = $self->findPath($startPathFindingNode->{geographicMapCellPosition}, $endPathFindingNode->{geographicMapCellPosition});
-        my $pathList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $pathList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $pathList->add($list);
         return $pathList;
 }
@@ -116,7 +118,7 @@ sub searchN {
         if (!defined($list)) {
             return $self->{basicArrayListUtil}->getImmutableInstance();
         }
-        my $pathList = 'org::allbinary::util::BasicArrayListD'->new();
+        my $pathList = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $pathList->add($list);
         $multipassState->{iteration} = 0;
         $multipassState->{step} = 0;
@@ -138,7 +140,7 @@ sub findPath {
         my $sizeY = scalar(@{$self->{costArray}->[0]});
         for (my $column = 0; $column < $sizeX; $column++) {
             for (my $row = 0; $row < $sizeY; $row++) {
-                $discoveryCalculation = int($self->{mathUtil}->abs($column - $targetColumn)) + $self->{mathUtil}->abs($row - $targetRow);
+                $discoveryCalculation = do { use integer; $self->{mathUtil}->abs((((($column - $targetColumn) & 4294967295) ^ 2147483648) - 2147483648)) + $self->{mathUtil}->abs((((($row - $targetRow) & 4294967295) ^ 2147483648) - 2147483648)) };
                 $node = $self->{costArray}->[$column]->[$row];
                 $node->{pathFindingNodeCostInfoP}->{totalCostP} = 0;
                 $node->{pathFindingNodeCostInfoP}->{costToEndP} = $discoveryCalculation;
@@ -152,6 +154,7 @@ sub findPath {
         my $targetNode = $self->{costArray}->[$target->getColumn()]->[$target->getRow()];
         my $current = undef;
         while (1) {
+            {;
             $current = $self->{openPriorityQueue}->poll();
             $self->{closedSet}->add($current);
             if (java::lang::Object::jequals($current, $targetNode)) {
@@ -160,15 +163,15 @@ sub findPath {
             my $neighbor = undef;
             my $neighborInfo = undef;
             my $calculatedCost = 0;
-            for (my $column = $current->{geographicMapCellPosition}->getColumn() - 1; $column < $current->{geographicMapCellPosition}->getColumn() + 2; $column++) {
-                for (my $row = $current->{geographicMapCellPosition}->getRow() - 1; $row < $current->{geographicMapCellPosition}->getRow() + 2; $row++) {
+            for (my $column = (((($current->{geographicMapCellPosition}->getColumn() - 1) & 4294967295) ^ 2147483648) - 2147483648); $column < (((($current->{geographicMapCellPosition}->getColumn() + 2) & 4294967295) ^ 2147483648) - 2147483648); $column++) {
+                for (my $row = (((($current->{geographicMapCellPosition}->getRow() - 1) & 4294967295) ^ 2147483648) - 2147483648); $row < (((($current->{geographicMapCellPosition}->getRow() + 2) & 4294967295) ^ 2147483648) - 2147483648); $row++) {
                     if ($column > 0 && $row > 0 && $column < $allBinaryTiledLayer->getColumns() && $row < $allBinaryTiledLayer->getRows() && $geographicMapInterface->isOnMap($basicGeographicMapCellPositionFactory->getAt($column, $row))) {
                         $neighbor = $self->{costArray}->[$column]->[$row];
                         if ($self->{closedSet}->contains($neighbor)) {
                             next;
                         }
                         $neighborInfo = $neighbor->{pathFindingNodeCostInfoP};
-                        $calculatedCost = $neighborInfo->{costToEndP} + $neighborInfo->{costFromStartP} + $current->{pathFindingNodeCostInfoP}->{totalCostP};
+                        $calculatedCost = do { use integer; do { use integer; $neighborInfo->{costToEndP} + $neighborInfo->{costFromStartP} } + $current->{pathFindingNodeCostInfoP}->{totalCostP} };
                         if ($calculatedCost < $neighborInfo->{totalCostP} || !($self->{openPriorityQueue}->contains($neighbor))) {
                             $neighborInfo->{totalCostP} = $calculatedCost;
                             $neighbor->{parent} = $current;
@@ -181,9 +184,10 @@ sub findPath {
                     }
                 }
             }
+            }
             last unless (!($self->{openPriorityQueue}->isEmpty()));
         }
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -201,7 +205,7 @@ sub findPathStart {
         my $sizeY = scalar(@{$self->{costArray}->[0]});
         for (my $column = 0; $column < $sizeX; $column++) {
             for (my $row = 0; $row < $sizeY; $row++) {
-                $discoveryCalculation = int($self->{mathUtil}->abs($column - $targetColumn)) + $self->{mathUtil}->abs($row - $targetRow);
+                $discoveryCalculation = do { use integer; $self->{mathUtil}->abs((((($column - $targetColumn) & 4294967295) ^ 2147483648) - 2147483648)) + $self->{mathUtil}->abs((((($row - $targetRow) & 4294967295) ^ 2147483648) - 2147483648)) };
                 $node = $self->{costArray}->[$column]->[$row];
                 $node->{pathFindingNodeCostInfoP}->{totalCostP} = 0;
                 $node->{pathFindingNodeCostInfoP}->{costToEndP} = $discoveryCalculation;
@@ -209,7 +213,7 @@ sub findPathStart {
         }
         my $startNode = $self->{costArray}->[$start->getColumn()]->[$start->getRow()];
         $self->{openPriorityQueue}->add($startNode);
-        $multipassState->{step}++;
+        (++$multipassState->{step} > 2147483647 && ($multipassState->{step} = -2147483648));
 }
 
 
@@ -224,6 +228,7 @@ sub findPathEnd {
         my $current = undef;
         my $total = 0;
         while (1) {
+            {;
             $current = $self->{openPriorityQueue}->poll();
             $self->{closedSet}->add($current);
             if (java::lang::Object::jequals($current, $targetNode)) {
@@ -232,15 +237,15 @@ sub findPathEnd {
             my $neighbor = undef;
             my $neighborInfo = undef;
             my $calculatedCost = 0;
-            for (my $column = $current->{geographicMapCellPosition}->getColumn() - 1; $column < $current->{geographicMapCellPosition}->getColumn() + 2; $column++) {
-                for (my $row = $current->{geographicMapCellPosition}->getRow() - 1; $row < $current->{geographicMapCellPosition}->getRow() + 2; $row++) {
+            for (my $column = (((($current->{geographicMapCellPosition}->getColumn() - 1) & 4294967295) ^ 2147483648) - 2147483648); $column < (((($current->{geographicMapCellPosition}->getColumn() + 2) & 4294967295) ^ 2147483648) - 2147483648); $column++) {
+                for (my $row = (((($current->{geographicMapCellPosition}->getRow() - 1) & 4294967295) ^ 2147483648) - 2147483648); $row < (((($current->{geographicMapCellPosition}->getRow() + 2) & 4294967295) ^ 2147483648) - 2147483648); $row++) {
                     if ($column > 0 && $row > 0 && $column < $allBinaryTiledLayer->getColumns() && $row < $allBinaryTiledLayer->getRows() && $geographicMapInterface->isOnMap($basicGeographicMapCellPositionFactory->getAt($column, $row))) {
                         $neighbor = $self->{costArray}->[$column]->[$row];
                         if ($self->{closedSet}->contains($neighbor)) {
                             next;
                         }
                         $neighborInfo = $neighbor->{pathFindingNodeCostInfoP};
-                        $calculatedCost = $neighborInfo->{costToEndP} + $neighborInfo->{costFromStartP} + $current->{pathFindingNodeCostInfoP}->{totalCostP};
+                        $calculatedCost = do { use integer; do { use integer; $neighborInfo->{costToEndP} + $neighborInfo->{costFromStartP} } + $current->{pathFindingNodeCostInfoP}->{totalCostP} };
                         if ($calculatedCost < $neighborInfo->{totalCostP} || !($self->{openPriorityQueue}->contains($neighbor))) {
                             $neighborInfo->{totalCostP} = $calculatedCost;
                             $neighbor->{parent} = $current;
@@ -253,21 +258,22 @@ sub findPathEnd {
                     }
                 }
             }
-            $total++;
+            (++$total > 2147483647 && ($total = -2147483648));
             if ($total > 10) {
                 return $self->{basicArrayListUtil}->getImmutableInstance();
             }
+            }
             last unless (!($self->{openPriorityQueue}->isEmpty()));
         }
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub extractPath {
     my ($self, $start, $current) = @_;
     return $self->SUPER::extractPath(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'))) && __PACKAGE__->can('SUPER::extractPath');
-        my $path = 'org::allbinary::util::BasicArrayListD'->new();
-        while (!java::lang::Object::jsame($current->{parent}, 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT})
+        my $path = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+        while (!java::lang::Object::jsame(do { my $jc = $current->{parent}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT})
             ) {
             $path->add($current->{geographicMapCellPosition});
             $current = $current->{parent};
@@ -278,24 +284,24 @@ sub extractPath {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::MathUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::util::ABHashSet ();
-use org::allbinary::util::ABPriorityQueue ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::math::MathUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+# lazy: use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+# lazy: use org::allbinary::util::ABHashSet ();
+# lazy: use org::allbinary::util::ABPriorityQueue ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 use org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase ();
 use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo ();
 
 1;
 

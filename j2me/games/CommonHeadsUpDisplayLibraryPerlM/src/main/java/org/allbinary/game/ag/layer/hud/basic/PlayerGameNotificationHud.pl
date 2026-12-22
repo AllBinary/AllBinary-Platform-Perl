@@ -63,11 +63,13 @@ sub updateMeasurement {
             $self->{width} = $font->stringWidth($self->{string});
             $self->{processor}->process();
             $self->{processor} = ($java::lang::Object::jloaded{'org::allbinary::canvas::Processor'} // java::lang::Object::jload('org::allbinary::canvas::Processor'))->getInstance();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{UPDATE}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -125,6 +127,7 @@ sub setAndRemove {
     return $self->SUPER::setAndRemove(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setAndRemove');
         $self->{string} = $self->{gameNotification}->{stringList}->removeAt(0);
         $self->{processor} = $self->{setAndRemoveProcessor};
+        $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
 
 
@@ -132,7 +135,7 @@ sub setAndRemove {
 sub setAndRemoveProcess {
     my ($self) = @_;
     return $self->SUPER::setAndRemoveProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setAndRemoveProcess');
-        $self->setX(POSIX::floor((($self->{displayInfo}->getLastWidth() - $self->{width})) / (2 ** (1))));
+        $self->setX(do { use integer; ((((($self->{displayInfo}->getLastWidth() - $self->{width}) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 });
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
         my $time = $self->{gameNotification}->{timeList}->removeAt(0);
@@ -152,6 +155,7 @@ sub setNextUnremoveable {
         my $index = $self->{circularIndexUtil}->getIndex();
         $self->{string} = $self->{permanentGameNotification}->{stringList}->{objectArray}->[$index];
         $self->{processor} = $self->{nextUnremoveableProcessor};
+        $self->{myFontProcessor} = $self->{updateMyFontProcessor};
 }
 
 
@@ -160,11 +164,11 @@ sub setNextUnremoveableProcess {
     my ($self) = @_;
     return $self->SUPER::setNextUnremoveableProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setNextUnremoveableProcess');
         my $index = $self->{circularIndexUtil}->getIndex();
-        $self->setX(POSIX::floor((($self->{displayInfo}->getLastWidth() - $self->{width})) / (2 ** (1))));
+        $self->setX(do { use integer; ((((($self->{displayInfo}->getLastWidth() - $self->{width}) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 });
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
         my $time = $self->{permanentGameNotification}->{timeList}->{objectArray}->[$index];
-        $self->{timeDelayHelper}->{delay} = int($time) * 1000;
+        do { my $jo = $self->{timeDelayHelper}; $jo->{delay} = int($time) * 1000 };
         $self->setBasicColorP($self->{permanentGameNotification}->{colorList}->{objectArray}->[$index]);
         $self->{circularIndexUtil}->next();
 }

@@ -23,12 +23,12 @@ use parent -norequire,'org::allbinary::layer::Layer','org::allbinary::layer::Nam
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{cellWidth} = undef unless exists $self->{cellWidth};
-    $self->{cellHeight} = undef unless exists $self->{cellHeight};
-    $self->{halfWidth} = undef unless exists $self->{halfWidth};
-    $self->{halfHeight} = undef unless exists $self->{halfHeight};
-    $self->{halfCellWidth} = undef unless exists $self->{halfCellWidth};
-    $self->{halfCellHeight} = undef unless exists $self->{halfCellHeight};
+    $self->{cellWidth} = 0 unless exists $self->{cellWidth};
+    $self->{cellHeight} = 0 unless exists $self->{cellHeight};
+    $self->{halfWidth} = 0 unless exists $self->{halfWidth};
+    $self->{halfHeight} = 0 unless exists $self->{halfHeight};
+    $self->{halfCellWidth} = 0 unless exists $self->{halfCellWidth};
+    $self->{halfCellHeight} = 0 unless exists $self->{halfCellHeight};
     $self->{dataId} = undef unless exists $self->{dataId};
 }
 
@@ -44,10 +44,10 @@ sub new {
         $self->SUPER::setPosition(0, 0, 0);
         $self->{cellWidth} = $cellWidth;
         $self->{cellHeight} = $cellHeight;
-        $self->{halfWidth} = (POSIX::floor(($self->getWidth()) / (2 ** (1))));
-        $self->{halfHeight} = (POSIX::floor(($self->getHeight()) / (2 ** (1))));
-        $self->{halfCellWidth} = (POSIX::floor(($cellWidth) / (2 ** (1))));
-        $self->{halfCellHeight} = (POSIX::floor(($cellHeight) / (2 ** (1))));
+        $self->{halfWidth} = (do { use integer; $self->getWidth() >> 1 });
+        $self->{halfHeight} = (do { use integer; $self->getHeight() >> 1 });
+        $self->{halfCellWidth} = (do { use integer; $cellWidth >> 1 });
+        $self->{halfCellHeight} = (do { use integer; $cellHeight >> 1 });
     return $self;
 }
 
@@ -55,7 +55,7 @@ sub new {
 sub setCells {
     my ($self, $mapTwoDArray) = @_;
     return $self->SUPER::setCells(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setCells');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Start: r: ");
         $stringBuffer->appendint(scalar(@{$mapTwoDArray}));
         $stringBuffer->append(" c: ");
@@ -113,56 +113,56 @@ sub paintThreed {
 sub getX2 {
     my ($self) = @_;
     return $self->SUPER::getX2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getX2');
-        return unpack('l', pack('L', ($self->{x} + $self->getWidth()) & 0xffffffff));
+        return (((((0 + $self->{x}) + $self->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getY2 {
     my ($self) = @_;
     return $self->SUPER::getY2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getY2');
-        return unpack('l', pack('L', ($self->{y} + $self->getHeight()) & 0xffffffff));
+        return (((((0 + $self->{y}) + $self->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getZ2 {
     my ($self) = @_;
     return $self->SUPER::getZ2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getZ2');
-        return unpack('l', pack('L', (int(($self->{z} + $self->getDepth()))) & 0xffffffff));
+        return (((((do { use integer; (0 + $self->{z}) + $self->getDepth() })) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getCellWidth {
     my ($self) = @_;
     return $self->SUPER::getCellWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCellWidth');
-        return unpack('l', pack('L', ($self->{cellWidth}) & 0xffffffff));
+        return $self->{cellWidth};
 }
 
 
 sub getCellHeight {
     my ($self) = @_;
     return $self->SUPER::getCellHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCellHeight');
-        return unpack('l', pack('L', ($self->{cellHeight}) & 0xffffffff));
+        return $self->{cellHeight};
 }
 
 
 sub getCell {
     my ($self, $col, $row) = @_;
     return $self->SUPER::getCell(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getCell');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub getColumns {
     my ($self) = @_;
     return $self->SUPER::getColumns(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColumns');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub getRows {
     my ($self) = @_;
     return $self->SUPER::getRows(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRows');
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
@@ -175,14 +175,14 @@ sub setCell {
 sub getHalfWidth {
     my ($self) = @_;
     return $self->SUPER::getHalfWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfWidth');
-        return unpack('l', pack('L', ($self->{halfWidth}) & 0xffffffff));
+        return $self->{halfWidth};
 }
 
 
 sub getHalfHeight {
     my ($self) = @_;
     return $self->SUPER::getHalfHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfHeight');
-        return unpack('l', pack('L', ($self->{halfHeight}) & 0xffffffff));
+        return $self->{halfHeight};
 }
 
 
@@ -196,14 +196,14 @@ sub getDataId {
 sub getHalfCellWidth {
     my ($self) = @_;
     return $self->SUPER::getHalfCellWidth(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfCellWidth');
-        return unpack('l', pack('L', ($self->{halfCellWidth}) & 0xffffffff));
+        return $self->{halfCellWidth};
 }
 
 
 sub getHalfCellHeight {
     my ($self) = @_;
     return $self->SUPER::getHalfCellHeight(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getHalfCellHeight');
-        return unpack('l', pack('L', ($self->{halfCellHeight}) & 0xffffffff));
+        return $self->{halfCellHeight};
 }
 
 
@@ -221,17 +221,17 @@ sub isOnTileLayer {
 sub getAnimatedTile {
     my ($self, $animationTileIndex) = @_;
     return $self->SUPER::getAnimatedTile(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getAnimatedTile');
-        return unpack('l', pack('L', ($animationTileIndex) & 0xffffffff));
+        return $animationTileIndex;
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
 use org::allbinary::graphics::paint::PaintableInterface ();
 use org::allbinary::layer::Layer ();
 use org::allbinary::layer::NamedInterface ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::string::CommonStrings ();
 
 1;
 

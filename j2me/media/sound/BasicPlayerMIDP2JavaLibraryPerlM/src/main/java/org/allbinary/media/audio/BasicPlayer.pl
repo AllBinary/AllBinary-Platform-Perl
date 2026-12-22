@@ -80,7 +80,7 @@ sub removePlayerListener {
 
 sub getState {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{stateP}) & 0xffffffff));
+        return $self->{stateP};
 }
 
 
@@ -139,7 +139,7 @@ sub setLoopCount {
 
 sub getLoopCount {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{loopCountP}) & 0xffffffff));
+        return $self->{loopCountP};
 }
 
 

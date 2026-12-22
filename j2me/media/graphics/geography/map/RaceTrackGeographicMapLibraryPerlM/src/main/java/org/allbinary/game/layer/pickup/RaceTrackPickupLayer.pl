@@ -23,13 +23,13 @@ our $NAME = "RaceTrackPickupLayer";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{viewPositionEventHandler} = 'org::allbinary::view::event::ViewPositionEventHandler'->getInstance();
+    $self->{viewPositionEventHandler} = ($java::lang::Object::jloaded{'org::allbinary::view::event::ViewPositionEventHandler'} // java::lang::Object::jload('org::allbinary::view::event::ViewPositionEventHandler'))->getInstance();
 }
 
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new($NAME, ($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), 0, ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0), 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 0, 0), 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
+    my $self = $class->SUPER::new($NAME, ($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO // java::lang::Object::jstatic('org::allbinary::game::multiplayer::layer::RemoteInfo', 'REMOTE_INFO')), 0, ($org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory', 'NULL_COUNTED_PICKUP_LAYER_FACTORY')), ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0), ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO}, 0, 0), ($java::lang::Object::jloaded{'org::allbinary::game::view::TileLayerPositionIntoViewPosition'} // java::lang::Object::jload('org::allbinary::game::view::TileLayerPositionIntoViewPosition'))->new());
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -55,16 +55,16 @@ sub setDestroyed {
 }
 
 use java::lang::Object ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
+# lazy: use org::allbinary::animation::NullAnimationFactory ();
+# lazy: use org::allbinary::game::identification::BasicGroupFactory ();
+# lazy: use org::allbinary::game::layer::AllBinaryTiledLayer ();
 use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::view::ViewPosition ();
-use org::allbinary::view::event::ViewPositionEventHandler ();
+# lazy: use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
+# lazy: use org::allbinary::graphics::PointFactory ();
+# lazy: use org::allbinary::graphics::Rectangle ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::view::ViewPosition ();
+# lazy: use org::allbinary::view::event::ViewPositionEventHandler ();
 use org::allbinary::game::layer::pickup::PickupLayer ();
 use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory ();
 

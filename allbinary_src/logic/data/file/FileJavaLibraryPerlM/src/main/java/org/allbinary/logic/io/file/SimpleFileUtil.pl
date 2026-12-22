@@ -80,10 +80,12 @@ sub loadFileAsListReturnLine {
             my $outputStream2 = 'java::io::ByteArrayOutputStream'->new($max);
             $byteArray = $self->{streamUtil}->getByteArray($inputStream, $outputStream2, $byteArray1);
             $self->{streamUtil}->close($inputStream);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{streamUtil}->close($inputStream);
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{ADD}, $e);
-        }
+            } else { die $jexception; }}
         if (!defined($byteArray)) {
             return $stringList;
         }
@@ -93,8 +95,8 @@ sub loadFileAsListReturnLine {
         my $returnLine = 0;
         while ($index < $size) {
             $startIndex = $index;
-            while ($index < $size - 1 && $byteArray->[$index] != ord("\n")) {
-                $index++;
+            while ($index < (((($size - 1) & 4294967295) ^ 2147483648) - 2147483648) && $byteArray->[$index] != ord("\n")) {
+                (++$index > 2147483647 && ($index = -2147483648));
             }
             if ($includeReturnLine == 0) {
                 if ($index > 0 && $byteArray->[$index - 1] == ord("\r")) {
@@ -103,9 +105,9 @@ sub loadFileAsListReturnLine {
                     $returnLine = 0;
                 }
             }
-            my $s = pack("C*", @{$byteArray}[$startIndex .. $startIndex + (($index + $includeReturnLine - $returnLine - $startIndex)) - 1]);
+            my $s = pack("C*", @{$byteArray}[$startIndex .. $startIndex + (((((($index + $includeReturnLine - $returnLine - $startIndex) & 4294967295) ^ 2147483648) - 2147483648))) - 1]);
             $stringList->add($s);
-            $index++;
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         return $stringList;
 }

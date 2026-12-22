@@ -36,7 +36,7 @@ sub new {
         my $objectArray = ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->getKeysAsArray($hashtable);
         my $size = scalar(@{$objectArray});
         for (my $index = 0; $index < $size; $index++) {
-            $self->{keys}->[$index] = $hashtable->get($objectArray->[$index]);
+            do { my $ja = $self->{keys}; my $ji = $index; $ja->[$ji] = $hashtable->get($objectArray->[$index]) };
         }
     return $self;
 }

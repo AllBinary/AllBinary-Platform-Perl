@@ -63,11 +63,11 @@ sub count {
         my $count = 0;
         my $size = length($string);
         for (my $index = 0; $index < $size; $index++) {
-            if (substr($string, $index, 1) eq $aChar) {
-                $count++;
+            if ((($index) >= 0 && ($index) < length($string) ? substr($string, $index, 1) : java::lang::Object::jsioobe($index, $string)) eq $aChar) {
+                (++$count > 2147483647 && ($count = -2147483648));
             }
         }
-        return unpack('l', pack('L', ($count) & 0xffffffff));
+        return $count;
 }
 
 

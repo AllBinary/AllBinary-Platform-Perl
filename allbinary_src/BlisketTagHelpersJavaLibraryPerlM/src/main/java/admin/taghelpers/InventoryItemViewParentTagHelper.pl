@@ -42,17 +42,16 @@ sub getInventoryItemView {
             $self->checkForValidationViewHelper($inventoryTag->getHelper());
             my $validationViewHelper = $inventoryTag->getHelper();
             my $viewObject = $validationViewHelper->getViewObject();
-            if (!java::lang::Object::jsame($viewObject->getTypeId(), ($views::admin::inventory::InventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::InventoryItemView', 'TYPE_ID')))
-            ) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            if ($viewObject->getTypeId() != ($views::admin::inventory::InventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::InventoryItemView', 'TYPE_ID'))) {
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Must have ");
                 $stringBuffer->append("InventoryItemView and not: ");
                 $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die (java::lang::Object::jstring($stringBuffer));
+                die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring($stringBuffer));
             }
             return $viewObject;
         } else {
-            die ("Must have parent tag.");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Must have parent tag.");
         }
 }
 
@@ -64,17 +63,16 @@ sub getDownloadableInventoryItemView {
             $self->checkForValidationViewHelper($inventoryTag->getHelper());
             my $validationViewHelper = $inventoryTag->getHelper();
             my $viewObject = $validationViewHelper->getViewObject();
-            if (!java::lang::Object::jsame($viewObject->getTypeId(), ($views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::download::DownloadableInventoryItemView', 'TYPE_ID')))
-            ) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            if ($viewObject->getTypeId() != ($views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::download::DownloadableInventoryItemView', 'TYPE_ID'))) {
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Must have ");
                 $stringBuffer->append("DownloadableInventoryItemView and not: ");
                 $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die (java::lang::Object::jstring($stringBuffer));
+                die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring($stringBuffer));
             }
             return $viewObject;
         } else {
-            die ("Must have parent tag.");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Must have parent tag.");
         }
 }
 
@@ -86,18 +84,16 @@ sub getRequestMapInterface {
             $self->checkForValidationViewHelper($inventoryTag->getHelper());
             my $validationViewHelper = $inventoryTag->getHelper();
             my $viewObject = $validationViewHelper->getViewObject();
-            if (!java::lang::Object::jsame($viewObject->getTypeId(), ($views::admin::inventory::InventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::InventoryItemView', 'TYPE_ID')))
-             && !java::lang::Object::jsame($viewObject->getTypeId(), ($views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::download::DownloadableInventoryItemView', 'TYPE_ID')))
-            ) {
-                my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            if ($viewObject->getTypeId() != ($views::admin::inventory::InventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::InventoryItemView', 'TYPE_ID')) && $viewObject->getTypeId() != ($views::admin::inventory::download::DownloadableInventoryItemView::TYPE_ID // java::lang::Object::jstatic('views::admin::inventory::download::DownloadableInventoryItemView', 'TYPE_ID'))) {
+                my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                 $stringBuffer->append("Must have ");
                 $stringBuffer->append("specific TYPE_ID and not: ");
                 $stringBuffer->append(ref($inventoryTag->getHelper()));
-                die (java::lang::Object::jstring($stringBuffer));
+                die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring($stringBuffer));
             }
             return $viewObject;
         } else {
-            die ("Must have parent tag.");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Must have parent tag.");
         }
 }
 
@@ -106,20 +102,20 @@ sub getRequestMapInterface {
 sub checkForValidationViewHelper {
     my ($self, $helperObject) = @_;
         if (!(((Scalar::Util::blessed($helperObject) && $helperObject->isa('taghelpers::ValidationViewHelper'))))) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Must have ");
             $stringBuffer->append("ValidationViewHelper");
             $stringBuffer->append("and not: ");
             $stringBuffer->append(ref($helperObject));
-            die (java::lang::Object::jstring($stringBuffer));
+            die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring($stringBuffer));
         }
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::http::request::RequestMapInterface ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::visual::transform::TransformInterface ();
+# lazy: use org::allbinary::logic::communication::http::request::RequestMapInterface ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::visual::transform::TransformInterface ();
 use taghelpers::ValidationViewHelper ();
 use tags::HelperTag ();
 use views::admin::inventory::InventoryItemView ();

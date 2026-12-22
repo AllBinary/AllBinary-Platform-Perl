@@ -55,7 +55,7 @@ sub setName {
 
 sub toString {
     my ($self) = @_;
-        return $self->{SPELL_GAME_SKILL_TYPE} . $self->getName();
+        return ($self->{SPELL_GAME_SKILL_TYPE} // 'null') . ($self->getName() // 'null');
 }
 
 use java::lang::Object ();

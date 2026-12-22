@@ -45,21 +45,21 @@ sub new {
 sub getNext {
     my ($self, $data) = @_;
         my $length = scalar(@{$data});
-        my $i = $length - 1;
+        my $i = (((($length - 1) & 4294967295) ^ 2147483648) - 2147483648);
         while ($data->[$i - 1] >= $data->[$i]) {
-            $i = $i - 1;
+            $i = (((($i - 1) & 4294967295) ^ 2147483648) - 2147483648);
         }
         my $j = $length;
         while ($data->[$j - 1] <= $data->[$i - 1]) {
-            $j = $j - 1;
+            $j = (((($j - 1) & 4294967295) ^ 2147483648) - 2147483648);
         }
-        $self->swap($data, $i - 1, $j - 1);
-        $i++;
+        $self->swap($data, (((($i - 1) & 4294967295) ^ 2147483648) - 2147483648), (((($j - 1) & 4294967295) ^ 2147483648) - 2147483648));
+        (++$i > 2147483647 && ($i = -2147483648));
         $j = $length;
         while ($i < $j) {
-            $self->swap($data, $i - 1, $j - 1);
-            $i++;
-            $j--;
+            $self->swap($data, (((($i - 1) & 4294967295) ^ 2147483648) - 2147483648), (((($j - 1) & 4294967295) ^ 2147483648) - 2147483648));
+            (++$i > 2147483647 && ($i = -2147483648));
+            (--$j < -2147483648 && ($j = 2147483647));
         }
 }
 
@@ -77,7 +77,7 @@ sub factorial {
         my $temp = 1;
         if ($dataLength > 1) {
             for (my $i = 1; $i <= $dataLength; $i++) {
-                $temp *= $i;
+                $temp = do { use integer; $temp * ($i) };
             }
         }
         return $temp;
@@ -89,7 +89,7 @@ sub generate {
         my $iterations = $self->factorial(scalar(@{$data}));
         print($self->{TOTAL_ITERATIONS_TABLE});
         print($iterations, "\n");
-        for (my $count = 0; $count < $iterations - 1; $count++) {
+        for (my $count = 0; $count < do { use integer; $iterations - 1 }; $count = do { use integer; $count + 1 }) {
             $self->getNext($data);
             $visitor->visit($self);
         }

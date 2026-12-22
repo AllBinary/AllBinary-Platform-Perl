@@ -32,9 +32,9 @@ sub new {
 # throws Exception
 sub process {
     my ($class, $keyActionScriptInputInterface) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $logUtil->putF('org::allbinary::string::CommonLabels'->getInstance()->{START} . java::lang::Object::jstring($keyActionScriptInputInterface), "KeyInputAutomationProcessor", $commonStrings->{PROCESS});
+        my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+        $logUtil->putF((($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START} // 'null') . (java::lang::Object::jstring($keyActionScriptInputInterface) // 'null'), "KeyInputAutomationProcessor", $commonStrings->{PROCESS});
         my $inputRobotInterface = $keyActionScriptInputInterface->getInputRobotInterface();
         my $integer = $keyActionScriptInputInterface->getKeyArray();
         if ($keyActionScriptInputInterface->getDelayBetweenKeys() == 0) {
@@ -44,7 +44,7 @@ sub process {
                 }
             }
             'java::lang::Thread'->sleep($keyActionScriptInputInterface->getTime());
-            for (my $index = scalar(@{$keyActionScriptInputInterface->getKeyArray()}) - 1; $index >= 0; $index--) {
+            for (my $index = ((((scalar(@{$keyActionScriptInputInterface->getKeyArray()}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
                 if ($keyActionScriptInputInterface->isRelease()) {
                     $inputRobotInterface->keyRelease($integer->[$index]);
                 }
@@ -58,10 +58,10 @@ sub process {
                 if ($keyActionScriptInputInterface->isRelease()) {
                     $inputRobotInterface->keyRelease($integer->[$index]);
                 }
-                my $timeHelper = 'org::allbinary::time::TimeDelayHelper'->new($keyActionScriptInputInterface->getDelayBetweenKeys());
+                my $timeHelper = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new($keyActionScriptInputInterface->getDelayBetweenKeys());
                 my $toLong = 0;
                 while (!($timeHelper->isTimeTNT()) || $toLong > 6000) {
-                    $toLong++;
+                    (++$toLong > 2147483647 && ($toLong = -2147483648));
                     'java::lang::Thread'->sleep(50);
                 }
             }
@@ -69,11 +69,11 @@ sub process {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::time::TimeDelayHelper ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::time::TimeDelayHelper ();
 use java::lang::Thread ();
 
 1;

@@ -43,13 +43,13 @@ sub getFreeMemoryBytes {
 
 sub getFreeMemoryKilobytes {
     my ($self) = @_;
-        return int($self->getFreeMemoryBytes() / 1024);
+        return do { use integer; $self->getFreeMemoryBytes() / 1024 };
 }
 
 
 sub getFreeMemoryMegabytes {
     my ($self) = @_;
-        return int($self->getFreeMemoryKilobytes() / 1024);
+        return do { use integer; $self->getFreeMemoryKilobytes() / 1024 };
 }
 
 
@@ -61,13 +61,13 @@ sub getMaxMemoryBytes {
 
 sub getMaxMemoryKilobytes {
     my ($self) = @_;
-        return int($self->getMaxMemoryBytes() / 1024);
+        return do { use integer; $self->getMaxMemoryBytes() / 1024 };
 }
 
 
 sub getMaxMemoryMegabytes {
     my ($self) = @_;
-        return int($self->getMaxMemoryKilobytes() / 1024);
+        return do { use integer; $self->getMaxMemoryKilobytes() / 1024 };
 }
 
 
@@ -79,13 +79,13 @@ sub getTotalMemoryBytes {
 
 sub getTotalMemoryKilobytes {
     my ($self) = @_;
-        return int($self->getTotalMemoryBytes() / 1024);
+        return do { use integer; $self->getTotalMemoryBytes() / 1024 };
 }
 
 
 sub getTotalMemoryMegabytes {
     my ($self) = @_;
-        return int($self->getTotalMemoryKilobytes() / 1024);
+        return do { use integer; $self->getTotalMemoryKilobytes() / 1024 };
 }
 
 

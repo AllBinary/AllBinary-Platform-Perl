@@ -49,18 +49,18 @@ sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->SUPER::paintXY($graphics, $x, $y);
-        for (my $index = scalar(@{$self->{animationArray}}); --$index >= 0; ) {
+        for (my $index = scalar(@{$self->{animationArray}}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $self->{animationArray}->[$index]->paintXY($graphics, $x, $y);
         }
 }
 
 use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use javax::microedition::lcdui::Image ();
 use org::allbinary::graphics::form::item::ABCustomImageItem ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::layer::LayerInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::Animation ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::layer::LayerInterfaceFactoryInterface ();
 
 1;
 

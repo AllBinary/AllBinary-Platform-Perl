@@ -29,12 +29,12 @@ sub new {
 
 sub getInstance {
     my ($self, $rtsLayer) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::game::layer::RTSLayer ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
 use org::allbinary::game::input::RTSLayerFormFactoryInterface ();
 
 1;

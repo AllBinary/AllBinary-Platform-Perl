@@ -37,7 +37,7 @@ sub new {
         $self->{image} = $image;
         $self->{basicColorArray} = $basicColorArray;
         if (scalar(@{$self->{basicColorArray}}) != 0 && $self->getSize() != scalar(@{$self->{basicColorArray}})) {
-            die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL})->appendint($self->getSize())->append("!=")->appendint(scalar(@{$self->{basicColorArray}}))));
+            die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{TOTAL_LABEL})->appendint($self->getSize())->append("!=")->appendint(scalar(@{$self->{basicColorArray}}))));
         }
     return $self;
 }
@@ -47,7 +47,7 @@ sub new {
 sub getAnimationSize {
     my ($self) = @_;
     return $self->SUPER::getAnimationSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getAnimationSize');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 
@@ -116,7 +116,7 @@ sub previousFrame {
 sub getSize {
     my ($self) = @_;
     return $self->SUPER::getSize(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSize');
-        return unpack('l', pack('L', ($self->{sprite}->getRawFrameCount()) & 0xffffffff));
+        return $self->{sprite}->getRawFrameCount();
 }
 
 
@@ -130,14 +130,14 @@ sub setFrame {
 sub getFrame {
     my ($self) = @_;
     return $self->SUPER::getFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getFrame');
-        return unpack('l', pack('L', ($self->{sprite}->getFrame()) & 0xffffffff));
+        return $self->{sprite}->getFrame();
 }
 
 
 sub isLastFrame {
     my ($self) = @_;
     return $self->SUPER::isLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isLastFrame');
-        if ($self->{sprite}->getFrame() == $self->getSize() - 1) {
+        if ($self->{sprite}->getFrame() == (((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
             return 1;
         } else {
             return 0;
@@ -148,7 +148,7 @@ sub isLastFrame {
 sub getLastFrame {
     my ($self) = @_;
     return $self->SUPER::getLastFrame(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getLastFrame');
-        return unpack('l', pack('L', ($self->getSize()) & 0xffffffff));
+        return $self->getSize();
 }
 
 

@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::shader::ShaderManager'->new(-1, -1) };
+tie our $instance, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::shader::ShaderManager'} // java::lang::Object::jload('org::allbinary::graphics::opengles::shader::ShaderManager'))->new(-1, -1) };
 
 sub new {
     my ($class) = @_;
@@ -35,7 +35,7 @@ sub getInstance {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::graphics::opengles::shader::ShaderManager ();
+# lazy: use org::allbinary::graphics::opengles::shader::ShaderManager ();
 
 1;
 

@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{items} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{items} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -132,7 +132,7 @@ sub toXmlNode {
         my $size = scalar(@{$itemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $itemArray->[$index];
-            $node->appendChild('org::allbinary::business::user::commerce::inventory::item::ItemView'->new($item, 'org::allbinary::util::BasicArrayListD'->new())->toXmlNode($document));
+            $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::ItemView'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::ItemView'))->new($item, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new())->toXmlNode($document));
         }
         return $node;
 }
@@ -140,13 +140,13 @@ sub toXmlNode {
 use java::lang::Object ();
 use java::util::HashSet ();
 use java::util::Set ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::business::user::commerce::inventory::item::Item ();
-use org::allbinary::business::user::commerce::inventory::item::ItemView ();
-use org::allbinary::logic::StdUtil ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::Item ();
+# lazy: use org::allbinary::business::user::commerce::inventory::item::ItemView ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use org::allbinary::business::user::commerce::inventory::basket::BasketData ();
 
 1;

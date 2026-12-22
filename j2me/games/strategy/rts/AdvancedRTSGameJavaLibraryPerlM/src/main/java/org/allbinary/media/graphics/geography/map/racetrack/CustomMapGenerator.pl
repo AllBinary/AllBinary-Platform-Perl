@@ -25,7 +25,7 @@ sub _init_fields {
     $self->{customMapArray} = undef unless exists $self->{customMapArray};
     $self->{raceTrackGeographicMap} = undef unless exists $self->{raceTrackGeographicMap};
     $self->{geographicMapCellTypeFactory} = undef unless exists $self->{geographicMapCellTypeFactory};
-    $self->{dropCellPositionHistory} = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance();
+    $self->{dropCellPositionHistory} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'))->getInstance();
 }
 
 
@@ -39,7 +39,7 @@ sub new {
         my $size2 = scalar(@{$mapArray->[0]});
         $self->{customMapArray} = [map { [(0) x ($size2)] } 1 .. (scalar(@{$mapArray}))];
         if (scalar(@{$mapArray}) != scalar(@{$self->{customMapArray}}) || scalar(@{$mapArray->[0]}) != scalar(@{$self->{customMapArray}->[0]})) {
-            die ("Array Incorrect");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Array Incorrect");
         }
     return $self;
 }
@@ -50,10 +50,10 @@ sub copyMapIntoCustomMap {
     my ($self) = @_;
     return $self->SUPER::copyMapIntoCustomMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::copyMapIntoCustomMap');
         my $mapArray = $self->{raceTrackGeographicMap}->getRaceTrackData()->getMapArray();
-        my $startIndex2 = scalar(@{$mapArray->[0]}) - 1;
-        for (my $index = scalar(@{$mapArray}) - 1; $index >= 0; $index--) {
+        my $startIndex2 = ((((scalar(@{$mapArray->[0]}) - 1) & 4294967295) ^ 2147483648) - 2147483648);
+        for (my $index = ((((scalar(@{$mapArray}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             for (my $index2 = $startIndex2; $index2 >= 0; $index2--) {
-                $self->{customMapArray}->[$index]->[$index2] = $self->getCustomType($index2, $index, $mapArray->[$index]->[$index2]);
+                do { my $ja = $self->{customMapArray}->[$index]; my $ji = $index2; $ja->[$ji] = $self->getCustomType($index2, $index, $mapArray->[$index]->[$index2]) };
             }
         }
 }
@@ -70,15 +70,14 @@ sub getCustomType {
             my $layer = $self->{dropCellPositionHistory}->getLayerInterface($cellPosition);
             if (java::lang::Object::jsame($layer, ($org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER // java::lang::Object::jstatic('org::allbinary::layer::AllBinaryLayer', 'NULL_ALLBINARY_LAYER')))
             ) {
-                return unpack('l', pack('L', ($emptyType) & 0xffffffff));
+                return $emptyType;
             }
             my $rtsLayer = $layer;
-            if (!((java::lang::Object::jsame($rtsLayer->getType(), 'org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType())
-            ))) {
-                return unpack('l', pack('L', ($emptyType) & 0xffffffff));
+            if (!(($rtsLayer->getType() == ($java::lang::Object::jloaded{'org::allbinary::game::layer::waypoint::WaypointLayer'} // java::lang::Object::jload('org::allbinary::game::layer::waypoint::WaypointLayer'))->getStaticType()))) {
+                return $emptyType;
             }
         }
-        return unpack('l', pack('L', ($currentType) & 0xffffffff));
+        return $currentType;
 }
 
 
@@ -89,13 +88,13 @@ sub getCustomMapArray {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::waypoint::WaypointLayer ();
-use org::allbinary::graphics::CellPosition ();
+# lazy: use org::allbinary::game::layer::AdvancedRTSGameLayer ();
+# lazy: use org::allbinary::game::layer::waypoint::WaypointLayer ();
+# lazy: use org::allbinary::graphics::CellPosition ();
 use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
+# lazy: use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+# lazy: use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
 use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase ();
 
 1;

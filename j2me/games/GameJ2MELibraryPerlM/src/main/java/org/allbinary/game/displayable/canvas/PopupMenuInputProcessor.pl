@@ -82,12 +82,14 @@ sub processInputList {
             if ($size > 0 || $motionInputsIndex >= 0) {
                 return 1;
             } else {
-                return unpack('l', pack('L', (-1) & 0xffffffff));
+                return -1;
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, ($java::lang::Object::jloaded{'org::allbinary::game::input::GameInputStrings'} // java::lang::Object::jload('org::allbinary::game::input::GameInputStrings'))->getInstance()->{PROCESS_INPUT}, $e);
-            return unpack('l', pack('L', (-1) & 0xffffffff));
-        }
+            return -1;
+            } else { die $jexception; }}
 }
 
 
@@ -95,13 +97,13 @@ sub processInputList {
 sub processMotionInputs {
     my ($self) = @_;
     return $self->SUPER::processMotionInputs(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::processMotionInputs');
-        my $lastIndex = $self->{motionGestureEventList}->size() - 1;
+        my $lastIndex = (((($self->{motionGestureEventList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648);
         if ($lastIndex >= 0) {
             my $motionGestureEvent = $self->{motionGestureEventList}->{objectArray}->[$lastIndex];
             $self->processMotionInput($motionGestureEvent);
         }
         $self->{motionGestureEventList}->clear();
-        return unpack('l', pack('L', ($lastIndex) & 0xffffffff));
+        return $lastIndex;
 }
 
 
@@ -119,7 +121,7 @@ sub processMotionInput {
             ) {
             my $point = $motionGestureEvent->getCurrentPoint();
             my $rectPoint = $self->{rectangle}->getPoint();
-            if ($self->{rectangleCollisionUtil}->isInside($rectPoint->getX(), $rectPoint->getY(), $self->{rectangle}->getMaxX() + 20, $self->{rectangle}->getMaxY(), $point->getX(), $point->getY())) {
+            if ($self->{rectangleCollisionUtil}->isInside($rectPoint->getX(), $rectPoint->getY(), (((($self->{rectangle}->getMaxX() + 20) & 4294967295) ^ 2147483648) - 2147483648), $self->{rectangle}->getMaxY(), $point->getX(), $point->getY())) {
                 if ($self->{clickTimeHelper}->isTimeTNT()) {
                     my $gameCanvas = $self->getCanvas();
                     $gameCanvas->toggleMenu();

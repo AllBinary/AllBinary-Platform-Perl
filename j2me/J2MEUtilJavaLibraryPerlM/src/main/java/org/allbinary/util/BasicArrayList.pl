@@ -36,19 +36,19 @@ sub addAt {
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
-            die (java::lang::Object::jstring($stringBuffer));
+            die java::lang::Throwable::jnew('java::lang::IndexOutOfBoundsException', java::lang::Object::jstring($stringBuffer));
         }
-        $self->ensureCapacity($self->{currentIndex} + 1);
-        java::lang::System::arraycopy($self->{objectArray}, $index, $self->{objectArray}, $index + 1, $self->{currentIndex} - $index);
+        $self->ensureCapacity((((($self->{currentIndex} + 1) & 4294967295) ^ 2147483648) - 2147483648));
+        java::lang::System::arraycopy($self->{objectArray}, $index, $self->{objectArray}, (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{currentIndex} - $index) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{objectArray}->[$index] = $element;
-        $self->{currentIndex}++;
+        (++$self->{currentIndex} > 2147483647 && ($self->{currentIndex} = -2147483648));
 }
 
 
 sub add {
     my ($self, $anyType) = @_;
-        $self->ensureCapacity($self->{currentIndex} + 1);
-        $self->{objectArray}->[$self->{currentIndex}++] = $anyType;
+        $self->ensureCapacity((((($self->{currentIndex} + 1) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->{objectArray}->[($self->{currentIndex}++ + 0 * ($self->{currentIndex} > 2147483647 && ($self->{currentIndex} = -2147483648)))] = $anyType;
         return 1;
 }
 
@@ -61,14 +61,14 @@ sub removeAt {
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
-            die (java::lang::Object::jstring($stringBuffer));
+            die java::lang::Throwable::jnew('java::lang::IndexOutOfBoundsException', java::lang::Object::jstring($stringBuffer));
         }
         my $oldValue = $self->{objectArray}->[$index];
-        my $numMoved = $self->{currentIndex} - $index - 1;
+        my $numMoved = (((($self->{currentIndex} - $index - 1) & 4294967295) ^ 2147483648) - 2147483648);
         if ($numMoved > 0) {
-            java::lang::System::arraycopy($self->{objectArray}, $index + 1, $self->{objectArray}, $index, $numMoved);
+            java::lang::System::arraycopy($self->{objectArray}, (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648), $self->{objectArray}, $index, $numMoved);
         }
-        $self->{objectArray}->[--$self->{currentIndex}] = undef;
+        $self->{objectArray}->[(--$self->{currentIndex} < -2147483648 ? ($self->{currentIndex} = 2147483647) : $self->{currentIndex})] = undef;
         return $oldValue;
 }
 
@@ -78,11 +78,11 @@ sub remove {
         if (!defined($anyType)) {
             for (my $index = 0; $index < $self->{currentIndex}; $index++) {
                 if (!defined($self->{objectArray}->[$index])) {
-                    my $numMoved = $self->{currentIndex} - $index - 1;
+                    my $numMoved = (((($self->{currentIndex} - $index - 1) & 4294967295) ^ 2147483648) - 2147483648);
                     if ($numMoved > 0) {
-                        java::lang::System::arraycopy($self->{objectArray}, $index + 1, $self->{objectArray}, $index, $numMoved);
+                        java::lang::System::arraycopy($self->{objectArray}, (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648), $self->{objectArray}, $index, $numMoved);
                     }
-                    $self->{objectArray}->[--$self->{currentIndex}] = undef;
+                    $self->{objectArray}->[(--$self->{currentIndex} < -2147483648 ? ($self->{currentIndex} = 2147483647) : $self->{currentIndex})] = undef;
                     return 1;
                 }
             }
@@ -90,11 +90,11 @@ sub remove {
             for (my $index = 0; $index < $self->{currentIndex}; $index++) {
                 if (java::lang::Object::jsame($anyType, $self->{objectArray}->[$index])
              || java::lang::Object::jequals($anyType, $self->{objectArray}->[$index])) {
-                    my $numMoved = $self->{currentIndex} - $index - 1;
+                    my $numMoved = (((($self->{currentIndex} - $index - 1) & 4294967295) ^ 2147483648) - 2147483648);
                     if ($numMoved > 0) {
-                        java::lang::System::arraycopy($self->{objectArray}, $index + 1, $self->{objectArray}, $index, $numMoved);
+                        java::lang::System::arraycopy($self->{objectArray}, (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648), $self->{objectArray}, $index, $numMoved);
                     }
-                    $self->{objectArray}->[--$self->{currentIndex}] = undef;
+                    $self->{objectArray}->[(--$self->{currentIndex} < -2147483648 ? ($self->{currentIndex} = 2147483647) : $self->{currentIndex})] = undef;
                     return 1;
                 }
             }
@@ -119,10 +119,10 @@ sub removeAll2 {
 
 sub addAll2 {
     my ($self, $list) = @_;
-        $self->ensureCapacity($self->{currentIndex} + $list->{currentIndex});
+        $self->ensureCapacity((((($self->{currentIndex} + $list->{currentIndex}) & 4294967295) ^ 2147483648) - 2147483648));
         my $listSize = $list->{currentIndex};
         for (my $index = 0; $index < $listSize; $index++) {
-            $self->{objectArray}->[$self->{currentIndex}++] = $list->{objectArray}->[$index];
+            $self->{objectArray}->[($self->{currentIndex}++ + 0 * ($self->{currentIndex} > 2147483647 && ($self->{currentIndex} = -2147483648)))] = $list->{objectArray}->[$index];
         }
         return 1;
 }
@@ -138,9 +138,9 @@ sub addAllList {
 sub addAll {
     my ($self, $newObjectArray) = @_;
         my $numSize = scalar(@{$newObjectArray});
-        $self->ensureCapacity($self->{currentIndex} + $numSize);
+        $self->ensureCapacity((((($self->{currentIndex} + $numSize) & 4294967295) ^ 2147483648) - 2147483648));
         java::lang::System::arraycopy($newObjectArray, 0, $self->{objectArray}, $self->{currentIndex}, $numSize);
-        $self->{currentIndex} += $numSize;
+        $self->{currentIndex} = (((($self->{currentIndex} + ($numSize)) & 4294967295) ^ 2147483648) - 2147483648);
         return $numSize != 0;
 }
 
@@ -149,7 +149,7 @@ sub ensureCapacity {
     my ($self, $minSize) = @_;
         my $oldCapacity = scalar(@{$self->{objectArray}});
         if ($minSize > $oldCapacity) {
-            my $newCapacity = (POSIX::floor((($oldCapacity * 3)) / (2 ** (1)))) + 1;
+            my $newCapacity = (((((do { use integer; ((((($oldCapacity * 3) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 }) + 1) & 4294967295) ^ 2147483648) - 2147483648);
             if ($newCapacity < $minSize) {
                 $newCapacity = $minSize;
             }
@@ -172,36 +172,36 @@ sub indexOf {
         if (!defined($anyType)) {
             for (my $i = 0; $i < $self->{currentIndex}; $i++) {
                 if (!defined($self->{objectArray}->[$i])) {
-                    return unpack('l', pack('L', ($i) & 0xffffffff));
+                    return $i;
                 }
             }
         } else {
             for (my $i = 0; $i < $self->{currentIndex}; $i++) {
                 if (java::lang::Object::jequals($anyType, $self->{objectArray}->[$i])) {
-                    return unpack('l', pack('L', ($i) & 0xffffffff));
+                    return $i;
                 }
             }
         }
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
 sub lastIndexOf {
     my ($self, $anyType) = @_;
         if (!defined($anyType)) {
-            for (my $i = $self->{currentIndex} - 1; $i >= 0; $i--) {
+            for (my $i = (((($self->{currentIndex} - 1) & 4294967295) ^ 2147483648) - 2147483648); $i >= 0; $i--) {
                 if (!defined($self->{objectArray}->[$i])) {
-                    return unpack('l', pack('L', ($i) & 0xffffffff));
+                    return $i;
                 }
             }
         } else {
-            for (my $i = $self->{currentIndex} - 1; $i >= 0; $i--) {
+            for (my $i = (((($self->{currentIndex} - 1) & 4294967295) ^ 2147483648) - 2147483648); $i >= 0; $i--) {
                 if (java::lang::Object::jequals($anyType, $self->{objectArray}->[$i])) {
-                    return unpack('l', pack('L', ($i) & 0xffffffff));
+                    return $i;
                 }
             }
         }
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
@@ -213,7 +213,7 @@ sub get {
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
-            die (java::lang::Object::jstring($stringBuffer));
+            die java::lang::Throwable::jnew('java::lang::IndexOutOfBoundsException', java::lang::Object::jstring($stringBuffer));
         }
         return $self->{objectArray}->[$index];
 }
@@ -227,7 +227,7 @@ sub set {
             $stringBuffer->appendint($index);
             $stringBuffer->append($org::allbinary::util::BasicArrayList::SIZE);
             $stringBuffer->appendint($self->{currentIndex});
-            die (java::lang::Object::jstring($stringBuffer));
+            die java::lang::Throwable::jnew('java::lang::IndexOutOfBoundsException', java::lang::Object::jstring($stringBuffer));
         }
         my $oldValue = $self->{objectArray}->[$index];
         $self->{objectArray}->[$index] = $element;
@@ -246,7 +246,7 @@ sub clear {
 
 sub size {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{currentIndex}) & 0xffffffff));
+        return $self->{currentIndex};
 }
 
 

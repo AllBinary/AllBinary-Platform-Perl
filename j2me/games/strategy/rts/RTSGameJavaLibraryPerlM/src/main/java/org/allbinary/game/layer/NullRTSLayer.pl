@@ -31,7 +31,7 @@ sub new {
 sub getName {
     my ($self) = @_;
     return $self->SUPER::getName(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getName');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -39,56 +39,56 @@ sub getName {
 sub processInput {
     my ($self, $layerManager) = @_;
     return $self->SUPER::processInput(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processInput');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub initInputProcessors {
     my ($self) = @_;
     return $self->SUPER::initInputProcessors(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initInputProcessors');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getGameNotificationHud {
     my ($self) = @_;
     return $self->SUPER::getGameNotificationHud(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameNotificationHud');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getCurrentScrollSelectionForm {
     my ($self) = @_;
     return $self->SUPER::getCurrentScrollSelectionForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentScrollSelectionForm');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub setCurrentScrollSelectionForm {
     my ($self, $currentScrollSelectionForm) = @_;
     return $self->SUPER::setCurrentScrollSelectionForm(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::form::ScrollSelectionForm'))) && __PACKAGE__->can('SUPER::setCurrentScrollSelectionForm');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getBuildingScrollSelectionForm {
     my ($self) = @_;
     return $self->SUPER::getBuildingScrollSelectionForm(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getBuildingScrollSelectionForm');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getPlayerGameInput {
     my ($self) = @_;
     return $self->SUPER::getPlayerGameInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPlayerGameInput');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub onEvent {
     my ($self, $eventObject) = @_;
     return $self->SUPER::onEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::util::event::AllBinaryEventObject'))) && __PACKAGE__->can('SUPER::onEvent');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -96,7 +96,7 @@ sub onEvent {
 sub onDestroyed {
     my ($self, $destroyedEvent) = @_;
     return $self->SUPER::onDestroyed(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::combat::destroy::event::DestroyedEvent'))) && __PACKAGE__->can('SUPER::onDestroyed');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
@@ -104,56 +104,56 @@ sub onDestroyed {
 sub processTick {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processTick(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processTick');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getCapital {
     my ($self) = @_;
     return $self->SUPER::getCapital(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCapital');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getRTSFormInput {
     my ($self) = @_;
     return $self->SUPER::getRTSFormInput(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getRTSFormInput');
-        return 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::input::form::NullRTSFormInputFactory'} // java::lang::Object::jload('org::allbinary::game::input::form::NullRTSFormInputFactory'))->getInstance();
 }
 
 
 sub add {
     my ($self, $sound) = @_;
     return $self->SUPER::add(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::audio::Sound'))) && __PACKAGE__->can('SUPER::add');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub getPlayerOwnedRTSLayers {
     my ($self) = @_;
     return $self->SUPER::getPlayerOwnedRTSLayers(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getPlayerOwnedRTSLayers');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 sub implmentsArtificialIntelligenceCompositeInterface {
     my ($self) = @_;
     return $self->SUPER::implmentsArtificialIntelligenceCompositeInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::implmentsArtificialIntelligenceCompositeInterface');
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud ();
-use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
-use org::allbinary::game::input::PlayerGameInput ();
-use org::allbinary::game::input::form::NullRTSFormInputFactory ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::layer::capital::Capital ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::media::audio::Sound ();
+# lazy: use org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud ();
+# lazy: use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
+# lazy: use org::allbinary::game::input::PlayerGameInput ();
+# lazy: use org::allbinary::game::input::form::NullRTSFormInputFactory ();
+# lazy: use org::allbinary::game::input::form::RTSFormInput ();
+# lazy: use org::allbinary::game::layer::capital::Capital ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::logic::util::event::AllBinaryEventObject ();
+# lazy: use org::allbinary::media::audio::Sound ();
 use org::allbinary::game::layer::NullPathFindingLayer ();
 use org::allbinary::game::layer::RTSPlayerLayerInterface ();
 

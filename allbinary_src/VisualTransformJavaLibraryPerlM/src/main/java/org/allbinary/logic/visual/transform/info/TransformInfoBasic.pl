@@ -130,7 +130,7 @@ sub getDataFile {
 sub getDataDocument {
     my ($self) = @_;
     return $self->SUPER::getDataDocument(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getDataDocument');
-        die ($self->{commonStrings}->{NOT_IMPLEMENTED});
+        die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
 
 
@@ -260,15 +260,15 @@ sub getPropertiesHashMap {
 
 use java::lang::Object ();
 use java::util::HashMap ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 # use javax::servlet::jsp::PageContext ();
 use org::allbinary::business::context::AbContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
-use org::allbinary::logic::io::path::AbPath ();
-use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
-use org::w3c::dom::Document ();
-use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::logic::io::path::AbPath ();
+# lazy: use org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
 use org::allbinary::logic::visual::transform::info::TransformInfoHttpInterface ();
 
 1;

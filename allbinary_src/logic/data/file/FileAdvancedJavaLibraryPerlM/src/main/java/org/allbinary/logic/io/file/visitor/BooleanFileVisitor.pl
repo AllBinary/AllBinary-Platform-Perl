@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::logic::util::visitor
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{filterStringBasicArrayList} = undef unless exists $self->{filterStringBasicArrayList};
 }
 
@@ -32,7 +32,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->setFilterStringBasicArrayList($filterStringBasicArrayList);
-        'org::allbinary::logic::communication::log::PreLogUtil'->put("Filter BasicArrayList: " . java::lang::Object::jstring($self->getFilterStringBasicArrayList()), $self, $self->{commonStrings}->{CONSTRUCTOR});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Filter BasicArrayList: " . (java::lang::Object::jstring($self->getFilterStringBasicArrayList()) // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
     return $self;
 }
 
@@ -89,11 +89,11 @@ sub visit_j1 {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::communication::log::PreLogUtil ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
 use org::allbinary::logic::util::visitor::VisitorInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 
 1;
 

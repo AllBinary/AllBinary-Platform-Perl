@@ -47,7 +47,7 @@ sub setInputAutomationModuleConfiguration {
 }
 
 use java::lang::Object ();
-use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
+# lazy: use org::allbinary::input::automation::module::configuration::InputAutomationModuleConfiguration ();
 
 1;
 

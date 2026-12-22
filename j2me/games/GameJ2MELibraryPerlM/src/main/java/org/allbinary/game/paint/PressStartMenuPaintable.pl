@@ -56,8 +56,8 @@ sub updateMeasurement {
     my ($self, $graphics) = @_;
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         my $font = $graphics->getFont();
-        $self->{beginWidth} = (POSIX::floor(($graphics->getFont()->stringWidth($self->{startString})) / (2 ** (1))));
-        $self->{line} = (4 * ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font)) + (POSIX::floor(($font->getHeight()) / (2 ** (1))));
+        $self->{beginWidth} = (do { use integer; $graphics->getFont()->stringWidth($self->{startString}) >> 1 });
+        $self->{line} = (((((((((4 * ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font)) & 4294967295) ^ 2147483648) - 2147483648)) + (do { use integer; $font->getHeight() >> 1 })) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
@@ -74,7 +74,7 @@ sub paint {
         }
         if ($self->isFlash()) {
             $self->{myFontProcessor}->process($graphics);
-            $graphics->drawString($self->{startString}, $self->{displayInfo}->getLastHalfWidth() - $self->{beginWidth}, $self->{displayInfo}->getLastHeight() - $self->{line}, $self->{anchor});
+            $graphics->drawString($self->{startString}, (((($self->{displayInfo}->getLastHalfWidth() - $self->{beginWidth}) & 4294967295) ^ 2147483648) - 2147483648), (((($self->{displayInfo}->getLastHeight() - $self->{line}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
         }
 }
 

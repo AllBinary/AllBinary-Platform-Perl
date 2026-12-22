@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'org::allbinary::input::automation::module::AbstractInputAutomationFactory';
 
-tie our $NAME, 'java::lang::LazyStatic', sub { "Test New Game" . ($org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'MODULE_NAME_END')) };
+tie our $NAME, 'java::lang::LazyStatic', sub { "Test New Game" . (($org::allbinary::input::automation::module::InputAutomationModuleData::MODULE_NAME_END // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'MODULE_NAME_END')) // 'null') };
 
 sub _init_fields {
     my ($self) = @_;
@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new($NAME, 'org::allbinary::input::automation::module::configuration::BlankModuleConfigurationJPanel'->new());
+    my $self = $class->SUPER::new($NAME, ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::configuration::BlankModuleConfigurationJPanel'} // java::lang::Object::jload('org::allbinary::input::automation::module::configuration::BlankModuleConfigurationJPanel'))->new());
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -62,8 +62,8 @@ use java::lang::LazyStatic ();
 # use javax::swing::JPanel ();
 use org::allbinary::input::automation::module::AbstractInputAutomationFactory ();
 use org::allbinary::input::automation::module::InputAutomationModuleData ();
-use org::allbinary::input::automation::module::configuration::BlankModuleConfigurationJPanel ();
-use org::allbinary::thread::RunnableInterface ();
+# lazy: use org::allbinary::input::automation::module::configuration::BlankModuleConfigurationJPanel ();
+# lazy: use org::allbinary::thread::RunnableInterface ();
 
 1;
 

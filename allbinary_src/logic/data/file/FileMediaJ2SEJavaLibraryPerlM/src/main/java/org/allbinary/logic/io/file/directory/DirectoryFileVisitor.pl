@@ -40,7 +40,7 @@ sub visit {
         my $index = 1;
         my $aFile = $file->getParentFile();
         while (defined((($aFile = $aFile->getParentFile())))) {
-            $index++;
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         if ($file->isDirectory() && $index < 5) {
             return 1;

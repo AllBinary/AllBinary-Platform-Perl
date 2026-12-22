@@ -37,14 +37,14 @@ sub getInstance {
 sub paint {
     my ($self, $graphics, $point, $nextPoint, $tiledLayer) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 5 || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::graphics::GPoint')) || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::GPoint')) || (defined($_[4]) && !UNIVERSAL::isa($_[4], 'org::allbinary::layer::Layer'))) && __PACKAGE__->can('SUPER::paint');
-        $graphics->drawLine($nextPoint->getX() - $tiledLayer->getXP(), $nextPoint->getY() - $tiledLayer->getYP(), $point->getX() - $tiledLayer->getXP(), $point->getY() - $tiledLayer->getYP());
+        $graphics->drawLine((((($nextPoint->getX() - $tiledLayer->getXP()) & 4294967295) ^ 2147483648) - 2147483648), (((($nextPoint->getY() - $tiledLayer->getYP()) & 4294967295) ^ 2147483648) - 2147483648), (((($point->getX() - $tiledLayer->getXP()) & 4294967295) ^ 2147483648) - 2147483648), (((($point->getY() - $tiledLayer->getYP()) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::layer::Layer ();
+# lazy: use javax::microedition::lcdui::Graphics ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::layer::Layer ();
 use org::allbinary::game::layer::LinePathAnimation ();
 
 1;

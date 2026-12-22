@@ -62,7 +62,7 @@ sub init {
 
 sub getDuration {
     my ($self) = @_;
-        return unpack('l', pack('L', (-1) & 0xffffffff));
+        return -1;
 }
 
 
@@ -70,10 +70,12 @@ sub run {
     my ($self) = @_;
         try {
             $self->{player}->start();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN});
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();

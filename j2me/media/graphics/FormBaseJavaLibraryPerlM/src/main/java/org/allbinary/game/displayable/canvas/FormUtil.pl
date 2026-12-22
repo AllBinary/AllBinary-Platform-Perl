@@ -38,7 +38,7 @@ sub createFormRectangle {
     my ($self) = @_;
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
-        my $rectangle = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(30, 10), $displayInfo->getLastWidth() - 30, $displayInfo->getLastHeight() - 35);
+        my $rectangle = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new($pointFactory->createXY(30, 10), (((($displayInfo->getLastWidth() - 30) & 4294967295) ^ 2147483648) - 2147483648), (((($displayInfo->getLastHeight() - 35) & 4294967295) ^ 2147483648) - 2147483648));
         return $rectangle;
 }
 

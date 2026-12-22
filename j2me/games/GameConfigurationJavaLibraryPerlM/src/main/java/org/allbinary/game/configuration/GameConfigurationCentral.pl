@@ -94,9 +94,11 @@ sub load {
             } else {
                 $self->{logUtil}->putF("No Game Configuration To Load", $self, $commonStrings->{LOAD});
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{LOAD}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -108,7 +110,7 @@ sub setGameControlFidelity {
 
 sub getGameControlFidelity {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{gameControlFidelity}) & 0xffffffff));
+        return $self->{gameControlFidelity};
 }
 
 

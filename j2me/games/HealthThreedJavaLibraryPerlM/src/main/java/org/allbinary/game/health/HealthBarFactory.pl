@@ -30,21 +30,21 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $layerInterface, $healthInterface, $location, $direction) = @_;
-        if ('org::allbinary::graphics::opengles::OpenGLFeatureUtil'->getInstance()->isAnyThreed()) {
-            my $featuredAnimationInterfaceFactoryInterfaceFactory = 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance();
+        if (($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance()->isAnyThreed()) {
+            my $featuredAnimationInterfaceFactoryInterfaceFactory = ($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance();
             my $healthBarAnimationInterfaceFactory = $featuredAnimationInterfaceFactoryInterfaceFactory->get(($org::allbinary::game::health::Health::NAME // java::lang::Object::jstatic('org::allbinary::game::health::Health', 'NAME')));
-            return 'org::allbinary::game::health::HealthBar'->new($layerInterface, $healthInterface, $healthBarAnimationInterfaceFactory->getInstanceByLocation($layerInterface, $location), $direction);
+            return ($java::lang::Object::jloaded{'org::allbinary::game::health::HealthBar'} // java::lang::Object::jload('org::allbinary::game::health::HealthBar'))->new($layerInterface, $healthInterface, $healthBarAnimationInterfaceFactory->getInstanceByLocation($layerInterface, $location), $direction);
         } else {
-            return 'org::allbinary::game::health::HealthBar'->new($layerInterface, $healthInterface, 'org::allbinary::game::health::HealthBarTwodAnimation'->new($layerInterface, $location), $direction);
+            return ($java::lang::Object::jloaded{'org::allbinary::game::health::HealthBar'} // java::lang::Object::jload('org::allbinary::game::health::HealthBar'))->new($layerInterface, $healthInterface, ($java::lang::Object::jloaded{'org::allbinary::game::health::HealthBarTwodAnimation'} // java::lang::Object::jload('org::allbinary::game::health::HealthBarTwodAnimation'))->new($layerInterface, $location), $direction);
         }
 }
 
 use java::lang::Object ();
-use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::game::health::HealthBar ();
-use org::allbinary::game::health::HealthBarTwodAnimation ();
+# lazy: use org::allbinary::graphics::opengles::OpenGLFeatureUtil ();
+# lazy: use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::layer::AllBinaryLayer ();
+# lazy: use org::allbinary::game::health::HealthBar ();
+# lazy: use org::allbinary::game::health::HealthBarTwodAnimation ();
 use org::allbinary::game::health::Health ();
 
 1;

@@ -35,7 +35,7 @@ sub init {
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::init');
         if ($maxConcurrentPaths != $self->{maxConcurrentPaths}) {
             for (my $index = $maxConcurrentPaths; $index >= $self->{maxConcurrentPaths}; $index--) {
-                $self->{list}->add('org::allbinary::util::BasicArrayListS'->new($maxPaths));
+                $self->{list}->add(($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($maxPaths));
             }
             $self->{maxConcurrentPaths} = $maxConcurrentPaths;
         }
@@ -49,7 +49,7 @@ sub getPaths {
         if ($self->{list}->size() > 0) {
             return $self->{list}->removeAt(0);
         } else {
-            return 'org::allbinary::util::BasicArrayListS'->new($self->{maxPaths});
+            return ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new($self->{maxPaths});
         }
 }
 
@@ -57,8 +57,8 @@ sub getPaths {
 sub release {
     my ($self, $list) = @_;
     return $self->SUPER::release(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::util::BasicArrayList'))) && __PACKAGE__->can('SUPER::release');
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathCacheFactory'->getInstance()->release($list->get($index));
+        for (my $index = (((($list->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
+            ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathCacheFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathCacheFactory'))->getInstance()->release($list->get($index));
         }
         $list->clear();
         $self->{list}->add($list);
@@ -66,10 +66,10 @@ sub release {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayList ();
 use org::allbinary::logic::util::cache::BaseBasicArrayListCache ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathCacheFactory ();
+# lazy: use org::allbinary::util::BasicArrayListS ();
+# lazy: use org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathCacheFactory ();
 
 1;
 

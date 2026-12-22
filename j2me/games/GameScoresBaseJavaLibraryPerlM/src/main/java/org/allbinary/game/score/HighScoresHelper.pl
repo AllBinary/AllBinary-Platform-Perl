@@ -47,10 +47,10 @@ sub getNextHighScores {
     return $self->SUPER::getNextHighScores(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getNextHighScores');
         my $highScores = $self->{highScoresArrayP}->[$self->{circularIndexUtil}->getIndex()];
         my $index = 0;
-        while (($highScores->getTotal() < 1 || $self->{lastIndex} == $self->{circularIndexUtil}->getIndex()) && $index < scalar(@{$self->{highScoresArrayP}})) {
+        while (($highScores->getTotal() < 1 || (0 + $self->{lastIndex}) == $self->{circularIndexUtil}->getIndex()) && $index < scalar(@{$self->{highScoresArrayP}})) {
             $self->{circularIndexUtil}->next();
             $highScores = $self->{highScoresArrayP}->[$self->{circularIndexUtil}->getIndex()];
-            $index++;
+            (++$index > 2147483647 && ($index = -2147483648));
         }
         $self->{lastIndex} = $self->{circularIndexUtil}->getIndex();
         return $highScores;
@@ -65,7 +65,7 @@ sub isAnyHighScores {
         }
         my $anyScores = 0;
         my $highScores = undef;
-        for (my $index = scalar(@{$self->{highScoresArrayP}}) - 1; $index >= 0; $index--) {
+        for (my $index = ((((scalar(@{$self->{highScoresArrayP}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $highScores = $self->{highScoresArrayP}->[$index];
             if ($highScores->getTotal() > 0) {
                 $anyScores = 1;

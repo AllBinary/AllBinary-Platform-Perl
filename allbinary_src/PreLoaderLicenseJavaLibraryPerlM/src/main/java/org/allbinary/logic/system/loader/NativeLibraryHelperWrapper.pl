@@ -44,11 +44,11 @@ sub load {
         $params->[0] = $self->getLibraryName();
         my $classes = [(undef) x (1)];
         $classes->[0] = ref($self->getLibraryName());
-        $self->{loader} = 'org::allbinary::logic::system::loader::NativeLibraryClassLoader'->new(ref($self)->getClassLoader());
+        $self->{loader} = ($java::lang::Object::jloaded{'org::allbinary::logic::system::loader::NativeLibraryClassLoader'} // java::lang::Object::jload('org::allbinary::logic::system::loader::NativeLibraryClassLoader'))->new(ref($self)->getClassLoader());
         my $myClass = $self->{loader}->loadClass("dynamic.NativeLibraryHelper");
         my $constructor = $myClass->getConstructor($classes);
         $self->{anyType} = $constructor->newInstance($params);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+        my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         my $method = ref($self->{anyType})->getMethod($commonStrings->{LOAD}, undef);
         $method->invoke($self->{anyType}, undef);
 }
@@ -65,7 +65,7 @@ sub unload {
 
 sub toString {
     my ($self) = @_;
-        return "Library: " . $self->getLibraryName();
+        return "Library: " . ($self->getLibraryName() // 'null');
 }
 
 
@@ -83,8 +83,8 @@ sub setLibraryName {
 use java::lang::Object ();
 # use java::lang::reflect::Constructor ();
 # use java::lang::reflect::Method ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::system::loader::NativeLibraryClassLoader ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::logic::system::loader::NativeLibraryClassLoader ();
 use java::lang::System ();
 
 1;

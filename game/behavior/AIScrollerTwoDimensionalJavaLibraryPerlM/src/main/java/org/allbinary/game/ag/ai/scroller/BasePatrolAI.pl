@@ -58,7 +58,7 @@ sub updateTotalDistance {
     return $self->SUPER::updateTotalDistance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTotalDistance');
         my $velocityInterfaceCompositeInterface = $self->getOwnerLayerInterface();
         my $velocityProperties = $velocityInterfaceCompositeInterface->getVelocityProperties();
-        $self->{xTotalDistance} += $velocityProperties->getVelocityXBasicDecimalP()->getScaled();
+        $self->{xTotalDistance} = (((((0 + $self->{xTotalDistance}) + ($velocityProperties->getVelocityXBasicDecimalP()->getScaled())) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

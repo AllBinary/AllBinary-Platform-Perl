@@ -45,7 +45,7 @@ sub end {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
+# lazy: use org::allbinary::game::layer::PathFindingLayerInterface ();
 
 1;
 

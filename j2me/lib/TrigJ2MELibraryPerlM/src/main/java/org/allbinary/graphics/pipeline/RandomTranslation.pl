@@ -31,7 +31,7 @@ sub new {
 sub getInstance {
     my ($class, $vector, $howMuch) = @_;
         my $myRandomFactory = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
-        my $x = -$myRandomFactory->getNextInt($howMuch);
+        my $x = ((((-($myRandomFactory->getNextInt($howMuch))) & 4294967295) ^ 2147483648) - 2147483648);
         my $y = $myRandomFactory->getNextInt($howMuch);
         my $graphicsPipe = ($java::lang::Object::jloaded{'org::allbinary::graphics::pipeline::BasicGraphicsPipeline'} // java::lang::Object::jload('org::allbinary::graphics::pipeline::BasicGraphicsPipeline'))->new($vector);
         $graphicsPipe->createMatrix();

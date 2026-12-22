@@ -56,11 +56,11 @@ sub new {
         $self->{shortPattern} = $shortPattern;
         $self->{scale} = $scale;
         $self->{CELLS_PER_ROW} = 16;
-        $self->{fontSize} = (20 + 6) * $self->{scale};
-        $self->{baseCharWidth} = $self->{fontSize} + (6 * $self->{scale});
-        $self->{cellSize} = $self->{fontSize} + (6 * $self->{scale});
-        $self->{textureSize} = $self->getAsTextureSize($self->{CELLS_PER_ROW} * $self->{cellSize});
-        $self->{actualCellsPerRow} = int($self->{textureSize} / $self->{cellSize});
+        $self->{fontSize} = (((((((((20 + 6) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{scale}) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{baseCharWidth} = (((($self->{fontSize} + (((((6 * $self->{scale}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{cellSize} = (((($self->{fontSize} + (((((6 * $self->{scale}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{textureSize} = $self->getAsTextureSize((((($self->{CELLS_PER_ROW} * $self->{cellSize}) & 4294967295) ^ 2147483648) - 2147483648));
+        $self->{actualCellsPerRow} = ((((int($self->{textureSize} / $self->{cellSize})) & 4294967295) ^ 2147483648) - 2147483648);
     return $self;
 }
 
@@ -78,7 +78,7 @@ sub getAsTextureSize {
         } elsif ($textureSize <= 1024) {
             $textureSize = 1024;
         }
-        return unpack('l', pack('L', ($textureSize) & 0xffffffff));
+        return $textureSize;
 }
 
 
@@ -95,13 +95,13 @@ sub getCellSize {
         } elsif ($cellSize <= 256) {
             $cellSize = 256;
         }
-        return unpack('l', pack('L', ($cellSize) & 0xffffffff));
+        return $cellSize;
 }
 
 
 sub getYOffset {
     my ($self) = @_;
-        return unpack('l', pack('L', ((($self->{scale} - 1) * $self->{cellSize})) & 0xffffffff));
+        return (((((((((($self->{scale} - 1) & 4294967295) ^ 2147483648) - 2147483648)) * $self->{cellSize}) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();

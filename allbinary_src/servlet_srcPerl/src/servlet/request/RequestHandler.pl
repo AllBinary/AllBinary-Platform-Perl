@@ -22,7 +22,7 @@ use parent -norequire,'servlet::request::HttpServlet';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 sub new {
@@ -54,18 +54,26 @@ sub processRequest {
         try {
             $response->setContentType("text/html");
             my $out = $response->getWriter();
-            my $workflowInterface = 'org::allbinary::logic::control::workflow::RequestWorkFlowFactory'->getInstance($request, $response, $self->getServletConfig(), $self->getServletContext());
+            my $workflowInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::control::workflow::RequestWorkFlowFactory'} // java::lang::Object::jload('org::allbinary::logic::control::workflow::RequestWorkFlowFactory'))->getInstance($request, $response, $self->getServletConfig(), $self->getServletContext());
             if (defined($workflowInterface)) {
                 $out->print($workflowInterface->process());
             }
             $out->flush();
             $out->close();
-        } catch ($e) {
-            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'->getInstance()->{SERVLETERROR})) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SERVLETERROR})) {
                 $self->{logUtil}->put("Servlet LicensingException", $self, "processRequest()", $e);
             }
-            $response->sendRedirect($self->{abcs}->{globals}->{URLGLOBALS}->{LICENSEERRORPAGE});
-        }
+            $response->sendRedirect(($abcs::globals::URLGLOBALS::LICENSEERRORPAGE // java::lang::Object::jstatic('abcs::globals::URLGLOBALS', 'LICENSEERRORPAGE')));
+            }
+            elsif ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SERVLETERROR})) {
+                $self->{logUtil}->put("Servlet Exception", $self, "processRequest()", $e);
+            }
+            $response->sendRedirect(($abcs::globals::URLGLOBALS::ERRORPAGE // java::lang::Object::jstatic('abcs::globals::URLGLOBALS', 'ERRORPAGE')));
+            } else { die $jexception; }}
 }
 
 
@@ -97,12 +105,13 @@ use java::lang::Object ();
 # use java::net ();
 # use javax::servlet ();
 # use javax::servlet::http ();
-use org::allbinary::logic::system::security::licensing::LicensingException ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::control::workflow::WorkFlowInterface ();
-use org::allbinary::logic::control::workflow::RequestWorkFlowFactory ();
-use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
+# lazy: use org::allbinary::logic::system::security::licensing::LicensingException ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::control::workflow::WorkFlowInterface ();
+# lazy: use org::allbinary::logic::control::workflow::RequestWorkFlowFactory ();
+# lazy: use org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory ();
 use org::allbinary::logic::communication::log::config::type::LogConfigTypes ();
+use abcs::globals::URLGLOBALS ();
 
 1;
 

@@ -48,7 +48,7 @@ sub new {
 sub updateMeasurement {
     my ($self, $graphics) = @_;
         my $font = $graphics->getFont();
-        $self->setXOffset($font->charsWidth($self->{totalString}, 0, $self->{primitiveLongUtil}->getCurrentTotalDigits()) + (POSIX::floor(($font->getSize()) / (2 ** (1)))));
+        $self->setXOffset((((($font->charsWidth($self->{totalString}, 0, $self->{primitiveLongUtil}->getCurrentTotalDigits()) + (do { use integer; $font->getSize() >> 1 })) & 4294967295) ^ 2147483648) - 2147483648));
         $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
 }
 
@@ -64,17 +64,17 @@ sub init {
 sub getInstance {
     my ($self, $hashtable, $x, $y, $z) = @_;
         if ($self->{total} > 0) {
-            $self->setTotal($self->{total} - 1);
+            $self->setTotal((((($self->{total} - 1) & 4294967295) ^ 2147483648) - 2147483648));
             return $self->getCountedPickedUpLayerInterfaceFactory()->getNextInstance($hashtable, $x, $y, $z);
         } else {
-            die ("No more left. Could use a listener to automatically remove");
+            die java::lang::Throwable::jnew('java::lang::Exception', "No more left. Could use a listener to automatically remove");
         }
 }
 
 
 sub getTotal {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{total}) & 0xffffffff));
+        return $self->{total};
 }
 
 
@@ -111,7 +111,7 @@ sub setAnimationInterface {
 
 sub getXOffset {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{xOffset}) & 0xffffffff));
+        return $self->{xOffset};
 }
 
 

@@ -54,7 +54,7 @@ sub toValidationInfoNode {
 sub validationInfo {
     my ($self) = @_;
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
-        die ("validationInfo");
+        die java::lang::Throwable::jnew('java::lang::Exception', "validationInfo");
 }
 
 
@@ -89,9 +89,9 @@ sub getTransformInfoInterface {
 
 use java::lang::Object ();
 use org::allbinary::logic::control::validate::ValidationComponentInterface ();
-use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
-use org::w3c::dom::Document ();
-use org::w3c::dom::Node ();
+# lazy: use org::allbinary::logic::visual::transform::info::TransformInfoInterface ();
+# lazy: use org::w3c::dom::Document ();
+# lazy: use org::w3c::dom::Node ();
 use views::business::context::modules::storefront::HttpStoreComponentView ();
 use views::admin::payment::gateways::SelectNewView ();
 

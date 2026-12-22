@@ -22,8 +22,8 @@ use parent -norequire,'java::lang::Object','org::osgi::framework::BundleActivato
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{inputRobotInterface} = undef unless exists $self->{inputRobotInterface};
     $self->{serviceFactory} = undef unless exists $self->{serviceFactory};
 }
@@ -41,14 +41,14 @@ sub new {
 # throws Exception
 sub init {
     my ($self) = @_;
-        die ("RuntimeException");
+        die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
 
 
 # throws Exception
 sub registerAsService {
     my ($self, $bundleContext) = @_;
-        'org::allbinary::osgi::OSGIActivatorUtil'->registerAsService($bundleContext, $self->getServiceFactory(), (('bundle::input::automation::robot::InputAutomationRobotServiceInterface') =~ s/::/./gr));
+        ($java::lang::Object::jloaded{'org::allbinary::osgi::OSGIActivatorUtil'} // java::lang::Object::jload('org::allbinary::osgi::OSGIActivatorUtil'))->registerAsService($bundleContext, $self->getServiceFactory(), (('bundle::input::automation::robot::InputAutomationRobotServiceInterface') =~ s/::/./gr));
 }
 
 
@@ -59,11 +59,11 @@ sub getInputAutomationRobotChangeListener {
         if (defined($serviceReference)) {
             my $inputAutomationRobotChangeListener = $context->getService($serviceReference);
             if (!defined($inputAutomationRobotChangeListener)) {
-                die ("No Service For ServiceReference");
+                die java::lang::Throwable::jnew('java::lang::Exception', "No Service For ServiceReference");
             }
             return $inputAutomationRobotChangeListener;
         } else {
-            $self->{logUtil}->putF("No ServiceReference: " . (('bundle::input::automation::robot::InputAutomationRobotChangeListener') =~ s/::/./gr), $self, "getInputAutomationRobotChangeListener");
+            $self->{logUtil}->putF("No ServiceReference: " . ((('bundle::input::automation::robot::InputAutomationRobotChangeListener') =~ s/::/./gr) // 'null'), $self, "getInputAutomationRobotChangeListener");
             return undef;
         }
 }
@@ -76,13 +76,15 @@ sub addRobots {
             my $inputAutomationRobotChangeListener = $self->getInputAutomationRobotChangeListener($context);
             if (defined($inputAutomationRobotChangeListener)) {
                 for (my $index = 0; $index < scalar(@{$self->getInputRobotInterface()}); $index++) {
-                    my $inputAutomationRobotChangeEvent = 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil'->getChangeEvent($self->getInputRobotInterface()->[$index]);
+                    my $inputAutomationRobotChangeEvent = ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil'} // java::lang::Object::jload('org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil'))->getChangeEvent($self->getInputRobotInterface()->[$index]);
                     $inputAutomationRobotChangeListener->onAdd($inputAutomationRobotChangeEvent);
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "addModules");
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -93,13 +95,15 @@ sub removeRobots {
             my $inputAutomationRobotChangeListener = $self->getInputAutomationRobotChangeListener($context);
             if (defined($inputAutomationRobotChangeListener)) {
                 for (my $index = 0; $index < scalar(@{$self->getInputRobotInterface()}); $index++) {
-                    my $inputAutomationRobotChangeEvent = 'org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil'->getChangeEvent($self->getInputRobotInterface()->[$index]);
+                    my $inputAutomationRobotChangeEvent = ($java::lang::Object::jloaded{'org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil'} // java::lang::Object::jload('org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil'))->getChangeEvent($self->getInputRobotInterface()->[$index]);
                     $inputAutomationRobotChangeListener->onRemove($inputAutomationRobotChangeEvent);
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, "removeRobots");
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -145,16 +149,16 @@ sub setInputRobotInterface {
 
 use java::lang::Object ();
 use org::osgi::framework::BundleActivator ();
-use org::osgi::framework::BundleContext ();
-use org::osgi::framework::ServiceFactory ();
-use org::osgi::framework::ServiceReference ();
+# lazy: use org::osgi::framework::BundleContext ();
+# lazy: use org::osgi::framework::ServiceFactory ();
+# lazy: use org::osgi::framework::ServiceReference ();
 use bundle::input::automation::robot::InputAutomationRobotChangeListener ();
 use bundle::input::automation::robot::InputAutomationRobotServiceInterface ();
-use org::allbinary::input::automation::robot::InputRobotInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::osgi::OSGIActivatorUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil ();
+# lazy: use org::allbinary::input::automation::robot::InputRobotInterface ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::osgi::OSGIActivatorUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::input::automation::robot::osgi::InputAutomationRobotUtil ();
 
 1;
 

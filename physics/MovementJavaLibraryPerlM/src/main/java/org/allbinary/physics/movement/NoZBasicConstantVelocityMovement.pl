@@ -51,8 +51,8 @@ sub moveOutsideRadius {
     my ($self, $layer, $radius, $angle, $otherAngle) = @_;
     return $self->SUPER::moveOutsideRadius(@_[1..$#_]) if (@_ != 5 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::moveOutsideRadius');
         my $scaleFactorValue = $self->{speedBasicDecimal}->getScaledFactorValue();
-        my $xVector = int(($self->{axisMathVectorUtil}->calculateX($radius, $angle) / $scaleFactorValue));
-        my $yVector = int(($self->{axisMathVectorUtil}->calculateY($radius, $angle) / $scaleFactorValue));
+        my $xVector = (((((do { use integer; $self->{axisMathVectorUtil}->calculateX($radius, $angle) / $scaleFactorValue })) & 4294967295) ^ 2147483648) - 2147483648);
+        my $yVector = (((((do { use integer; $self->{axisMathVectorUtil}->calculateY($radius, $angle) / $scaleFactorValue })) & 4294967295) ^ 2147483648) - 2147483648);
         $layer->moveDXYZ($xVector, $yVector, 0);
 }
 

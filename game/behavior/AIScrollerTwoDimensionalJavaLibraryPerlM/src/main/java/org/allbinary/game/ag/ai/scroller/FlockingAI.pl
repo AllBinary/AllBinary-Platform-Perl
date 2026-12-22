@@ -50,8 +50,7 @@ sub processAI {
         my $ownerLayerInterface = undef;
         for (my $index = 0; $index < $size; $index++) {
             $allBinaryLayer = $list->get($index);
-            if (!java::lang::Object::jsame($allBinaryLayer->getType(), ($java::lang::Object::jloaded{'org::allbinary::game::layer::weapon::WeaponLayer'} // java::lang::Object::jload('org::allbinary::game::layer::weapon::WeaponLayer'))->getStaticType())
-            ) {
+            if ($allBinaryLayer->getType() != ($java::lang::Object::jloaded{'org::allbinary::game::layer::weapon::WeaponLayer'} // java::lang::Object::jload('org::allbinary::game::layer::weapon::WeaponLayer'))->getStaticType()) {
                 my $distance = $self->getXYDistance($allBinaryLayer);
                 if ($distance > $maxDistance) {
                     $maxDistance = $distance;
@@ -84,11 +83,11 @@ sub getXYDistance {
     my ($self, $allBinaryLayer) = @_;
     return $self->SUPER::getXYDistance(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayer'))) && __PACKAGE__->can('SUPER::getXYDistance');
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
-        my $xTotalDistance = ($allBinaryLayer->getXP() + $allBinaryLayer->getHalfWidth()) - ($ownerLayerInterface->getXP() + $ownerLayerInterface->getHalfWidth());
-        my $yTotalDistance = ($allBinaryLayer->getYP() + $allBinaryLayer->getHalfHeight()) - ($ownerLayerInterface->getYP() + $ownerLayerInterface->getHalfHeight());
+        my $xTotalDistance = ((((($allBinaryLayer->getXP() + $allBinaryLayer->getHalfWidth()) - ($ownerLayerInterface->getXP() + $ownerLayerInterface->getHalfWidth())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $yTotalDistance = ((((($allBinaryLayer->getYP() + $allBinaryLayer->getHalfHeight()) - ($ownerLayerInterface->getYP() + $ownerLayerInterface->getHalfHeight())) & 4294967295) ^ 2147483648) - 2147483648);
         my $mathUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
-        my $totalDistance = $mathUtil->abs($xTotalDistance) + $mathUtil->abs($yTotalDistance);
-        return unpack('l', pack('L', ($totalDistance) & 0xffffffff));
+        my $totalDistance = (((($mathUtil->abs($xTotalDistance) + $mathUtil->abs($yTotalDistance)) & 4294967295) ^ 2147483648) - 2147483648);
+        return $totalDistance;
 }
 
 use java::lang::Object ();

@@ -43,7 +43,7 @@ sub processAI {
     my ($self, $allBinaryLayerManager) = @_;
     return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         my $timeFiredInterface = $self->getOwnerLayerInterface();
-        if ($self->{maxFireDelayTimeHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime}) && $timeFiredInterface->getLastFireTime() + $self->{maxFireDelayTimeHelper}->{delay} < $self->{maxFireDelayTimeHelper}->getStartTime()) {
+        if ($self->{maxFireDelayTimeHelper}->isTime(($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance()->{startTime}) && do { use integer; $timeFiredInterface->getLastFireTime() + $self->{maxFireDelayTimeHelper}->{delay} } < $self->{maxFireDelayTimeHelper}->getStartTime()) {
             $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM1 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM1')));
             $self->{maxFireDelayTimeHelper}->{delay} = $self->{delay};
         }

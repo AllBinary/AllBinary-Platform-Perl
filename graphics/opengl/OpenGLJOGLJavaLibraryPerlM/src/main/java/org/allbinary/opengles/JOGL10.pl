@@ -36,8 +36,8 @@ sub _init_fields {
     $self->{TARGET} = "target: ";
     $self->{gl10} = undef unless exists $self->{gl10};
     $self->{glu} = undef unless exists $self->{glu};
-    $self->{GL_LINE} = undef unless exists $self->{GL_LINE};
-    $self->{GL_QUAD_STRIP} = undef unless exists $self->{GL_QUAD_STRIP};
+    $self->{GL_LINE} = 0 unless exists $self->{GL_LINE};
+    $self->{GL_QUAD_STRIP} = 0 unless exists $self->{GL_QUAD_STRIP};
 }
 
 
@@ -46,7 +46,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{gl10} = $gl2;
-        $self->{glu} = 'com::jogamp::opengl::glu::GLU'->createGLU($self->{gl10});
+        $self->{glu} = ($java::lang::Object::jloaded{'com::jogamp::opengl::glu::GLU'} // java::lang::Object::jload('com::jogamp::opengl::glu::GLU'))->createGLU($self->{gl10});
         $self->{GL_LINE} = ($com::jogamp::opengl::GL2::GL_LINE // java::lang::Object::jstatic('com::jogamp::opengl::GL2', 'GL_LINE'));
         $self->{GL_QUAD_STRIP} = ($com::jogamp::opengl::GL2::GL_QUAD_STRIP // java::lang::Object::jstatic('com::jogamp::opengl::GL2', 'GL_QUAD_STRIP'));
     return $self;
@@ -304,7 +304,7 @@ sub glGenTextures {
 
 sub glGetError {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{gl10}->glGetError()) & 0xffffffff));
+        return $self->{gl10}->glGetError();
 }
 
 
@@ -693,8 +693,8 @@ sub glPolygonMode {
 }
 
 use java::lang::Object ();
-use com::jogamp::opengl::glu::GLU ();
-use com::jogamp::opengl::GL ();
+# lazy: use com::jogamp::opengl::glu::GLU ();
+# lazy: use com::jogamp::opengl::GL ();
 use com::jogamp::opengl::GL2 ();
 # use java::nio::Buffer ();
 # use java::nio::FloatBuffer ();

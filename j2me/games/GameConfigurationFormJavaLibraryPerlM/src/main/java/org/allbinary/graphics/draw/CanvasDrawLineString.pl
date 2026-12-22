@@ -52,7 +52,7 @@ sub updateMeasurement {
 sub paint {
     my ($self, $graphics, $string, $line) = @_;
         $self->{myFontProcessor}->process($graphics);
-        $self->{drawStringUtil}->drawCenterString($graphics, $string, 0, length($string), $self->{x}, $self->{y} + ($line * $self->{fontHeight}));
+        $self->{drawStringUtil}->drawCenterString($graphics, $string, 0, length($string), $self->{x}, (((($self->{y} + ((((($line * $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 use java::lang::Object ();

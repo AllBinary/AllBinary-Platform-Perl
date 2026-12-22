@@ -57,7 +57,7 @@ sub getRelativeRelationshipList {
                 }
             }
         }
-        die (java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Not available for current feature selection or Resource: ")->append($resource)));
+        die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Not available for current feature selection or Resource: ")->append($resource)));
 }
 
 

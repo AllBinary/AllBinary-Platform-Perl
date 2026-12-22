@@ -139,7 +139,7 @@ sub updateMeasurement {
     return $self->SUPER::updateMeasurement(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::updateMeasurement');
         try {
             my $font = $graphics->getFont();
-            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->append($self->{canvasStrings}->{FD_WIDTH})->appendint(int(($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font)))->append($self->{canvasStrings}->{FD_HEIGHT})->appendint(int($font->getHeight()))), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->append($self->{canvasStrings}->{FD_WIDTH})->appendint(($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font))->append($self->{canvasStrings}->{FD_HEIGHT})->appendint($font->getHeight())), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
             $self->{fontHeightP} = $font->getHeight();
             $self->{myFormUtil}->updateMeasurement($graphics);
             my $popupMenuRectangle = $self->{myFormUtil}->getPopupMenuRectangle();
@@ -151,9 +151,11 @@ sub updateMeasurement {
                 $popupMenuInputProcessor->init($popupMenuRectangle);
             }
             $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->getInstance();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -189,9 +191,11 @@ sub onDisplayChangeEvent {
             $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{START})->append(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()))), $self, $self->{canvasStrings}->{UPDATE_MEASUREMENT});
             $self->{myFontProcessor} = $self->{updateMyFontProcessor};
             $self->{menuBehavior}->onDisplayChangeEvent($self, $displayChangeEvent);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{canvasStrings}->{ON_DISPLAY_CHANGE_EVENT}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -202,7 +206,7 @@ sub updateMenuFromEvent {
         my $formType = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::FormTypeFactory'} // java::lang::Object::jload('org::allbinary::graphics::form::FormTypeFactory'))->getInstance()->getFormType();
         my $rectangle = $self->{formUtil}->createFormRectangle();
         $self->{menuForm}->init($rectangle, $formType);
-        if (!java::lang::Object::jsame($self->{currentTouchInputFactory}, ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::NoButtonsTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::NoButtonsTouchInputFactory'))->getInstance())
+        if (!java::lang::Object::jsame(do { my $jc = $self->{currentTouchInputFactory}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::NoButtonsTouchInputFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::NoButtonsTouchInputFactory'))->getInstance())
             ) {
             $self->{touchButtonFactory}->toggle($self->isPaused(), $self->{currentTouchInputFactory}->getList());
         }
@@ -230,7 +234,7 @@ sub processSleep {
 sub initPopupMenu {
     my ($self) = @_;
     return $self->SUPER::initPopupMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initPopupMenu');
-        if (java::lang::Object::jsame($self->{popupMenuInputProcessor}, ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NoMenuInputProcessor'))->getInstance())
+        if (java::lang::Object::jsame(do { my $jc = $self->{popupMenuInputProcessor}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::game::displayable::canvas::NoMenuInputProcessor'} // java::lang::Object::jload('org::allbinary::game::displayable::canvas::NoMenuInputProcessor'))->getInstance())
             ) {
             my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
             my $popupMenuRectangle = $self->{myFormUtil}->getPopupMenuRectangle();
@@ -248,9 +252,11 @@ sub initMenu {
     return $self->SUPER::initMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initMenu');
         try {
             $self->{menuBehavior}->initMenu($self);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "initMenu", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -286,9 +292,11 @@ sub updateMenu {
     return $self->SUPER::updateMenu(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateMenu');
         try {
             $self->{menuBehavior}->updateMenu($self);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "initMenu", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -453,7 +461,7 @@ sub init {
             my $BUFF_MESSAGE = "XXX Not Buffering Causes Concurrency Issues XXX";
             $self->{logUtil}->putF($BUFF_MESSAGE, $self, $self->{commonStrings}->{CONSTRUCTOR});
         } else {
-            die ("Buffering is disabled");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Buffering is disabled");
         }
         $self->setGameInputProcessor(($java::lang::Object::jloaded{'org::allbinary::canvas::Processor'} // java::lang::Object::jload('org::allbinary::canvas::Processor'))->getInstance());
         my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
@@ -579,7 +587,7 @@ sub updateTouch2 {
     return $self->SUPER::updateTouch2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTouch2');
         my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
         if ($features->isFeature($self->{touchFeatureFactory}->{AUTO_HIDE_SHOW_SCREEN_BUTTONS})) {
-            if ($self->{gameLayerManager}->getGameInfo()->getCurrentLevel() - $self->getStartLevel() == 1) {
+            if ((((($self->{gameLayerManager}->getGameInfo()->getCurrentLevel() - $self->getStartLevel()) & 4294967295) ^ 2147483648) - 2147483648) == 1) {
                 $self->setTouchPaintableP(($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance());
             }
         }
@@ -647,9 +655,11 @@ sub itemStateChanged {
             $self->updateTouch();
             $self->updateScreenButtonPaintable();
             $self->{sensorGameUpdateProcessor}->sendNotifications($self->{gameLayerManager});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "itemStateChanged", $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -798,7 +808,7 @@ sub removeAllGameKeyInputListeners2 {
     my ($self) = @_;
     return $self->SUPER::removeAllGameKeyInputListeners2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::removeAllGameKeyInputListeners2');
         $self->{logUtil}->putF("Remove PlayerInput Listeners", $self, "removeAllGameKeyInputListeners");
-        for (my $index = $self->{localPlayerGameInputList}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{localPlayerGameInputList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $playerGameInput = $self->{localPlayerGameInputList}->get($index);
             $self->removeKeyInputListener($playerGameInput);
             $playerGameInput->removeNonAIInputGameKeyEvents();
@@ -934,7 +944,7 @@ sub buildGame2 {
     return $self->SUPER::buildGame2(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::buildGame2');
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{ENABLE_PLAYER_GAME_INPUTS})->appendint($self->{localPlayerGameInputList}->size())), $self, $self->{BUILD_GAME});
         my $playerGameInput = undef;
-        for (my $index = $self->{localPlayerGameInputList}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{localPlayerGameInputList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $playerGameInput = $self->{localPlayerGameInputList}->get($index);
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{gameInputStrings}->{ENABLE_PLAYER_GAME_INPUT})->append(java::lang::Object::jstring($playerGameInput))), $self, $self->{BUILD_GAME});
             $playerGameInput->removeNonAIInputGameKeyEvents();
@@ -1125,7 +1135,7 @@ sub endProgress {
             $self->getCustomCommandListener()->commandAction($myCommandsFactory->{SET_DISPLAYABLE}, $progressCanvas);
             $portion = 4;
         }
-        return unpack('l', pack('L', ($portion) & 0xffffffff));
+        return $portion;
 }
 
 
@@ -1217,9 +1227,11 @@ sub run {
             $gameAdState->setGameIsReady(1);
             $self->{gameBehavior}->run($self);
             $self->{logUtil}->putF($self->{commonStrings}->{END_RUNNABLE}, $self, $self->{commonStrings}->{RUN});
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{RUN}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -1284,9 +1296,11 @@ sub setRunning {
                     $self->end();
                 }
             }
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{SET_RUNNING}, $e);
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -1370,7 +1384,7 @@ sub isInitialized {
 sub getSourceId {
     my ($self) = @_;
     return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
-        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::id) & 0xffffffff));
+        return (((($org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::id) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -1469,7 +1483,7 @@ sub clearPlayerGameInputList {
     my ($self) = @_;
     return $self->SUPER::clearPlayerGameInputList(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::clearPlayerGameInputList');
         my $playerGameInput = undef;
-        for (my $index = $self->{localPlayerGameInputList}->size() - 1; $index >= 0; $index--) {
+        for (my $index = (((($self->{localPlayerGameInputList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             $playerGameInput = $self->{localPlayerGameInputList}->get($index);
             $self->{gameKeyEventHandler}->removeListener($playerGameInput);
         }
@@ -1515,7 +1529,7 @@ sub setMenuForm {
 sub getStartLevel {
     my ($self) = @_;
     return $self->SUPER::getStartLevel(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getStartLevel');
-        return unpack('l', pack('L', ($self->{startLevel}) & 0xffffffff));
+        return $self->{startLevel};
 }
 
 
@@ -1766,7 +1780,7 @@ sub isRunningInAnotherThread {
 sub getType {
     my ($self) = @_;
     return $self->SUPER::getType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getType');
-        return unpack('l', pack('L', ($org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::TYPE) & 0xffffffff));
+        return (((($org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::TYPE) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

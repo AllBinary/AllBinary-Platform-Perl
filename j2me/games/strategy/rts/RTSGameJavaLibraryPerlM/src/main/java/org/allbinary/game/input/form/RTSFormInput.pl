@@ -22,15 +22,15 @@ use parent -norequire,'java::lang::Object';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{groupCommonFactory} = 'org::allbinary::game::identification::GroupCommonFactory'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{groupCommonFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::identification::GroupCommonFactory'} // java::lang::Object::jload('org::allbinary::game::identification::GroupCommonFactory'))->getInstance();
+    $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
     $self->{newUnconstructedRTSLayerInterfaceArray} = [(undef) x (7)];
     $self->{groupInterfaceArray} = undef unless exists $self->{groupInterfaceArray};
     $self->{selectedGeographicCellPosition} = ($org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION // java::lang::Object::jstatic('org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory', 'NULL_GEOGRAPHIC_MAP_CELL_POSITION'));
     $self->{stickyItemSelected} = 0 unless exists $self->{stickyItemSelected};
     $self->{selectedStickyItemIndex} = 0 unless exists $self->{selectedStickyItemIndex};
-    $self->{selectedStickyItem} = 'org::allbinary::graphics::form::item::ABCustomItem'->getNullInstance();
+    $self->{selectedStickyItem} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::ABCustomItem'} // java::lang::Object::jload('org::allbinary::graphics::form::item::ABCustomItem'))->getNullInstance();
 }
 
 
@@ -40,10 +40,10 @@ sub new {
     _init_fields($self);
         my $size = scalar(@{$self->{newUnconstructedRTSLayerInterfaceArray}});
         for (my $index = 0; $index < $size; $index++) {
-            $self->{newUnconstructedRTSLayerInterfaceArray}->[$index] = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
+            do { my $ja = $self->{newUnconstructedRTSLayerInterfaceArray}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance() };
         }
         $self->{groupInterfaceArray} = $groupInterfaceArray;
-        $self->{hashtable}->put('org::allbinary::direction::DirectionFactory'->getInstance()->{NAME}, 'org::allbinary::direction::DirectionFactory'->getInstance()->{DOWN});
+        $self->{hashtable}->put(($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{NAME}, ($java::lang::Object::jloaded{'org::allbinary::direction::DirectionFactory'} // java::lang::Object::jload('org::allbinary::direction::DirectionFactory'))->getInstance()->{DOWN});
         if (defined($groupInterfaceArray)) {
             $self->{hashtable}->put($self->{groupCommonFactory}->{ID}, $groupInterfaceArray);
         }
@@ -112,7 +112,7 @@ sub processStickyGameSpecific {
 # throws Exception
 sub getItemAt {
     my ($self, $rtsPlayerLayerInterface, $point) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Point: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))), $self, "getItemAt");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Point: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($point))), $self, "getItemAt");
         my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
         return $scrollSelectionForm->getSelectedItem($point);
 }
@@ -121,9 +121,9 @@ sub getItemAt {
 # throws Exception
 sub getIndexAt {
     my ($self, $rtsPlayerLayerInterface, $point) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Point: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))), $self, "getItemAt");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Point: ")->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($point))), $self, "getItemAt");
         my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
-        return unpack('l', pack('L', ($scrollSelectionForm->getSelectedIndexForPoint($point)) & 0xffffffff));
+        return $scrollSelectionForm->getSelectedIndexForPoint($point);
 }
 
 
@@ -137,7 +137,7 @@ sub getInstance {
             $self->{hashtable}->put(($org::allbinary::game::layer::AllBinaryGameLayerManager::ID // java::lang::Object::jstatic('org::allbinary::game::layer::AllBinaryGameLayerManager', 'ID')), $layerManager);
             return $layerInterfaceFactoryInterface->getNextInstance($self->getHashtable(), $cellPoint->getX(), $cellPoint->getY(), $cellPoint->getZ());
         }
-        return 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
+        return ($java::lang::Object::jloaded{'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'} // java::lang::Object::jload('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'))->getNullInstance();
 }
 
 
@@ -149,7 +149,7 @@ sub getSelectedGeographicCellPosition {
 
 sub setSelectedGeographicCellPosition {
     my ($self, $selectedGeographicCellPosition) = @_;
-        $self->{logUtil}->putF(java::lang::Object::jstring('org::allbinary::logic::string::StringMaker'->new()->append("Selected GeographicMapCellPosition: ")->append(java::lang::Object::jstring($selectedGeographicCellPosition))), $self, "setSelectedGeographicCellPosition");
+        $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Selected GeographicMapCellPosition: ")->append(java::lang::Object::jstring($selectedGeographicCellPosition))), $self, "setSelectedGeographicCellPosition");
         $self->{selectedGeographicCellPosition} = $selectedGeographicCellPosition;
 }
 
@@ -180,7 +180,7 @@ sub setSelectedStickyItem {
 
 sub getSelectedStickyItemIndex {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{selectedStickyItemIndex}) & 0xffffffff));
+        return $self->{selectedStickyItemIndex};
 }
 
 
@@ -196,26 +196,26 @@ sub getHashtable {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::identification::GroupCommonFactory ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::identification::Group ();
+# lazy: use org::allbinary::game::identification::GroupCommonFactory ();
+# lazy: use org::allbinary::game::layer::RTSLayer ();
+# lazy: use org::allbinary::game::layer::RTSPlayerLayerInterface ();
+# lazy: use org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem ();
+# lazy: use org::allbinary::graphics::form::item::ABCustomItem ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::direction::DirectionFactory ();
+# lazy: use org::allbinary::game::identification::Group ();
 use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::layer::LayerInterfaceFactoryInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+# lazy: use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
+# lazy: use org::allbinary::graphics::GPoint ();
+# lazy: use org::allbinary::graphics::form::ScrollSelectionForm ();
+# lazy: use org::allbinary::layer::AllBinaryLayerManager ();
+# lazy: use org::allbinary::layer::LayerInterfaceFactoryInterface ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
 use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::ABHashtable ();
 
 1;
 

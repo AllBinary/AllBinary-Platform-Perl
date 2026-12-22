@@ -33,13 +33,13 @@ sub getCenterPoint {
     my ($class, $rectangle) = @_;
         my $x = $rectangle->getX() + $rectangle->getWidth() / $org::allbinary::input::automation::PointHelper::two;
         my $y = $rectangle->getY() + $rectangle->getHeight() / $org::allbinary::input::automation::PointHelper::two;
-        return 'org::allbinary::input::automation::PointFactory'->getInstance(int($x), int($y));
+        return ($java::lang::Object::jloaded{'org::allbinary::input::automation::PointFactory'} // java::lang::Object::jload('org::allbinary::input::automation::PointFactory'))->getInstance(java::lang::Object::jd2i($x), java::lang::Object::jd2i($y));
 }
 
 use java::lang::Object ();
 # use java::awt::Point ();
 # use java::awt::Rectangle ();
-use org::allbinary::input::automation::PointFactory ();
+# lazy: use org::allbinary::input::automation::PointFactory ();
 
 1;
 

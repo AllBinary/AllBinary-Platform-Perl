@@ -49,7 +49,7 @@ sub new {
     _init_fields($self);
         $self->{scaleProperties} = ($java::lang::Object::jloaded{'org::allbinary::media::ScaleProperties'} // java::lang::Object::jload('org::allbinary::media::ScaleProperties'))->new();
         $self->{text} = $text;
-        $self->{scaleProperties}->{scaleHeight} = $fontSize - (int($fontSize / 4));
+        $self->{scaleProperties}->{scaleHeight} = (((($fontSize - (int($fontSize / 4))) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{initScaleHeight} = $self->{scaleProperties}->{scaleHeight};
         $self->{animationBehaviorFactory} = $animationBehaviorFactory;
         $self->{font} = 'javax::microedition::lcdui::Font'->getFont(($javax::microedition::lcdui::Font::FACE_SYSTEM // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'FACE_SYSTEM')), ($javax::microedition::lcdui::Font::STYLE_PLAIN // java::lang::Object::jstatic('javax::microedition::lcdui::Font', 'STYLE_PLAIN')), $self->{initScaleHeight});
@@ -78,13 +78,13 @@ sub setInitialScale {
 
 sub getWidth {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{font}->stringWidth($self->{text})) & 0xffffffff));
+        return $self->{font}->stringWidth($self->{text});
 }
 
 
 sub getHeight {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{font}->getHeight()) & 0xffffffff));
+        return $self->{font}->getHeight();
 }
 
 use java::lang::Object ();

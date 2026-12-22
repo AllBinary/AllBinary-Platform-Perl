@@ -32,9 +32,9 @@ sub new {
 # throws Exception
 sub getNominator {
     my ($class, $bufferedImage, $min_x, $max_x, $y) = @_;
-        for (my $index = int($max_x); $index > int($min_x); $index -= 1) {
+        for (my $index = int($max_x); $index > int($min_x); $index = (((($index - (1)) & 4294967295) ^ 2147483648) - 2147483648)) {
             my $colorInteger = ("" . ($bufferedImage->getRGB($index, int($y))));
-            my $automaticCacheInterface = 'org::allbinary::graphics::color::ColorCacheFactory'->getInstance();
+            my $automaticCacheInterface = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::ColorCacheFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::ColorCacheFactory'))->getInstance();
             my $colorCacheable = $automaticCacheInterface->get($colorInteger);
             my $color = $colorCacheable->getColor();
             if ($color->getRed() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX && $color->getGreen() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX && $color->getBlue() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX) {
@@ -48,9 +48,9 @@ sub getNominator {
 use java::lang::Object ();
 # use java::awt::Color ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::graphics::color::ColorCacheFactory ();
-use org::allbinary::graphics::color::ColorCacheable ();
-use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
+# lazy: use org::allbinary::graphics::color::ColorCacheFactory ();
+# lazy: use org::allbinary::graphics::color::ColorCacheable ();
+# lazy: use org::allbinary::logic::util::cache::AutomaticCacheInterface ();
 
 1;
 

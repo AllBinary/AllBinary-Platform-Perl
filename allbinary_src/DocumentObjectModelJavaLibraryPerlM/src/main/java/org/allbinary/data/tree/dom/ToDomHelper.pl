@@ -31,13 +31,13 @@ sub new {
 sub convertNull {
     my ($class, $value) = @_;
         if (!defined($value)) {
-            $value = 'org::allbinary::logic::string::StringUtil'->getInstance()->{NULL_STRING};
+            $value = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{NULL_STRING};
         }
         return $value;
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
+# lazy: use org::allbinary::logic::string::StringUtil ();
 
 1;
 

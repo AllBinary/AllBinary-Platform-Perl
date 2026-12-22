@@ -25,8 +25,8 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{imageUtil} = 'org::allbinary::media::image::ImageUtil'->getInstance();
-    $self->{imageJ2SEUtil} = 'org::allbinary::media::image::ImageJ2SEUtil'->getInstance();
+    $self->{imageUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance();
+    $self->{imageJ2SEUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageJ2SEUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageJ2SEUtil'))->getInstance();
     $self->{TWO_PIE} = 2 * 3.141592653589793;
 }
 
@@ -89,7 +89,7 @@ sub getRotatedImages {
         my $arc = ($self->{TWO_PIE}) * $totalAngle / 360.0;
         my $size = scalar(@{$bufferedImageArray});
         for (my $index = 0; $index < $size; $index++) {
-            my $radians = ($arc / $size) * $index;
+            my $radians = (do { my $jl = $arc; my $jr = $size; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) }) * $index;
             $bufferedImageArray->[$index] = $self->getRotatedImageRadians($bufferedImage, $radians);
         }
         return $bufferedImageArray;
@@ -104,9 +104,9 @@ sub createSpriteImage {
         if ($size < $columns) {
             $columns = $size;
         }
-        $rows = (int($size / $columns));
-        if ($size % $columns != 0) {
-            $rows++;
+        $rows = (((((int($size / $columns)) & 4294967295) ^ 2147483648) - 2147483648));
+        if (do { use integer; $size % $columns } != 0) {
+            (++$rows > 2147483647 && ($rows = -2147483648));
         }
         my $firstBufferedImage = $bufferedImageArray->[0];
         my $bufferedImage = $self->{imageUtil}->create($firstBufferedImage->getWidth(undef) * $columns, $firstBufferedImage->getHeight(undef) * $rows);
@@ -115,13 +115,13 @@ sub createSpriteImage {
         my $rowIndex = 0;
         my $nextBufferedImage = undef;
         for (my $index = 0; $index < $size; $index++) {
-            if (int($index / 9) != 0 && $index % 9 == 0) {
-                $rowIndex++;
+            if (int($index / 9) != 0 && do { use integer; $index % 9 } == 0) {
+                (++$rowIndex > 2147483647 && ($rowIndex = -2147483648));
                 $columnIndex = 0;
             }
             $nextBufferedImage = $bufferedImageArray->[$index];
             $g->drawImage($nextBufferedImage, $nextBufferedImage->getWidth(undef) * $columnIndex, $nextBufferedImage->getHeight(undef) * $rowIndex, $nextBufferedImage->getWidth(undef), $nextBufferedImage->getHeight(undef), undef);
-            $columnIndex++;
+            (++$columnIndex > 2147483647 && ($columnIndex = -2147483648));
         }
         $g->dispose();
         return $bufferedImage;
@@ -132,8 +132,8 @@ use java::lang::LazyStatic ();
 # use java::awt::Graphics2D ();
 # use java::awt::Image ();
 # use java::awt::image::BufferedImage ();
-use org::allbinary::media::image::ImageUtil ();
-use org::allbinary::media::image::ImageJ2SEUtil ();
+# lazy: use org::allbinary::media::image::ImageUtil ();
+# lazy: use org::allbinary::media::image::ImageJ2SEUtil ();
 
 1;
 

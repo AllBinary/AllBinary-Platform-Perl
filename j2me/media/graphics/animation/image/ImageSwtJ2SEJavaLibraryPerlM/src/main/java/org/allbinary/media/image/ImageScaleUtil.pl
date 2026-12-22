@@ -23,11 +23,11 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageCopyUtil} = 'org::allbinary::media::image::ImageCopyUtil'->getInstance();
-    $self->{gameFeatureFactory} = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
-    $self->{features} = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
+    $self->{imageCopyUtil} = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageCopyUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageCopyUtil'))->getInstance();
+    $self->{gameFeatureFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance();
+    $self->{features} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();
     $self->{NO_COPY} = "SWT should not copy images after initial loading as the alpha is not honored";
 }
 
@@ -62,9 +62,9 @@ sub createImage3 {
         }
         my $width = $originalImage->getWidth();
         my $height = $originalImage->getHeight();
-        my $scaleX = $scaleNominatorX / $scaleDenominatorX;
-        my $scaleY = $scaleNominatorY / $scaleDenominatorY;
-        my $scaledImage = $self->{imageCopyUtil}->createImageWH($originalImage, int(($scaleX * $width)), int(($scaleY * $height)), $mutable);
+        my $scaleX = do { my $jl = $scaleNominatorX; my $jr = $scaleDenominatorX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $scaleY = do { my $jl = $scaleNominatorY; my $jr = $scaleDenominatorY; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $scaledImage = $self->{imageCopyUtil}->createImageWH($originalImage, java::lang::Object::jd2i(($scaleX * $width)), java::lang::Object::jd2i(($scaleY * $height)), $mutable);
         return $scaledImage;
 }
 
@@ -81,19 +81,19 @@ sub scale {
     my ($self, $originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY, $mutable) = @_;
         my $width = $originalImage->getWidth();
         my $height = $originalImage->getHeight();
-        my $scaledImage = $self->{imageCopyUtil}->createImageWH($originalImage, int(($scaleX * $width)), int(($scaleY * $height)), $mutable);
+        my $scaledImage = $self->{imageCopyUtil}->createImageWH($originalImage, java::lang::Object::jd2i(($scaleX * $width)), java::lang::Object::jd2i(($scaleY * $height)), $mutable);
         $originalImageArray->[0] = $scaledImage;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::ImageCopyUtil ();
+# lazy: use javax::microedition::lcdui::Image ();
+# lazy: use org::allbinary::game::configuration::feature::Features ();
+# lazy: use org::allbinary::game::configuration::feature::GameFeatureFactory ();
+# lazy: use org::allbinary::image::ImageCache ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::media::image::ImageCopyUtil ();
 
 1;
 

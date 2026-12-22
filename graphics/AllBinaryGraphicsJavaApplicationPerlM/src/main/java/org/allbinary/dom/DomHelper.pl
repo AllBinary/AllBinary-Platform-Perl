@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::dom::DomHelp
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
 }
 
 
@@ -48,9 +48,11 @@ sub createDocument_j0 {
             my $builder = $factory->newDocumentBuilder();
             my $document = $builder->newDocument();
             return $document;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -62,9 +64,11 @@ sub createDocument_j1 {
             my $builder = $factory->newDocumentBuilder();
             my $document = $builder->parse($xmlFile);
             return $document;
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 sub createDocument {
@@ -86,9 +90,11 @@ sub toString {
             my $copyTransformer = $copyTransformerFactory->newTransformer();
             $copyTransformer->transform($domSource, $streamResult);
             return java::lang::Object::jstring($byteArrayOutputStream);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -102,9 +108,11 @@ sub save {
             $file->createNewFile();
             my $streamResult = 'javax::xml::transform::stream::StreamResult'->new($file);
             $copyTransformer->transform($domSource, $streamResult);
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
-        }
+            } else { die $jexception; }}
 }
 
 
@@ -118,20 +126,19 @@ sub getChildNodeList {
                 return $node->getChildNodes();
             }
         }
-        die ($nodeName . " Node Not Found");
+        die java::lang::Throwable::jnew('java::lang::Exception', ($nodeName // 'null') . " Node Not Found");
 }
 
 
 # throws Exception
 sub getChildrenWithoutTextNodes {
     my ($self, $nodeName, $nodeList) = @_;
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $childNodeList = $self->getChildNodeList($nodeName, $nodeList);
         my $numberOfChildren = $childNodeList->getLength();
         for (my $index = 0; $index < $numberOfChildren; $index++) {
             my $node = $childNodeList->item($index);
-            if (!java::lang::Object::jsame($node->getNodeType(), ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE')))
-            ) {
+            if ($node->getNodeType() != ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE'))) {
                 $list->add($node);
             }
         }
@@ -142,12 +149,11 @@ sub getChildrenWithoutTextNodes {
 # throws Exception
 sub getWithoutTextNodes {
     my ($self, $nodeList) = @_;
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $numberOfChildren = $nodeList->getLength();
         for (my $index = 0; $index < $numberOfChildren; $index++) {
             my $node = $nodeList->item($index);
-            if (!java::lang::Object::jsame($node->getNodeType(), ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE')))
-            ) {
+            if ($node->getNodeType() != ($org::w3c::dom::Node::TEXT_NODE // java::lang::Object::jstatic('org::w3c::dom::Node', 'TEXT_NODE'))) {
                 $list->add($node);
             }
         }
@@ -161,12 +167,12 @@ sub searchNodeList_j2_1 {
         my $numberOfNodes = $nodeList->getLength();
         for (my $index = 0; $index < $numberOfNodes; $index++) {
             my $node = $nodeList->item($index);
-            $self->{logUtil}->putF("NodeName: " . $node->getNodeName(), $self, "searchNodeList");
+            $self->{logUtil}->putF("NodeName: " . ($node->getNodeName() // 'null'), $self, "searchNodeList");
             if ($node->getNodeName()->compareTo($nodeName) == 0) {
                 return $node;
             }
         }
-        die ($nodeName . " Node Not Found in search");
+        die java::lang::Throwable::jnew('java::lang::Exception', ($nodeName // 'null') . " Node Not Found in search");
 }
 
 
@@ -176,12 +182,12 @@ sub searchNodeList_j2_2 {
         my $numberOfNodes = $nodeList->size();
         for (my $index = 0; $index < $numberOfNodes; $index++) {
             my $node = $nodeList->get($index);
-            $self->{logUtil}->putF("NodeName: " . $node->getNodeName(), $self, "searchNodeList");
+            $self->{logUtil}->putF("NodeName: " . ($node->getNodeName() // 'null'), $self, "searchNodeList");
             if ($node->getNodeName()->compareTo($nodeName) == 0) {
                 return $node;
             }
         }
-        die ($nodeName . " Node Not Found in search");
+        die java::lang::Throwable::jnew('java::lang::Exception', ($nodeName // 'null') . " Node Not Found in search");
 }
 
 sub searchNodeList {
@@ -206,12 +212,12 @@ use java::io::File ();
 # use javax::xml::transform::TransformerFactory ();
 # use javax::xml::transform::dom::DOMSource ();
 # use javax::xml::transform::stream::StreamResult ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::w3c::dom::Document ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::w3c::dom::Document ();
 use org::w3c::dom::Node ();
-use org::w3c::dom::NodeList ();
+# lazy: use org::w3c::dom::NodeList ();
 
 1;
 

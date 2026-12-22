@@ -36,19 +36,19 @@ sub new {
 
 sub getTotalMoney {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{value}) & 0xffffffff));
+        return $self->{value};
 }
 
 
 sub removeMoney {
     my ($self, $points) = @_;
-        $self->{value} -= $points;
+        $self->{value} = (((($self->{value} - ($points)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub addMoney {
     my ($self, $points) = @_;
-        $self->{value} += $points;
+        $self->{value} = (((($self->{value} + ($points)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 use java::lang::Object ();

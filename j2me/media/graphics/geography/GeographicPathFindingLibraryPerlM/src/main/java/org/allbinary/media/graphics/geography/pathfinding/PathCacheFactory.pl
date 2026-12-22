@@ -23,8 +23,8 @@ tie our $pathFactory, 'java::lang::LazyStatic', sub { 'org::allbinary::media::gr
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+    $self->{basicArrayListUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListUtil'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListUtil'))->getInstance();
+    $self->{hashtable} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
 }
 
 
@@ -44,7 +44,7 @@ sub getInstance {
 
 sub getSize {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{hashtable}->size()) & 0xffffffff));
+        return $self->{hashtable}->size();
 }
 
 
@@ -65,7 +65,7 @@ sub removeAll {
     my ($self) = @_;
         $self->{hashtable}->clear();
         if ($self->{hashtable}->size() > 0) {
-            die ("Did not clear");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Did not clear");
         }
 }
 
@@ -82,10 +82,10 @@ sub getOrCreate {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
+# lazy: use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::ABHashtable ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListUtil ();
 
 1;
 

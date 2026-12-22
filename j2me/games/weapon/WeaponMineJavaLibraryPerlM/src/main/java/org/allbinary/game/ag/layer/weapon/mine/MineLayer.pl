@@ -39,7 +39,7 @@ sub new {
 sub initXYZ {
     my ($self, $x, $y, $z) = @_;
     return $self->SUPER::initXYZ(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::initXYZ');
-        $self->setPosition($x + 5, $y + 5, $z);
+        $self->setPosition((((($x + 5) & 4294967295) ^ 2147483648) - 2147483648), (((($y + 5) & 4294967295) ^ 2147483648) - 2147483648), $z);
         $self->{viewPositionEventHandler}->addListener($self);
         ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance()->add(($java::lang::Object::jloaded{'org::allbinary::ag::weapon::media::audio::DropWeaponSound'} // java::lang::Object::jload('org::allbinary::ag::weapon::media::audio::DropWeaponSound'))->getInstance());
 }
@@ -48,7 +48,7 @@ sub initXYZ {
 sub damage {
     my ($self, $damage, $damageType) = @_;
     return $self->SUPER::damage(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::damage');
-        $self->{totalDamage} = $self->getInitDamage() + 1;
+        $self->{totalDamage} = (((($self->getInitDamage() + 1) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -56,7 +56,7 @@ sub getDamage {
     my ($self, $damageType) = @_;
     return $self->SUPER::getDamage(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getDamage');
         $self->SUPER::getDamage($damageType);
-        return unpack('l', pack('L', ($self->getInitDamage()) & 0xffffffff));
+        return $self->getInitDamage();
 }
 
 

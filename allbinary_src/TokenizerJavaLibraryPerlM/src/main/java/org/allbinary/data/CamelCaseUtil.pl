@@ -52,7 +52,7 @@ sub getAsCamelCase {
         my $word = undef;
         for (my $i = 0; $i < $size; $i++) {
             $word = $list->get($i);
-            $word = ($stringValidationUtil->isEmpty($word) ? $word : java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->appendchar(uc(substr($word, 0, 1)))->append(lc(substr($word, 1)))));
+            $word = ($stringValidationUtil->isEmpty($word) ? $word : java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->appendchar(uc((0 < length($word) ? substr($word, 0, 1) : java::lang::Object::jsioobe(0, $word))))->append(lc((1 <= length($word) ? substr($word, 1) : java::lang::Object::jsubstring($word, 1))))));
             $stringBuilder->append($word);
         }
         return java::lang::Object::jstring($stringBuilder);

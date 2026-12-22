@@ -55,7 +55,7 @@ sub _new2_2 {
         my $request = $httpServletRequest;
         $self->{session} = $request->getSession(1);
         if (!defined($self->getStoreName())) {
-            $self->setStoreName($propertiesHashMap->get('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}));
+            $self->setStoreName($propertiesHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}));
         }
     return $self;
 }
@@ -87,7 +87,7 @@ sub setPaymentMethod {
 
 sub setAuthenticated_j0 {
     my ($self) = @_;
-        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{TRUE_STRING});
+        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE_STRING});
 }
 
 
@@ -111,7 +111,7 @@ sub setTimeout {
 
 sub setStoreName {
     my ($self, $value) = @_;
-        $self->{session}->setAttribute('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME}, $value);
+        $self->{session}->setAttribute(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}, $value);
 }
 
 
@@ -159,7 +159,7 @@ sub getTimeout {
 
 sub getStoreName {
     my ($self) = @_;
-        return $self->{session}->getAttribute('org::allbinary::business::context::modules::storefront::StoreFrontData'->getInstance()->{NAME});
+        return $self->{session}->getAttribute(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME});
 }
 
 
@@ -168,7 +168,7 @@ sub getRole {
     my ($self) = @_;
         my $userRole = $self->{session}->getAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
         if (defined($userRole)) {
-            return 'org::allbinary::business::user::role::UserRoleB'->getRole($userRole->getBasicUserRole()->getRole());
+            return ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleB'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleB'))->getRole($userRole->getBasicUserRole()->getRole());
         } else {
             return undef;
         }
@@ -178,24 +178,24 @@ sub getRole {
 # throws Exception
 sub getOrder {
     my ($self) = @_;
-        my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getStoreName());
+        my $storeFrontInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->getStoreName());
         my $basketName = $storeFrontInterface->getBasketName();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($basketName))) {
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($basketName))) {
             my $orderInterface = $self->{session}->getAttribute($basketName);
             if (!defined($orderInterface)) {
-                $orderInterface = 'org::allbinary::business::user::commerce::inventory::order::Order'->new('org::allbinary::business::user::commerce::inventory::basket::Basket'->new());
+                $orderInterface = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::order::Order'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::order::Order'))->new(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::basket::Basket'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::basket::Basket'))->new());
             }
             $self->{session}->setAttribute($basketName, $orderInterface);
             return $orderInterface;
         } else {
-            die ("Basket Name Not Found");
+            die java::lang::Throwable::jnew('java::lang::Exception', "Basket Name Not Found");
         }
 }
 
 
 sub setAuthenticated_j1 {
     my ($self, $value) = @_;
-        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE_STRING});
+        $self->{session}->setAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')), ($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{FALSE_STRING});
 }
 
 sub setAuthenticated {
@@ -229,9 +229,9 @@ sub getLastAccessedTime {
 
 sub removeBasket {
     my ($self) = @_;
-        my $storeFrontInterface = 'org::allbinary::business::context::modules::storefront::StoreFrontFactory'->getInstance($self->getStoreName());
+        my $storeFrontInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->getStoreName());
         my $basketName = $storeFrontInterface->getBasketName();
-        if (!('org::allbinary::logic::string::StringValidationUtil'->getInstance()->isEmpty($basketName))) {
+        if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($basketName))) {
             $self->{session}->removeAttribute($basketName);
         }
 }
@@ -241,19 +241,19 @@ use java::util::HashMap ();
 # use javax::servlet::http::HttpServletRequest ();
 # use javax::servlet::http::HttpSession ();
 # use javax::servlet::jsp::PageContext ();
-use org::allbinary::business::context::modules::storefront::StoreFrontData ();
-use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
-use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontData ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontFactory ();
+# lazy: use org::allbinary::business::context::modules::storefront::StoreFrontInterface ();
 use org::allbinary::business::user::UserData ();
-use org::allbinary::business::user::commerce::inventory::basket::Basket ();
-use org::allbinary::business::user::commerce::inventory::order::Order ();
-use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
+# lazy: use org::allbinary::business::user::commerce::inventory::basket::Basket ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::Order ();
+# lazy: use org::allbinary::business::user::commerce::inventory::order::OrderInterface ();
 use org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData ();
-use org::allbinary::business::user::role::UserRole ();
-use org::allbinary::business::user::role::UserRoleB ();
+# lazy: use org::allbinary::business::user::role::UserRole ();
+# lazy: use org::allbinary::business::user::role::UserRoleB ();
 use org::allbinary::business::user::role::UserRoleData ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::string::StringValidationUtil ();
+# lazy: use org::allbinary::logic::java::bool::BooleanFactory ();
+# lazy: use org::allbinary::logic::string::StringValidationUtil ();
 use org::allbinary::globals::GLOBALS2 ();
 use org::allbinary::logic::communication::http::request::session::WeblisketSessionInterface ();
 use org::allbinary::logic::communication::http::request::session::WeblisketSessionData ();

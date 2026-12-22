@@ -31,11 +31,11 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($class) = @_;
-        return 'org::allbinary::logic::visual::transform::data::TransformDocument'->new();
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::data::TransformDocument'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::data::TransformDocument'))->new();
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::visual::transform::data::TransformDocument ();
+# lazy: use org::allbinary::logic::visual::transform::data::TransformDocument ();
 
 1;
 

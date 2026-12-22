@@ -39,11 +39,11 @@ sub new {
 sub generate {
     my ($self, $image, $angleIncrement, $totalAngle) = @_;
         my $imageRotationUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageRotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageRotationUtil'))->getInstance();
-        my $totalFrames = int($totalAngle / $angleIncrement);
+        my $totalFrames = ((((int($totalAngle / $angleIncrement)) & 4294967295) ^ 2147483648) - 2147483648);
         my $imageArray = [(undef) x ($totalFrames)];
         $imageArray->[0] = $image;
         for (my $index = 1; $index < $totalFrames; $index++) {
-            $imageArray->[$index] = $imageRotationUtil->createRotatedImage($image, $index * $angleIncrement);
+            $imageArray->[$index] = $imageRotationUtil->createRotatedImage($image, (((($index * $angleIncrement) & 4294967295) ^ 2147483648) - 2147483648));
         }
         return $imageArray;
 }

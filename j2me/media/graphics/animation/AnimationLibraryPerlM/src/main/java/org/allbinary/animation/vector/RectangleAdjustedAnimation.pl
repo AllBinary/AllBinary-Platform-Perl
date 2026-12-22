@@ -52,7 +52,7 @@ sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
         $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
-        $graphics->drawRect($x + $self->{offsetX}, $y + $self->{offsetY}, $self->{width}, $self->{height});
+        $graphics->drawRect((((($x + $self->{offsetX}) & 4294967295) ^ 2147483648) - 2147483648), (((($y + $self->{offsetY}) & 4294967295) ^ 2147483648) - 2147483648), $self->{width}, $self->{height});
 }
 
 

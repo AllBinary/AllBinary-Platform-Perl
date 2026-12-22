@@ -31,7 +31,7 @@ sub new {
 sub viewParams {
     my ($class, $params) = @_;
         if (defined($params)) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+            my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             for (my $index = 0; $index < scalar(@{$params}); $index++) {
                 $stringBuffer->append(" ");
                 $stringBuffer->append($params->[$index]->getName());
@@ -43,7 +43,7 @@ sub viewParams {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
 
 1;
 

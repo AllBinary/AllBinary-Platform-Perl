@@ -49,7 +49,7 @@ sub getServer {
 
 sub getNumberOfServers {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{serverList}->size()) & 0xffffffff));
+        return $self->{serverList}->size();
 }
 
 

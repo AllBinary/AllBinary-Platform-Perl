@@ -31,19 +31,21 @@ sub new {
 sub getInstance {
     my ($class) = @_;
         try {
-            return 'org::allbinary::data::tables::generator::IdGeneratorEntity'->new();
-        } catch ($e) {
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
+            return ($java::lang::Object::jloaded{'org::allbinary::data::tables::generator::IdGeneratorEntity'} // java::lang::Object::jload('org::allbinary::data::tables::generator::IdGeneratorEntity'))->new();
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
+            my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+            my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             $logUtil->put($commonStrings->{EXCEPTION}, "ServerLicenseRequestEntityFactory", $commonStrings->{GET_INSTANCE}, $e);
             return undef;
-        }
+            } else { die $jexception; }}
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::data::tables::generator::IdGeneratorEntity ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::data::tables::generator::IdGeneratorEntity ();
 
 1;
 

@@ -23,7 +23,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::business::us
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{paymentTypeVector} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{paymentTypeVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 
@@ -61,7 +61,7 @@ sub get {
                 return $paymentType;
             }
         }
-        die ("Unknown PaymentType: " . $paymentTypeString);
+        die java::lang::Throwable::jnew('java::lang::Exception', "Unknown PaymentType: " . ($paymentTypeString // 'null'));
 }
 
 
@@ -73,7 +73,7 @@ sub isContain {
 
 sub difference {
     my ($self, $a_PaymentTypeVector) = @_;
-        my $diff = 'org::allbinary::util::BasicArrayListD'->new();
+        my $diff = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         my $size = $self->{paymentTypeVector}->size();
         for (my $i = 0; $i < $size; $i++) {
             my $paymentType = $self->{paymentTypeVector}->get($i);
@@ -86,9 +86,9 @@ sub difference {
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::StdUtil ();
 
 1;
 

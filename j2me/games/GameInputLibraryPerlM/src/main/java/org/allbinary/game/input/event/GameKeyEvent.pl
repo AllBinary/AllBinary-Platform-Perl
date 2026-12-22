@@ -75,7 +75,7 @@ sub hasRepeatEvents {
 sub getKey {
     my ($self) = @_;
     return $self->SUPER::getKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getKey');
-        return unpack('l', pack('L', ($self->{key}) & 0xffffffff));
+        return $self->{key};
 }
 
 
@@ -92,7 +92,7 @@ sub toString {
 sub getOriginalKey {
     my ($self) = @_;
     return $self->SUPER::getOriginalKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getOriginalKey');
-        return unpack('l', pack('L', ($self->{originalKey}) & 0xffffffff));
+        return $self->{originalKey};
 }
 
 
@@ -106,7 +106,7 @@ sub setOriginalKey {
 sub getGameActionKey {
     my ($self) = @_;
     return $self->SUPER::getGameActionKey(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGameActionKey');
-        return unpack('l', pack('L', ($self->{gameActionKey}) & 0xffffffff));
+        return $self->{gameActionKey};
 }
 
 
@@ -120,7 +120,7 @@ sub setGameActionKey {
 sub getSourceId {
     my ($self) = @_;
     return $self->SUPER::getSourceId(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSourceId');
-        return unpack('l', pack('L', ($self->{sourceId}) & 0xffffffff));
+        return $self->{sourceId};
 }
 
 use java::lang::Object ();

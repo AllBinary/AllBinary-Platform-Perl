@@ -22,14 +22,14 @@ use parent -norequire,'org::allbinary::game::layer::PlayerOwnedRTSLayers';
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{unitsList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{waypointsList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{buildingList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{baseList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{garrisonList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{houseList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{labList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{factoryList} = 'org::allbinary::util::BasicArrayListD'->new();
+    $self->{unitsList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{waypointsList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{buildingList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{baseList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{garrisonList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{houseList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{labList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
+    $self->{factoryList} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
 
 sub new {
@@ -169,7 +169,7 @@ sub getFactoryList {
 sub getTotalBuildings {
     my ($self) = @_;
     return $self->SUPER::getTotalBuildings(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getTotalBuildings');
-        return unpack('l', pack('L', ($self->{baseList}->size() + $self->{garrisonList}->size() + $self->{houseList}->size() + $self->{labList}->size() + $self->{factoryList}->size()) & 0xffffffff));
+        return (((($self->{baseList}->size() + $self->{garrisonList}->size() + $self->{houseList}->size() + $self->{labList}->size() + $self->{factoryList}->size()) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
@@ -194,8 +194,8 @@ sub removeBuilding {
 sub toString {
     my ($self) = @_;
     return $self->SUPER::toString(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toString');
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(java::lang::Object::jstring($self));
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
+        $stringBuffer->append($self->SUPER::toString());
         $stringBuffer->append(" Bases: ");
         $stringBuffer->appendint($self->getBaseList()->size());
         $stringBuffer->append(" Factory: ");
@@ -221,9 +221,9 @@ sub getBuildingList {
 }
 
 use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
 use org::allbinary::game::layer::PlayerOwnedRTSLayers ();
 
 1;

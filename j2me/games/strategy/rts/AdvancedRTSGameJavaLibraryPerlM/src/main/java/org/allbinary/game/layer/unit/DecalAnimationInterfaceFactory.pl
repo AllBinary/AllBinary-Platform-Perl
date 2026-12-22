@@ -38,23 +38,23 @@ sub getInstance {
 sub getAnimationFactory {
     my ($self, $basicGameResources, $basicColor) = @_;
         my $animationInterfaceFactoryInterface = undef;
-        if (java::lang::Object::jsame($basicColor, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED})
+        if (java::lang::Object::jsame($basicColor, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED})
             ) {
-            $animationInterfaceFactoryInterface = 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get($basicGameResources->{RESOURCE});
+            $animationInterfaceFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'} // java::lang::Object::jload('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'))->getInstance()->get($basicGameResources->{RESOURCE});
         } else {
-            $animationInterfaceFactoryInterface = 'org::allbinary::animation::NullRotationAnimationFactory'->getFactoryInstance();
+            $animationInterfaceFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::animation::NullRotationAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullRotationAnimationFactory'))->getFactoryInstance();
         }
         return $animationInterfaceFactoryInterface;
 }
 
 use java::lang::Object ();
 use java::lang::LazyStatic ();
-use org::allbinary::game::layer::resources::BasicGameResources ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::animation::NullRotationAnimationFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+# lazy: use org::allbinary::game::layer::resources::BasicGameResources ();
+# lazy: use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
+# lazy: use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
+# lazy: use org::allbinary::animation::NullRotationAnimationFactory ();
+# lazy: use org::allbinary::graphics::color::BasicColor ();
+# lazy: use org::allbinary::graphics::color::BasicColorFactory ();
 
 1;
 

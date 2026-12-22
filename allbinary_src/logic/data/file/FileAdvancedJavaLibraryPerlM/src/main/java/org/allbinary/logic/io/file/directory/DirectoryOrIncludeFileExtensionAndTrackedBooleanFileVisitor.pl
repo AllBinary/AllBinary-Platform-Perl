@@ -22,8 +22,8 @@ use parent -norequire,'org::allbinary::logic::io::file::visitor::IncludeFileExte
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{trackedStrings} = 'org::allbinary::logic::io::file::directory::TrackedStrings'->getInstance();
-    $self->{gitProcessHelper} = 'org::allbinary::java::runtime::process::git::GitProcessHelper'->getInstance();
+    $self->{trackedStrings} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::TrackedStrings'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::TrackedStrings'))->getInstance();
+    $self->{gitProcessHelper} = ($java::lang::Object::jloaded{'org::allbinary::java::runtime::process::git::GitProcessHelper'} // java::lang::Object::jload('org::allbinary::java::runtime::process::git::GitProcessHelper'))->getInstance();
     $self->{includesString} = undef unless exists $self->{includesString};
 }
 
@@ -97,22 +97,22 @@ sub visit {
 
 sub main {
     my ($class, $args) = @_;
-        my $commonFileStrings = 'org::allbinary::logic::io::file::CommonDataFileStrings'->getInstance();
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
+        my $commonFileStrings = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::CommonDataFileStrings'} // java::lang::Object::jload('org::allbinary::logic::io::file::CommonDataFileStrings'))->getInstance();
+        my $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $list->add($commonFileStrings->{JAVA});
         my $filePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java";
-        my $result = 'org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'->new($list)->visit('org::allbinary::logic::io::file::AbFile'->createAbFileFromRawPath($filePath));
-        print($filePath . " is Tracked: " . $result, "\n");
+        my $result = 'org::allbinary::logic::io::file::directory::DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor'->new($list)->visit(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromRawPath($filePath));
+        print(($filePath // 'null') . " is Tracked: " . ($result ? "true" : "false"), "\n");
 }
 
 use java::lang::Object ();
-use org::allbinary::java::runtime::process::git::GitProcessHelper ();
-use org::allbinary::logic::io::file::AbFile ();
-use org::allbinary::logic::io::file::CommonDataFileStrings ();
+# lazy: use org::allbinary::java::runtime::process::git::GitProcessHelper ();
+# lazy: use org::allbinary::logic::io::file::AbFile ();
+# lazy: use org::allbinary::logic::io::file::CommonDataFileStrings ();
 use org::allbinary::logic::io::file::visitor::IncludeFileExtensionsBooleanFileVisitor ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::io::file::directory::TrackedStrings ();
+# lazy: use org::allbinary::util::BasicArrayList ();
+# lazy: use org::allbinary::util::BasicArrayListD ();
+# lazy: use org::allbinary::logic::io::file::directory::TrackedStrings ();
 use java::lang::System ();
 
 1;

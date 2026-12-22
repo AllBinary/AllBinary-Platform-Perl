@@ -117,9 +117,11 @@ sub released {
             $self->{isMouseGestureOccurring} = 0;
             $self->{signed}->onMotionGestureCompleted($self->{motionGestureCollection});
             $self->{motionGestureCollection}->clear();
-        } catch ($e) {
+        } catch ($jexception) {
+            $jexception = java::lang::Throwable::jwrap($jexception);
+            if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             $self->{logUtil}->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{commonStrings}->{EXCEPTION_LABEL})->append(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->toString($ev->getMotionGesture()))), $self, "release", $e);
-        }
+            } else { die $jexception; }}
 }
 
 

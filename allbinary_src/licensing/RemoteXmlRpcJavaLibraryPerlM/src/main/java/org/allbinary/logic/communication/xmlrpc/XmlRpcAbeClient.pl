@@ -23,20 +23,20 @@ our $isOnline = 1;
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+    $self->{logUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
+    $self->{commonStrings} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
     $self->{remoteMethod} = undef unless exists $self->{remoteMethod};
     $self->{clientInfo} = undef unless exists $self->{clientInfo};
     $self->{client} = ($org::apache::xmlrpc::NullXmlRpcHandler::NULL_XML_RPC_HANDLER // java::lang::Object::jstatic('org::apache::xmlrpc::NullXmlRpcHandler', 'NULL_XML_RPC_HANDLER'));
-    $self->{server} = undef unless exists $self->{server};
+    $self->{server} = 0 unless exists $self->{server};
     $self->{start} = 0 unless exists $self->{start};
     $self->{maxServers} = 0 unless exists $self->{maxServers};
-    $self->{isDone} = undef unless exists $self->{isDone};
+    $self->{isDone} = 0 unless exists $self->{isDone};
     $self->{START_SERVER} = "Start With Server #";
     $self->{TRYING} = "Trying Server #";
-    $self->{SEP} = 'org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP};
+    $self->{SEP} = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{COLON_SEP};
     $self->{CLIENT_INFO} = "Client Info: \n";
-    $self->{RESULT} = 'org::allbinary::string::CommonLabels'->getInstance()->{RESULT_} + 'org::allbinary::string::CommonSeps'->getInstance()->{NEW_LINE};
+    $self->{RESULT} = (($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{RESULT_} // 'null') . (($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE} // 'null');
     $self->{INVALID} = "License data is Invalid Trying Other Servers";
     $self->{EXCEPTION_IN_CLIENT} = "Exception in client";
     $self->{SERVER_REPORTED_ERROR} = "Server reported error";
@@ -44,7 +44,7 @@ sub _init_fields {
     $self->{TRYING_OTHER_SERVERS} = "IOException Trying Other Servers";
     $self->{HOST_NOT_RESOLVED_MSG} = "Not Trying Again Since Host Unresolved";
     $self->{HOST_NOT_RESOLVED} = "Host is unresolved";
-    $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
+    $self->{myRandomFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance();
 }
 
 
@@ -55,15 +55,15 @@ sub new {
         $self->{remoteMethod} = $remoteMethod;
         $self->{clientInfo} = $clientInfo;
         if ($clientInfo->getNumberOfLicenseServers() > 1) {
-            $self->{maxServers} = $clientInfo->getNumberOfLicenseServers() - 2;
-            $self->{start} = $self->{myRandomFactory}->getAbsoluteNextInt($self->{maxServers}) + 1;
+            $self->{maxServers} = (((($clientInfo->getNumberOfLicenseServers() - 2) & 4294967295) ^ 2147483648) - 2147483648);
+            $self->{start} = (((($self->{myRandomFactory}->getAbsoluteNextInt($self->{maxServers}) + 1) & 4294967295) ^ 2147483648) - 2147483648);
         } elsif ($clientInfo->getNumberOfLicenseServers() == 1) {
             $self->{maxServers} = 0;
             $self->{start} = 0;
         }
         $self->{isDone} = 0;
         $self->{server} = $self->{start};
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
+        my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{START_SERVER});
         $stringBuffer->appendint($self->getServer());
         $stringBuffer->append($self->{SEP});
@@ -76,8 +76,8 @@ sub new {
 # throws Exception
 sub get {
     my ($self, $anyType) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::ForcedLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::ForcedLogUtil'))->log($self->{commonStrings}->{NOT_IMPLEMENTED}, $self);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_OBJECT};
 }
 
 
@@ -85,7 +85,7 @@ sub get {
 sub tryAnother {
     my ($self, $anyType) = @_;
         if ($self->getServer() < $self->getMaxServers()) {
-            $self->setServer($self->getServer() + 1);
+            $self->setServer((((($self->getServer() + 1) & 4294967295) ^ 2147483648) - 2147483648));
         } else {
             $self->setServer(0);
         }
@@ -94,7 +94,7 @@ sub tryAnother {
         } else {
             $self->setIsDone(1);
         }
-        die ("Tried All Servers But Still Failed");
+        die java::lang::Throwable::jnew('java::lang::Exception', "Tried All Servers But Still Failed");
 }
 
 
@@ -118,7 +118,7 @@ sub setClient {
 
 sub getServer {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{server}) & 0xffffffff));
+        return $self->{server};
 }
 
 
@@ -130,7 +130,7 @@ sub setServer {
 
 sub getStart {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{start}) & 0xffffffff));
+        return $self->{start};
 }
 
 
@@ -142,7 +142,7 @@ sub setStart {
 
 sub getMaxServers {
     my ($self) = @_;
-        return unpack('l', pack('L', ($self->{maxServers}) & 0xffffffff));
+        return $self->{maxServers};
 }
 
 
@@ -170,18 +170,18 @@ sub getRemoteMethod {
 }
 
 use java::lang::Object ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
+# lazy: use org::allbinary::game::rand::MyRandomFactory ();
+# lazy: use org::allbinary::logic::NullUtil ();
+# lazy: use org::allbinary::logic::communication::log::ForcedLogUtil ();
+# lazy: use org::allbinary::logic::communication::log::LogUtil ();
+# lazy: use org::allbinary::logic::string::StringMaker ();
+# lazy: use org::allbinary::logic::system::security::licensing::AbeClientInformationInterface ();
+# lazy: use org::allbinary::string::CommonLabels ();
+# lazy: use org::allbinary::string::CommonSeps ();
+# lazy: use org::allbinary::string::CommonStrings ();
 use org::apache::xmlrpc::NullXmlRpcHandler ();
-use org::apache::xmlrpc::XmlRpcClient ();
-use org::apache::xmlrpc::XmlRpcHandler ();
+# lazy: use org::apache::xmlrpc::XmlRpcClient ();
+# lazy: use org::apache::xmlrpc::XmlRpcHandler ();
 
 1;
 

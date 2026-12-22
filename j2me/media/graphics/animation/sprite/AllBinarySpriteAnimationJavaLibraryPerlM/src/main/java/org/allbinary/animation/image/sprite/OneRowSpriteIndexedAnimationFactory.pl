@@ -80,7 +80,7 @@ sub initW {
     my ($self, $dx) = @_;
     return $self->SUPER::initW(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::initW');
         $self->init($dx, 0);
-        $self->{animationFactoryInitializationVisitor}->{dx} += -(POSIX::floor(($self->{animationFactoryInitializationVisitor}->{width}) / (2 ** (2))));
+        do { my $jo = $self->{animationFactoryInitializationVisitor}; $jo->{dx} = (((($jo->{dx} + (((((-((do { use integer; $self->{animationFactoryInitializationVisitor}->{width} >> 2 }))) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648) };
 }
 
 

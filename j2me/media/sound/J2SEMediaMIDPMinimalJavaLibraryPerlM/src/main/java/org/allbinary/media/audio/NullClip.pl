@@ -19,7 +19,7 @@ use feature 'try';
 no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object';
 
-tie our $NULL_CONTROL, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::NullJ2SEControl'->new(($javax::sound::sampled::BooleanControl::Type // java::lang::Object::jstatic('javax::sound::sampled::BooleanControl', 'Type'))->{MUTE}) };
+tie our $NULL_CONTROL, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org::allbinary::media::audio::NullJ2SEControl'} // java::lang::Object::jload('org::allbinary::media::audio::NullJ2SEControl'))->new(($javax::sound::sampled::BooleanControl::Type // java::lang::Object::jstatic('javax::sound::sampled::BooleanControl', 'Type'))->{MUTE}) };
 
 sub new {
     my ($class) = @_;
@@ -216,7 +216,7 @@ use javax::sound::sampled::Clip ();
 # use javax::sound::sampled::DataLine ();
 # use javax::sound::sampled::LineListener ();
 # use javax::sound::sampled::LineUnavailableException ();
-use org::allbinary::media::audio::NullJ2SEControl ();
+# lazy: use org::allbinary::media::audio::NullJ2SEControl ();
 use org::allbinary::media::audio::NullAudioFormat ();
 
 1;
