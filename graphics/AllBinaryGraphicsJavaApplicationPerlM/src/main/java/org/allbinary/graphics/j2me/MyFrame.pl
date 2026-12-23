@@ -759,7 +759,7 @@ sub onHashMap {
     return $self->SUPER::onHashMap(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onHashMap');
         my $angleIncrementInteger = $hashMap->get(("" . (0)));
         my $totalRotationInteger = $hashMap->get(("" . (1)));
-        $self->getSelectedWorkArea()->autoRotate(int($angleIncrementInteger), int($totalRotationInteger));
+        $self->getSelectedWorkArea()->autoRotate(int($angleIncrementInteger // java::lang::Object::jnpe()), int($totalRotationInteger // java::lang::Object::jnpe()));
 }
 
 

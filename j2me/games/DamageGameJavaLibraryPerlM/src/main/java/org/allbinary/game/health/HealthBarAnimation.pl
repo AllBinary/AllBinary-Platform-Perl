@@ -59,16 +59,16 @@ sub onHealthChange {
         my $quarter = (do { use integer; $self->{allbinaryLayer}->getWidth() >> 2 });
         if ($self->{x2} > (((($quarter * 3) & 4294967295) ^ 2147483648) - 2147483648)) {
             $self->{basicColor} = $self->{basicColorFactory}->{GREEN};
-            $self->{colorP} = int($self->{basicColor});
+            $self->{colorP} = int($self->{basicColor} // java::lang::Object::jnpe());
         } elsif ($self->{x2} > (((($quarter * 2) & 4294967295) ^ 2147483648) - 2147483648)) {
             $self->{basicColor} = $self->{basicColorFactory}->{YELLOW};
-            $self->{colorP} = int($self->{basicColor});
+            $self->{colorP} = int($self->{basicColor} // java::lang::Object::jnpe());
         } elsif ($self->{x2} > $quarter) {
             $self->{basicColor} = $self->{basicColorFactory}->{ORANGE};
-            $self->{colorP} = int($self->{basicColor});
+            $self->{colorP} = int($self->{basicColor} // java::lang::Object::jnpe());
         } else {
             $self->{basicColor} = $self->{basicColorFactory}->{RED};
-            $self->{colorP} = int($self->{basicColor});
+            $self->{colorP} = int($self->{basicColor} // java::lang::Object::jnpe());
         }
 }
 

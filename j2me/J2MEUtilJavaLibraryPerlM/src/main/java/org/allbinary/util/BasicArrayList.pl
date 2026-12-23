@@ -48,7 +48,7 @@ sub addAt {
 sub add {
     my ($self, $anyType) = @_;
         $self->ensureCapacity((((($self->{currentIndex} + 1) & 4294967295) ^ 2147483648) - 2147483648));
-        $self->{objectArray}->[($self->{currentIndex}++ + 0 * ($self->{currentIndex} > 2147483647 && ($self->{currentIndex} = -2147483648)))] = $anyType;
+        $self->{objectArray}->[$self->{currentIndex}++] = $anyType;
         return 1;
 }
 
@@ -68,7 +68,7 @@ sub removeAt {
         if ($numMoved > 0) {
             java::lang::System::arraycopy($self->{objectArray}, (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648), $self->{objectArray}, $index, $numMoved);
         }
-        $self->{objectArray}->[(--$self->{currentIndex} < -2147483648 ? ($self->{currentIndex} = 2147483647) : $self->{currentIndex})] = undef;
+        $self->{objectArray}->[--$self->{currentIndex}] = undef;
         return $oldValue;
 }
 
@@ -82,7 +82,7 @@ sub remove {
                     if ($numMoved > 0) {
                         java::lang::System::arraycopy($self->{objectArray}, (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648), $self->{objectArray}, $index, $numMoved);
                     }
-                    $self->{objectArray}->[(--$self->{currentIndex} < -2147483648 ? ($self->{currentIndex} = 2147483647) : $self->{currentIndex})] = undef;
+                    $self->{objectArray}->[--$self->{currentIndex}] = undef;
                     return 1;
                 }
             }
@@ -94,7 +94,7 @@ sub remove {
                     if ($numMoved > 0) {
                         java::lang::System::arraycopy($self->{objectArray}, (((($index + 1) & 4294967295) ^ 2147483648) - 2147483648), $self->{objectArray}, $index, $numMoved);
                     }
-                    $self->{objectArray}->[(--$self->{currentIndex} < -2147483648 ? ($self->{currentIndex} = 2147483647) : $self->{currentIndex})] = undef;
+                    $self->{objectArray}->[--$self->{currentIndex}] = undef;
                     return 1;
                 }
             }
@@ -122,7 +122,7 @@ sub addAll2 {
         $self->ensureCapacity((((($self->{currentIndex} + $list->{currentIndex}) & 4294967295) ^ 2147483648) - 2147483648));
         my $listSize = $list->{currentIndex};
         for (my $index = 0; $index < $listSize; $index++) {
-            $self->{objectArray}->[($self->{currentIndex}++ + 0 * ($self->{currentIndex} > 2147483647 && ($self->{currentIndex} = -2147483648)))] = $list->{objectArray}->[$index];
+            $self->{objectArray}->[$self->{currentIndex}++] = $list->{objectArray}->[$index];
         }
         return 1;
 }

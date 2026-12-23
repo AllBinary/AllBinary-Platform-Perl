@@ -46,7 +46,7 @@ sub notify {
         my $context = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getContext();
         my $intent = ($java::lang::Object::jloaded{'org::allbinary::content::CommandUriAction'} // java::lang::Object::jload('org::allbinary::content::CommandUriAction'))->getInstance()->getIntent($command);
         my $integer = ($java::lang::Object::jloaded{'org::allbinary::data::resource::ResourceUtil'} // java::lang::Object::jload('org::allbinary::data::resource::ResourceUtil'))->getInstance()->getResourceId($resource);
-        my $notification = ($java::lang::Object::jloaded{'org::allbinary::content::Notification'} // java::lang::Object::jload('org::allbinary::content::Notification'))->new(int($integer), $message, int(Time::HiRes::time() * 1000));
+        my $notification = ($java::lang::Object::jloaded{'org::allbinary::content::Notification'} // java::lang::Object::jload('org::allbinary::content::Notification'))->new(int($integer // java::lang::Object::jnpe()), $message, int(Time::HiRes::time() * 1000));
         my $pendingIntent = java::lang::Object::jstatic('org::allbinary::content::NotificationUtil', 'PendingIntent')->getActivity($context, 0, $intent, 0);
         $notification->setLatestEventInfo($context, $command->getLabel(), $message, $pendingIntent);
         java::lang::Object::notify($self->{notificationManager}, ($java::lang::Object::jloaded{'org::allbinary::TsUtil'} // java::lang::Object::jload('org::allbinary::TsUtil'))->getInstance()->hashCode($command), $notification);

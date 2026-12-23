@@ -74,7 +74,7 @@ sub paint {
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
-        $graphics->setColor(int($self->{basicColor}));
+        $graphics->setColor(int($self->{basicColor} // java::lang::Object::jnpe()));
         $graphics->drawString($self->{title}, (((($halfWidth - $self->{titleBeginWidth}) & 4294967295) ^ 2147483648) - 2147483648), $self->{charHeight}, $self->{anchor});
         my $size = scalar(@{$self->{inputInfo}});
         for (my $index = 0; $index < $size; $index++) {

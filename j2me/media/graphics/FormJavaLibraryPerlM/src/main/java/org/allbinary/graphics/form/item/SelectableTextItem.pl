@@ -42,7 +42,7 @@ sub paintXY {
         $self->{myFontProcessor}->process($graphics);
         my $stringComponent = $self->getLabelStringComponent();
         if (defined($stringComponent)) {
-            $graphics->setColor(int($stringComponent->getForegroundBasicColor()));
+            $graphics->setColor(int($stringComponent->getForegroundBasicColor() // java::lang::Object::jnpe()));
         }
         $graphics->drawString($self->getLabel(), (((($x + 2) & 4294967295) ^ 2147483648) - 2147483648), $y, 0);
 }

@@ -60,7 +60,7 @@ sub toXmlNode {
                     $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTALINBASKET // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'ITEMTOTALINBASKET')), $numberInBasket));
                     my $itemPrice = $itemInterface->getPrice();
                     my $itemTotal = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new($itemPrice);
-                    $itemTotal->multiply(int($basketInterface->getNumberOf($product)));
+                    $itemTotal->multiply(int($basketInterface->getNumberOf($product) // java::lang::Object::jnpe()));
                     $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'ITEMTOTAL')), java::lang::Object::jstring($itemTotal)));
                     $basketNode->appendChild($node);
                 } else {

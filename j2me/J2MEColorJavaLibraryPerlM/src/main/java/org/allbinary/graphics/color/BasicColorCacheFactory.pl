@@ -43,7 +43,7 @@ sub new {
 
 sub add {
     my ($self, $basicDefaultColor) = @_;
-        $self->{hashtable}->put(int($basicDefaultColor), $basicDefaultColor);
+        $self->{hashtable}->put(int($basicDefaultColor // java::lang::Object::jnpe()), $basicDefaultColor);
 }
 
 
@@ -51,7 +51,7 @@ sub getAndOrCreate {
     my ($self, $integer) = @_;
         my $basicColor = $self->{hashtable}->get($integer);
         if (!defined($basicColor)) {
-            $basicColor = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->createInstance(int($integer));
+            $basicColor = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->createInstance(int($integer // java::lang::Object::jnpe()));
             $self->{hashtable}->put($integer, $basicColor);
         }
         return $basicColor;

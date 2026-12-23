@@ -46,7 +46,7 @@ sub getFileItemStreamList {
     my ($self, $httpServletRequest) = @_;
         try {
             my $fileUpload = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::AbFileUpload'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::AbFileUpload'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::AbFileItemFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::http::AbFileItemFactory'))->new());
-            my $iterator = $fileUpload->getItemIterator($httpServletRequest);
+            my $iterator = $fileUpload->getItemIterator_jsig_HttpServletRequest($httpServletRequest);
             my $items = 'java::util::ArrayList'->new();
             while ($iterator->hasNext()) {
                 my $fileItemStream = $iterator->next();

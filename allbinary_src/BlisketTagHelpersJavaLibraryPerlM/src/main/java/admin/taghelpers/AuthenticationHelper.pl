@@ -222,7 +222,7 @@ sub isAuthenticationSessionValid {
                                 if (java::lang::Object::jequals($basicUserRole, ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleFactory'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleFactory'))->getInstance()->{CUSTOMER})) {
                                     my $userEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::UserEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::UserEntityFactory'))->getInstance();
                                     my $userInterface = $userEntityInterface->getUser($self->{sessionUserName});
-                                    if (!($userInterface->isSessionValid())) {
+                                    if (!(($userInterface->isSessionValid() // java::lang::Object::jnpe()))) {
                                         return 0;
                                     }
                                 }
@@ -252,8 +252,8 @@ sub isAuthenticationSessionValid {
 sub nextAttempt {
     my ($self) = @_;
     return $self->SUPER::nextAttempt(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextAttempt');
-        if (defined($self->{attemptsInteger}) && int($self->{attemptsInteger}) > 0) {
-            $self->{weblisketSession}->setAttempts(int($self->{attemptsInteger}) + 1);
+        if (defined($self->{attemptsInteger}) && int($self->{attemptsInteger} // java::lang::Object::jnpe()) > 0) {
+            $self->{weblisketSession}->setAttempts(int($self->{attemptsInteger} // java::lang::Object::jnpe()) + 1);
         } else {
             $self->{weblisketSession}->setAttempts(1);
         }
@@ -273,7 +273,7 @@ sub processIfNewLogin {
                 $login = $userEntityInterface->login($userName, $password);
                 if (($login cmp ($org::allbinary::globals::GLOBALS2::LOGINSUCCESS // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'LOGINSUCCESS'))) == 0) {
                     my $userInterface = $userEntityInterface->getUser($userName);
-                    if ($userInterface->isSessionValid()) {
+                    if (($userInterface->isSessionValid() // java::lang::Object::jnpe())) {
                         $self->{weblisketSession}->setAttempts(0);
                         return 1;
                     }

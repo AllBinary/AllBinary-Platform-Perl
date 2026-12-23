@@ -34,7 +34,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{basicColor} = $self->{basicColorFactory}->{GREEN};
-        $self->{colorP} = int($self->{basicColor});
+        $self->{colorP} = int($self->{basicColor} // java::lang::Object::jnpe());
         $self->{rectangle} = 'min3d::objectPrimitives::Rectangle'->new(0, 0, 1, 1, $self->{basicColor});
         $self->{rectangle}->setDoubleSidedEnabled(1);
         $self->{rectangle}->setNormalsEnabled(0);

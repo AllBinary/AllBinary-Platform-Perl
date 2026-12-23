@@ -56,7 +56,7 @@ sub _new1 {
                     $vector->add(("" . ($keyString)));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::DELAY_BETWEEN_KEYS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS'))) == 0) {
                     my $time = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
-                    $self->setDelayBetweenKeys(int(("" . ($time))));
+                    $self->setDelayBetweenKeys(int(("" . ($time)) // java::lang::Object::jnpe()));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::PRESS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'PRESS'))) == 0) {
                     my $value = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setPress(("" . (($value ? "true" : "false"))));
@@ -200,7 +200,7 @@ sub getText_j1 {
             if (($java::lang::Object::jloaded{'org::allbinary::input::KeyUtil'} // java::lang::Object::jload('org::allbinary::input::KeyUtil'))->isNormallyDisplayed($nextInteger)) {
                 $stringBuffer->append('java::awt::event::KeyEvent'->getKeyText($nextInteger));
             } else {
-                $stringBuffer->append("&#" . ($nextInteger // 'null') . ";");
+                $stringBuffer->append("&#" . $nextInteger . ";");
             }
             (++$index > 2147483647 && ($index = -2147483648));
         }

@@ -12,7 +12,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{rectPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();
     $self->{multipleScrollSelectionHorizontalFormTypeItemIndexPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ItemIndexPaintable'} // java::lang::Object::jload('org::allbinary::graphics::form::ItemIndexPaintable'))->getInstance();
-    $self->{backgroundColor} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{TRANSPARENT_GREY});
+    $self->{backgroundColor} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{TRANSPARENT_GREY} // java::lang::Object::jnpe());
     $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{logged} = 0;
     $self->{fontHeight} = 0;

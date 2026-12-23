@@ -124,7 +124,7 @@ sub getFontBitmap {
         my $cellsPerRow7 = (((($self->{CELLS_PER_ROW} * 7) & 4294967295) ^ 2147483648) - 2147483648);
         my $image = ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createImage($self->{textureSize}, $self->{textureSize});
         my $graphics = $image->getGraphics();
-        $graphics->setColor(int($basicColor));
+        $graphics->setColor(int($basicColor // java::lang::Object::jnpe()));
         my $biggestHeight = 0;
         my $bounds = ($java::lang::Object::jloaded{'org::allbinary::graphics::Rectangle'} // java::lang::Object::jload('org::allbinary::graphics::Rectangle'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(0, 0), $cellSize, $cellSize);
         my $x = 0;

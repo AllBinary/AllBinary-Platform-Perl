@@ -65,7 +65,7 @@ sub getNextInstance {
         my $sourceLayerInterface = $hashtable->get($self->{smallIntegerSingletonFactory}->getAt(0));
         my $angle = $hashtable->get($self->{smallIntegerSingletonFactory}->getAt(1));
         my $scoreableInterface = $sourceLayerInterface;
-        return $self->{weaponLayerCircularStaticPool}->getInstanceWeaponLayer($sourceLayerInterface, $x, $y, $z, int(int($angle)), 0, $self->{weaponProperties}, $scoreableInterface);
+        return $self->{weaponLayerCircularStaticPool}->getInstanceWeaponLayer($sourceLayerInterface, $x, $y, $z, int(int($angle // java::lang::Object::jnpe())), 0, $self->{weaponProperties}, $scoreableInterface);
 }
 
 use java::lang::Object ();

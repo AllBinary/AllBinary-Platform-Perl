@@ -255,7 +255,7 @@ sub duplicate_j1_1 {
         my $canvasJPanelHashMap = $self->getCanvasHashMap();
         if ($canvasJPanelHashMap->containsKey($treeNode)) {
             my $frameInteger = $canvasJPanelHashMap->get($treeNode);
-            my $canvasJPanel = $self->{canvasJPanelList}->get(int($frameInteger));
+            my $canvasJPanel = $self->{canvasJPanelList}->get(int($frameInteger // java::lang::Object::jnpe()));
             $self->initDuplicate($canvasJPanel->duplicate());
         }
 }
@@ -327,7 +327,7 @@ sub select_j1_2 {
         my $canvasJPanelHashMap = $self->getCanvasHashMap();
         my $frameInteger = $canvasJPanelHashMap->get($treeNode);
         if (defined($frameInteger)) {
-            $self->select(int($frameInteger));
+            $self->select(int($frameInteger // java::lang::Object::jnpe()));
         }
 }
 
@@ -439,8 +439,8 @@ sub delete {
         if ($canvasJPanelHashMap->containsKey($evt->getTreeNode())) {
             $self->{canvasHolderJPanel}->removeAll();
             my $frameInt = $canvasJPanelHashMap->get($evt->getTreeNode());
-            $self->{canvasJPanelList}->remove(int($frameInt));
-            $self->select(int($frameInt));
+            $self->{canvasJPanelList}->remove(int($frameInt // java::lang::Object::jnpe()));
+            $self->select(int($frameInt // java::lang::Object::jnpe()));
         }
 }
 
@@ -493,10 +493,10 @@ sub rotate {
         my $canvasJPanelHashMap = $self->getCanvasHashMap();
         my $treeNode = $evt->getTreeNode();
         my $frameInt = $canvasJPanelHashMap->get($evt->getTreeNode());
-        my $canvasJPanel = $self->{canvasJPanelList}->get(int($frameInt));
+        my $canvasJPanel = $self->{canvasJPanelList}->get(int($frameInt // java::lang::Object::jnpe()));
         if (defined($canvasJPanel)) {
             $canvasJPanel->addAngle($evt->getAngle());
-            $self->select(int($frameInt));
+            $self->select(int($frameInt // java::lang::Object::jnpe()));
         }
         ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Canvas Rotated");
 }

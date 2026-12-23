@@ -51,10 +51,10 @@ sub _new1 {
                 my $childNode = $nodeList->item($index);
                 if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::SAVE // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'SAVE'))) == 0) {
                     my $booleanString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
-                    $self->setSaved($booleanString);
+                    $self->setSaved(($booleanString // java::lang::Object::jnpe()));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::DISPLAY // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'DISPLAY'))) == 0) {
                     my $booleanString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
-                    $self->setSaved($booleanString);
+                    $self->setSaved(($booleanString // java::lang::Object::jnpe()));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData::TYPES // java::lang::Object::jstatic('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputData', 'TYPES'))) == 0) {
                     $self->setImageTypes(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'} // java::lang::Object::jload('org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageTypes'))->new($childNode));
                 } else {

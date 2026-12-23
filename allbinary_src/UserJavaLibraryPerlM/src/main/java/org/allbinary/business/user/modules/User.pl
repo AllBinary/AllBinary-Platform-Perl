@@ -137,10 +137,10 @@ sub isValid {
     my ($self) = @_;
         try {
             my $valid = 1;
-            if (!(($java::lang::Object::jloaded{'org::allbinary::business::user::username::UserName'} // java::lang::Object::jload('org::allbinary::business::user::username::UserName'))->getInstance()->isValid($self->{userName}))) {
+            if (!((($java::lang::Object::jloaded{'org::allbinary::business::user::username::UserName'} // java::lang::Object::jload('org::allbinary::business::user::username::UserName'))->getInstance()->isValid($self->{userName}) // java::lang::Object::jnpe()))) {
                 $valid = 0;
             }
-            if (!($self->{password}->isValid())) {
+            if (!(($self->{password}->isValid() // java::lang::Object::jnpe()))) {
                 $valid = 0;
             }
             my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();

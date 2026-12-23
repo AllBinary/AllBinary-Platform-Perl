@@ -118,7 +118,7 @@ sub paintDots {
         for (my $index = $length; (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             $point = $localPositionList->get($index);
             $basicColor = $localBasicColorList->get($index);
-            $graphics->setColor(int($basicColor));
+            $graphics->setColor(int($basicColor // java::lang::Object::jnpe()));
             $self->{animationInterface}->setBasicColorP($basicColor);
             $self->{animationInterface}->paintXY($graphics, (((($point->getX() + $self->{x}) & 4294967295) ^ 2147483648) - 2147483648), (((($point->getY() + $self->{y}) & 4294967295) ^ 2147483648) - 2147483648));
         }

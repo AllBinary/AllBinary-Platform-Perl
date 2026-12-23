@@ -47,7 +47,7 @@ sub new {
         my $type = 0;
         for (my $index = 0; $index < $size; $index++) {
             $typeAsInteger = ($types->get($index));
-            $type = int($typeAsInteger);
+            $type = int($typeAsInteger // java::lang::Object::jnpe());
             if (!defined(($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'))->getInstance()->getGeographicMapCellTypeArray()->[$type])) {
                 ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'))->new($name, $type, $cost, 0);
             } else {

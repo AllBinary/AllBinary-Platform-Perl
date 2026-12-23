@@ -43,17 +43,17 @@ sub new {
         $self->setMinX($minX);
         $self->setMaxX($maxX);
         $self->setY($y);
-        $self->setSize($maxX - $minX);
+        $self->setSize((((($maxX - $minX) & 4294967295) ^ 2147483648) - 2147483648));
         for (my $index = 0; $index < scalar(@{$bufferedImage}); $index++) {
             my $nominator = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::game::GraphicsAnalysisUtil'} // java::lang::Object::jload('org::allbinary::input::automation::module::game::GraphicsAnalysisUtil'))->getNominator($bufferedImage->[$index], $self->getMinX(), $self->getMaxX(), $self->getY());
             do { my $ja = $self->getRatios(); my $ji = $index; $ja->[$ji] = $nominator / $self->getSize() };
         }
-        if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] > 0.93) {
+        if (($self->getRatios()->[scalar(@{$bufferedImage}) - 1] // java::lang::Object::jnpe()) > 0.93) {
             $self->setGood(1);
         } else {
             $self->setGood(0);
         }
-        if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] < $self->getRatios()->[0]) {
+        if (($self->getRatios()->[scalar(@{$bufferedImage}) - 1] // java::lang::Object::jnpe()) < ($self->getRatios()->[0] // java::lang::Object::jnpe())) {
             $self->setDropping(1);
         } else {
             $self->setDropping(0);

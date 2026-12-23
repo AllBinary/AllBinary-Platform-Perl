@@ -196,7 +196,7 @@ sub paint {
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
-        $graphics->setColor(int($self->{basicColor}));
+        $graphics->setColor(int($self->{basicColor} // java::lang::Object::jnpe()));
         $graphics->drawString($self->{title}, (((($halfWidth - $self->{titleBeginWidth}) & 4294967295) ^ 2147483648) - 2147483648), $self->{updateMyFontProperties}->{charHeight}, $self->{anchor});
         my $inputInfo = $self->{inputInfo};
         my $size = scalar(@{$inputInfo});
@@ -214,17 +214,17 @@ sub paint {
             $list = $self->{keyMappingArray}->[$index];
             $size2 = $list->size();
             $beginWidth = $self->{updateMyFontProperties}->{keymappingBeginWidthArray}->[$index];
-            $graphics->setColor(int($self->{actionBasicColor}->[$index]));
+            $graphics->setColor(int($self->{actionBasicColor}->[$index] // java::lang::Object::jnpe()));
             $actionString = $self->{updateMyFontProperties}->{actionStringArray}->[$index];
             $graphics->drawString($actionString, (((($halfWidth - $beginWidth + $deltaX) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{anchor});
             $deltaX = (((($deltaX + ($self->{updateMyFontProperties}->{actionStringDeltaXArray}->[$index])) & 4294967295) ^ 2147483648) - 2147483648);
             for (my $index2 = 0; $index2 < $size2; $index2++) {
                 $input = $list->{objectArray}->[$index2];
-                $graphics->setColor(int($self->{inputBasicColorArray}->[$index]->[$index2]));
+                $graphics->setColor(int($self->{inputBasicColorArray}->[$index]->[$index2] // java::lang::Object::jnpe()));
                 $graphics->drawString($input->getName(), (((($halfWidth - $beginWidth + $deltaX) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{anchor});
                 $deltaX = (((($deltaX + ($self->{updateMyFontProperties}->{inputDeltaXArray}->[$index]->[$index2])) & 4294967295) ^ 2147483648) - 2147483648);
                 $sep = $self->{updateMyFontProperties}->{sepArray}->[$index]->[$index2];
-                $graphics->setColor(int($self->{basicColor}));
+                $graphics->setColor(int($self->{basicColor} // java::lang::Object::jnpe()));
                 $graphics->drawString($sep, (((($halfWidth - $beginWidth + $deltaX) & 4294967295) ^ 2147483648) - 2147483648), $y, $self->{anchor});
                 $deltaX = (((($deltaX + ($self->{updateMyFontProperties}->{sepWidthArray}->[$index]->[$index2])) & 4294967295) ^ 2147483648) - 2147483648);
             }

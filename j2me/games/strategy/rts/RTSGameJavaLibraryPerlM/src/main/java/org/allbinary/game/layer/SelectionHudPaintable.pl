@@ -35,7 +35,7 @@ sub _init_fields {
     $self->{height} = 0 unless exists $self->{height};
     $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{animationInterface} = ($java::lang::Object::jloaded{'org::allbinary::animation::NullAnimationFactory'} // java::lang::Object::jload('org::allbinary::animation::NullAnimationFactory'))->getFactoryInstance()->getInstance(0);
-    $self->{backgroundColor} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY});
+    $self->{backgroundColor} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY} // java::lang::Object::jnpe());
 }
 
 
@@ -124,7 +124,7 @@ sub setBasicColorP {
     my ($self, $basicColor) = @_;
     return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
-        $self->setColor(int($basicColor));
+        $self->setColor(int($basicColor // java::lang::Object::jnpe()));
 }
 
 

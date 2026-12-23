@@ -37,7 +37,7 @@ sub getInstance {
 # throws Exception
 sub doTransforms {
     my ($self, $pointVector, $angle, $fulcrumPoint) = @_;
-        return ($java::lang::Object::jloaded{'org::allbinary::animation::VectorRotationGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorRotationGenerator'))->getInstance()->getListAtAngle($fulcrumPoint->getX(), $fulcrumPoint->getY(), $pointVector, ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->getAt(int($angle)));
+        return ($java::lang::Object::jloaded{'org::allbinary::animation::VectorRotationGenerator'} // java::lang::Object::jload('org::allbinary::animation::VectorRotationGenerator'))->getInstance()->getListAtAngle($fulcrumPoint->getX(), $fulcrumPoint->getY(), $pointVector, ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->getAt(int($angle // java::lang::Object::jnpe())));
 }
 
 use java::lang::Object ();

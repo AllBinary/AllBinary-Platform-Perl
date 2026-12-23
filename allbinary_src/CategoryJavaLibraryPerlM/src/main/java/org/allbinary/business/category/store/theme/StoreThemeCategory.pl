@@ -128,7 +128,7 @@ sub getThemes {
 sub isValid {
     my ($self) = @_;
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
-        if (!($self->SUPER::isValid())) {
+        if (!(($self->SUPER::isValid() // java::lang::Object::jnpe()))) {
             return 0;
         }
         return 1;

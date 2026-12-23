@@ -40,10 +40,17 @@ sub new {
 }
 
 
-sub init {
+sub init_jsig_ProgressActivityInterface {
     my ($self, $activity) = @_;
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::android::activity::ProgressActivityInterface'))) && __PACKAGE__->can('SUPER::init');
         $self->{progressActivity} = $activity;
+}
+
+sub init {
+return $_[0]->init_jsig_ProgressActivityInterface(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::android::activity::ProgressActivityInterface'));
+return $_[0]->SUPER::init(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::midlet::AllBinaryMidlet'));
+    return $_[0]->SUPER::init(@_[1..$#_]) if @_ != 2 && __PACKAGE__->can('SUPER::init');
+    return $_[0]->init_jsig_ProgressActivityInterface(@_[1..$#_]);
 }
 
 

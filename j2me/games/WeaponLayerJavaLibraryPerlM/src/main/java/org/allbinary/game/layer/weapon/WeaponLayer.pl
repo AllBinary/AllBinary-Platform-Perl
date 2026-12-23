@@ -314,10 +314,18 @@ sub implmentsTickableInterface {
 
 
 # throws Exception
-sub set {
+sub set_jsig_GL {
     my ($self, $gl) = @_;
     return $self->SUPER::set(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::set');
         $self->{initAnimationInterface}->set($gl);
+}
+
+sub set {
+return $_[0]->set_jsig_GL(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'javax::microedition::khronos::opengles::GL'));
+return $_[0]->SUPER::set(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::layer::CombatProperties'));
+return $_[0]->SUPER::set(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::layer::CombatUpdatePlayer'));
+    return $_[0]->SUPER::set(@_[1..$#_]) if @_ != 2 && __PACKAGE__->can('SUPER::set');
+    return $_[0]->set_jsig_GL(@_[1..$#_]);
 }
 
 use java::lang::Object ();

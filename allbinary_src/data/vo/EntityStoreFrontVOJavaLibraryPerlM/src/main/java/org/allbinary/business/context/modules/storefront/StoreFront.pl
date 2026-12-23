@@ -302,7 +302,7 @@ sub isValid {
         if (!($stringValidationUtil->isValidNotRequired($self->{testFtpPassword}, $self->{MINCHAR}, $self->{MAXCHAR}))) {
             $valid = 0;
         }
-        if ($valid == 1) {
+        if (($valid // java::lang::Object::jnpe()) == 1) {
             return 1;
         } else {
             return 0;

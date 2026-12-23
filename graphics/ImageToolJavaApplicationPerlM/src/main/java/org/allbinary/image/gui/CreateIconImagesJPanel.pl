@@ -76,8 +76,8 @@ sub process {
                     my $width = 0;
                     my $height = 0;
                     for (my $index2 = 0; $index2 < $size; $index2++) {
-                        $width = int(($iconWidthList->get($index2)));
-                        $height = int(($iconHeightList->get($index2)));
+                        $width = int(($iconWidthList->get($index2)) // java::lang::Object::jnpe());
+                        $height = int(($iconHeightList->get($index2)) // java::lang::Object::jnpe());
                         my $generatedBufferedImageArray = $imageUtil->createBufferedImage3($imageProcessorInput->getBufferedImageArray(), $width, $height, 1);
                         my $imagePersistanceUtil = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImagePersistanceUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImagePersistanceUtil'))->getInstance();
                         for (my $index = 0; $index < scalar(@{$generatedBufferedImageArray}); $index++) {

@@ -68,7 +68,7 @@ sub getNext {
     my ($self) = @_;
         try {
             my $idLong = $self->{idGeneratorEntity}->get($self->{name});
-            my $newValue = ("" . (int($idLong) + 1));
+            my $newValue = ("" . (int($idLong // java::lang::Object::jnpe()) + 1));
             $self->{idGeneratorEntity}->update($self->{name}, $newValue);
             return ("" . ($idLong));
         } catch ($jexception) {

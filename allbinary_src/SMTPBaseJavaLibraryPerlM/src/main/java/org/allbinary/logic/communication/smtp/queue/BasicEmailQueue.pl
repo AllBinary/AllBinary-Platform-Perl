@@ -46,12 +46,19 @@ sub getInstance {
 
 
 # throws Exception
-sub offer {
+sub offer_jsig_EmailInterface {
     my ($self, $emailInterface) = @_;
     return $self->SUPER::offer(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::communication::smtp::EmailInterface'))) && __PACKAGE__->can('SUPER::offer');
         $self->offer($emailInterface);
         $self->post($emailInterface);
         return 1;
+}
+
+sub offer {
+return $_[0]->offer_jsig_EmailInterface(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::logic::communication::smtp::EmailInterface'));
+return $_[0]->SUPER::offer(@_[1..$#_]) if @_ == 2;
+    return $_[0]->SUPER::offer(@_[1..$#_]) if @_ != 2 && __PACKAGE__->can('SUPER::offer');
+    return $_[0]->offer_jsig_EmailInterface(@_[1..$#_]);
 }
 
 

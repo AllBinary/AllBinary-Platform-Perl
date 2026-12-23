@@ -56,8 +56,8 @@ sub process {
         my $generatedBufferedImage = undef;
         my $bufferedImageArray = $imageProcessorInput->getBufferedImageArray();
         for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            $self->{logUtil}->putF(($self->{TOTAL_ANGLE} // 'null') . ($totalAngle // 'null'), $self, $self->{commonStrings}->{RUN});
-            $generatedBufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageJ2SERotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageJ2SERotationUtil'))->getInstance()->getRotatedImage($bufferedImageArray->[$index], int($totalAngle));
+            $self->{logUtil}->putF(($self->{TOTAL_ANGLE} // 'null') . $totalAngle, $self, $self->{commonStrings}->{RUN});
+            $generatedBufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageJ2SERotationUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageJ2SERotationUtil'))->getInstance()->getRotatedImage($bufferedImageArray->[$index], int($totalAngle // java::lang::Object::jnpe()));
             $visitor->visit($generatedBufferedImage, $input, $index);
         }
 }

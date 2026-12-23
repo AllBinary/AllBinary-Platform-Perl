@@ -53,7 +53,7 @@ sub getInstance {
             $command = $vectorUtil->elementAt($vector, $index);
             if ($command->getPriority() < $priorityLimit) {
                 my $aBoolean = $self->{visitorInterface}->visit($command);
-                if ($aBoolean) {
+                if (($aBoolean // java::lang::Object::jnpe())) {
                     $textItem = ($java::lang::Object::jloaded{'org::allbinary::graphics::form::item::CommandTextItem'} // java::lang::Object::jload('org::allbinary::graphics::form::item::CommandTextItem'))->new($command, ($javax::microedition::lcdui::ImageItem::LAYOUT_DEFAULT // java::lang::Object::jstatic('javax::microedition::lcdui::ImageItem', 'LAYOUT_DEFAULT')), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, $backgroundBasicColor, $foregroundBasicColor);
                     $self->{list}->add($textItem);
                 }

@@ -37,7 +37,7 @@ sub new {
 
 sub setBasicColorP {
     my ($self, $graphics, $basicColor) = @_;
-        $graphics->setColor(int($basicColor));
+        $graphics->setColor(int($basicColor // java::lang::Object::jnpe()));
 }
 
 

@@ -327,7 +327,7 @@ sub paintItem {
         $item->paintXY($graphics, $x, $y);
         my $width = $item->getMinimumWidth();
         my $height = $item->getMinimumHeight();
-        $graphics->setColor(int($self->getButtonBasicColor()));
+        $graphics->setColor(int($self->getButtonBasicColor() // java::lang::Object::jnpe()));
         my $adjustedBorder = 3;
         $graphics->drawRect((((($x - $self->{halfBorder} - $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648), (((($y - $self->{halfBorder} - $adjustedBorder) & 4294967295) ^ 2147483648) - 2147483648), (((($width + $self->{border} + $self->{adjustedExtraBorder}) & 4294967295) ^ 2147483648) - 2147483648), (((($height + $self->{border} + $self->{adjustedExtraBorder}) & 4294967295) ^ 2147483648) - 2147483648));
         return $self->{scrollSelectionFormFormTypeItemIndexPaintable}->paint($graphics, $index, $item, $x, $y);
@@ -338,7 +338,7 @@ sub paintItem {
 sub paintUnselectedItem {
     my ($self, $graphics, $index, $item, $x, $y) = @_;
     return $self->SUPER::paintUnselectedItem(@_[1..$#_]) if (@_ != 6 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::form::item::ABCustomItem'))) && __PACKAGE__->can('SUPER::paintUnselectedItem');
-        $graphics->setColor(int($self->getButtonBasicColor()));
+        $graphics->setColor(int($self->getButtonBasicColor() // java::lang::Object::jnpe()));
         $item->paintUnselected($graphics, $x, $y);
         return $self->{scrollSelectionFormFormTypeItemIndexPaintable}->paint($graphics, $index, $item, $x, $y);
 }

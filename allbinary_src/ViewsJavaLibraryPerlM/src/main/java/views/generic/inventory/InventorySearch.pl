@@ -77,7 +77,7 @@ sub searchSingleDynamicPage {
     my ($self) = @_;
         try {
             my $str = $self->search();
-            return $str->[int($self->{searchRequest}->getParams()->getStartPageInt())];
+            return $str->[int($self->{searchRequest}->getParams()->getStartPageInt() // java::lang::Object::jnpe())];
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

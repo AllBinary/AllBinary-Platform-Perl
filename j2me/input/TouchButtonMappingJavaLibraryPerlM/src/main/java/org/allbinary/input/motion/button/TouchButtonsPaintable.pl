@@ -34,7 +34,7 @@ sub new {
     my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{foregroundBasicColor} = $basicColor;
-        $self->{foregroundColor} = int($basicColor);
+        $self->{foregroundColor} = int($basicColor // java::lang::Object::jnpe());
     return $self;
 }
 

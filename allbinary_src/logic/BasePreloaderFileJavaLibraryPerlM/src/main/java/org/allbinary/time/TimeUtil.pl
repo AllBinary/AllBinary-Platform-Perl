@@ -37,34 +37,34 @@ sub getInstance {
 
 sub setCalendar {
     my ($self, $calendar, $yearString, $monthString, $dayString, $hourString) = @_;
-        my $year = int($yearString);
-        my $month = int($monthString);
-        my $day = int($dayString);
-        my $hour = int($hourString);
+        my $year = int($yearString // java::lang::Object::jnpe());
+        my $month = int($monthString // java::lang::Object::jnpe());
+        my $day = int($dayString // java::lang::Object::jnpe());
+        my $hour = int($hourString // java::lang::Object::jnpe());
         $calendar->set($year, $month, $day, $hour, 0);
 }
 
 
 sub setCalendarWithTime {
     my ($self, $calendar, $yearString, $monthString, $dayString, $hourString, $minuteString, $secondString) = @_;
-        my $year = int($yearString);
-        my $month = int($monthString);
-        my $day = int($dayString);
-        my $hour = int($hourString);
-        my $minute = int($minuteString);
-        my $second = int($secondString);
+        my $year = int($yearString // java::lang::Object::jnpe());
+        my $month = int($monthString // java::lang::Object::jnpe());
+        my $day = int($dayString // java::lang::Object::jnpe());
+        my $hour = int($hourString // java::lang::Object::jnpe());
+        my $minute = int($minuteString // java::lang::Object::jnpe());
+        my $second = int($secondString // java::lang::Object::jnpe());
         $calendar->set($year, $month, $day, $hour, $minute, $second);
 }
 
 
 sub setExpirationCalendar {
     my ($self, $calendar, $yearsString, $monthsString, $daysString, $hoursString, $minutesString, $secondsString) = @_;
-        my $year = $calendar->get(($java::util::Calendar::YEAR // java::lang::Object::jstatic('java::util::Calendar', 'YEAR'))) + int($yearsString);
-        my $month = $calendar->get(($java::util::Calendar::MONTH // java::lang::Object::jstatic('java::util::Calendar', 'MONTH'))) + int($monthsString);
-        my $day = $calendar->get(($java::util::Calendar::DAY_OF_MONTH // java::lang::Object::jstatic('java::util::Calendar', 'DAY_OF_MONTH'))) + int($daysString);
-        my $hour = $calendar->get(($java::util::Calendar::HOUR // java::lang::Object::jstatic('java::util::Calendar', 'HOUR'))) + int($hoursString);
-        my $minute = $calendar->get(($java::util::Calendar::MINUTE // java::lang::Object::jstatic('java::util::Calendar', 'MINUTE'))) + int($minutesString);
-        my $second = $calendar->get(($java::util::Calendar::SECOND // java::lang::Object::jstatic('java::util::Calendar', 'SECOND'))) + int($secondsString);
+        my $year = $calendar->get(($java::util::Calendar::YEAR // java::lang::Object::jstatic('java::util::Calendar', 'YEAR'))) + int($yearsString // java::lang::Object::jnpe());
+        my $month = $calendar->get(($java::util::Calendar::MONTH // java::lang::Object::jstatic('java::util::Calendar', 'MONTH'))) + int($monthsString // java::lang::Object::jnpe());
+        my $day = $calendar->get(($java::util::Calendar::DAY_OF_MONTH // java::lang::Object::jstatic('java::util::Calendar', 'DAY_OF_MONTH'))) + int($daysString // java::lang::Object::jnpe());
+        my $hour = $calendar->get(($java::util::Calendar::HOUR // java::lang::Object::jstatic('java::util::Calendar', 'HOUR'))) + int($hoursString // java::lang::Object::jnpe());
+        my $minute = $calendar->get(($java::util::Calendar::MINUTE // java::lang::Object::jstatic('java::util::Calendar', 'MINUTE'))) + int($minutesString // java::lang::Object::jnpe());
+        my $second = $calendar->get(($java::util::Calendar::SECOND // java::lang::Object::jstatic('java::util::Calendar', 'SECOND'))) + int($secondsString // java::lang::Object::jnpe());
         $calendar->set($year, $month, $day, $hour, $minute, $second);
 }
 

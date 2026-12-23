@@ -84,8 +84,7 @@ sub isValid {
             ) {
                     $isValid = 0;
                 }
-                if (java::lang::Object::jsame($isValid, 1)
-            ) {
+                if ($isValid == 1) {
                     my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create();
                     $document->appendChild($pageValidation->toXmlNode($document));
                     my $documentString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($document);

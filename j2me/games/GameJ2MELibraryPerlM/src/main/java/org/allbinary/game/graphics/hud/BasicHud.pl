@@ -53,7 +53,7 @@ sub new {
         $self->setBufferZone($bufferZone);
         $self->onDisplayChangeEvent(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->{displayChangeEvent});
         $self->setBasicColorP($basicColor);
-        $self->{color} = int($basicColor);
+        $self->{color} = int($basicColor // java::lang::Object::jnpe());
     return $self;
 }
 

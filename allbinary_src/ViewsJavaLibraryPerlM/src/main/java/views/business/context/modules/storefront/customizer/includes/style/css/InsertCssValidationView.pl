@@ -51,8 +51,7 @@ sub isValid {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Started Validation", $self, $self->{commonStrings}->{IS_VALID});
             }
-            if (java::lang::Object::jsame($isValid, 1)
-            ) {
+            if ($isValid == 1) {
                 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->insert($self->getTransformInfoInterface(), $self->{styleValidationInterface});
             }
             return $isValid;

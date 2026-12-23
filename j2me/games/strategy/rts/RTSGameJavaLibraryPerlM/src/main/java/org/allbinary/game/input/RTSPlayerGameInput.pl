@@ -202,7 +202,7 @@ sub paint {
         my $geographicMapCompositeInterface = $self->{gameCanvas}->getLayerManager();
         my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
         my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREEN}));
+        $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREEN} // java::lang::Object::jnpe()));
         my $list = $self->getSelectedBuildingPlayerGameInput()->getPaintSelectedRTSLayersList();
         my $width = 0;
         my $height = 0;

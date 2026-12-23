@@ -106,8 +106,8 @@ sub getFormData {
 sub nextAttempt {
     my ($self) = @_;
     return $self->SUPER::nextAttempt(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextAttempt');
-        if (defined($self->{attemptsInteger}) && int($self->{attemptsInteger}) > 0) {
-            $self->{weblisketSession}->setAttempts(int($self->{attemptsInteger}) + 1);
+        if (defined($self->{attemptsInteger}) && int($self->{attemptsInteger} // java::lang::Object::jnpe()) > 0) {
+            $self->{weblisketSession}->setAttempts(int($self->{attemptsInteger} // java::lang::Object::jnpe()) + 1);
         } else {
             $self->{weblisketSession}->setAttempts(1);
         }
@@ -154,7 +154,7 @@ sub invalidateSession {
     return $self->SUPER::invalidateSession(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::invalidateSession');
         try {
             $self->{weblisketSession}->clear();
-            return ((((int(($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE')))) & 4294967295) ^ 2147483648) - 2147483648);
+            return ((((int(($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE')) // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -187,14 +187,14 @@ sub isSessionOld {
                         $stringBuffer->appendlong($timeCreated);
                         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "isSessionOld()");
                     }
-                    return 1;
+                    return (1 // java::lang::Object::jnpe());
                 }
             } else {
                 if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{AUTHENTICATION})) {
                     $self->{logUtil}->putF("Role Is Not In Session", $self, "isSessionOld()");
                 }
             }
-            return $self->isRarelyUsedSession();
+            return ($self->isRarelyUsedSession() // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -240,7 +240,7 @@ sub isRoleValid {
     return $self->SUPER::isRoleValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isRoleValid');
         try {
             $self->makeSessionValid(($java::lang::Object::jloaded{'org::allbinary::business::user::role::BasicUserRoleFactory'} // java::lang::Object::jload('org::allbinary::business::user::role::BasicUserRoleFactory'))->getInstance()->{INSTALLER}, $self->{userName});
-            return 1;
+            return (1 // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -304,12 +304,12 @@ sub isAuthenticationSessionValid {
                 for (my $index = 0; $index < $size; $index++) {
                     my $mustBeOfRole = $self->{roles}->get($index);
                     if (defined($self->{sessionUserName}) && java::lang::Object::jequals($self->{role}, $mustBeOfRole)) {
-                        return 1;
+                        return (1 // java::lang::Object::jnpe());
                     }
                 }
-                return 0;
+                return (0 // java::lang::Object::jnpe());
             }
-            return 0;
+            return (0 // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -339,13 +339,13 @@ sub processIfNewLogin {
                 }
                 if (($login cmp ($org::allbinary::globals::GLOBALS2::LOGINSUCCESS // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'LOGINSUCCESS'))) == 0) {
                     $self->{weblisketSession}->setAttempts(0);
-                    return 1;
+                    return (1 // java::lang::Object::jnpe());
                 }
                 $self->nextAttempt();
-                return 0;
+                return (0 // java::lang::Object::jnpe());
             }
             $self->nextAttempt();
-            return 0;
+            return (0 // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -364,11 +364,11 @@ sub processInvalidation {
         try {
             if (($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanUtil'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanUtil'))->getInstance()->getFromString($self->{timeout})) {
                 $self->invalidateSession();
-                return 1;
+                return (1 // java::lang::Object::jnpe());
             }
             {;
                 $self->{weblisketSession}->setTimeout(($java::lang::Object::jloaded{'org::allbinary::logic::java::bool::BooleanFactory'} // java::lang::Object::jload('org::allbinary::logic::java::bool::BooleanFactory'))->getInstance()->{TRUE_STRING});
-                return 0;
+                return (0 // java::lang::Object::jnpe());
             }
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);

@@ -74,9 +74,9 @@ sub createImage {
         my $alreadyAvailable = 0;
         if ($index >= 0) {
             my $scaleX2Float = $self->{scaleXBasicArrayList}->get($index);
-            my $scaleX2 = $scaleX2Float;
+            my $scaleX2 = ($scaleX2Float // java::lang::Object::jnpe());
             my $scaleY2Float = $self->{scaleYBasicArrayList}->get($index);
-            my $scaleY2 = $scaleY2Float;
+            my $scaleY2 = ($scaleY2Float // java::lang::Object::jnpe());
             if ($scaleX2 == $scaleX && $scaleY2 == $scaleY) {
                 $alreadyAvailable = 1;
             }

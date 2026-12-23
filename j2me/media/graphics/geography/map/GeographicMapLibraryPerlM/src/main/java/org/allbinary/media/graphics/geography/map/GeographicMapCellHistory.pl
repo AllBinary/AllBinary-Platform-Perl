@@ -34,7 +34,7 @@ sub _init_fields {
     $self->{totalVisited} = 0 unless exists $self->{totalVisited};
     $self->{halfWidth} = 0;
     $self->{fontHeight} = 0;
-    $self->{RED} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED});
+    $self->{RED} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED} // java::lang::Object::jnpe());
 }
 
 
@@ -128,8 +128,7 @@ sub getFirstUnvisited {
         my $value = undef;
         for (my $index = 0; $index < $size; $index++) {
             $value = $self->{visitedList}->get($index);
-            if (java::lang::Object::jsame($value, $self->{booleanFactory}->{FALSE})
-            ) {
+            if ($value == $self->{booleanFactory}->{FALSE}) {
                 return $localList->get($index);
             }
         }
@@ -144,8 +143,7 @@ sub getFirstUnvisitedIndex {
         my $value = undef;
         for (my $index = 0; $index < $size; $index++) {
             $value = $self->{visitedList}->get($index);
-            if (java::lang::Object::jsame($value, $self->{booleanFactory}->{FALSE})
-            ) {
+            if ($value == $self->{booleanFactory}->{FALSE}) {
                 return $index;
             }
         }
@@ -174,8 +172,7 @@ sub isVisited {
         my $index = $self->{list}->indexOf($geographicMapCellPosition);
         if ($index != -1) {
             my $value = $self->{visitedList}->get($index);
-            if (java::lang::Object::jsame($value, $self->{booleanFactory}->{TRUE})
-            ) {
+            if ($value == $self->{booleanFactory}->{TRUE}) {
                 return 1;
             }
         } else {
@@ -191,8 +188,7 @@ sub visit {
         if ($index != -1) {
             $value = $self->{visitedList}->get($index);
             my $TRUE = $self->{booleanFactory}->{TRUE};
-            if (!java::lang::Object::jsame($value, $TRUE)
-            ) {
+            if ($value != $TRUE) {
                 $self->{visitedList}->set($index, $TRUE);
                 (++$self->{totalVisited} > 2147483647 && ($self->{totalVisited} = -2147483648));
                 return 1;
@@ -276,7 +272,7 @@ sub paintNotVisited {
             for (my $index = $size; (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
                 $geographicMapCellPosition = $self->{list}->get($index);
                 $isCellVisitedBoolean = $localVisitedList->get($index);
-                if (!($isCellVisitedBoolean)) {
+                if (!(($isCellVisitedBoolean // java::lang::Object::jnpe()))) {
                     $self->paintNotVisitedRelativeToPoint($graphics, $geographicMapInterface->getAllBinaryTiledLayer(), $geographicMapCellPosition->getPoint());
                 }
             }

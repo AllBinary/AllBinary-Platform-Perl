@@ -24,7 +24,7 @@ tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graph
 sub _init_fields {
     my ($self) = @_;
     $self->{YELLOW} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{YELLOW};
-    $self->{COLOR_INT} = int($self->{YELLOW});
+    $self->{COLOR_INT} = int($self->{YELLOW} // java::lang::Object::jnpe());
 }
 
 sub new {

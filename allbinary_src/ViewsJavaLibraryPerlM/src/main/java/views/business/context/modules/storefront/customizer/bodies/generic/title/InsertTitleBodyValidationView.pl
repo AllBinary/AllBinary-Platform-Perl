@@ -53,8 +53,7 @@ sub isValid {
                 $self->{logUtil}->putF("Started Validation", $self, $self->{commonStrings}->{IS_VALID});
             }
             my $isValid = $self->{titleBody}->isValid();
-            if (java::lang::Object::jsame($isValid, 1)
-            ) {
+            if ($isValid == 1) {
                 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->insert($self->getTransformInfoInterface(), $self->{titleBody});
             }
             return $isValid;

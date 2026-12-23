@@ -85,9 +85,9 @@ sub search {
         try {
             my $inventoryEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance();
             my $searchParams = $searchRequest->getParams();
-            my $startPage = int($searchParams->getStartPageInt());
-            my $endPage = int($searchParams->getEndPageInt());
-            my $pageLength = int($searchParams->getLengthInt());
+            my $startPage = int($searchParams->getStartPageInt() // java::lang::Object::jnpe());
+            my $endPage = int($searchParams->getEndPageInt() // java::lang::Object::jnpe());
+            my $pageLength = int($searchParams->getLengthInt() // java::lang::Object::jnpe());
             my $savedPagesInRange = 0;
             my $columnValueHashMap = $searchParams->get();
             my $keyword = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new("-", ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE})->all($columnValueHashMap->get($self->{basicItemData}->{KEYWORDS}));

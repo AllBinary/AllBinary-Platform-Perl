@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{baseRefreshHelperCharArray} = [map { [("\0") x (0)] } 1 .. (0)];
     $self->{defaultStringWidth} = 0 unless exists $self->{defaultStringWidth};
-    $self->{RED} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED});
+    $self->{RED} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED} // java::lang::Object::jnpe());
 }
 
 sub new {

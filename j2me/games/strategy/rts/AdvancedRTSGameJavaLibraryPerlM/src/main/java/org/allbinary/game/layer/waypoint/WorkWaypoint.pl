@@ -31,7 +31,7 @@ sub new {
 
 
 # throws Exception
-sub visit {
+sub visit_jsig_UnitLayer {
     my ($self, $unitLayer) = @_;
     return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::unit::UnitLayer'))) && __PACKAGE__->can('SUPER::visit');
         if (!java::lang::Object::jsame(do { my $jc = $unitLayer->getGroupInterface()->[0]; $jc }, $self->{ownerLayer}->getGroupInterface()->[0])
@@ -73,6 +73,13 @@ sub visit {
                 }
             }
         }
+}
+
+sub visit {
+return $_[0]->visit_jsig_UnitLayer(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::unit::UnitLayer'));
+return $_[0]->SUPER::visit(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::game::layer::PathFindingLayerInterface'));
+    return $_[0]->SUPER::visit(@_[1..$#_]) if @_ != 2 && __PACKAGE__->can('SUPER::visit');
+    return $_[0]->visit_jsig_UnitLayer(@_[1..$#_]);
 }
 
 

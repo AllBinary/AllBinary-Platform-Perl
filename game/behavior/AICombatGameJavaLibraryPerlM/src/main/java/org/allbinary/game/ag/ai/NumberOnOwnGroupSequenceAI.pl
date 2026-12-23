@@ -44,7 +44,7 @@ sub processAI {
         my $index = $self->getIndex();
         if (scalar(@{$self->{numberOnSameTeam}}) > $index) {
             my $size = ($java::lang::Object::jloaded{'org::allbinary::game::layer::identification::GroupLayerManagerListener'} // java::lang::Object::jload('org::allbinary::game::layer::identification::GroupLayerManagerListener'))->getInstance()->getGroupSizeFromInterface($layerInterface);
-            if (int($self->{numberOnSameTeam}->[$index]) > $size) {
+            if (int($self->{numberOnSameTeam}->[$index] // java::lang::Object::jnpe()) > $size) {
                 $self->next();
             }
         }

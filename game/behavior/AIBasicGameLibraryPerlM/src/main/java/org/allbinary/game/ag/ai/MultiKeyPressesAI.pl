@@ -53,14 +53,14 @@ sub update {
         my $size = scalar(@{$keys});
         if ($self->isOn()) {
             for (my $index = 0; $index < $size; $index++) {
-                my $key = int($keys->[$index]);
+                my $key = int($keys->[$index] // java::lang::Object::jnpe());
                 if ($key != -1) {
                     $gameInput->add($self->{gameKeyEventFactory}->getInstanceForKey($self, $key));
                 }
             }
         } else {
             for (my $index = 0; $index < $size; $index++) {
-                my $key = int($keys->[$index]);
+                my $key = int($keys->[$index] // java::lang::Object::jnpe());
                 if ($key != -1) {
                     $gameInput->addForRemoval($self->{gameKeyEventFactory}->getInstanceForKey($self, $key));
                 }

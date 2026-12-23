@@ -63,7 +63,7 @@ sub paint {
         $self->{myFontProcessor}->process($graphics);
         my $width = $self->{displayInfoSingleton}->getLastWidth();
         my $height = $self->{displayInfoSingleton}->getLastHeight();
-        $graphics->setColor(int($self->getBasicColorP()));
+        $graphics->setColor(int($self->getBasicColorP() // java::lang::Object::jnpe()));
         my $heading = $self->{highScores}->getHeading();
         my $topScoresWidth = (do { use integer; $graphics->getFont()->stringWidth($heading) >> 1 });
         my $charHeight = $self->{charHeight};

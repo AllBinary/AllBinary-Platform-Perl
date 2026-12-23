@@ -42,12 +42,12 @@ sub getInstance {
         my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
         my $geographicMapCellPositionFactoryCanBeNull = $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable->get($allBinaryTiledLayer->getDataId());
         if (!defined($geographicMapCellPositionFactoryCanBeNull)) {
-            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Creating GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))), $self, $commonStrings->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Creating GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId() // java::lang::Object::jnpe())))), $self, $commonStrings->{GET_INSTANCE});
             $geographicMapCellPositionFactoryCanBeNull = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'))->new($geographicMapInterface);
             $org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactory::hashtable->put($allBinaryTiledLayer->getDataId(), $geographicMapCellPositionFactoryCanBeNull);
             return $geographicMapCellPositionFactoryCanBeNull;
         } else {
-            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Reusing GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId())))), $self, $commonStrings->{GET_INSTANCE});
+            $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Reusing GeographicMapCellPositionFactory for TileLayer: ")->appendint(int(int($allBinaryTiledLayer->getDataId() // java::lang::Object::jnpe())))), $self, $commonStrings->{GET_INSTANCE});
             return $geographicMapCellPositionFactoryCanBeNull;
         }
 }

@@ -64,9 +64,9 @@ sub turnAI {
 
 sub getAIKeyPressed {
     my ($self, $frame) = @_;
-        my $angle = ((int($self->{angleInfo}->getAngleIncrementInfo()->getFrameAngle(int($frame))) + 32768) % 65536 - 32768);
+        my $angle = ((int($self->{angleInfo}->getAngleIncrementInfo()->getFrameAngle(int($frame // java::lang::Object::jnpe()))) + 32768) % 65536 - 32768);
         if ($self->{angleInfo}->getAngle() != $angle) {
-            return $self->turnAI(int($frame));
+            return $self->turnAI(int($frame // java::lang::Object::jnpe()));
         } else {
             return ($javax::microedition::lcdui::Canvas::UP // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'UP'));
         }

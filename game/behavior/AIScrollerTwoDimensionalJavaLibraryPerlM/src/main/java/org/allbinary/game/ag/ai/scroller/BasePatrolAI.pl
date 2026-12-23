@@ -40,7 +40,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->{maxDistance} = $hashtable->get($org::allbinary::game::ag::ai::scroller::BasePatrolAI::MAX_DISTANCE);
-        $self->{currentDistance} = int($self->{maxDistance});
+        $self->{currentDistance} = int($self->{maxDistance} // java::lang::Object::jnpe());
     return $self;
 }
 

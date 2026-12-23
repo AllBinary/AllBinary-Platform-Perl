@@ -59,11 +59,11 @@ sub getImage {
         my $columnIndex = 0;
         my $rowIndex = 0;
         for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
-            my $x = int($imageUnifierProperties->getImageUnifierCell()->getWidth()) * ($columnIndex++ + 0 * ($columnIndex > 2147483647 && ($columnIndex = -2147483648)));
-            my $y = int($imageUnifierProperties->getImageUnifierCell()->getHeight()) * $rowIndex;
+            my $x = int($imageUnifierProperties->getImageUnifierCell()->getWidth() // java::lang::Object::jnpe()) * ($columnIndex++ + 0 * ($columnIndex > 2147483647 && ($columnIndex = -2147483648)));
+            my $y = int($imageUnifierProperties->getImageUnifierCell()->getHeight() // java::lang::Object::jnpe()) * $rowIndex;
             $self->{logUtil}->putF("Adding Image: " . $index . " x: " . $x . " y: " . $y, $self, "getImage");
-            $g->drawImage($bufferedImageArray->[$index], $x, $y, int($imageUnifierProperties->getImageUnifierCell()->getWidth()), int($imageUnifierProperties->getImageUnifierCell()->getHeight()), undef);
-            my $totalColumnsMinusOne = (int($imageUnifierProperties->getColumns()) - 1);
+            $g->drawImage($bufferedImageArray->[$index], $x, $y, int($imageUnifierProperties->getImageUnifierCell()->getWidth() // java::lang::Object::jnpe()), int($imageUnifierProperties->getImageUnifierCell()->getHeight() // java::lang::Object::jnpe()), undef);
+            my $totalColumnsMinusOne = (int($imageUnifierProperties->getColumns() // java::lang::Object::jnpe()) - 1);
             if ($columnIndex > $totalColumnsMinusOne) {
                 (++$rowIndex > 2147483647 && ($rowIndex = -2147483648));
                 $columnIndex = 0;

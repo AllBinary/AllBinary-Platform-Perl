@@ -188,11 +188,11 @@ sub isValid {
             if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isValidRequired($self->{themeName}, ($org::allbinary::logic::communication::sql::AbSqlData::MINSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MINSTRING')), ($org::allbinary::logic::communication::sql::AbSqlData::MAXSTRING // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXSTRING'))))) {
                 $isValid = 0;
             }
-            if (!($self->getCssStyleValidation()->isValid())) {
+            if (!(($self->getCssStyleValidation()->isValid() // java::lang::Object::jnpe()))) {
                 $isValid = 0;
             }
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("End: " . ($isValid // 'null'), $self, $self->{commonStrings}->{IS_VALID});
+                $self->{logUtil}->putF("End: " . ($isValid ? "true" : "false"), $self, $self->{commonStrings}->{IS_VALID});
             }
             return $isValid;
         } catch ($jexception) {

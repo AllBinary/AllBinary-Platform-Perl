@@ -127,7 +127,7 @@ sub getAllBinaryTiledLayerArray {
         my $count = 0;
         for (my $index = (((($size + $startIndex) & 4294967295) ^ 2147483648) - 2147483648); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= $startIndex; ) {
             $geographicMapInterface = $geographicMapInterfaceArray->[$index];
-            $tiledLayerArray->[($count++ + 0 * ($count > 2147483647 && ($count = -2147483648)))] = $geographicMapInterface->getAllBinaryTiledLayer();
+            $tiledLayerArray->[$count++] = $geographicMapInterface->getAllBinaryTiledLayer();
         }
         return $tiledLayerArray;
 }

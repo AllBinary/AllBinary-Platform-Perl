@@ -40,7 +40,7 @@ sub _init_fields {
     $self->{fulcrumPoint} = undef unless exists $self->{fulcrumPoint};
     $self->{active} = 0;
     $self->{theta} = 0.0;
-    $self->{color} = 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}));
+    $self->{color} = 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE} // java::lang::Object::jnpe()));
     $self->{points} = undef unless exists $self->{points};
 }
 
@@ -175,7 +175,7 @@ sub addPoint_j1_1 {
         my $yNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{Y}, $list);
         my $yTextNode = $yNode->getFirstChild();
         my $yInteger = $yTextNode->getNodeValue();
-        my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(int($xInteger), int($yInteger));
+        my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(int($xInteger // java::lang::Object::jnpe()), int($yInteger // java::lang::Object::jnpe()));
         $self->addPoint($point);
 }
 

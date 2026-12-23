@@ -32,7 +32,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         my $allowedDistance = $hashtable->get(($org::allbinary::game::ag::ai::scroller::BasePatrolAI::MAX_DISTANCE // java::lang::Object::jstatic('org::allbinary::game::ag::ai::scroller::BasePatrolAI', 'MAX_DISTANCE')));
-        $self->{allowedDistance} = int($allowedDistance);
+        $self->{allowedDistance} = int($allowedDistance // java::lang::Object::jnpe());
     return $self;
 }
 

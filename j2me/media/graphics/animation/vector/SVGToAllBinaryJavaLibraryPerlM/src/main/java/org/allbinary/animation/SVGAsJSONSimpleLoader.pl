@@ -142,8 +142,8 @@ sub addCircle {
         my $radius = $self->readInt($circle, $self->{KEY_R});
         for (my $index = 0; $index <= $self->{CIRCLE_SEGMENTS}; $index++) {
             my $angle = (3.141592653589793 * 2.0 * $index) / $self->{CIRCLE_SEGMENTS};
-            my $x = int(POSIX::floor($cx + (cos($angle) * $radius) + 0.5));
-            my $y = int(POSIX::floor($cy + (sin($angle) * $radius) + 0.5));
+            my $x = int(java::lang::Object::jround_long($cx + (cos($angle) * $radius)));
+            my $y = int(java::lang::Object::jround_long($cy + (sin($angle) * $radius)));
             $self->addPoint($pointVector, $x, $y);
         }
         $self->addSeparator($pointVector);
@@ -215,10 +215,10 @@ sub readInt {
 sub toInt {
     my ($self, $value, $key) = @_;
         if ((Scalar::Util::blessed($value) && $value->isa('org::allbinary::animation::Number'))) {
-            return int(POSIX::floor(($value) + 0.5));
+            return int(java::lang::Object::jround_long((($value) // java::lang::Object::jnpe())));
         }
         if ((Scalar::Util::blessed($value) && $value->isa('String'))) {
-            return int(POSIX::floor(($value + 0) + 0.5));
+            return int(java::lang::Object::jround_long(($value + 0)));
         }
         die java::lang::Throwable::jnew('java::lang::IllegalArgumentException', ($self->{ERROR_INVALID_NUMBER_PREFIX} // 'null') . ($key // 'null'));
 }

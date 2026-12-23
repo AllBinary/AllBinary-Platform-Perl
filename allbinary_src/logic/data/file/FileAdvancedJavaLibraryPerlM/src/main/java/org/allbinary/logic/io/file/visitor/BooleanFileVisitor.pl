@@ -50,7 +50,7 @@ sub visit_j1_2 {
         my $nextFileFilterString = undef;
         for (my $index = 0; $index < $size; $index++) {
             $nextFileFilterString = $list->get($index);
-            if ($self->visit($file, $nextFileFilterString)) {
+            if (($self->visit($file, $nextFileFilterString) // java::lang::Object::jnpe())) {
                 return 1;
             }
         }

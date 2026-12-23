@@ -149,7 +149,7 @@ sub toXmlNode {
 
 
 # throws Exception
-sub shouldProcess {
+sub shouldProcess_jsig_LONG {
     my ($self, $frame) = @_;
     return $self->SUPER::shouldProcess(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::shouldProcess');
         my $capturedBufferedImageCacheable = (($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::CapturedBufferedImagesCacheSingleton'))->getInstance())->get(("" . ($frame)));
@@ -162,6 +162,13 @@ sub shouldProcess {
             return $self->SUPER::shouldProcess($frame);
         }
         return 0;
+}
+
+sub shouldProcess {
+return $_[0]->shouldProcess_jsig_LONG(@_[1..$#_]) if @_ == 2 && !ref($_[1]);
+return $_[0]->SUPER::shouldProcess(@_[1..$#_]) if @_ == 2 && !ref($_[1]);
+    return $_[0]->SUPER::shouldProcess(@_[1..$#_]) if @_ != 2 && __PACKAGE__->can('SUPER::shouldProcess');
+    return $_[0]->shouldProcess_jsig_LONG(@_[1..$#_]);
 }
 
 

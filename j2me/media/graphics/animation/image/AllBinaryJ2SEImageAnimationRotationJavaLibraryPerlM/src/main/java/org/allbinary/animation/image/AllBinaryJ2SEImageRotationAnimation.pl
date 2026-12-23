@@ -60,7 +60,7 @@ sub setBasicColorP {
     my ($self, $basicColor) = @_;
     return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         my $changed = 0;
-        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP()) != int($basicColor)) {
+        if (!defined($self->getBasicColorP()) || int($self->getBasicColorP() // java::lang::Object::jnpe()) != int($basicColor // java::lang::Object::jnpe())) {
             $changed = 1;
         }
         $self->SUPER::setBasicColorP($basicColor);
@@ -75,7 +75,7 @@ sub changeBasicColor {
     my ($self, $basicColor) = @_;
     return $self->SUPER::changeBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::changeBasicColor');
         my $changed = 0;
-        if (!defined($self->getChangeBasicColor()) || int($self->getChangeBasicColor()) != int($basicColor)) {
+        if (!defined($self->getChangeBasicColor()) || int($self->getChangeBasicColor() // java::lang::Object::jnpe()) != int($basicColor // java::lang::Object::jnpe())) {
             $changed = 1;
         }
         $self->SUPER::changeBasicColor($basicColor);

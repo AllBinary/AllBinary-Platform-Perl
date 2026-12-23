@@ -318,7 +318,7 @@ sub paint {
         if (!java::lang::Object::jsame(do { my $jc = $self->{startPoint}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO})
              && !java::lang::Object::jsame(do { my $jc = $self->{endPoint}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO})
             ) {
-            $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}));
+            $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED} // java::lang::Object::jnpe()));
             my $rectX1 = $self->{startPoint}->getX();
             my $rectY1 = $self->{startPoint}->getY();
             my $rectX2 = $self->{endPoint}->getX();

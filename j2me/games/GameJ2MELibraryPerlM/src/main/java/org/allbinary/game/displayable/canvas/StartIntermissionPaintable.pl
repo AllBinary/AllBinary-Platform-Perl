@@ -51,7 +51,7 @@ sub new {
         $self->{stringArray} = $stringArray;
         $self->{lastWidth} = [(0) x (scalar(@{$self->{stringArray}}))];
         $self->setBasicColorP($basicColor);
-        $self->{color} = int($basicColor);
+        $self->{color} = int($basicColor // java::lang::Object::jnpe());
         $self->{fontSize} = $font->getSize();
         $self->{font} = $font;
     return $self;

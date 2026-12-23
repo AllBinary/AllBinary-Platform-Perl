@@ -103,7 +103,7 @@ sub startNewSong {
             my $duration = $self->{currentSongSound}->getDuration();
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{PLAY})->append($self->{currentSongSound}->getResource())->append($self->{FOR})->appendlong($duration)), $self, $self->{commonStrings}->{PROCESS});
             $self->{timeDelayHelper}->{delay} = (((($duration) & 4294967295) ^ 2147483648) - 2147483648);
-            $self->{currentIntent}->putExtra($self->{musicStrings}->{SONG_EXTRA}, int($self->{resourceUtil}->getResourceId($self->{currentSongSound}->getResource())));
+            $self->{currentIntent}->putExtra($self->{musicStrings}->{SONG_EXTRA}, int($self->{resourceUtil}->getResourceId($self->{currentSongSound}->getResource()) // java::lang::Object::jnpe()));
             $self->{currentIntent}->putExtra($self->{musicStrings}->{LEFT_VOLUME}, $self->{leftVolume});
             $self->{currentIntent}->putExtra($self->{musicStrings}->{RIGHT_VOLUME}, $self->{rightVolume});
             $self->{resourceUtil}->getContext()->startService($self->{currentIntent});

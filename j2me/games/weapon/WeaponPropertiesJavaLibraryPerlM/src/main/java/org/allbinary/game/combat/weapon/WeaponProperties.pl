@@ -115,11 +115,11 @@ sub toStringArray {
         my $index = 0;
         my $stringArray = [(undef) x (3)];
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
-        $stringArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::DAMAGE)->appendint($self->getDamage()));
+        $stringArray->[$index++] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::DAMAGE)->appendint($self->getDamage()));
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-        $stringArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RANGE)->appendint($self->getRange()));
+        $stringArray->[$index++] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RANGE)->appendint($self->getRange()));
         $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
-        $stringArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RELOAD)->appendlong($self->getReloadTime()));
+        $stringArray->[$index++] = java::lang::Object::jstring($stringBuffer->append($org::allbinary::game::combat::weapon::WeaponProperties::RELOAD)->appendlong($self->getReloadTime()));
         return $stringArray;
 }
 

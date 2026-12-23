@@ -40,7 +40,7 @@ sub new {
 sub init {
     my ($self, $ROOT, $SIZE) = @_;
         try {
-            my $scale = int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SCALE}->getValue());
+            my $scale = int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SCALE}->getValue() // java::lang::Object::jnpe());
             if ($scale > 1 && (((($scale - 1) & 4294967295) ^ 2147483648) - 2147483648) < scalar(@{$SIZE})) {
                 $self->append($ROOT, $SIZE->[$scale - 1]);
             } else {

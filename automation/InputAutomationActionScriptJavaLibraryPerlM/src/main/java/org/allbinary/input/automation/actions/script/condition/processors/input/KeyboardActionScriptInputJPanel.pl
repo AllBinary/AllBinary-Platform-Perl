@@ -131,7 +131,7 @@ sub update {
     return $self->SUPER::update(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::update');
         $self->updateInputType();
         $self->updateKeys();
-        $self->{keyActionScriptInputInterface}->setTime(int(("" . ($self->{timeJTextField}->getText()))));
+        $self->{keyActionScriptInputInterface}->setTime(int(("" . ($self->{timeJTextField}->getText())) // java::lang::Object::jnpe()));
         $self->{keyActionScriptInputInterface}->log();
 }
 

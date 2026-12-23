@@ -30,10 +30,17 @@ sub new {
 
 
 # throws FileUploadException, IOException
-sub getItemIterator {
+sub getItemIterator_jsig_HttpServletRequest {
     my ($self, $request) = @_;
     return $self->SUPER::getItemIterator(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getItemIterator');
         return $self->SUPER::getItemIterator(($java::lang::Object::jloaded{'org::apache::commons::fileupload::servlet::ServletRequestContext'} // java::lang::Object::jload('org::apache::commons::fileupload::servlet::ServletRequestContext'))->new($request));
+}
+
+sub getItemIterator {
+return $_[0]->getItemIterator_jsig_HttpServletRequest(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || (ref($_[1]) && ref($_[1]) ne 'ARRAY'));
+return $_[0]->SUPER::getItemIterator(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::apache::commons::fileupload::RequestContext'));
+    return $_[0]->SUPER::getItemIterator(@_[1..$#_]) if @_ != 2 && __PACKAGE__->can('SUPER::getItemIterator');
+    return $_[0]->getItemIterator_jsig_HttpServletRequest(@_[1..$#_]);
 }
 
 use java::lang::Object ();

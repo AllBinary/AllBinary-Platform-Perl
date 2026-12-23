@@ -32,7 +32,7 @@ sub getInstance {
     my ($self, $raceTrackInfo, $raceTrackData) = @_;
         my $allbinaryTiledLayer = undef;
         my $tiledLayer = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'))->new()->getInstance($raceTrackData);
-        $allbinaryTiledLayer = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryJ2METiledLayer'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryJ2METiledLayer'))->new($raceTrackData->getId(), $tiledLayer, $raceTrackData->getMapArray(), int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}));
+        $allbinaryTiledLayer = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryJ2METiledLayer'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryJ2METiledLayer'))->new($raceTrackData->getId(), $tiledLayer, $raceTrackData->getMapArray(), int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED} // java::lang::Object::jnpe()));
         $allbinaryTiledLayer->setCells($raceTrackData->getMapArray());
         return $allbinaryTiledLayer;
 }
@@ -43,7 +43,7 @@ sub getMiniInstance {
     my ($self, $raceTrackData) = @_;
         my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
         my $tiledLayer = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'))->new()->getMiniInstance($raceTrackData);
-        my $allbinaryTiledLayer = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryJ2METiledLayer'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryJ2METiledLayer'))->new($smallIntegerSingletonFactory->getAt(int($raceTrackData->getId()) + 100 + 1), $tiledLayer, $raceTrackData->getMapArray(), int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}));
+        my $allbinaryTiledLayer = ($java::lang::Object::jloaded{'org::allbinary::game::layer::AllBinaryJ2METiledLayer'} // java::lang::Object::jload('org::allbinary::game::layer::AllBinaryJ2METiledLayer'))->new($smallIntegerSingletonFactory->getAt(int($raceTrackData->getId() // java::lang::Object::jnpe()) + 100 + 1), $tiledLayer, $raceTrackData->getMapArray(), int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED} // java::lang::Object::jnpe()));
         $allbinaryTiledLayer->setCells($raceTrackData->getMapArray());
         return $allbinaryTiledLayer;
 }

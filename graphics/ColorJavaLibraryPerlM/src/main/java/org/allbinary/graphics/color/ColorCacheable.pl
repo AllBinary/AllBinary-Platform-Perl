@@ -32,7 +32,7 @@ sub new {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{key} = $key;
-        $self->{color} = 'java::awt::Color'->new(int(($key)));
+        $self->{color} = 'java::awt::Color'->new(int(($key) // java::lang::Object::jnpe()));
     return $self;
 }
 

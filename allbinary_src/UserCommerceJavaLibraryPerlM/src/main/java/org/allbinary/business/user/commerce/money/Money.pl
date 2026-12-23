@@ -83,7 +83,7 @@ sub _new1_3 {
 
 sub isValid {
     my ($self) = @_;
-        if (defined($self->{units}) && int($self->{units}) > 0 && int($self->{units}) < 9223372036854775807) {
+        if (defined($self->{units}) && int($self->{units} // java::lang::Object::jnpe()) > 0 && int($self->{units} // java::lang::Object::jnpe()) < 9223372036854775807) {
             return 1;
         } else {
             return 0;
@@ -99,7 +99,7 @@ sub add_j1_1 {
 
 sub add_j1_2 {
     my ($self, $usDollarStr) = @_;
-        $self->{units} = int($self->{units}) + $self->convertUsdToUnits($usDollarStr);
+        $self->{units} = int($self->{units} // java::lang::Object::jnpe()) + $self->convertUsdToUnits($usDollarStr);
 }
 
 sub add {
@@ -117,19 +117,19 @@ sub add_j1 {
 
 sub subtract {
     my ($self, $usDollarStr) = @_;
-        $self->{units} = int($self->{units}) - $self->convertUsdToUnits($usDollarStr);
+        $self->{units} = int($self->{units} // java::lang::Object::jnpe()) - $self->convertUsdToUnits($usDollarStr);
 }
 
 
 sub multiply_j1_1 {
     my ($self, $multiplier) = @_;
-        $self->{units} = int(int($self->{units}) * $multiplier);
+        $self->{units} = int(int($self->{units} // java::lang::Object::jnpe()) * ($multiplier // java::lang::Object::jnpe()) // java::lang::Object::jnpe());
 }
 
 
 sub multiply_j1_2 {
     my ($self, $multiplier) = @_;
-        $self->{units} = int($self->{units}) * $multiplier;
+        $self->{units} = int($self->{units} // java::lang::Object::jnpe()) * $multiplier;
 }
 
 sub multiply {
@@ -149,8 +149,8 @@ sub convertUnitsTo {
     my ($self, $currency) = @_;
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         if (($currency cmp $self->{DEFAULT_CURRENCY}) == 0) {
-            my $dollar = int($self->{units}) / 100;
-            my $cents = int($self->{units}) - (do { use integer; $dollar * 100 });
+            my $dollar = int($self->{units} // java::lang::Object::jnpe()) / 100;
+            my $cents = int($self->{units} // java::lang::Object::jnpe()) - (do { use integer; $dollar * 100 });
             $stringBuffer->append(java::lang::Object::jstring($dollar));
             $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{EXTENSION_SEP});
             if ($cents < 10) {
@@ -176,15 +176,15 @@ sub convertUsdToUnits {
             $dollarStr = ("" . (($index) <= length($usDollarStr) && ($index) >= 0 ? substr($usDollarStr, 0, ($index)) : java::lang::Object::jsubstring($usDollarStr, 0, ($index))));
             $centsStr = ("" . (($index + 1) >= 0 && ($index + 1) <= length($usDollarStr) ? substr($usDollarStr, ($index + 1)) : java::lang::Object::jsubstring($usDollarStr, ($index + 1))));
         }
-        $localUnit = int(int($dollarStr) * 100);
-        $localUnit = do { use integer; $localUnit + (int($centsStr)) };
+        $localUnit = int(int($dollarStr // java::lang::Object::jnpe()) * 100 // java::lang::Object::jnpe());
+        $localUnit = do { use integer; $localUnit + (int($centsStr // java::lang::Object::jnpe())) };
         return $localUnit;
 }
 
 
 sub getUnits {
     my ($self) = @_;
-        return int($self->{units});
+        return int($self->{units} // java::lang::Object::jnpe());
 }
 
 

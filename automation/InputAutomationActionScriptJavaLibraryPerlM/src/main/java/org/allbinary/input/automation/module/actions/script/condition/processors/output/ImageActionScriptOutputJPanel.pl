@@ -59,7 +59,7 @@ sub set {
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $imageType = $vector->get($index);
-            $selectedArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = $imageType->getIndex();
+            $selectedArray->[$index++] = $imageType->getIndex();
         }
         $self->{itemTypesJList}->setSelectedIndices($selectedArray);
         if ($self->{capturedImageActionScriptOutputInterface}->isSaved()) {

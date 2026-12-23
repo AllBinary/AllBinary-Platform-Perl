@@ -51,7 +51,7 @@ sub update {
 sub paint {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
-        $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE}));
+        $graphics->setColor(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE} // java::lang::Object::jnpe()));
         $self->{canvasDrawLineString}->paint($graphics, $self->{title}, 0);
         $self->getPreGameSelectionForm()->paint($graphics);
 }

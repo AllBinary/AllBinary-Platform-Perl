@@ -27,7 +27,7 @@ sub new {
 sub visitBool {
     my ($self, $visitorInterface) = @_;
         my $result = $visitorInterface->visit($self->{nullUtil}->{NULL_OBJECT});
-        my $result2 = $result;
+        my $result2 = ($result // java::lang::Object::jnpe());
         return $result2;
 }
 

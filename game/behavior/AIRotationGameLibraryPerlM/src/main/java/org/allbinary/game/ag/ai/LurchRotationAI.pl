@@ -53,12 +53,12 @@ sub update {
             my $rotationAnimationInterface = $self->{rotationAnimationInterface};
             my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
             my $rotationAnimationInterfaceCompositeInterface = $self->getOwnerLayerInterface();
-            $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{RIGHT_FRAME}));
+            $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{RIGHT_FRAME} // java::lang::Object::jnpe()));
         } elsif ($self->{currentRelativeAngle} == 180) {
             my $rotationAnimationInterface = $self->{rotationAnimationInterface};
             my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
             my $rotationAnimationInterfaceCompositeInterface = $self->getOwnerLayerInterface();
-            $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{LEFT_FRAME}));
+            $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{LEFT_FRAME} // java::lang::Object::jnpe()));
         }
 }
 

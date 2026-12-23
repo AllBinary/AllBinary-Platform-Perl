@@ -69,7 +69,7 @@ sub _new3_2 {
     my $self = bless({}, $class);
     _init_fields($self);
         my $levelString = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getNonNull($categoryPropertiesHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{LEVEL}));
-        $self->{level} = int(("" . ($levelString)));
+        $self->{level} = int(("" . ($levelString)) // java::lang::Object::jnpe());
         $self->setRoot($rootCategoryInterface);
         $self->setParent($parentCategoryInterface);
     return $self;

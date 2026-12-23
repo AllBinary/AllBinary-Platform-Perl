@@ -48,7 +48,7 @@ sub processAI {
     return $self->SUPER::processAI(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::layer::AllBinaryLayerManager'))) && __PACKAGE__->can('SUPER::processAI');
         if ($self->{on}) {
             for (my $index = 0; $index < scalar(@{$self->{keys}}); $index++) {
-                $self->SUPER::processKeyAI(int($self->{keys}->[$index]));
+                $self->SUPER::processKeyAI(int($self->{keys}->[$index] // java::lang::Object::jnpe()));
             }
         }
 }

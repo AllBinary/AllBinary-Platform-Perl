@@ -137,7 +137,7 @@ sub save {
         ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationUtil'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationUtil'))->getInstance()->updateCompetitionValue();
         my $hashtable = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashtable();
         my $SCALE = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SCALE};
-        $hashtable->put($SCALE->getName(), ("" . (int($SCALE->getValue()))));
+        $hashtable->put($SCALE->getName(), ("" . (int($SCALE->getValue() // java::lang::Object::jnpe()))));
         my $keyValuePersistance = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::persistance::GameConfigurationPersistanceSingleton'} // java::lang::Object::jload('org::allbinary::game::configuration::persistance::GameConfigurationPersistanceSingleton'))->getInstance();
         $keyValuePersistance->clear();
         $keyValuePersistance->loadAll($abeClientInformation);
@@ -147,7 +147,7 @@ sub save {
         my $integer = undef;
         for (my $index = 0; $index < $size2; $index++) {
             $integer = $list->{objectArray}->[$index];
-            $keyValuePersistance->delete($abeClientInformation, int($integer));
+            $keyValuePersistance->delete($abeClientInformation, int($integer // java::lang::Object::jnpe()));
         }
 }
 

@@ -66,8 +66,7 @@ sub isValid {
             }
             $self->{validationInterface} = $themeValidation->getCssStyleValidation();
             $isValid = $self->{validationInterface}->isValid();
-            if (java::lang::Object::jsame($isValid, 1)
-            ) {
+            if ($isValid == 1) {
                 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->insert($self->getTransformInfoInterface(), $self->{validationInterface});
             }
             return $isValid;

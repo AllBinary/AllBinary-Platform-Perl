@@ -53,8 +53,8 @@ sub new {
         $self->{repaintBehavior} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::RepaintBehavior'} // java::lang::Object::jload('org::allbinary::game::displayable::RepaintBehavior'))->getInstance();
         $self->{foregroundBasicColor} = $foregroundBasicColor;
         $self->{backgroundBasicColor} = $backgroundBasicColor;
-        $self->{foregroundColor} = int($self->{foregroundBasicColor});
-        $self->{backgroundColor} = int($self->{backgroundBasicColor});
+        $self->{foregroundColor} = int($self->{foregroundBasicColor} // java::lang::Object::jnpe());
+        $self->{backgroundColor} = int($self->{backgroundBasicColor} // java::lang::Object::jnpe());
         $self->initCommands($cmdListener);
         if (!java::lang::Object::jsame($cmdListener, ($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')))
             ) {

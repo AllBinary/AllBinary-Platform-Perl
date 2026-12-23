@@ -38,7 +38,7 @@ sub getInstance {
 
 sub round {
     my ($self, $value) = @_;
-        return ((((POSIX::floor($value + 0.5)) & 4294967295) ^ 2147483648) - 2147483648);
+        return ((((java::lang::Object::jround_int($value)) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

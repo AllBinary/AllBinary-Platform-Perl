@@ -47,7 +47,7 @@ sub insert {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
                 $self->{logUtil}->putF("Inserting", $self, "insert()");
             }
-            if ($parentCategoryInterface->isValid()) {
+            if (($parentCategoryInterface->isValid() // java::lang::Object::jnpe())) {
                 $parentCategoryInterface->addChild($newChildCategoryInterface);
                 my $directoryToBeCreatedAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new((java::lang::Object::jstring($newChildCategoryInterface->getRootFilePath()) // 'null') . (java::lang::Object::jstring($newChildCategoryInterface->getPath()) // 'null'), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
                 $self->{directory}->create($directoryToBeCreatedAbPath);
@@ -73,7 +73,7 @@ sub delete {
     my ($self, $parentCategoryInterface, $existingChildCategoryInterface) = @_;
     return $self->SUPER::delete(@_[1..$#_]) if (@_ != 3 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::business::category::CategoryInterface')) || (defined($_[2]) && !UNIVERSAL::isa($_[2], 'org::allbinary::business::category::CategoryInterface'))) && __PACKAGE__->can('SUPER::delete');
         try {
-            if ($parentCategoryInterface->isValid()) {
+            if (($parentCategoryInterface->isValid() // java::lang::Object::jnpe())) {
                 $parentCategoryInterface->addChild($existingChildCategoryInterface);
                 my $directoryToBeDeletedAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new((java::lang::Object::jstring($existingChildCategoryInterface->getRootFilePath()) // 'null') . (java::lang::Object::jstring($existingChildCategoryInterface->getPath()) // 'null'), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
                 $self->delete($existingChildCategoryInterface);

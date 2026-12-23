@@ -85,7 +85,7 @@ sub getTotalWeight {
         my $size = scalar(@{$itemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $itemArray->[$index];
-            $weightFloat += $item->getWeight();
+            $weightFloat += ($item->getWeight() // java::lang::Object::jnpe());
         }
         return java::lang::Object::jstring($weightFloat);
 }

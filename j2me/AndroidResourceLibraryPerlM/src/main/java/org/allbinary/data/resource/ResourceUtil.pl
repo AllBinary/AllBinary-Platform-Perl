@@ -99,9 +99,8 @@ sub containsDuplicate {
         for (my $index = scalar(@{$objectArray}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $integer = $self->{hashMap}->get($objectArray->[$index]);
             if ($resource ne $objectArray->[$index]) {
-                if (!java::lang::Object::jsame($value, $integer)
-            ) {
-                    if (java::lang::Object::jsame(int($value), int($integer))
+                if ($value != $integer) {
+                    if (java::lang::Object::jsame(int($value // java::lang::Object::jnpe()), int($integer // java::lang::Object::jnpe()))
             ) {
                         return 1;
                     }
@@ -123,7 +122,7 @@ sub setResources {
 sub getResourceAsStream {
     my ($self, $resource) = @_;
         my $integer = $self->{hashMap}->get($resource);
-        my $id = int($integer);
+        my $id = int($integer // java::lang::Object::jnpe());
         my $resources = ($self->{resources});
         my $inputStream = $resources->openRawResource($id);
         if (defined($inputStream)) {

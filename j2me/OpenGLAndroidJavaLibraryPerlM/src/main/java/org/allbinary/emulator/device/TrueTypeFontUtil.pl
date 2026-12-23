@@ -86,7 +86,7 @@ sub getFontBitmapGL {
             $paint->setTypeface($typeface);
             $paint->setTextSize($self->{realFontSize});
             $paint->setAlpha($basicColor->{alpha});
-            $paint->setColor(int($basicColor));
+            $paint->setColor(int($basicColor // java::lang::Object::jnpe()));
             my $biggestHeight = 0;
             my $bounds = 'android::graphics::Rect'->new();
             my $x = 0;

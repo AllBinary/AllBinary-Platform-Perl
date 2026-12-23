@@ -67,7 +67,7 @@ sub new {
         # super(...) made $self above
         $self->setCollidableInferface(($java::lang::Object::jloaded{'org::allbinary::game::layer::unit::CollidableUnitBehavior'} // java::lang::Object::jload('org::allbinary::game::layer::unit::CollidableUnitBehavior'))->new(1));
         $self->{waypointLayerInterfaceFactoryInterface} = $waypointLayerInterfaceFactoryInterface;
-        $self->{maxResourceLoad} = int($maxResourceLoad);
+        $self->{maxResourceLoad} = int($maxResourceLoad // java::lang::Object::jnpe());
         $self->{moveSoundInterface} = $moveSoundInterface;
         if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::GameFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::GameFeatureFactory'))->getInstance()->{DAMAGE_FLOATERS})) {
             $self->{damageFloaters} = ($java::lang::Object::jloaded{'org::allbinary::game::combat::damage::PtsDamageFloaters'} // java::lang::Object::jload('org::allbinary::game::combat::damage::PtsDamageFloaters'))->new($self);

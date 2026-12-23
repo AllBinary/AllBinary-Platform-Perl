@@ -51,7 +51,7 @@ sub isBasketEmpty {
     return $self->SUPER::isBasketEmpty(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isBasketEmpty');
         try {
             my $basket = $self->{weblisketSession}->getOrder()->getBasket();
-            if (int($basket->getNumberOfItems()) <= 0) {
+            if (int($basket->getNumberOfItems() // java::lang::Object::jnpe()) <= 0) {
                 return 1;
             } else {
                 return 0;

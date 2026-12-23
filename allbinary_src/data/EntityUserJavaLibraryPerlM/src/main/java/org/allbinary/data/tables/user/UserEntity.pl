@@ -177,7 +177,7 @@ sub login {
             my $result = $self->SUPER::getField(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')), $userName, ($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD')));
             my $encryption = $self->SUPER::getField(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')), $userName, ($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENCRYPTION});
             if (defined($encryption) && ($encryption cmp $self->{stringUtil}->{EMPTY_STRING}) != 0) {
-                $isUserNameAndPasswordCorrect = ($result cmp ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::SuperCrypt'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::SuperCrypt'))->new(int($encryption))->encrypt($password));
+                $isUserNameAndPasswordCorrect = ($result cmp ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::SuperCrypt'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::SuperCrypt'))->new(int($encryption // java::lang::Object::jnpe()))->encrypt($password));
             } else {
                 if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                     $self->{logUtil}->putF("Command Success but login failed for user: " . ($userName // 'null') . " because user did not exist", $self, "login");
@@ -202,7 +202,7 @@ sub login {
                     $stringBuffer->append($self->{COMMAND_SUCCESS_BUT_LOGIN_FAILED});
                     $stringBuffer->append($userName);
                     $stringBuffer->append($self->{INVALID_PASSWORD_LABEL});
-                    $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::SuperCrypt'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::SuperCrypt'))->new(int($encryption))->encrypt($password));
+                    $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::SuperCrypt'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::SuperCrypt'))->new(int($encryption // java::lang::Object::jnpe()))->encrypt($password));
                     $stringBuffer->append($self->{NOT_EQUAL});
                     $stringBuffer->append($result);
                     $stringBuffer->append($self->{END_QUOTES});

@@ -64,7 +64,7 @@ sub scale {
             $dy = do { use integer; ((((($index * $heightRatioFactor) & 4294967295) ^ 2147483648) - 2147483648)) >> 3 };
             for (my $index2 = $width; (--$index2 < -2147483648 ? ($index2 = 2147483647) : $index2) >= 0; ) {
                 $dx = do { use integer; ((((($index2 * $widthRatioFactor) & 4294967295) ^ 2147483648) - 2147483648)) >> 3 };
-                $scaledData->[($scaledIndex-- + 0 * ($scaledIndex < -2147483648 && ($scaledIndex = 2147483647)))] = $originalData->[((((($sourceWidth * $dy) & 4294967295) ^ 2147483648) - 2147483648)) + $dx];
+                $scaledData->[$scaledIndex--] = $originalData->[((((($sourceWidth * $dy) & 4294967295) ^ 2147483648) - 2147483648)) + $dx];
             }
         }
         my $scaledImage = ($java::lang::Object::jloaded{'javax::microedition::lcdui::Image'} // java::lang::Object::jload('javax::microedition::lcdui::Image'))->createRGBImage($scaledData, $width, $height, 1);

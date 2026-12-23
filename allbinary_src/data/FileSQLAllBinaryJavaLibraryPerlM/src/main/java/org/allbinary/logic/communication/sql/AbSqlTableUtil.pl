@@ -203,7 +203,7 @@ sub restoreTable {
         my $tableName = $abSqlTable->getTableName();
         try {
             my $path = (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{BACKUP_PATH} // 'null');
-            my $current = int($portion->getCurrent());
+            my $current = int($portion->getCurrent() // java::lang::Object::jnpe());
             if ($current == 0) {
                 if (($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::Directory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::Directory'))->create(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($path))) {
                     if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
@@ -214,7 +214,7 @@ sub restoreTable {
             my $backupFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path, ($tableName // 'null') . ($self->{EXTENSION} // 'null'));
             my $bufferedLineReader = ($java::lang::Object::jloaded{'org::allbinary::logic::io::BufferedLineReader'} // java::lang::Object::jload('org::allbinary::logic::io::BufferedLineReader'))->new($backupFile);
             my $size = $bufferedLineReader->getSize();
-            my $section = $size / int($portion->getTotal()) + 1;
+            my $section = $size / int($portion->getTotal() // java::lang::Object::jnpe()) + 1;
             my $start = do { use integer; $section * $current };
             my $end = do { use integer; $start + $section };
             if ($end > $size) {

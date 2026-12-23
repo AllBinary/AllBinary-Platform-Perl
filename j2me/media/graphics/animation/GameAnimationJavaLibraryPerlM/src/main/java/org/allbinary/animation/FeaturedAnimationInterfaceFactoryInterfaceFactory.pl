@@ -50,7 +50,7 @@ sub getRectangleXY {
     return $self->SUPER::getRectangleXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::getRectangleXY');
         my $pointFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance();
         my $list = $self->getList();
-        my $scale = int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SCALE}->getValue());
+        my $scale = int(($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SCALE}->getValue() // java::lang::Object::jnpe());
         my $size = $self->getList()->size();
         for (my $index = 0; $index < $size; $index++) {
             my $featureInterface = $list->{objectArray}->[$index];

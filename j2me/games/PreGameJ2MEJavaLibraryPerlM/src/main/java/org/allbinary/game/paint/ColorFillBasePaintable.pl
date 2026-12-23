@@ -40,7 +40,7 @@ sub setBasicColorP {
     my ($self, $basicColor) = @_;
     return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
-        $self->setColor(int($self->getBasicColorP()));
+        $self->setColor(int($self->getBasicColorP() // java::lang::Object::jnpe()));
 }
 
 

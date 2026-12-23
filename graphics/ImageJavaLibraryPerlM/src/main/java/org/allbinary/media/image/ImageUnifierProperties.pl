@@ -38,13 +38,13 @@ sub new {
 
 sub getWidth {
     my ($self) = @_;
-        return ((((int($self->getColumns()) * int($self->getImageUnifierCell()->getWidth())) & 4294967295) ^ 2147483648) - 2147483648);
+        return ((((int($self->getColumns() // java::lang::Object::jnpe()) * int($self->getImageUnifierCell()->getWidth() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 
 sub getHeight {
     my ($self) = @_;
-        return ((((int($self->getRows()) * int($self->getImageUnifierCell()->getHeight())) & 4294967295) ^ 2147483648) - 2147483648);
+        return ((((int($self->getRows() // java::lang::Object::jnpe()) * int($self->getImageUnifierCell()->getHeight() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

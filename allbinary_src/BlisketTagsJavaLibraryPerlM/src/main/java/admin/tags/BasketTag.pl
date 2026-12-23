@@ -59,7 +59,7 @@ sub isBasketEmpty {
             my $anyType = 'admin::taghelpers::BasketHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("isBasketEmpty", undef);
             my $emptyBoolean = $method->invoke($anyType, undef);
-            return $emptyBoolean;
+            return ($emptyBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -82,7 +82,7 @@ sub addItemToBasket {
             my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("addItemToBasket", undef);
             my $emptyBoolean = $method->invoke($anyType, undef);
-            return $emptyBoolean;
+            return ($emptyBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -106,7 +106,7 @@ sub removeItemFromBasket {
             my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("removeItemFromBasket", undef);
             my $emptyBoolean = $method->invoke($anyType, undef);
-            return $emptyBoolean;
+            return ($emptyBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -130,7 +130,7 @@ sub adjustBasket {
             my $anyType = 'admin::taghelpers::BasketRequestHelperFactory'->new()->getInstance($self->{propertiesHashMap}, $self->{pageContext});
             my $method = ref($anyType)->getMethod("adjustBasket", undef);
             my $emptyBoolean = $method->invoke($anyType, undef);
-            return $emptyBoolean;
+            return ($emptyBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;

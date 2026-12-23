@@ -40,7 +40,7 @@ sub addItem {
             my $oldNumStr = ("" . $self->{items}->get($id));
             my $oldNumInt = ("" . ($oldNumStr));
             my $numInt = ("" . ($num));
-            my $newNumInt = int($oldNumInt) + int($numInt);
+            my $newNumInt = int($oldNumInt // java::lang::Object::jnpe()) + int($numInt // java::lang::Object::jnpe());
             $self->{items}->put($id, ("" . ($newNumInt)));
         } else {
             $self->{items}->put($id, $num);
@@ -56,7 +56,7 @@ sub removeItem {
 
 sub adjustItem {
     my ($self, $id, $num) = @_;
-        if (int(("" . ($num))) > 0) {
+        if (int(("" . ($num)) // java::lang::Object::jnpe()) > 0) {
             $self->{items}->put($id, $num);
         } else {
             $self->{items}->remove($id);
@@ -77,7 +77,7 @@ sub getTotalWeight {
             for (my $index = 0; $index < $size; $index++) {
                 $product = ("" . $itemArray->[$index]);
                 $weightFloat = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntity'))->new()->getWeight($product);
-                $weightFloat = $self->getNumberOf($product) * $weightFloat;
+                $weightFloat = ($self->getNumberOf($product) // java::lang::Object::jnpe()) * ($weightFloat // java::lang::Object::jnpe());
                 $totalWeight->add(("" . ($weightFloat)));
             }
         }
@@ -126,7 +126,7 @@ sub getSubTotal {
                 my $product = ("" . $itemArray->[$index]);
                 my $itemInterface = $inventoryEntity->getItem($product);
                 my $productTotal = $itemInterface->getPrice();
-                $productTotal->multiply(int($self->getNumberOf($product)));
+                $productTotal->multiply(int($self->getNumberOf($product) // java::lang::Object::jnpe()));
                 $subTotal->add(java::lang::Object::jstring($productTotal));
             }
         }

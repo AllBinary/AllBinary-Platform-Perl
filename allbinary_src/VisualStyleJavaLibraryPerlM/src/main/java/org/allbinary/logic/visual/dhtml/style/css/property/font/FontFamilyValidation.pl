@@ -61,7 +61,7 @@ sub isValid {
                 $self->{logUtil}->putF("FontFamilyValidation", $self, $self->{commonStrings}->{IS_VALID});
             }
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("CssValidation: " . ($valid // 'null'), $self, $self->{commonStrings}->{IS_VALID});
+                $self->{logUtil}->putF("CssValidation: " . ($valid ? "true" : "false"), $self, $self->{commonStrings}->{IS_VALID});
             }
             return $valid;
         } catch ($jexception) {

@@ -237,7 +237,7 @@ sub paint2 {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint2(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint2');
         $self->{myFontProcessor}->process($graphics);
-        $graphics->setColor(int($self->{backgroundBasicColor}));
+        $graphics->setColor(int($self->{backgroundBasicColor} // java::lang::Object::jnpe()));
         $graphics->fillRect(0, 0, $self->{displayInfo}->getLastWidth(), $self->{displayInfo}->getLastHeight());
         $self->{gauge}->paintXY($graphics, 0, 0);
         $self->{hasPainted} = 1;

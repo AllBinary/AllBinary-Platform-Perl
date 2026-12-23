@@ -51,7 +51,7 @@ sub _new1 {
                 my $childNode = $nodeList->item($index);
                 if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::BUTTONS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'BUTTONS'))) == 0) {
                     my $buttons = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
-                    $self->setButtonClicks(int(("" . ($buttons))));
+                    $self->setButtonClicks(int(("" . ($buttons)) // java::lang::Object::jnpe()));
                 } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE'))) == 0) {
                     my $mouseXNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_X // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE_X')), $childNode->getChildNodes());
                     my $mouseXString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($mouseXNode);
@@ -59,7 +59,7 @@ sub _new1 {
                     my $mouseYNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData::MOVE_Y // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputData', 'MOVE_Y')), $childNode->getChildNodes());
                     my $mouseYString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($mouseYNode);
                     my $mouseYInteger = ("" . ($mouseYString));
-                    my $newPoint = 'java::awt::Point'->new(int($mouseXInteger), int($mouseYInteger));
+                    my $newPoint = 'java::awt::Point'->new(int($mouseXInteger // java::lang::Object::jnpe()), int($mouseYInteger // java::lang::Object::jnpe()));
                     $self->setPoint($newPoint);
                 } else {
                     die java::lang::Throwable::jnew('java::lang::Exception', "Action Script Input Unknown Node");

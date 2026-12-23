@@ -65,7 +65,7 @@ sub getLong {
 
 sub getlong {
     my ($self) = @_;
-        return int($self->{timeLong});
+        return int($self->{timeLong} // java::lang::Object::jnpe());
 }
 
 

@@ -45,7 +45,7 @@ sub new {
         my $type = 0;
         for (my $index = 0; $index < $size; $index++) {
             $typeAsInteger = ($types->get($index));
-            $type = int($typeAsInteger);
+            $type = int($typeAsInteger // java::lang::Object::jnpe());
             ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::GeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::GeographicMapCellType'))->new($type, 0);
             $typeArray->[$index] = $type;
         }

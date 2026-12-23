@@ -93,19 +93,19 @@ sub isValid {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{IS_VALID});
             }
-            if (!($self->{title}->isValid())) {
+            if (!(($self->{title}->isValid() // java::lang::Object::jnpe()))) {
                 $titleValid = 0;
             }
-            if (!($self->{logo}->isValid())) {
+            if (!(($self->{logo}->isValid() // java::lang::Object::jnpe()))) {
                 $logoValid = 0;
             } else {
                 $self->{logo}->processLogoFile();
             }
-            if (!($titleValid) && !($logoValid)) {
+            if (!(($titleValid // java::lang::Object::jnpe())) && !(($logoValid // java::lang::Object::jnpe()))) {
                 $valid = 0;
             }
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("HeadingValidation: " . ($valid // 'null'), $self, $self->{commonStrings}->{IS_VALID});
+                $self->{logUtil}->putF("HeadingValidation: " . ($valid ? "true" : "false"), $self, $self->{commonStrings}->{IS_VALID});
             }
             return $valid;
         } catch ($jexception) {
@@ -127,16 +127,16 @@ sub validationInfo {
             my $titleValid = 1;
             my $logoValid = 1;
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
-            if (!($self->{title}->isValid())) {
+            if (!(($self->{title}->isValid() // java::lang::Object::jnpe()))) {
                 $titleValid = 0;
             }
-            if (!($self->{logo}->isValid())) {
+            if (!(($self->{logo}->isValid() // java::lang::Object::jnpe()))) {
                 $logoValid = 0;
             }
-            if (!($titleValid) && !($logoValid)) {
+            if (!(($titleValid // java::lang::Object::jnpe())) && !(($logoValid // java::lang::Object::jnpe()))) {
                 $valid = 0;
             }
-            if (!($valid)) {
+            if (!(($valid // java::lang::Object::jnpe()))) {
                 $stringBuffer->append("Include a title and/or logo for the header.");
             }
             return java::lang::Object::jstring($stringBuffer);

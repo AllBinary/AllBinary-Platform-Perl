@@ -20,8 +20,8 @@ no warnings 'experimental::try';
 use parent -norequire,'java::lang::Object','org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventListener';
 
 our $frame = 0;
-tie our $gridColor, 'java::lang::LazyStatic', sub { 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE})) };
-tie our $backgroundColor, 'java::lang::LazyStatic', sub { 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{CLEAR_COLOR})) };
+tie our $gridColor, 'java::lang::LazyStatic', sub { 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE} // java::lang::Object::jnpe())) };
+tie our $backgroundColor, 'java::lang::LazyStatic', sub { 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{CLEAR_COLOR} // java::lang::Object::jnpe())) };
 
 sub _init_fields {
     my ($self) = @_;

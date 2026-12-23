@@ -54,7 +54,7 @@ sub deleteAll {
         my $size = $self->{idList}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $integer = $self->{idList}->{objectArray}->[$index];
-            $self->delete($abeClientInformation, int($integer));
+            $self->delete($abeClientInformation, int($integer // java::lang::Object::jnpe()));
         }
         $self->clear();
 }

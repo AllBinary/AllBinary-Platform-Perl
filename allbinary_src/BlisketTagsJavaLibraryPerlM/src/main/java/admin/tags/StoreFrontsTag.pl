@@ -121,7 +121,7 @@ sub doStartTag {
                     } elsif ($self->getCommand()->compareTo($storeFrontData->{INSTALL}) == 0) {
                         $self->getPropertiesHashMap()->put("current", $self->getCurrent());
                         $self->getPropertiesHashMap()->put("total", $self->getTotal());
-                        if (java::lang::Object::jsame(int($self->getCurrent()), int($self->getTotal()))
+                        if (java::lang::Object::jsame(int($self->getCurrent() // java::lang::Object::jnpe()), int($self->getTotal() // java::lang::Object::jnpe()))
             ) {
                             return ((((($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 4294967295) ^ 2147483648) - 2147483648);
                         }

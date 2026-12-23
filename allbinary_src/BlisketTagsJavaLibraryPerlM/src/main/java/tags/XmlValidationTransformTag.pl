@@ -42,7 +42,7 @@ sub isValid {
             my $helperClass = ref($self->getHelper());
             my $method = $helperClass->getMethod($self->{commonStrings}->{IS_VALID}, undef);
             my $result = $method->invoke($self->getHelper(), undef);
-            return $result;
+            return ($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

@@ -975,7 +975,7 @@ sub loadState {
         my $hashtable = $self->getLoadStateHashtable();
         if (defined($hashtable) && $hashtable->size() > 0) {
             my $levelAsString = $hashtable->get(($org::allbinary::game::GameInfo::LEVEL_NAME // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'LEVEL_NAME')));
-            my $level = int(("" . ($levelAsString)));
+            my $level = int(("" . ($levelAsString)) // java::lang::Object::jnpe());
             my $gameInfo = $self->{gameLayerManager}->getGameInfo();
             $gameInfo->setCurrentLevel($level);
         }

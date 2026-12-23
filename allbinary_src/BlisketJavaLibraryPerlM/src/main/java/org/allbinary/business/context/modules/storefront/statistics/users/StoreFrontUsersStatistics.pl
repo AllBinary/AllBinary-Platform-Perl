@@ -52,7 +52,7 @@ sub getNewTotal {
         if (!defined($numberOfUsersForRoleLong)) {
             $numberOfUsersForRoleLong = 0;
         }
-        return int($numberOfUsersForRoleLong) + 1;
+        return int($numberOfUsersForRoleLong // java::lang::Object::jnpe()) + 1;
 }
 
 

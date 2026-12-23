@@ -37,7 +37,7 @@ sub new {
         my $size = $itemVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $itemInterface = $itemVector->get($index);
-            my $numberInStock = int(("" . ($itemInterface->getNumber())));
+            my $numberInStock = int(("" . ($itemInterface->getNumber())) // java::lang::Object::jnpe());
             $self->{totalNumberOfItems} = do { use integer; $self->{totalNumberOfItems} + $numberInStock };
             my $itemPriceMoney = $itemInterface->getPrice();
             $itemPriceMoney->multiply($numberInStock);

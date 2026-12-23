@@ -29,7 +29,7 @@ sub _init_fields {
     $self->{myFontProcessor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::font::UpdateMyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::UpdateMyFontProcessor'))->new($self);
     $self->{COPYRIGHT} = "AllBinary Copyright (c) 2011";
     $self->{basicColor} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE};
-    $self->{color} = int($self->{basicColor});
+    $self->{color} = int($self->{basicColor} // java::lang::Object::jnpe());
     $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
     $self->{COPYRIGHT_Y} = 0 unless exists $self->{COPYRIGHT_Y};
     $self->{beginWidth} = 0 unless exists $self->{beginWidth};
@@ -64,7 +64,7 @@ sub setBasicColorP {
     my ($self, $basicColor) = @_;
     return $self->SUPER::setBasicColorP(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBasicColorP');
         $self->{basicColor} = $basicColor;
-        $self->{color} = int($basicColor);
+        $self->{color} = int($basicColor // java::lang::Object::jnpe());
 }
 
 

@@ -84,11 +84,11 @@ sub isValid {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("PageValidation", $self, $self->{commonStrings}->{IS_VALID});
             }
-            if (!($self->{title}->isValid())) {
+            if (!(($self->{title}->isValid() // java::lang::Object::jnpe()))) {
                 $valid = 0;
             }
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("PageValidation: " . ($valid // 'null'), $self, $self->{commonStrings}->{IS_VALID});
+                $self->{logUtil}->putF("PageValidation: " . ($valid ? "true" : "false"), $self, $self->{commonStrings}->{IS_VALID});
             }
             return $valid;
         } catch ($jexception) {
@@ -107,7 +107,7 @@ sub validationInfo {
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
-            if (!($self->{title}->isValid())) {
+            if (!(($self->{title}->isValid() // java::lang::Object::jnpe()))) {
                 $stringBuffer->append($self->{title}->validationInfo());
             }
             return java::lang::Object::jstring($stringBuffer);

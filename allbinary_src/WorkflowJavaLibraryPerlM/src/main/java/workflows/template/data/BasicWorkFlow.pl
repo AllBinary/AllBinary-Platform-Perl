@@ -70,7 +70,7 @@ sub process {
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{WORKFLOW})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{PROCESS});
         }
-        if ($self->{validationDomNodeInterface}->isValid()) {
+        if (($self->{validationDomNodeInterface}->isValid() // java::lang::Object::jnpe())) {
             $self->{pageContext}->getOut()->print($self->{validationDomNodeInterface}->view());
             return ("" . (($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))));
         } else {

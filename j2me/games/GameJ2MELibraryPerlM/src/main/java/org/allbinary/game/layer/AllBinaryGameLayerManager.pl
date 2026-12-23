@@ -48,8 +48,8 @@ sub new {
         $self->{backgroundBasicColor} = $backgroundBasicColor;
         $self->{foregroundBasicColor} = $foregroundBasicColor;
         my $itemColorFactory = ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance();
-        $itemColorFactory->{INVERT_PAINT} = int($self->{backgroundBasicColor});
-        $itemColorFactory->{PAINT} = int($self->{foregroundBasicColor});
+        $itemColorFactory->{INVERT_PAINT} = int($self->{backgroundBasicColor} // java::lang::Object::jnpe());
+        $itemColorFactory->{PAINT} = int($self->{foregroundBasicColor} // java::lang::Object::jnpe());
         $self->{gameInfo} = $gameInfo;
     return $self;
 }
@@ -79,7 +79,7 @@ sub setBackgroundBasicColor {
     my ($self, $backgroundBasicColor) = @_;
     return $self->SUPER::setBackgroundBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setBackgroundBasicColor');
         $self->{backgroundBasicColor} = $backgroundBasicColor;
-        do { my $jo = ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance(); $jo->{INVERT_PAINT} = int($self->{backgroundBasicColor}) };
+        do { my $jo = ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance(); $jo->{INVERT_PAINT} = int($self->{backgroundBasicColor} // java::lang::Object::jnpe()) };
 }
 
 
@@ -94,7 +94,7 @@ sub setForegroundBasicColor {
     my ($self, $foregroundBasicColor) = @_;
     return $self->SUPER::setForegroundBasicColor(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::setForegroundBasicColor');
         $self->{foregroundBasicColor} = $foregroundBasicColor;
-        do { my $jo = ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance(); $jo->{PAINT} = int($self->{foregroundBasicColor}) };
+        do { my $jo = ($java::lang::Object::jloaded{'org::allbinary::graphics::ItemColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::ItemColorFactory'))->getInstance(); $jo->{PAINT} = int($self->{foregroundBasicColor} // java::lang::Object::jnpe()) };
 }
 
 

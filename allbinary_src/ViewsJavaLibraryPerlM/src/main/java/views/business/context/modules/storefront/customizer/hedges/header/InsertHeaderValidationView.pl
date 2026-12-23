@@ -57,8 +57,7 @@ sub isValid {
                 $self->{logUtil}->putF("topbarValidation", $self, $self->{commonStrings}->{IS_VALID});
             }
             my $isValid = $self->{heading}->isValid();
-            if (java::lang::Object::jsame($isValid, 1)
-            ) {
+            if ($isValid == 1) {
                 'views::business::context::modules::storefront::customizer::CustomizerUtil'->getInstance()->insert($self->getTransformInfoInterface(), $self);
             }
             return $isValid;

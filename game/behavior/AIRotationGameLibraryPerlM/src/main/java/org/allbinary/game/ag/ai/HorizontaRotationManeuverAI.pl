@@ -42,7 +42,7 @@ sub new {
         $self->{velocityInterface} = $self->{baseVelocityInterface};
         my $rotationAnimationInterface = $self->{rotationAnimationInterface};
         my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
-        $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{RIGHT_FRAME}));
+        $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{RIGHT_FRAME} // java::lang::Object::jnpe()));
     return $self;
 }
 
@@ -53,7 +53,7 @@ sub transition {
         my $rotationAnimationInterface = $self->{rotationAnimationInterface};
         my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
         my $rotationAnimationInterfaceCompositeInterface = $self->getOwnerLayerInterface();
-        $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{RIGHT_FRAME}));
+        $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{RIGHT_FRAME} // java::lang::Object::jnpe()));
         my $allbinaryLayer = $self->getOwnerLayerInterface();
         $allbinaryLayer->setPosition($allbinaryLayer->getXP(), 1, $allbinaryLayer->getZP());
 }
@@ -67,12 +67,12 @@ sub processAI {
         my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
         my $frame = $self->{rotationAnimationInterface}->getFrame();
         my $ownerLayerInterface = $self->getOwnerLayerInterface();
-        if ((((($ownerLayerInterface->getXP() - $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648) <= 0 && $frame == int($angleIncrementInfo->{LEFT_FRAME})) {
+        if ((((($ownerLayerInterface->getXP() - $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648) <= 0 && $frame == int($angleIncrementInfo->{LEFT_FRAME} // java::lang::Object::jnpe())) {
             $self->reverse();
             $self->drop();
         }
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
-        if ((((($ownerLayerInterface->getX2() + $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648) > $displayInfo->getLastWidth() && $frame == int($angleIncrementInfo->{RIGHT_FRAME})) {
+        if ((((($ownerLayerInterface->getX2() + $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648) > $displayInfo->getLastWidth() && $frame == int($angleIncrementInfo->{RIGHT_FRAME} // java::lang::Object::jnpe())) {
             $self->reverse();
             $self->accelerate();
             $self->drop();
@@ -83,9 +83,9 @@ sub processAI {
             $self->{velocityInterface}->limitMaxXYVelocity(((((int($self->{velocityInterface}->getMaxForwardVelocity() / $self->{currentSpeedDivisor})) & 4294967295) ^ 2147483648) - 2147483648));
         }
         $self->{circularIndexUtil}->next();
-        if ($frame == int($angleIncrementInfo->{LEFT_FRAME})) {
+        if ($frame == int($angleIncrementInfo->{LEFT_FRAME} // java::lang::Object::jnpe())) {
             $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_NUM0 // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_NUM0')));
-        } elsif ($frame == int($angleIncrementInfo->{RIGHT_FRAME})) {
+        } elsif ($frame == int($angleIncrementInfo->{RIGHT_FRAME} // java::lang::Object::jnpe())) {
             $self->SUPER::processKeyAI(($javax::microedition::lcdui::Canvas::KEY_POUND // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'KEY_POUND')));
         }
 }
@@ -97,13 +97,13 @@ sub reverse {
         my $rotationAnimationInterface = $self->{rotationAnimationInterface};
         my $angleIncrementInfo = $rotationAnimationInterface->getAngleInfoP()->getAngleIncrementInfo();
         my $frame = $self->{rotationAnimationInterface}->getFrame();
-        if ($frame == int($angleIncrementInfo->{LEFT_FRAME})) {
+        if ($frame == int($angleIncrementInfo->{LEFT_FRAME} // java::lang::Object::jnpe())) {
             my $rotationAnimationInterfaceCompositeInterface = $self->getOwnerLayerInterface();
-            $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{RIGHT_FRAME}));
+            $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{RIGHT_FRAME} // java::lang::Object::jnpe()));
             $self->{baseVelocityInterface}->zero();
-        } elsif ($frame == int($angleIncrementInfo->{RIGHT_FRAME})) {
+        } elsif ($frame == int($angleIncrementInfo->{RIGHT_FRAME} // java::lang::Object::jnpe())) {
             my $rotationAnimationInterfaceCompositeInterface = $self->getOwnerLayerInterface();
-            $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{LEFT_FRAME}));
+            $rotationAnimationInterfaceCompositeInterface->setFrame(int($angleIncrementInfo->{LEFT_FRAME} // java::lang::Object::jnpe()));
             $self->{baseVelocityInterface}->zero();
         }
 }

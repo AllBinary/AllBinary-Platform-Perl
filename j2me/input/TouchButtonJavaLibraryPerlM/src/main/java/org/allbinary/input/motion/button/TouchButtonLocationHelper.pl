@@ -40,8 +40,8 @@ sub new {
     _init_fields($self);
         my $buttonSize = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::CommonButtons'} // java::lang::Object::jload('org::allbinary::input::motion::button::CommonButtons'))->getInstance()->{STANDARD_BUTTON_SIZE};
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
-        $self->{totalColumns} = POSIX::floor(do { my $jl = $displayInfo->getLastWidth(); my $jr = $buttonSize; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) } + 0.5);
-        $self->{totalRows} = POSIX::floor(do { my $jl = $displayInfo->getLastHeight(); my $jr = $buttonSize; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) } + 0.5);
+        $self->{totalColumns} = java::lang::Object::jround_int(do { my $jl = $displayInfo->getLastWidth(); my $jr = $buttonSize; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        $self->{totalRows} = java::lang::Object::jround_int(do { my $jl = $displayInfo->getLastHeight(); my $jr = $buttonSize; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
         $self->{columnsRemainder} = do { use integer; $displayInfo->getLastWidth() % $buttonSize };
         $self->{columnsRemainderHalf} = (do { use integer; $self->{columnsRemainder} >> 1 });
         $self->{rowsRemainder} = do { use integer; $displayInfo->getLastHeight() % $buttonSize };

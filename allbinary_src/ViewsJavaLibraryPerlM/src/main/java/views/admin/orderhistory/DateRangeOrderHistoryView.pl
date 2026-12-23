@@ -223,7 +223,7 @@ sub isValid {
                     } elsif (($self->{command} cmp $self->{VIEWALLORDERS}) == 0) {
                         $rangeDate = java::lang::Object::jstring($currentTime);
                     }
-                    my $rangeDateLong = int($rangeDate);
+                    my $rangeDateLong = int($rangeDate // java::lang::Object::jnpe());
                     $self->{fromDate} = java::lang::Object::jstring(do { use integer; $currentTime - $rangeDateLong });
                     my $time = ("" . java::lang::Object::jstring($currentTime));
                     $self->{toDate} = $time;

@@ -289,7 +289,7 @@ sub setDownloads {
         $self->{downloads} = $value;
         if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($self->{downloads}))) {
             my $downloadInteger = ("" . ($self->{downloads}));
-            if (int($downloadInteger) != 0) {
+            if (int($downloadInteger // java::lang::Object::jnpe()) != 0) {
                 $self->setDownloadable(1);
             }
         }
@@ -515,7 +515,7 @@ sub getEnabled {
 sub getTotal {
     my ($self) = @_;
         my $itemTotal = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new($self->{price});
-        $itemTotal->multiply(int($self->{number}));
+        $itemTotal->multiply(int($self->{number} // java::lang::Object::jnpe()));
         return $itemTotal;
 }
 

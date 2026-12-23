@@ -59,7 +59,7 @@ sub paint {
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->{myFontProcessor}->process($graphics);
         my $width = $self->{displayInfoSingleton}->getLast()->[$self->{displayInfoSingleton}->{WIDTH}];
-        $graphics->setColor(int($self->getBasicColorP()));
+        $graphics->setColor(int($self->getBasicColorP() // java::lang::Object::jnpe()));
         $graphics->drawString($self->{text}, (((((do { use integer; $width >> 1 }) - $self->{topScoresWidth}) & 4294967295) ^ 2147483648) - 2147483648), $self->{fontHeight}, $self->{anchor});
 }
 

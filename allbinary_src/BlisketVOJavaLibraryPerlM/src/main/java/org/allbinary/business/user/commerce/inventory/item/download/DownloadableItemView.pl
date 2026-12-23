@@ -44,7 +44,7 @@ sub toXmlNode {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "toXmlNode");
         }
         my $hashMap = $self->{downloadableItem}->toHashMap();
-        my $totalTime = int($self->{downloadableItem}->getValidTime());
+        my $totalTime = int($self->{downloadableItem}->getValidTime() // java::lang::Object::jnpe());
         my $calendar = 'java::util::Calendar'->getInstance();
         my $year = $calendar->get(($java::util::Calendar::YEAR // java::lang::Object::jstatic('java::util::Calendar', 'YEAR')));
         my $month = $calendar->get(($java::util::Calendar::MONTH // java::lang::Object::jstatic('java::util::Calendar', 'MONTH')));

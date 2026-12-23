@@ -87,7 +87,7 @@ sub changePassword {
             my $addressHelperClass = ref($anyType);
             my $method = $addressHelperClass->getMethod("changePassword", undef);
             my $result = $method->invoke($anyType, undef);
-            return $result;
+            return ($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -111,7 +111,7 @@ sub newPassword {
             my $addressHelperClass = ref($anyType);
             my $method = $addressHelperClass->getMethod("newPassword", undef);
             my $result = $method->invoke($anyType, undef);
-            return $result;
+            return ($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -135,7 +135,7 @@ sub invalidateSession {
             my $addressHelperClass = ref($anyType);
             my $method = $addressHelperClass->getMethod("invalidateSession", undef);
             my $resultInteger = $method->invoke($anyType, undef);
-            return ((((int($resultInteger)) & 4294967295) ^ 2147483648) - 2147483648);
+            return ((((int($resultInteger // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -159,7 +159,7 @@ sub isSessionOld {
             my $helperClass = ref($anyType);
             my $method = $helperClass->getMethod("isSessionOld", undef);
             my $resultBoolean = $method->invoke($anyType, undef);
-            return $resultBoolean;
+            return ($resultBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -185,7 +185,7 @@ sub isRoleValid {
             my $method = $addressHelperClass->getMethod("isRoleValid", $methodParams);
             my $methodArgs = [$self->{userName}, $self->{password}, $self->{roles}];
             my $resultBoolean = $method->invoke($anyType, $methodArgs);
-            return $resultBoolean;
+            return ($resultBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -261,7 +261,7 @@ sub isAuthenticationSessionValid {
             my $method = $addressHelperClass->getMethod("isAuthenticationSessionValid", $methodParams);
             my $methodArgs = [$self->{roles}];
             my $resultBoolean = $method->invoke($anyType, $methodArgs);
-            return $resultBoolean;
+            return ($resultBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -287,7 +287,7 @@ sub processIfNewLogin {
             my $method = $helperClass->getMethod("processIfNewLogin", $methodParams);
             my $methodArgs = [$self->{userName}, $self->{password}];
             my $resultBoolean = $method->invoke($anyType, $methodArgs);
-            return $resultBoolean;
+            return ($resultBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;
@@ -311,7 +311,7 @@ sub processInvalidation {
             my $addressHelperClass = ref($anyType);
             my $method = $addressHelperClass->getMethod("processInvalidation", undef);
             my $resultBoolean = $method->invoke($anyType, undef);
-            return $resultBoolean;
+            return ($resultBoolean // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;

@@ -66,7 +66,7 @@ sub getTaxRate {
                 if (defined($state) && defined($taxableStreetAddress->getState()) && ($state cmp $taxableStreetAddress->getState()) == 0) {
                     my $rateNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::commerce::money::tax::components::TaxData::RATE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::tax::components::TaxData', 'RATE')), $taxNodeChildren);
                     my $taxRate = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($rateNode);
-                    my $taxRateFloat = $taxRate * .01;
+                    my $taxRateFloat = ($taxRate // java::lang::Object::jnpe()) * .01;
                     return $taxRateFloat;
                 }
             }

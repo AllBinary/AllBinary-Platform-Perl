@@ -89,7 +89,7 @@ sub addUsers {
             my $dynamicClass = ref($self->{anyType});
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_ADD_USERS}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
-            return $result;
+            return ($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -104,7 +104,7 @@ sub addDatabases {
             my $dynamicClass = ref($self->{anyType});
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_ADD_DATABASES}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
-            return $result;
+            return ($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -119,7 +119,7 @@ sub addTables {
             my $dynamicClass = ref($self->{anyType});
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_ADD_TABLES}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
-            return $result;
+            return ($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -134,7 +134,7 @@ sub useTemporaryMainPath {
             my $dynamicClass = ref($self->{anyType});
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_TEMP_MAIN_PATH}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
-            return $result;
+            return ($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -149,7 +149,7 @@ sub useNormalMainPath {
             my $dynamicClass = ref($self->{anyType});
             my $method = $dynamicClass->getMethod($self->{METHOD_CALL_MAIN_PATH}, undef);
             my $result = $method->invoke($self->{anyType}, undef);
-            return $result;
+            return ($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

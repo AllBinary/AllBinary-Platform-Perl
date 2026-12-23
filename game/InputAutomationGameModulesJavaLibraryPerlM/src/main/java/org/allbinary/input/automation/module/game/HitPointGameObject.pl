@@ -35,12 +35,12 @@ sub new {
     my $self = $class->SUPER::new($bufferedImage, $minX, $maxX, $y);
     _init_fields($self);
         # super(...) made $self above
-        if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] < 1.0) {
+        if (($self->getRatios()->[scalar(@{$bufferedImage}) - 1] // java::lang::Object::jnpe()) < 1.0) {
             $self->setDamaged(1);
         } else {
             $self->setDamaged(0);
         }
-        if ($self->getRatios()->[scalar(@{$bufferedImage}) - 1] > 0.25) {
+        if (($self->getRatios()->[scalar(@{$bufferedImage}) - 1] // java::lang::Object::jnpe()) > 0.25) {
             $self->{closeDeath} = 0;
         } else {
             $self->{closeDeath} = 1;
@@ -52,7 +52,7 @@ sub new {
 sub isMoreThan {
     my ($self, $aFloat) = @_;
     return $self->SUPER::isMoreThan(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::isMoreThan');
-        if ($self->getRatios()->[scalar(@{$self->getRatios()}) - 1] > $aFloat) {
+        if (($self->getRatios()->[scalar(@{$self->getRatios()}) - 1] // java::lang::Object::jnpe()) > $aFloat) {
             return 1;
         } else {
             return 0;

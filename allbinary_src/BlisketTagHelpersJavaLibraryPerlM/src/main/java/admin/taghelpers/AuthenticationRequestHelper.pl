@@ -130,7 +130,7 @@ sub changePassword {
                 $self->{logUtil}->putF("Changing Password For User: " . ($userName // 'null'), $self, "changePassword()");
             }
             my $password = ($java::lang::Object::jloaded{'org::allbinary::business::user::password::Password'} // java::lang::Object::jload('org::allbinary::business::user::password::Password'))->new($newPassword);
-            if (!($password->isValid())) {
+            if (!(($password->isValid() // java::lang::Object::jnpe()))) {
                 if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPER})) {
                     $self->{logUtil}->putF("New Password Is Not Valid", $self, "changePassword()");
                 }

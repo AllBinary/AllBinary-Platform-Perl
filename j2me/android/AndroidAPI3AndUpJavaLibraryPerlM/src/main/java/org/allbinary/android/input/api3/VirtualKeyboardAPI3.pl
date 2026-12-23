@@ -57,7 +57,7 @@ sub onVirtualKeyboardEvent {
     my ($self, $virtualKeyboardEvent) = @_;
     return $self->SUPER::onVirtualKeyboardEvent(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::input::event::VirtualKeyboardEvent'))) && __PACKAGE__->can('SUPER::onVirtualKeyboardEvent');
         my $isShow = $virtualKeyboardEvent->getSource();
-        if ($isShow) {
+        if (($isShow // java::lang::Object::jnpe())) {
             $self->showVirtualKeyboard();
         } else {
             $self->hideVirtualKeyboard();

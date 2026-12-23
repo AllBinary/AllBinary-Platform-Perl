@@ -51,7 +51,7 @@ sub get {
         while ($self->{enumerationUtil}->hasMoreElements($enumeration)) {
             $layerHashtableCanBeNull = $hashtable->get($self->{enumerationUtil}->nextElement($enumeration));
             $integerCanBeNull = $layerHashtableCanBeNull->get(($org::allbinary::layer::Layer::ID // java::lang::Object::jstatic('org::allbinary::layer::Layer', 'ID')));
-            $cachedIntegerCanBeNull = $smallIntegerSingletonFactory->getAt(int($integerCanBeNull));
+            $cachedIntegerCanBeNull = $smallIntegerSingletonFactory->getAt(int($integerCanBeNull // java::lang::Object::jnpe()));
             if (!($list->contains($cachedIntegerCanBeNull))) {
                 $list->add($cachedIntegerCanBeNull);
             }

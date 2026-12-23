@@ -47,7 +47,7 @@ sub new {
 sub add {
     my ($self, $basicDefaultColor) = @_;
         $self->{BASIC_COLOR_ARRAY}->[$self->{colorIndex}] = $basicDefaultColor;
-        do { my $ja = $self->{INDEX_TO_COLOR}; my $ji = $self->{colorIndex}; $ja->[$ji] = int($basicDefaultColor) };
+        do { my $ja = $self->{INDEX_TO_COLOR}; my $ji = $self->{colorIndex}; $ja->[$ji] = int($basicDefaultColor // java::lang::Object::jnpe()) };
         (++$self->{colorIndex} > 2147483647 && ($self->{colorIndex} = -2147483648));
 }
 

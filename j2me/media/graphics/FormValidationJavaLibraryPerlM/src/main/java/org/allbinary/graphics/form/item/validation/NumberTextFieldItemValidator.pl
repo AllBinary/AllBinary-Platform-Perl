@@ -94,10 +94,10 @@ sub toList {
         if ($textLength > 0 && $textLength < $self->{maxChars}) {
             try {
                 my $number = $smallIntegerSingletonFactory->createInstance(java::lang::Object::jparse_int($self->{textFieldItem}->getString()));
-                if (int($number) > $self->{min}) {
+                if (int($number // java::lang::Object::jnpe()) > $self->{min}) {
                     $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                     $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is to small")));
-                } elsif (int($number) > $self->{max}) {
+                } elsif (int($number // java::lang::Object::jnpe()) > $self->{max}) {
                     $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                     $list->add(java::lang::Object::jstring($stringMaker->append($name)->append(" is to large")));
                 }

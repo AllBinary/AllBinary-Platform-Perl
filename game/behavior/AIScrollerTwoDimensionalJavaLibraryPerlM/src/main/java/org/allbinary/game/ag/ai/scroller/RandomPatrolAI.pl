@@ -39,7 +39,7 @@ sub new {
 sub updateRandomDistance {
     my ($self) = @_;
     return $self->SUPER::updateRandomDistance(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateRandomDistance');
-        $self->{currentDistance} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getAbsoluteNextInt(int($self->{maxDistance}));
+        $self->{currentDistance} = ($java::lang::Object::jloaded{'org::allbinary::game::rand::MyRandomFactory'} // java::lang::Object::jload('org::allbinary::game::rand::MyRandomFactory'))->getInstance()->getAbsoluteNextInt(int($self->{maxDistance} // java::lang::Object::jnpe()));
 }
 
 

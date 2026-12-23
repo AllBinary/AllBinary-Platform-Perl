@@ -100,10 +100,17 @@ sub glColor4ub {
 }
 
 
-sub glColorPointer {
+sub glColorPointer_jsig_INT_INT_INT_INT {
     my ($self, $size, $type, $stride, $offset) = @_;
     return $self->SUPER::glColorPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glColorPointer');
         $self->{gl11}->glColorPointer($size, $type, $stride, $offset);
+}
+
+sub glColorPointer {
+return $_[0]->glColorPointer_jsig_INT_INT_INT_INT(@_[1..$#_]) if @_ == 5 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]) && !ref($_[4]);
+return $_[0]->SUPER::glColorPointer(@_[1..$#_]) if @_ == 5 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]) && (!defined($_[4]) || (ref($_[4]) && ref($_[4]) ne 'ARRAY'));
+    return $_[0]->SUPER::glColorPointer(@_[1..$#_]) if @_ != 5 && __PACKAGE__->can('SUPER::glColorPointer');
+    return $_[0]->glColorPointer_jsig_INT_INT_INT_INT(@_[1..$#_]);
 }
 
 
@@ -127,10 +134,17 @@ sub glDeleteBuffers {
 }
 
 
-sub glDrawElements {
+sub glDrawElements_jsig_INT_INT_INT_INT {
     my ($self, $mode, $count, $type, $offset) = @_;
     return $self->SUPER::glDrawElements(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glDrawElements');
         $self->{gl11}->glDrawElements($mode, $count, $type, $offset);
+}
+
+sub glDrawElements {
+return $_[0]->glDrawElements_jsig_INT_INT_INT_INT(@_[1..$#_]) if @_ == 5 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]) && !ref($_[4]);
+return $_[0]->SUPER::glDrawElements(@_[1..$#_]) if @_ == 5 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]) && (!defined($_[4]) || (ref($_[4]) && ref($_[4]) ne 'ARRAY'));
+    return $_[0]->SUPER::glDrawElements(@_[1..$#_]) if @_ != 5 && __PACKAGE__->can('SUPER::glDrawElements');
+    return $_[0]->glDrawElements_jsig_INT_INT_INT_INT(@_[1..$#_]);
 }
 
 
@@ -335,10 +349,17 @@ sub glIsTexture {
 }
 
 
-sub glNormalPointer {
+sub glNormalPointer_jsig_INT_INT_INT {
     my ($self, $type, $stride, $offset) = @_;
     return $self->SUPER::glNormalPointer(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::glNormalPointer');
         $self->{gl11}->glNormalPointer($type, $stride, $offset);
+}
+
+sub glNormalPointer {
+return $_[0]->glNormalPointer_jsig_INT_INT_INT(@_[1..$#_]) if @_ == 4 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]);
+return $_[0]->SUPER::glNormalPointer(@_[1..$#_]) if @_ == 4 && !ref($_[1]) && !ref($_[2]) && (!defined($_[3]) || (ref($_[3]) && ref($_[3]) ne 'ARRAY'));
+    return $_[0]->SUPER::glNormalPointer(@_[1..$#_]) if @_ != 4 && __PACKAGE__->can('SUPER::glNormalPointer');
+    return $_[0]->glNormalPointer_jsig_INT_INT_INT(@_[1..$#_]);
 }
 
 
@@ -369,10 +390,17 @@ sub glPointParameterfv {
 }
 
 
-sub glTexCoordPointer {
+sub glTexCoordPointer_jsig_INT_INT_INT_INT {
     my ($self, $size, $type, $stride, $offset) = @_;
     return $self->SUPER::glTexCoordPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glTexCoordPointer');
         $self->{gl11}->glTexCoordPointer($size, $type, $stride, $offset);
+}
+
+sub glTexCoordPointer {
+return $_[0]->glTexCoordPointer_jsig_INT_INT_INT_INT(@_[1..$#_]) if @_ == 5 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]) && !ref($_[4]);
+return $_[0]->SUPER::glTexCoordPointer(@_[1..$#_]) if @_ == 5 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]) && (!defined($_[4]) || (ref($_[4]) && ref($_[4]) ne 'ARRAY'));
+    return $_[0]->SUPER::glTexCoordPointer(@_[1..$#_]) if @_ != 5 && __PACKAGE__->can('SUPER::glTexCoordPointer');
+    return $_[0]->glTexCoordPointer_jsig_INT_INT_INT_INT(@_[1..$#_]);
 }
 
 
@@ -457,10 +485,17 @@ sub glTexParameterxv {
 }
 
 
-sub glVertexPointer {
+sub glVertexPointer_jsig_INT_INT_INT_INT {
     my ($self, $size, $type, $stride, $offset) = @_;
     return $self->SUPER::glVertexPointer(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::glVertexPointer');
         $self->{gl11}->glVertexPointer($size, $type, $stride, $offset);
+}
+
+sub glVertexPointer {
+return $_[0]->glVertexPointer_jsig_INT_INT_INT_INT(@_[1..$#_]) if @_ == 5 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]) && !ref($_[4]);
+return $_[0]->SUPER::glVertexPointer(@_[1..$#_]) if @_ == 5 && !ref($_[1]) && !ref($_[2]) && !ref($_[3]) && (!defined($_[4]) || (ref($_[4]) && ref($_[4]) ne 'ARRAY'));
+    return $_[0]->SUPER::glVertexPointer(@_[1..$#_]) if @_ != 5 && __PACKAGE__->can('SUPER::glVertexPointer');
+    return $_[0]->glVertexPointer_jsig_INT_INT_INT_INT(@_[1..$#_]);
 }
 
 use java::lang::Object ();

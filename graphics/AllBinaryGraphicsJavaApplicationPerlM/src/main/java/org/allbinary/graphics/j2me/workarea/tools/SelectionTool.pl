@@ -30,7 +30,7 @@ sub _init_fields {
     $self->{canvasJPanel} = undef unless exists $self->{canvasJPanel};
     $self->{active} = 1;
     $self->{controlIdDown} = 0 unless exists $self->{controlIdDown};
-    $self->{rectColor} = 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED}));
+    $self->{rectColor} = 'java::awt::Color'->new(int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{RED} // java::lang::Object::jnpe()));
     $self->{startPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->{ZERO_ZERO};
     $self->{endPoint} = $self->{startPoint};
 }
@@ -129,9 +129,9 @@ sub getAngle {
 sub makeSelection {
     my ($self) = @_;
         my $xRect = $self->getXRect();
-        my $xRect2 = abs((((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648)) + $xRect;
+        my $xRect2 = ((((abs((((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648)) + $xRect) & 4294967295) ^ 2147483648) - 2147483648);
         my $yRect = $self->getYRect();
-        my $yRect2 = abs((((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648)) + $yRect;
+        my $yRect2 = ((((abs((((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648)) + $yRect) & 4294967295) ^ 2147483648) - 2147483648);
         my $hashMap = $self->{canvasJPanel}->getGraphicItemHashMap();
         my $graphicItemArray = $hashMap->keySet()->toArray();
         my $size = scalar(@{$graphicItemArray});

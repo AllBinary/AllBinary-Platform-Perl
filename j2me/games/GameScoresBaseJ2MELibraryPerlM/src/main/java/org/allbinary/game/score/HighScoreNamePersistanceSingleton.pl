@@ -58,7 +58,7 @@ sub deleteAll {
         my $size = $self->{nameBasicArrayList}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $integer = $self->{nameBasicArrayList}->{objectArray}->[$index];
-            $self->delete($abeClientInformation, $gameInfo, int($integer));
+            $self->delete($abeClientInformation, $gameInfo, int($integer // java::lang::Object::jnpe()));
         }
         $self->clear();
 }

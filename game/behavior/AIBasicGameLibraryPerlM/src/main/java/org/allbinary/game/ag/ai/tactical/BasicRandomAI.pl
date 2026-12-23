@@ -49,7 +49,7 @@ sub processAI {
             $self->{i_random} = $self->{myRandomFactory}->getAbsoluteNextInt($self->{inputProbability}->getMax());
             my $repeat = 0;
             my $repeatLikelyhoodIntegerArray = $self->{inputProbability}->getRepeatLikelyhoodIntegerArray();
-            if ($self->getLastKey() != -1 && int($repeatLikelyhoodIntegerArray->[$self->getLastKey()]) >= $self->{i_random}) {
+            if ($self->getLastKey() != -1 && int($repeatLikelyhoodIntegerArray->[$self->getLastKey()] // java::lang::Object::jnpe()) >= $self->{i_random}) {
                 $repeat = 1;
             }
             if (!($repeat)) {
@@ -61,7 +61,7 @@ sub processAI {
                     my $key = $self->{keyArray}->[$index];
                     $likelyhoodIntegerKeyArray = $likelyhoodIntegerArray->[$key];
                     if (scalar(@{$likelyhoodIntegerArray}) >= $key && defined($likelyhoodIntegerKeyArray->[0])) {
-                        if ((0 + $self->{i_random}) >= int($likelyhoodIntegerKeyArray->[0]) && (0 + $self->{i_random}) < int($likelyhoodIntegerKeyArray->[1])) {
+                        if ((0 + $self->{i_random}) >= int($likelyhoodIntegerKeyArray->[0] // java::lang::Object::jnpe()) && (0 + $self->{i_random}) < int($likelyhoodIntegerKeyArray->[1] // java::lang::Object::jnpe())) {
                             $self->setLastKey($key);
                             last;
                         }

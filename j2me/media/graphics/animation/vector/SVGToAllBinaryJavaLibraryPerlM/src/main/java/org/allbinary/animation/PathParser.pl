@@ -56,11 +56,11 @@ sub parsePath {
         my $startY = 0;
         my $idx = 0;
         while ($idx < scalar(@{$tokens})) {
-            my $tok = $tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))];
+            my $tok = $tokens->[$idx++];
             my $cmd = (0 < length($tok) ? substr($tok, 0, 1) : java::lang::Object::jsioobe(0, $tok));
             if ($cmd eq "M" || $cmd eq "m") {
-                my $x = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
-                my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
                 if ($cmd eq "m") {
                     $x = (((($x + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
                     $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
@@ -73,8 +73,8 @@ sub parsePath {
                 $outY->[$count->[0]] = $curY;
                 (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
             } elsif ($cmd eq "L" || $cmd eq "l") {
-                my $x = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
-                my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
                 if ($cmd eq "l") {
                     $x = (((($x + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
                     $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
@@ -85,7 +85,7 @@ sub parsePath {
                 $outY->[$count->[0]] = $curY;
                 (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
             } elsif ($cmd eq "V" || $cmd eq "v") {
-                my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
                 if ($cmd eq "v") {
                     $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
@@ -94,12 +94,12 @@ sub parsePath {
                 $outY->[$count->[0]] = $curY;
                 (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
             } elsif ($cmd eq "C" || $cmd eq "c") {
-                my $x1 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
-                my $y1 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
-                my $x2 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
-                my $y2 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
-                my $x3 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
-                my $y3 = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                my $x1 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $y1 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $x2 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $y2 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $x3 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                my $y3 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
                 if ($cmd eq "c") {
                     $x1 = (((($x1 + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
                     $y1 = (((($y1 + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
@@ -120,8 +120,8 @@ sub parsePath {
             }
             while ($idx < scalar(@{$tokens}) && !(__PACKAGE__->isCommand($tokens->[$idx]))) {
                 if ($cmd eq "M" || $cmd eq "m" || $cmd eq "L" || $cmd eq "l") {
-                    my $x = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
-                    my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                    my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
+                    my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
                     if ($cmd eq "m" || $cmd eq "l") {
                         $x = (((($x + ($curX)) & 4294967295) ^ 2147483648) - 2147483648);
                         $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
@@ -132,7 +132,7 @@ sub parsePath {
                     $outY->[$count->[0]] = $curY;
                     (++$count->[0] > 2147483647 && ($count->[0] = -2147483648));
                 } elsif ($cmd eq "V" || $cmd eq "v") {
-                    my $y = $fixedPoint->toFixed(($tokens->[($idx++ + 0 * ($idx > 2147483647 && ($idx = -2147483648)))] + 0));
+                    my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
                     if ($cmd eq "v") {
                         $y = (((($y + ($curY)) & 4294967295) ^ 2147483648) - 2147483648);
                     }

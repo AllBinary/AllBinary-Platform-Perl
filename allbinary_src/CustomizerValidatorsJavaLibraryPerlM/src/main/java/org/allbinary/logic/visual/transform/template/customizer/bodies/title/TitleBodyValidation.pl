@@ -112,11 +112,11 @@ sub isValid {
             if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isValidNotRequired($self->{body}, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'))->getInstance()->{MIN}, ($org::allbinary::logic::communication::sql::AbSqlData::MAXBLOB // java::lang::Object::jstatic('org::allbinary::logic::communication::sql::AbSqlData', 'MAXBLOB'))))) {
                 $isValid = 0;
             }
-            if (!($self->{titleValidation}->isValid())) {
+            if (!(($self->{titleValidation}->isValid() // java::lang::Object::jnpe()))) {
                 $isValid = 0;
             }
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
-                $self->{logUtil}->putF("TitleBodyValidation: " . ($isValid // 'null'), $self, $self->{commonStrings}->{IS_VALID});
+                $self->{logUtil}->putF("TitleBodyValidation: " . ($isValid ? "true" : "false"), $self, $self->{commonStrings}->{IS_VALID});
             }
             return $isValid;
         } catch ($jexception) {

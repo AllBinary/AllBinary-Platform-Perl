@@ -62,7 +62,7 @@ sub getKeysAsArray {
         my $index = 0;
         my $enumeration = $hashtable->keys();
         while ($self->{enumerationUtil}->hasMoreElements($enumeration)) {
-            $objectArray->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = $self->{enumerationUtil}->nextElement($enumeration);
+            $objectArray->[$index++] = $self->{enumerationUtil}->nextElement($enumeration);
         }
         return $objectArray;
 }

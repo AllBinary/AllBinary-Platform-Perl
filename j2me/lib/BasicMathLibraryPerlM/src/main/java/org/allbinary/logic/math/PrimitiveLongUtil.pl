@@ -74,7 +74,7 @@ sub getCharArray {
             if ($digit >= 0 && $digit < 10) {
                 if ($digit == 0 && $index == 0) {
                 } else {
-                    $self->{charArray}->[($index++ + 0 * ($index > 2147483647 && ($index = -2147483648)))] = $self->{primitiveLongSingleton}->{NUMBER_CHAR_ARRAY}->[$digit];
+                    $self->{charArray}->[$index++] = $self->{primitiveLongSingleton}->{NUMBER_CHAR_ARRAY}->[$digit];
                 }
                 $lastValue = (((($lastValue + ((((($digit * $div) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
             }

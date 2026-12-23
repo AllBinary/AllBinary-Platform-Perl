@@ -30,7 +30,7 @@ sub new {
 
 sub accept {
     my ($self, $arg0) = @_;
-        return ($self->visit($arg0));
+        return (($self->visit($arg0)) // java::lang::Object::jnpe());
 }
 
 

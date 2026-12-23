@@ -86,7 +86,7 @@ sub getPoint {
 sub add {
     my ($self, $string, $seconds, $basicColor, $permanent) = @_;
     return $self->SUPER::add(@_[1..$#_]) if (@_ != 5 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::add');
-        if ($permanent) {
+        if (($permanent // java::lang::Object::jnpe())) {
             if ($self->{lastString} ne $string) {
                 $self->{lastString} = $string;
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{PERMANENT_GAME_NOTIFICATION})->append($string)), $self, $self->{commonStrings}->{ADD});
@@ -139,7 +139,7 @@ sub setAndRemoveProcess {
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
         my $time = $self->{gameNotification}->{timeList}->removeAt(0);
-        my $iTime = int($time) * 1000;
+        my $iTime = int($time // java::lang::Object::jnpe()) * 1000;
         if ($iTime == 0) {
             $iTime = 500;
         }
@@ -168,7 +168,7 @@ sub setNextUnremoveableProcess {
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
         my $time = $self->{permanentGameNotification}->{timeList}->{objectArray}->[$index];
-        do { my $jo = $self->{timeDelayHelper}; $jo->{delay} = int($time) * 1000 };
+        do { my $jo = $self->{timeDelayHelper}; $jo->{delay} = int($time // java::lang::Object::jnpe()) * 1000 };
         $self->setBasicColorP($self->{permanentGameNotification}->{colorList}->{objectArray}->[$index]);
         $self->{circularIndexUtil}->next();
 }

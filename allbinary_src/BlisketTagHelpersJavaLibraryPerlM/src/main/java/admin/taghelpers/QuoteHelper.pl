@@ -103,7 +103,7 @@ sub email {
             my $id = 0;
             my $size = $vector->size();
             for (my $index = 0; $index < $size; $index++) {
-                my $nextId = int(($vector->get($index)));
+                my $nextId = int(($vector->get($index)) // java::lang::Object::jnpe());
                 if ($id < $nextId) {
                     $id = $nextId;
                 }

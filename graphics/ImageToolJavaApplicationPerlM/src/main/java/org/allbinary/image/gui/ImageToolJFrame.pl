@@ -594,12 +594,12 @@ sub getColorRangeInterface {
     my ($self) = @_;
     return $self->SUPER::getColorRangeInterface(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getColorRangeInterface');
         my $colorRangeInterface = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ColorRange'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ColorRange'))->new();
-        $colorRangeInterface->setMinRed(int($self->getMinRedJTextField()->getText()));
-        $colorRangeInterface->setMaxRed(int($self->getMaxRedJTextField()->getText()));
-        $colorRangeInterface->setMinGreen(int($self->getMinGreenJTextField()->getText()));
-        $colorRangeInterface->setMaxGreen(int($self->getMaxGreenJTextField()->getText()));
-        $colorRangeInterface->setMinBlue(int($self->getMinBlueJTextField()->getText()));
-        $colorRangeInterface->setMaxBlue(int($self->getMaxBlueJTextField()->getText()));
+        $colorRangeInterface->setMinRed(int($self->getMinRedJTextField()->getText() // java::lang::Object::jnpe()));
+        $colorRangeInterface->setMaxRed(int($self->getMaxRedJTextField()->getText() // java::lang::Object::jnpe()));
+        $colorRangeInterface->setMinGreen(int($self->getMinGreenJTextField()->getText() // java::lang::Object::jnpe()));
+        $colorRangeInterface->setMaxGreen(int($self->getMaxGreenJTextField()->getText() // java::lang::Object::jnpe()));
+        $colorRangeInterface->setMinBlue(int($self->getMinBlueJTextField()->getText() // java::lang::Object::jnpe()));
+        $colorRangeInterface->setMaxBlue(int($self->getMaxBlueJTextField()->getText() // java::lang::Object::jnpe()));
         return $colorRangeInterface;
 }
 

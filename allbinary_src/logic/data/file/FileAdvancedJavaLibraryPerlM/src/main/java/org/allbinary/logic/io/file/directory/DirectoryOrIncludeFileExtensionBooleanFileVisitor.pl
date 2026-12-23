@@ -53,7 +53,7 @@ sub _new2 {
 }
 
 
-sub visit {
+sub visit_jsig_AbFile {
     my ($self, $file) = @_;
     return $self->SUPER::visit(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::logic::io::file::AbFile'))) && __PACKAGE__->can('SUPER::visit');
         if ($file->isDirectory()) {
@@ -64,6 +64,13 @@ sub visit {
         } else {
             return 0;
         }
+}
+
+sub visit {
+return $_[0]->visit_jsig_AbFile(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::logic::io::file::AbFile'));
+return $_[0]->SUPER::visit(@_[1..$#_]) if @_ == 2;
+    return $_[0]->SUPER::visit(@_[1..$#_]) if @_ != 2 && __PACKAGE__->can('SUPER::visit');
+    return $_[0]->visit_jsig_AbFile(@_[1..$#_]);
 }
 
 use java::lang::Object ();

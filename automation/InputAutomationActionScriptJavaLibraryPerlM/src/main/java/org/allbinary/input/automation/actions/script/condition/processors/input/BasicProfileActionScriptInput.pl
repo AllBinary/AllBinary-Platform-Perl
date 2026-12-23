@@ -46,7 +46,7 @@ sub _new2 {
         my $timeNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData::DELAY // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::GenericProfileActionScriptInputData', 'DELAY')), $node->getChildNodes());
         if (defined($timeNode)) {
             my $delayString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($timeNode);
-            $self->setTime(int(("" . ($delayString))));
+            $self->setTime(int(("" . ($delayString)) // java::lang::Object::jnpe()));
         } else {
             $self->setTime(0);
         }

@@ -32,14 +32,14 @@ sub new {
 # throws Exception
 sub getNominator {
     my ($class, $bufferedImage, $min_x, $max_x, $y) = @_;
-        for (my $index = int($max_x); $index > int($min_x); $index = (((($index - (1)) & 4294967295) ^ 2147483648) - 2147483648)) {
-            my $colorInteger = ("" . ($bufferedImage->getRGB($index, int($y))));
+        for (my $index = int($max_x // java::lang::Object::jnpe()); $index > int($min_x // java::lang::Object::jnpe()); $index = (((($index - (1)) & 4294967295) ^ 2147483648) - 2147483648)) {
+            my $colorInteger = ("" . ($bufferedImage->getRGB($index, int($y // java::lang::Object::jnpe()))));
             my $automaticCacheInterface = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::ColorCacheFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::ColorCacheFactory'))->getInstance();
             my $colorCacheable = $automaticCacheInterface->get($colorInteger);
             my $color = $colorCacheable->getColor();
             if ($color->getRed() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX && $color->getGreen() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX && $color->getBlue() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX) {
             } else {
-                return $index - int($min_x);
+                return $index - int($min_x // java::lang::Object::jnpe());
             }
         }
         return 0.0;

@@ -77,7 +77,7 @@ sub getBasicColorP {
 sub setBasicColorP {
     my ($self, $basicColor) = @_;
         $self->{basicColor} = $basicColor;
-        $self->{colorP} = int($self->{basicColor});
+        $self->{colorP} = int($self->{basicColor} // java::lang::Object::jnpe());
 }
 
 
@@ -95,7 +95,7 @@ sub getChangeBasicColor {
 sub changeBasicColor {
     my ($self, $basicColor) = @_;
         $self->{changeBasicColorP} = $basicColor;
-        $self->{changeColorP} = int($self->{changeBasicColorP});
+        $self->{changeColorP} = int($self->{changeBasicColorP} // java::lang::Object::jnpe());
 }
 
 

@@ -154,8 +154,7 @@ sub removeChild {
         my $bool_return = 0;
         my $size = $self->{childCategoryVector}->size();
         for (my $index = 0; $index < $size; $index++) {
-            if (java::lang::Object::jsame($self->{CATEGORY}, $self->{typeVector}->get($index))
-            ) {
+            if ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
                 my $anyType = $self->{childCategoryVector}->get($index);
                 my $currentCategoryInterface = $anyType;
                 if ($currentCategoryInterface->getProperties()->getValue()->compareTo($categoryInterface->getProperties()->getValue()) == 0) {
@@ -188,16 +187,14 @@ sub removeDuplicateChild {
         my $size = $self->{childCategoryVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $self->{childCategoryVector}->get($index);
-            if (java::lang::Object::jsame($self->{PROPERTIES}, $self->{typeVector}->get($index))
-            ) {
+            if ($self->{PROPERTIES} == $self->{typeVector}->get($index)) {
                 my $categoryPropertiesInterface = $anyType;
                 if ($categoryInterface->getProperties()->getValue()->compareTo($categoryPropertiesInterface->getValue()) == 0) {
                     $removalVector->add($categoryPropertiesInterface);
                     $bool_return = 1;
                     last;
                 }
-            } elsif (java::lang::Object::jsame($self->{CATEGORY}, $self->{typeVector}->get($index))
-            ) {
+            } elsif ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
                 my $existingCategoryInterface = $anyType;
                 my $categoryPropertiesInterface = $existingCategoryInterface->getProperties();
                 if ($categoryInterface->getProperties()->getValue()->compareTo($categoryPropertiesInterface->getValue()) == 0) {
@@ -253,22 +250,20 @@ sub setHierarchy {
 # throws Exception
 sub isValid {
     my ($self) = @_;
-        if (!($self->{categoryPropertiesInterface}->isValid())) {
+        if (!(($self->{categoryPropertiesInterface}->isValid() // java::lang::Object::jnpe()))) {
             return 0;
         }
         my $size = $self->{childCategoryVector}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $anyType = $self->{childCategoryVector}->get($index);
-            if (java::lang::Object::jsame($self->{PROPERTIES}, $self->{typeVector}->get($index))
-            ) {
+            if ($self->{PROPERTIES} == $self->{typeVector}->get($index)) {
                 my $categoryPropertiesInterface = $anyType;
-                if (!($categoryPropertiesInterface->isValid())) {
+                if (!(($categoryPropertiesInterface->isValid() // java::lang::Object::jnpe()))) {
                     return 0;
                 }
-            } elsif (java::lang::Object::jsame($self->{CATEGORY}, $self->{typeVector}->get($index))
-            ) {
+            } elsif ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
                 my $categoryInterface = $anyType;
-                if (!($categoryInterface->isValid())) {
+                if (!(($categoryInterface->isValid() // java::lang::Object::jnpe()))) {
                     return 0;
                 }
             }

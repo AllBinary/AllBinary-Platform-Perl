@@ -79,9 +79,9 @@ sub process {
                     my $imageProcessorInput = $self->{jouter}->getImageProcessorInput();
                     my $files = $imageProcessorInput->getFiles();
                     my $generatedBufferedImageArray = undef;
-                    if (int($percentAsFloat) != -1) {
+                    if (int($percentAsFloat // java::lang::Object::jnpe()) != -1) {
                         $generatedBufferedImageArray = $imageUtil->createBufferedImage2($imageProcessorInput->getBufferedImageArray(), $percentAsFloat, 1);
-                    } elsif (int($percent) != -1) {
+                    } elsif (int($percent // java::lang::Object::jnpe()) != -1) {
                         $generatedBufferedImageArray = $imageUtil->createBufferedImageForResize($imageProcessorInput->getBufferedImageArray(), $percent, 1);
                     } else {
                         my $width = ("" . ($self->{jouter}->{jTextField1}->getText()));

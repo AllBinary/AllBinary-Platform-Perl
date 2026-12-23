@@ -135,7 +135,7 @@ sub getSelectedText {
     my ($self) = @_;
     return $self->SUPER::getSelectedText(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getSelectedText');
         my $choiceGroup = $self->get(0);
-        my $value = int(("" . ($choiceGroup->getString($choiceGroup->getSelectedIndex()))));
+        my $value = int(("" . ($choiceGroup->getString($choiceGroup->getSelectedIndex()))) // java::lang::Object::jnpe());
         return $value;
 }
 

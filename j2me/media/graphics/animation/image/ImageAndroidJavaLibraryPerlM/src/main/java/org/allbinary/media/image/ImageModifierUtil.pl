@@ -41,13 +41,13 @@ sub getInstanceOrCreate {
 
 sub setColor {
     my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
-        $self->{paint}->setColorFilter('android::graphics::PorterDuffColorFilter'->new(int($basicColor), ($android::graphics::PorterDuff::Mode // java::lang::Object::jstatic('android::graphics::PorterDuff', 'Mode'))->{SRC_IN}));
+        $self->{paint}->setColorFilter('android::graphics::PorterDuffColorFilter'->new(int($basicColor // java::lang::Object::jnpe()), ($android::graphics::PorterDuff::Mode // java::lang::Object::jstatic('android::graphics::PorterDuff', 'Mode'))->{SRC_IN}));
 }
 
 
 sub changeColor {
     my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
-        $self->{paint}->setColorFilter('android::graphics::PorterDuffColorFilter'->new(int($basicColor), ($android::graphics::PorterDuff::Mode // java::lang::Object::jstatic('android::graphics::PorterDuff', 'Mode'))->{SRC_IN}));
+        $self->{paint}->setColorFilter('android::graphics::PorterDuffColorFilter'->new(int($basicColor // java::lang::Object::jnpe()), ($android::graphics::PorterDuff::Mode // java::lang::Object::jstatic('android::graphics::PorterDuff', 'Mode'))->{SRC_IN}));
 }
 
 

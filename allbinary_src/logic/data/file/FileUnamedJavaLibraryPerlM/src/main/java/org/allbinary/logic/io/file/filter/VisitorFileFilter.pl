@@ -38,14 +38,14 @@ sub new {
 sub accept_j1_1 {
     my ($self, $file) = @_;
         my $abFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFile($file);
-        my $isFileAcceptable = ($self->{booleanVisitorInterface}->visit($abFile));
+        my $isFileAcceptable = (($self->{booleanVisitorInterface}->visit($abFile)) // java::lang::Object::jnpe());
         return $isFileAcceptable || $file->isDirectory();
 }
 
 
 sub accept_j1_2 {
     my ($self, $file) = @_;
-        my $isFileAcceptable = ($self->{booleanVisitorInterface}->visit($file));
+        my $isFileAcceptable = (($self->{booleanVisitorInterface}->visit($file)) // java::lang::Object::jnpe());
         return $isFileAcceptable || $file->isDirectory();
 }
 

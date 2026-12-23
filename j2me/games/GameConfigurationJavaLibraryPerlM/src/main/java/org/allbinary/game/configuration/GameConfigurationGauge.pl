@@ -23,7 +23,7 @@ use parent -norequire,'javax::microedition::lcdui::Gauge';
 
 sub new {
     my ($class, $gameConfiguration) = @_;
-    my $self = $class->SUPER::new($gameConfiguration->getName(), $gameConfiguration->isModifiable(), int($gameConfiguration->getMaxValue()) - int($gameConfiguration->getMinValue()), int($gameConfiguration->getValue()) - int($gameConfiguration->getMinValue()));
+    my $self = $class->SUPER::new($gameConfiguration->getName(), ($gameConfiguration->isModifiable() // java::lang::Object::jnpe()), int($gameConfiguration->getMaxValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe()), int($gameConfiguration->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe()));
         # super(...) made $self above
     return $self;
 }

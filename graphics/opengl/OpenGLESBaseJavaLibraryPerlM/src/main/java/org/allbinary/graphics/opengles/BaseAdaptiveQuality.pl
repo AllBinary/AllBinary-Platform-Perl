@@ -134,7 +134,7 @@ sub measure {
 sub scaledSize {
     my ($class, $size, $level) = @_;
         if ($level == ($org::allbinary::graphics::opengles::FrameQuality::LOW // java::lang::Object::jstatic('org::allbinary::graphics::opengles::FrameQuality', 'LOW')) || $level == ($org::allbinary::graphics::opengles::FrameQuality::MEDIUM // java::lang::Object::jstatic('org::allbinary::graphics::opengles::FrameQuality', 'MEDIUM'))) {
-            return ((((List::Util::max(1, int((((($size * (($level == ($org::allbinary::graphics::opengles::FrameQuality::MEDIUM // java::lang::Object::jstatic('org::allbinary::graphics::opengles::FrameQuality', 'MEDIUM')) ? 3 : 2))) & 4294967295) ^ 2147483648) - 2147483648) / 4))) & 4294967295) ^ 2147483648) - 2147483648);
+            return List::Util::max(1, int((((($size * (($level == ($org::allbinary::graphics::opengles::FrameQuality::MEDIUM // java::lang::Object::jstatic('org::allbinary::graphics::opengles::FrameQuality', 'MEDIUM')) ? 3 : 2))) & 4294967295) ^ 2147483648) - 2147483648) / 4));
         }
         return $size;
 }
