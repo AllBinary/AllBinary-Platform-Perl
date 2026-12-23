@@ -64,6 +64,7 @@ sub update_j1_1 {
         }
         $choiceGroupFactory->init($imageArray);
 }
+BEGIN { *update_jsig_GL = \&update_j1_1; }
 
 
 sub update_j1_2 {
@@ -80,6 +81,7 @@ sub update_j1_2 {
         }
         $choiceGroupFactory->init($imageArray);
 }
+BEGIN { *update_jsig_Graphics = \&update_j1_2; }
 
 sub update {
     my ($invocant, @arguments) = @_;

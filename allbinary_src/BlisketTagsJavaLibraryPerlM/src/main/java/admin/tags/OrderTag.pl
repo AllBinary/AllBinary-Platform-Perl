@@ -112,8 +112,7 @@ sub doStartTag {
                 if (($self->{command} cmp ($org::allbinary::globals::GLOBALS2::PROCESS // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'PROCESS'))) == 0) {
                     $self->process();
                 } elsif (($self->{command} cmp java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME')))) == 0) {
-                    if (java::lang::Object::jsame($self->setPaymentGateway(), 1)
-            ) {
+                    if ($self->setPaymentGateway() == 1) {
                         return ((((($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 4294967295) ^ 2147483648) - 2147483648);
                     }
                 }

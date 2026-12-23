@@ -75,10 +75,10 @@ sub doStartTag {
             $self->setName("Basic Order History View");
             $self->setObjectFile("views.generic.order.history.ValidationView");
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'SETSTATUS'))) == 0) {
+                if (($self->getCommand() cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'SETSTATUS'))) == 0) {
                     $self->getPropertiesHashMap()->put(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')), $self->{status});
                     $self->{pageContext}->getOut()->print($self->setOrderStatus());
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                 } else {
                     die java::lang::Throwable::jnew('java::lang::Exception', "No Such View Command: " . ($self->getCommand() // 'null'));
                 }

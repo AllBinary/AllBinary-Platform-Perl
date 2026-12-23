@@ -67,7 +67,7 @@ sub add {
             $values->add($userName);
             $values->addAllList($paymentTransactionInterface->toVector());
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+            my $time = ("" . ("" . ($calendar->getTimeInMillis())));
             $values->add($time);
             $values->add($time);
             $self->SUPER::insert($values);

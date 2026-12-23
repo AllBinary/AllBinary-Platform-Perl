@@ -51,15 +51,17 @@ sub addListener_j1_1 {
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $userEmailEventListenerInterface = $vector->get($index);
-            $self->addListener($userEmailEventListenerInterface);
+            $self->addListener_jsig_UserEmailEventListenerInterface($userEmailEventListenerInterface);
         }
 }
+BEGIN { *addListener_jsig_BasicArrayList = \&addListener_j1_1; }
 
 
 sub addListener_j1_2 {
     my ($self, $emailEventListenerInterface) = @_;
         $self->{emailVector}->add($emailEventListenerInterface);
 }
+BEGIN { *addListener_jsig_UserEmailEventListenerInterface = \&addListener_j1_2; }
 
 sub addListener {
     my ($invocant, @arguments) = @_;

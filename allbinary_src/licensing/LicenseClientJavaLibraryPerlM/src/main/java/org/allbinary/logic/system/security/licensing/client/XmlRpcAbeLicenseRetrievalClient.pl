@@ -63,7 +63,7 @@ sub get {
             }
             my $abeLicenseInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::AbeClientLicense'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::AbeClientLicense'))->new($resultHashtable);
             $self->{logUtil}->putF(($self->{commonStrings}->{END} // 'null') . (java::lang::Object::jstring($stringBuffer) // 'null'), $self, $self->{commonStrings}->{GET});
-            $self->{isOnline} = 1;
+            $org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient::isOnline = 1;
             return $abeLicenseInterface;
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -73,7 +73,7 @@ sub get {
             if (!(java::lang::Object::jmessage($e)->startsWith(java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient', 'HOST_NOT_RESOLVED')))) {
                 return $self->tryAnother($anyType);
             } else {
-                $self->{isOnline} = 0;
+                $org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient::isOnline = 0;
                 die java::lang::Throwable::jnew('java::lang::Exception', java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::client::XmlRpcAbeLicenseRetrievalClient', 'HOST_NOT_RESOLVED_MSG'));
             }
             }

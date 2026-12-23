@@ -89,8 +89,8 @@ sub setFiringDirectionForTargetIfInRange {
             my $y = $lastTrackingLayerInterface->getYP();
             my $yDistance = (((($ownerLayerInterface->getYP() - $y - $ownerLayerInterface->getHeight()) & 4294967295) ^ 2147483648) - 2147483648);
             my $xDistance = (((($ownerLayerInterface->getXP() - $x - $ownerLayerInterface->getWidth()) & 4294967295) ^ 2147483648) - 2147483648);
-            my $absXDistance = abs($xDistance);
-            my $absYDistance = abs($yDistance);
+            my $absXDistance = ((((abs($xDistance)) & 4294967295) ^ 2147483648) - 2147483648);
+            my $absYDistance = ((((abs($yDistance)) & 4294967295) ^ 2147483648) - 2147483648);
             if ($absYDistance <= 100) {
                 if ($absXDistance < int($self->getFiringDistance() / 2)) {
                     $directionCompositeInterface = $self->getOwnerLayerInterface();

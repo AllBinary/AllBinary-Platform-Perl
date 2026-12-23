@@ -154,41 +154,41 @@ sub createImage2 {
                 my $openGLESImageProperties = $openGLESImage->{openGLESImageProperties};
                 my $openGLWidth = $openGLESImage->{openGLBitmap}->getWidth();
                 my $openGLHeight = $openGLESImage->{openGLBitmap}->getHeight();
-                $openGLESImageProperties->{scaleX2} = (do { my $jl = ($width); my $jr = $openGLWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+                $openGLESImageProperties->{scaleX2} = (do { my $jl = ($width); my $jr = $openGLWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
                 $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX2};
-                $openGLESImageProperties->{scaleY2} = (do { my $jl = ($height); my $jr = $openGLHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+                $openGLESImageProperties->{scaleY2} = (do { my $jl = ($height); my $jr = $openGLHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
                 $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY2};
                 $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX} * 0.75;
                 $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY} * 0.75;
                 if (do { use integer; $originalImage->getHeight() % 2 } != 0) {
-                    $openGLESImageProperties->{scaleX2} += do { my $jl = 1.0; my $jr = $openGLWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-                    $openGLESImageProperties->{scaleY2} += do { my $jl = 1.0; my $jr = $openGLHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                    $openGLESImageProperties->{scaleX2} += do { my $jl = 1.0; my $jr = $openGLWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+                    $openGLESImageProperties->{scaleY2} += do { my $jl = 1.0; my $jr = $openGLHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                 }
                 $image = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->asImage($openGLESImage);
             } else {
                 $image = $originalImage;
                 my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage(($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->addImage($self->{openGLUtil}, $image));
                 my $openGLESImageProperties = $openGLESImage->{openGLESImageProperties};
-                $openGLESImageProperties->{scaleX2} = (do { my $jl = ($width); my $jr = $openGLESImage->getWidth(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+                $openGLESImageProperties->{scaleX2} = (do { my $jl = ($width); my $jr = $openGLESImage->getWidth(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
                 $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX2};
-                $openGLESImageProperties->{scaleY2} = (do { my $jl = ($height); my $jr = $openGLESImage->getHeight(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+                $openGLESImageProperties->{scaleY2} = (do { my $jl = ($height); my $jr = $openGLESImage->getHeight(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
                 $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY2};
-                if ($image->getName()->startsWith($self->{INFORMATION})) {
+                if ((index($image->getName(), $self->{INFORMATION}) == 0)) {
                     $openGLESImage->{openGLESImageTranslate} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'))->new();
                     my $openGLESDeviceImageTranslate = $openGLESImage->{openGLESImageTranslate};
-                    $openGLESDeviceImageTranslate->{translateX} = do { my $jl = $displayInfoSingleton->getLastWidth() / 1.4; my $jr = $openGLESImageProperties->{scaleX}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-                    $openGLESDeviceImageTranslate->{translateY} = do { my $jl = int($displayInfoSingleton->getLastHeight() / 4); my $jr = $openGLESImageProperties->{scaleY}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                    $openGLESDeviceImageTranslate->{translateX} = do { my $jl = $displayInfoSingleton->getLastWidth() / 1.4; my $jr = $openGLESImageProperties->{scaleX}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+                    $openGLESDeviceImageTranslate->{translateY} = do { my $jl = int($displayInfoSingleton->getLastHeight() / 4); my $jr = $openGLESImageProperties->{scaleY}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                     $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX} * 0.25;
                     $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY} * 0.25;
                 } else {
                     $openGLESImageProperties->{scaleX} = $openGLESImageProperties->{scaleX} * 0.75;
                     $openGLESImageProperties->{scaleY} = $openGLESImageProperties->{scaleY} * 0.75;
-                    if ($image->getName()->startsWith($self->{LEADERBOARD})) {
+                    if ((index($image->getName(), $self->{LEADERBOARD}) == 0)) {
                         $openGLESImage->{openGLESImageTranslate} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'} // java::lang::Object::jload('org::allbinary::image::opengles::OpenGLESDeviceImageTranslate'))->new();
                         my $openGLESDeviceImageTranslate = $openGLESImage->{openGLESImageTranslate};
-                        $openGLESDeviceImageTranslate->{translateX} = do { my $jl = int(((((-($displayInfoSingleton->getLastWidth())) & 4294967295) ^ 2147483648) - 2147483648) / 40); my $jr = $openGLESImageProperties->{scaleX}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                        $openGLESDeviceImageTranslate->{translateX} = do { my $jl = int(((((-($displayInfoSingleton->getLastWidth())) & 4294967295) ^ 2147483648) - 2147483648) / 40); my $jr = $openGLESImageProperties->{scaleX}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                     }
-                    if ($image->getName()->startsWith($self->{LEADERBOARD})) {
+                    if ((index($image->getName(), $self->{LEADERBOARD}) == 0)) {
                     } else {
                         $openGLESImageProperties->{scaleX} = 1.0;
                         $openGLESImageProperties->{scaleY} = 1.0;

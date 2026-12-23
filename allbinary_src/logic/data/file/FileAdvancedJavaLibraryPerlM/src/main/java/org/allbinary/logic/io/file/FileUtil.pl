@@ -53,8 +53,9 @@ sub new {
 sub write_j2_1 {
     my ($self, $inputStream, $file) = @_;
         my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::DataOutputStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::DataOutputStreamFactory'))->getInstance()->getInstanceForAbFile($file);
-        $self->write($inputStream, $dataOutputStream);
+        $self->write_jsig_InputStream_AbDataOutputStream($inputStream, $dataOutputStream);
 }
+BEGIN { *write_jsig_InputStream_AbFile = \&write_j2_1; }
 
 
 # throws Exception
@@ -67,6 +68,7 @@ sub write_j2_2 {
             ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($dataOutputStream);
         }
 }
+BEGIN { *write_jsig_InputStream_AbDataOutputStream = \&write_j2_2; }
 
 
 # throws Exception
@@ -92,16 +94,17 @@ sub copy_j2_1 {
             ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($dataInputStream);
         }
 }
+BEGIN { *copy_jsig_AbFileInputStream_AbDataOutputStream = \&copy_j2_1; }
 
 
 # throws Exception
 sub fixPath {
     my ($self, $file, $path, $realPath, $cloud) = @_;
-        my $beginIndex = $file->getPath()->indexOf($cloud) + length($cloud);
-        my $endIndex = $file->getPath()->indexOf($file->getName());
-        my $fixedPathString = ($realPath->toFileSystemString() // 'null') . (java::lang::Object::jstring_call($file->getPath(), 'substring', $beginIndex, $endIndex) // 'null');
+        my $beginIndex = index($file->getPath(), $cloud) + length($cloud);
+        my $endIndex = index($file->getPath(), $file->getName());
+        my $fixedPathString = ($realPath->toFileSystemString() // 'null') . (do { my $js = $file->getPath(); my $jsb = $beginIndex; my $jse = $endIndex; $jsb >= 0 && $jse <= length($js) && $jsb <= $jse ? substr($js, $jsb, $jse - $jsb) : java::lang::Object::jsubstring($js, $jsb, $jse) } // 'null');
         my $fixedPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($fixedPathString, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
-        $self->{directory}->create($fixedPath);
+        $self->{directory}->create_jsig_AbPath($fixedPath);
         my $string = $fixedPath->toFileSystemString();
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
             $self->{logUtil}->putF($string, $self, "fixPath");
@@ -116,6 +119,7 @@ sub copyToCloud_j4_1 {
     my ($self, $file, $path, $realPath, $cloud) = @_;
         $self->copyToCloud($file, $path, $realPath, $cloud, 0, 0);
 }
+BEGIN { *copyToCloud_jsig_AbFile_AbPath_AbPath_String = \&copyToCloud_j4_1; }
 
 
 # throws Exception
@@ -139,7 +143,7 @@ sub copyToCloud_j6 {
             }
             my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::DataOutputStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::DataOutputStreamFactory'))->getInstance()->getInstanceForAbFile($outFile);
             my $fileInputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileLocalInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileLocalInputStream'))->new($file);
-            $self->copy($fileInputStream, $dataOutputStream);
+            $self->copy_jsig_AbFileInputStream_AbDataOutputStream($fileInputStream, $dataOutputStream);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -158,7 +162,7 @@ sub copyToCloud_j6 {
 # throws Exception
 sub copyToCloud_j2 {
     my ($self, $file, $outFile) = @_;
-        $self->copyToCloud($file, $outFile, 0, 0);
+        $self->copyToCloud_jsig_AbFile_AbFile_BOOLEAN_BOOLEAN($file, $outFile, 0, 0);
 }
 
 
@@ -182,7 +186,7 @@ sub copyToCloud_j4_2 {
             }
             my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::DataOutputStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::DataOutputStreamFactory'))->getInstance()->getInstanceForAbFile($outFile);
             my $fileInputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileLocalInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileLocalInputStream'))->new($file);
-            $self->copy($fileInputStream, $dataOutputStream);
+            $self->copy_jsig_AbFileInputStream_AbDataOutputStream($fileInputStream, $dataOutputStream);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -196,6 +200,7 @@ sub copyToCloud_j4_2 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *copyToCloud_jsig_AbFile_AbFile_BOOLEAN_BOOLEAN = \&copyToCloud_j4_2; }
 
 sub copyToCloud {
     my ($invocant, @arguments) = @_;
@@ -286,7 +291,7 @@ sub copyFile_j4 {
             }
             my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::DataOutputStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::DataOutputStreamFactory'))->getInstance()->getInstanceForAbFile($toFile);
             my $fileInputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileInputStream'))->createFromAbFile($fromFile);
-            $self->copy($fileInputStream, $dataOutputStream);
+            $self->copy_jsig_AbFileInputStream_AbDataOutputStream($fileInputStream, $dataOutputStream);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -333,7 +338,7 @@ sub copyDirectoryPortion {
         if (!($file->isDirectory())) {
             die java::lang::Throwable::jnew('java::lang::Exception', "Not a directory: " . ($file->getPath() // 'null'));
         }
-        my $fileList = $self->{directory}->search($file, 1);
+        my $fileList = $self->{directory}->search_jsig_AbFile_BOOLEAN($file, 1);
         my $size = $fileList->size();
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append("Searched: ");
@@ -359,11 +364,11 @@ sub copyDirectoryPortion {
             if ($nextFile->isDirectory()) {
             } else {
                 my $path = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($nextFile->getPath(), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING})->getPath();
-                my $beginIndex = java::lang::Object::jstring_call($fromDirectoryAbPath->getPath(), 'length');
-                if ($path->indexOf(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath()) < 0) {
-                    $beginIndex = (((($beginIndex - (java::lang::Object::jstring_call(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath(), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING})->getPath(), 'length'))) & 4294967295) ^ 2147483648) - 2147483648);
+                my $beginIndex = length($fromDirectoryAbPath->getPath());
+                if (index($path, ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath()) < 0) {
+                    $beginIndex = (((($beginIndex - (length(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath(), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING})->getPath()))) & 4294967295) ^ 2147483648) - 2147483648);
                 }
-                my $newPath = ($toDirectoryAbPath->toFileSystemString() // 'null') . (java::lang::Object::jstring_call($path, 'substring', $beginIndex) // 'null');
+                my $newPath = ($toDirectoryAbPath->toFileSystemString() // 'null') . ((($beginIndex) >= 0 && ($beginIndex) <= length($path) ? substr($path, ($beginIndex)) : java::lang::Object::jsubstring($path, ($beginIndex))) // 'null');
                 my $toFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath(($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($newPath, ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}));
                 $self->copyFile($nextFile, $toFile, $overwriteNewer, $overwriteAll);
             }
@@ -385,7 +390,7 @@ sub copyDirectory {
             }
             my $newDirectory = 'org::allbinary::logic::io::file::FileUtil'->getNewDirectory($fromFile);
             my $newDirectoryAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($to->getPath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance()->{SEPARATOR} // 'null') . ($newDirectory // 'null'), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
-            if (!($self->{directory}->create($newDirectoryAbPath))) {
+            if (!($self->{directory}->create_jsig_AbPath($newDirectoryAbPath))) {
                 die java::lang::Throwable::jnew('java::lang::Exception', "Failed to create directory: " . ($newDirectoryAbPath // 'null'));
             }
             my $fileArray = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::FileWrapperUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::FileWrapperUtil'))->wrapFiles($fromFile->listFiles());
@@ -475,7 +480,7 @@ sub copy_j2_2 {
                     }
                 }
             } elsif ($fromLocationFile->isDirectory() && $toLocationFile->isDirectory()) {
-                if (java::lang::Object::jchar_at($fromAbPath->toFileSystemString(), java::lang::Object::jstring_call($fromAbPath->toFileSystemString(), 'length') - 1) eq ($java::io::File::separatorChar // java::lang::Object::jstatic('java::io::File', 'separatorChar'))) {
+                if (do { my $js = $fromAbPath->toFileSystemString(); my $ji = length($fromAbPath->toFileSystemString()) - 1; $ji >= 0 && $ji < length($js) ? substr($js, $ji, 1) : java::lang::Object::jsioobe($ji, $js) } eq ($java::io::File::separatorChar // java::lang::Object::jstatic('java::io::File', 'separatorChar'))) {
                     if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains($self->{logConfigTypeFactory}->{FILE})) {
                         $self->{logUtil}->putF("Copying subdirectories", __PACKAGE__->getInstance(), $COPY);
                     }
@@ -519,6 +524,7 @@ sub copy_j2_2 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *copy_jsig_AbPath_AbPath = \&copy_j2_2; }
 
 sub copy {
     my ($invocant, @arguments) = @_;
@@ -539,7 +545,7 @@ sub shouldSkip {
         my $skipFile = undef;
         for (my $index = 0; $index < $size; $index++) {
             $skipFile = $skipFiles->[$index];
-            if ($file->getPath()->compareTo($skipFile) == 0) {
+            if (($file->getPath() cmp $skipFile) == 0) {
                 return 1;
             }
         }
@@ -562,6 +568,7 @@ sub write_j2_3 {
             ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($dataOutputStream);
         }
 }
+BEGIN { *write_jsig_String_String = \&write_j2_3; }
 
 sub write {
     my ($invocant, @arguments) = @_;

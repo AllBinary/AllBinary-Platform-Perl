@@ -34,7 +34,7 @@ sub new {
 sub getInstance_j2 {
     my ($self, $hashMap, $pageContext) = @_;
         my $abeClientInformation = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::ServiceClientInformationInterfaceFactory'))->getInstance();
-        return 'admin::taghelpers::HelperFactory'->getInstance($abeClientInformation, $FACTORYNAME, $CLASSNAME, $hashMap, $pageContext);
+        return 'admin::taghelpers::HelperFactory'->getInstance_jsig_AbeClientInformationInterface_String_String_HashMap_PageContext($abeClientInformation, $FACTORYNAME, $CLASSNAME, $hashMap, $pageContext);
 }
 
 

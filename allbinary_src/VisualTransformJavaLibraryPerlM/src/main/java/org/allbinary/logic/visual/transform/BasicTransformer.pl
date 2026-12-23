@@ -83,7 +83,7 @@ sub setEncryptedTemplateAsInputStream {
         my $inputStream = undef;
         try {
             $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            $inputStream = 'java::io::ByteArrayInputStream'->new($self->getTransformInfoInterface()->getTemplate()->getBytes());
+            $inputStream = 'java::io::ByteArrayInputStream'->new([unpack("C*", $self->getTransformInfoInterface()->getTemplate())]);
             $outputStream = $self->{streamUtil}->get($inputStream, $outputStream, [(0) x (16384)]);
             my $abCrypt = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::jcehelper::AbCrypt'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::jcehelper::AbCrypt'))->new(($org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory::DESEDE // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::jcehelper::KeySpecFactory', 'DESEDE')), ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::AbKeys'} // java::lang::Object::jload('org::allbinary::logic::system::security::AbKeys'))->getInstance()->getKey($self->{abeClientInformation}, $self->getTransformInfoInterface()->getName()));
             my $decrypted = $abCrypt->decrypt($outputStream->toByteArray());

@@ -60,7 +60,7 @@ sub visit_j1 {
         if ($file->isDirectory()) {
             return 1;
         }
-        if (!defined($self->{includesString}) || $file->getAbsolutePath()->indexOf($self->{includesString}) >= 0) {
+        if (!defined($self->{includesString}) || index($file->getAbsolutePath(), $self->{includesString}) >= 0) {
             return $self->SUPER::visit($file);
         } else {
             return 0;

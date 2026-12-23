@@ -34,31 +34,31 @@ sub doStartTag {
     return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
+                if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
                     $self->setName("New WorkFlow View");
                     $self->setObjectFile("views.admin.workflow.NewView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{INSERT}) == 0) {
                     $self->setName("Add Validation WorkFlow View");
                     $self->setObjectFile("views.admin.workflow.AddValidationView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                     $self->setName("Validation WorkFlow View");
                     $self->setObjectFile("views.admin.workflow.WorkflowsValidationView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
                     $self->setName("Validation WorkFlow View");
                     $self->setObjectFile("views.admin.workflow.EditValidationView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{UPDATE}) == 0) {
                     $self->setName("Update Validation WorkFlow View");
                     $self->setObjectFile("views.admin.workflow.UpdateValidationView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{DELETE}) == 0) {
                     $self->setName("Delete Validation WorkFlow View");
                     $self->setObjectFile("views.admin.workflow.DeleteValidationView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
                     die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
                     die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DROP}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{DROP}) == 0) {
                     die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{CREATE}) == 0) {
                     die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
                 } else {
                     die java::lang::Throwable::jnew('java::lang::Exception', "No Such View Command: " . ($self->getCommand() // 'null'));

@@ -83,6 +83,7 @@ sub write_j1_1 {
     my ($self, $buffer) = @_;
         $self->{fileOutputStream}->write($buffer);
 }
+BEGIN { *write_jsig_BYTEArray = \&write_j1_1; }
 
 
 # throws IOException
@@ -97,6 +98,7 @@ sub write_j1_2 {
     my ($self, $b) = @_;
         $self->{fileOutputStream}->write($b);
 }
+BEGIN { *write_jsig_INT = \&write_j1_2; }
 
 sub write {
     my ($invocant, @arguments) = @_;

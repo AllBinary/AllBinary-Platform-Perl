@@ -253,7 +253,7 @@ sub isDefault {
 sub isEmpty {
     my ($self) = @_;
         my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
-        if (!defined($self->getName()) && $self->getName()->compareTo($EMPTY_STRING) == 0 && !defined($self->getStreet()) && $self->getStreet()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCity()) && $self->getCity()->compareTo($EMPTY_STRING) == 0 && !defined($self->getState()) && $self->getState()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCode()) && $self->getCode()->compareTo($EMPTY_STRING) == 0 && !defined($self->getCountry()) && $self->getCountry()->compareTo($EMPTY_STRING) == 0) {
+        if (!defined($self->getName()) && ($self->getName() cmp $EMPTY_STRING) == 0 && !defined($self->getStreet()) && ($self->getStreet() cmp $EMPTY_STRING) == 0 && !defined($self->getCity()) && ($self->getCity() cmp $EMPTY_STRING) == 0 && !defined($self->getState()) && ($self->getState() cmp $EMPTY_STRING) == 0 && !defined($self->getCode()) && ($self->getCode() cmp $EMPTY_STRING) == 0 && !defined($self->getCountry()) && ($self->getCountry() cmp $EMPTY_STRING) == 0) {
             return 1;
         }
         return 0;
@@ -263,7 +263,7 @@ sub isEmpty {
 sub isValid {
     my ($self) = @_;
         my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
-        if (!defined($self->getName()) || $self->getName()->compareTo($EMPTY_STRING) == 0 || !defined($self->getStreet()) || $self->getStreet()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCity()) || $self->getCity()->compareTo($EMPTY_STRING) == 0 || !defined($self->getState()) || $self->getState()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCode()) || $self->getCode()->compareTo($EMPTY_STRING) == 0 || !defined($self->getCountry()) || $self->getCountry()->compareTo($EMPTY_STRING) == 0) {
+        if (!defined($self->getName()) || ($self->getName() cmp $EMPTY_STRING) == 0 || !defined($self->getStreet()) || ($self->getStreet() cmp $EMPTY_STRING) == 0 || !defined($self->getCity()) || ($self->getCity() cmp $EMPTY_STRING) == 0 || !defined($self->getState()) || ($self->getState() cmp $EMPTY_STRING) == 0 || !defined($self->getCode()) || ($self->getCode() cmp $EMPTY_STRING) == 0 || !defined($self->getCountry()) || ($self->getCountry() cmp $EMPTY_STRING) == 0) {
             return 0;
         }
         return 1;

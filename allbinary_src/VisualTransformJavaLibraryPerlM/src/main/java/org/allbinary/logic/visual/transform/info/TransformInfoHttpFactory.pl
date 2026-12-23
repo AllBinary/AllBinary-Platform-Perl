@@ -37,7 +37,7 @@ sub getInstance {
             if (!(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($weblisketSession->getStoreName()))) {
                 my $storeFrontInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($weblisketSession->getStoreName());
                 if (defined($storeFrontInterface)) {
-                    return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'))->new($storeFrontInterface, $propertiesHashMap, $pageContext);
+                    return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'))->_new3_2($storeFrontInterface, $propertiesHashMap, $pageContext);
                 } else {
                     die java::lang::Throwable::jnew('java::lang::Exception', "No StoreFront with: " . ($weblisketSession->getStoreName() // 'null'));
                 }

@@ -59,7 +59,7 @@ sub insert_j2 {
                 $vector->add($userName);
                 $vector->add($order->getStoreName());
                 $vector->add($itemInterface->getId());
-                $vector->add(java::lang::Object::jstring($basket->getNumberOf($item)));
+                $vector->add(("" . ($basket->getNumberOf($item))));
                 $vector->add($itemInterface->getNewOrUsed());
                 $vector->add($itemInterface->getSummary());
                 $vector->add($itemInterface->getDistributor());

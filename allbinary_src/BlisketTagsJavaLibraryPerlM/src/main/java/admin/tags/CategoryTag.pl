@@ -102,12 +102,12 @@ sub doStartTag {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
                     $self->getPropertiesHashMap()->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{TEMPLATEFILENAME}, $self->{xsl});
-                    if ($self->getCommand()->compareTo(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{VIEW}) == 0) {
+                    if (($self->getCommand() cmp ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{VIEW}) == 0) {
                         my $output = $self->viewCategory();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output);
                         }
-                    } elsif ($self->getCommand()->compareTo(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{VIEW}) == 0) {
+                    } elsif (($self->getCommand() cmp ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{VIEW}) == 0) {
                         my $output = $self->viewCategories();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output);

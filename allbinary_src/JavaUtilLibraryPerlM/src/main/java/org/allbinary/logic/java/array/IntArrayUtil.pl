@@ -39,6 +39,7 @@ sub toString_j1_1 {
         }
         return java::lang::Object::jstring($stringBuffer);
 }
+BEGIN { *toString_jsig_INTArray = \&toString_j1_1; }
 
 
 sub toString_j1_2 {
@@ -47,7 +48,7 @@ sub toString_j1_2 {
         for (my $index = 0; $index < scalar(@{$array}); $index++) {
             $stringBuffer->append("{");
             for (my $index2 = 0; $index2 < scalar(@{$array->[$index]}); $index2++) {
-                $stringBuffer->appendint(int($array->[$index]->[$index2]));
+                $stringBuffer->appendint($array->[$index]->[$index2]);
                 if ($index2 < ((((scalar(@{$array->[$index]}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append(", ");
                 }
@@ -59,6 +60,7 @@ sub toString_j1_2 {
         }
         return java::lang::Object::jstring($stringBuffer);
 }
+BEGIN { *toString_jsig_INTArrayArray = \&toString_j1_2; }
 
 
 sub toString_j1_3 {
@@ -86,6 +88,7 @@ sub toString_j1_3 {
         }
         return java::lang::Object::jstring($stringBuffer);
 }
+BEGIN { *toString_jsig_INTArrayArrayArray = \&toString_j1_3; }
 
 sub toString {
     my ($invocant, @arguments) = @_;

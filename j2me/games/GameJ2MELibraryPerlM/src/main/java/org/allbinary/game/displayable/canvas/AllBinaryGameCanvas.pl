@@ -1004,7 +1004,7 @@ sub getCurrentStateHashtable {
     return $self->SUPER::getCurrentStateHashtable(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getCurrentStateHashtable');
         my $hashtable = $self->{stdUtil}->createHashtable();
         my $level = $self->{gameLayerManager}->getGameInfo()->getCurrentLevel();
-        $hashtable->put(java::lang::Object::jstring(($org::allbinary::game::GameInfo::LEVEL_NAME // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'LEVEL_NAME'))), ("" . ($level)));
+        $hashtable->put(($org::allbinary::game::GameInfo::LEVEL_NAME // java::lang::Object::jstatic('org::allbinary::game::GameInfo', 'LEVEL_NAME')), ("" . ($level)));
         $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("End: ")->append($self->{stringUtil}->toString($hashtable))), $self, "getCurrentStateHashtable");
         return $hashtable;
 }

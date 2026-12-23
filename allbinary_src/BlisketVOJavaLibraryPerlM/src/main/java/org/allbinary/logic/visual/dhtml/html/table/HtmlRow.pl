@@ -67,25 +67,25 @@ sub toString {
         my $attributeSize = scalar(@{$attributeKeys});
         my $cellSize = $self->{htmlCellsVector}->size();
         $result = $self->{before};
-        $result .= $self->{START};
-        $result .= " ";
+        ($result //= 'null') .= ($self->{START} // 'null');
+        ($result //= 'null') .= " ";
         for (my $i = 0; $i < $attributeSize; $i++) {
             my $key = $attributeKeys->[$i];
             my $value = $self->{otherAttributes}->get($key);
             if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+                ($result //= 'null') .= ($key // 'null');
+                ($result //= 'null') .= "=\"";
+                ($result //= 'null') .= ($value // 'null');
+                ($result //= 'null') .= "\" ";
             }
         }
-        $result .= $self->{END};
+        ($result //= 'null') .= ($self->{END} // 'null');
         for (my $i = 0; $i < $cellSize; $i++) {
-            $result .= java::lang::Object::jstring($self->{htmlCellsVector}->get($i));
-            $result .= " ";
+            ($result //= 'null') .= (java::lang::Object::jstring($self->{htmlCellsVector}->get($i)) // 'null');
+            ($result //= 'null') .= " ";
         }
-        $result .= $self->{ENDTAG};
-        $result .= $self->{after};
+        ($result //= 'null') .= ($self->{ENDTAG} // 'null');
+        ($result //= 'null') .= ($self->{after} // 'null');
         return $result;
 }
 

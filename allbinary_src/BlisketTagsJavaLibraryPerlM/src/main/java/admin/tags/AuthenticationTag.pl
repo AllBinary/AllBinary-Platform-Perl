@@ -135,7 +135,7 @@ sub invalidateSession {
             my $addressHelperClass = ref($anyType);
             my $method = $addressHelperClass->getMethod("invalidateSession", undef);
             my $resultInteger = $method->invoke($anyType, undef);
-            return ((((int($resultInteger // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+            return int($resultInteger // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('org::allbinary::logic::system::security::licensing::LicensingException')) { my $e = $jexception;

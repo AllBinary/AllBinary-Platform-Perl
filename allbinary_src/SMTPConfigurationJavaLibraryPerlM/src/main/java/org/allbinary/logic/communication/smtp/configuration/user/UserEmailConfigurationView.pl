@@ -51,7 +51,7 @@ sub _new1_1 {
         $self->{userEmailConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'))->new();
         my $childNodeList = $node->getChildNodes();
         my $userEmailEventsConfigurationNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNodeNoThrow(($org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationData', 'NAME')), $childNodeList);
-        my $userEmailEventsConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationView'))->new($userEmailEventsConfigurationNode);
+        my $userEmailEventsConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationView'))->_new1_1($userEmailEventsConfigurationNode);
         $self->{userEmailConfigurationInterface}->setUserEmailEventsConfigurationInterface($userEmailEventsConfigurationView->getUserEmailEventsConfigurationInterface());
     return $self;
 }
@@ -80,7 +80,7 @@ sub toXmlNode {
         my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData', 'NAME')), $hashMap);
         my $userEmailConfigurationInterface = $self->getEmailConfigurationInterface();
         my $userEmailEventsConfigurationInterface = $userEmailConfigurationInterface->getUserEmailEventsConfigurationInterface();
-        my $userEmailEventsConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationView'))->new($userEmailEventsConfigurationInterface);
+        my $userEmailEventsConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfigurationView'))->_new1_2($userEmailEventsConfigurationInterface);
         $node->appendChild($userEmailEventsConfigurationView->toXmlNode($document));
         return $node;
 }

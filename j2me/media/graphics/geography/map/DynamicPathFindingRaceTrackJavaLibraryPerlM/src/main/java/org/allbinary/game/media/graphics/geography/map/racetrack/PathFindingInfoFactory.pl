@@ -64,7 +64,7 @@ sub getInstancePathFindingInfo {
         my $pathFindingInfo = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo'))->new($self->{pathFindingInfo}->getPathFindingNodeCostInfoFactoryInterface(), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1), ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListS'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListS'))->new(1));
         ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'))->getInstance()->init();
         $self->init($geographicMapInterface, $pathFindingInfo, $mapArray);
-        $self->{basicGeographicMapPathFinder}->init($geographicMapInterface, $self->{basicGeographicMapGraph}, $self->{pathFinderGraphVisitorFactoryInterface}->getInstance($geographicMapInterface));
+        $self->{basicGeographicMapPathFinder}->init($geographicMapInterface, do { my $jc = $self->{basicGeographicMapGraph}; $jc }, $self->{pathFinderGraphVisitorFactoryInterface}->getInstance($geographicMapInterface));
         $pathFindingInfo->setPathFinder($self->{basicGeographicMapPathFinder});
         return $pathFindingInfo;
 }

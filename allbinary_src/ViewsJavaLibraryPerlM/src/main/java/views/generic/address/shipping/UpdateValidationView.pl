@@ -34,8 +34,7 @@ sub isValid {
     my ($self) = @_;
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         $self->{streetAddress} = ($java::lang::Object::jloaded{'org::allbinary::business::user::address::StreetAddress'} // java::lang::Object::jload('org::allbinary::business::user::address::StreetAddress'))->new($self->getRequest());
-        if (java::lang::Object::jsame($self->{streetAddress}->isValid(), 0)
-            ) {
+        if ($self->{streetAddress}->isValid() == 0) {
             return 0;
         }
         return $self->{streetAddress}->isValid();

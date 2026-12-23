@@ -68,7 +68,7 @@ sub getAverage {
         for (my $index = 0; $index < $end; $index++) {
             $ratio += ($bufferedImageArray->[$index]->getWidth() / $bufferedImageArray->[$index]->getHeight());
         }
-        return (do { my $jl = $ratio; my $jr = $end; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        return (do { my $jl = $ratio; my $jr = $end; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
 }
 
 
@@ -83,11 +83,11 @@ sub fudge_j2 {
             $newWidth = java::lang::Object::jd2i(($bufferedImage->getHeight() * $ratio));
             $point->{x} = ($newWidth - $bufferedImage->getWidth()) / 2;
         } else {
-            $newHeight = java::lang::Object::jd2i((do { my $jl = $bufferedImage->getWidth(); my $jr = $ratio; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) }));
+            $newHeight = java::lang::Object::jd2i((do { my $jl = $bufferedImage->getWidth(); my $jr = $ratio; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }));
             $point->{y} = ($newHeight - $bufferedImage->getHeight()) / 2;
         }
         my $commonLabels = ($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance();
-        $self->{logUtil}->putF(($commonLabels->{WIDTH_LABEL} // 'null') . ($bufferedImage->getWidth() // 'null') . " newWidth: " . $newWidth . ($commonLabels->{HEIGHT_LABEL} // 'null') . ($bufferedImage->getHeight() // 'null') . " newHeight: " . $newHeight . " needed ratio: " . java::lang::Object::jdouble_text((do { my $jl = $newWidth; my $jr = $newHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) })), $self, "fudge");
+        $self->{logUtil}->putF(($commonLabels->{WIDTH_LABEL} // 'null') . ($bufferedImage->getWidth() // 'null') . " newWidth: " . $newWidth . ($commonLabels->{HEIGHT_LABEL} // 'null') . ($bufferedImage->getHeight() // 'null') . " newHeight: " . $newHeight . " needed ratio: " . java::lang::Object::jdouble_text((do { my $jl = $newWidth; my $jr = $newHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) })), $self, "fudge");
         my $newBufferedImage = $self->{imageUtil}->create($newWidth, $newHeight);
         my $g = $newBufferedImage->createGraphics();
         if ($point->{x} > 0) {

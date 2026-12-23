@@ -37,15 +37,17 @@ sub new {
 
 sub create_j1_1 {
     my ($self, $directoryAbPath) = @_;
-        return $self->create($directoryAbPath->toFileSystemString());
+        return $self->create_jsig_String($directoryAbPath->toFileSystemString());
 }
+BEGIN { *create_jsig_AbPath = \&create_j1_1; }
 
 
 # throws Exception
 sub remove_j1_1 {
     my ($self, $existingDirectoryAbPath) = @_;
-        $self->remove($existingDirectoryAbPath->toFileSystemString());
+        $self->remove_jsig_String($existingDirectoryAbPath->toFileSystemString());
 }
+BEGIN { *remove_jsig_AbPath = \&remove_j1_1; }
 
 
 sub create_j1_2 {
@@ -66,6 +68,7 @@ sub create_j1_2 {
             return 0;
             } else { die $jexception; }}
 }
+BEGIN { *create_jsig_String = \&create_j1_2; }
 
 sub create {
     my ($invocant, @arguments) = @_;
@@ -94,6 +97,7 @@ sub remove_j1_2 {
             die java::lang::Throwable::jnew('java::lang::Exception', "Category Directory Is Missing:" . ($existingDirectory // 'null'));
         }
 }
+BEGIN { *remove_jsig_String = \&remove_j1_2; }
 
 sub remove {
     my ($invocant, @arguments) = @_;
@@ -110,8 +114,9 @@ sub remove_j1 {
 
 sub search_j2_1 {
     my ($self, $fileFilter, $file) = @_;
-        return $self->search($fileFilter, $file, 0);
+        return $self->search_jsig_FileFilter_AbFile_BOOLEAN($fileFilter, $file, 0);
 }
+BEGIN { *search_jsig_FileFilter_AbFile = \&search_j2_1; }
 
 
 sub search_j3_1 {
@@ -138,11 +143,12 @@ sub search_j3_1 {
         }
         return $fileList;
 }
+BEGIN { *search_jsig_FileFilter_AbFile_BOOLEAN = \&search_j3_1; }
 
 
 sub search_j1 {
     my ($self, $file) = @_;
-        return $self->search($file, 0);
+        return $self->search_jsig_AbFile_BOOLEAN($file, 0);
 }
 
 
@@ -169,12 +175,14 @@ sub search_j2_2 {
         }
         return $fileList;
 }
+BEGIN { *search_jsig_AbFile_BOOLEAN = \&search_j2_2; }
 
 
 sub search_j2_3 {
     my ($self, $searchValue, $file) = @_;
-        return $self->search($searchValue, $file, 0);
+        return $self->search_jsig_String_AbFile_BOOLEAN($searchValue, $file, 0);
 }
+BEGIN { *search_jsig_String_AbFile = \&search_j2_3; }
 
 
 sub search_j3_2 {
@@ -202,12 +210,14 @@ sub search_j3_2 {
         }
         return $fileList;
 }
+BEGIN { *search_jsig_String_AbFile_BOOLEAN = \&search_j3_2; }
 
 
 sub search_j2_4 {
     my ($self, $level, $file) = @_;
-        return $self->search($level, $file, 0);
+        return $self->search_jsig_INT_AbFile_BOOLEAN($level, $file, 0);
 }
+BEGIN { *search_jsig_INT_AbFile = \&search_j2_4; }
 
 
 sub search_j3_3 {
@@ -234,6 +244,7 @@ sub search_j3_3 {
         }
         return $fileList;
 }
+BEGIN { *search_jsig_INT_AbFile_BOOLEAN = \&search_j3_3; }
 
 sub search {
     my ($invocant, @arguments) = @_;

@@ -69,7 +69,7 @@ sub paint {
             if ($self->{lastDamage}->[$index] != 0) {
                 my $delta = ((((10 * ((((($index + 2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
                 $self->{basicSetColorUtil}->setBasicColorP($graphics, $org::allbinary::game::combat::damage::PtsDamageFloaters::basicColorArrayIndexer->get());
-                $graphics->drawChars($self->{lastDamageString}->[$index], 0, $self->{lastDamageStringSizeArray}->[$index], (((($x - $self->{myRandomFactory}->getNextInt($delta)) & 4294967295) ^ 2147483648) - 2147483648), (((($y - $delta) & 4294967295) ^ 2147483648) - 2147483648), 0);
+                $graphics->drawChars(do { my $jc = $self->{lastDamageString}->[$index]; $jc }, 0, (0 + $self->{lastDamageStringSizeArray}->[$index]), (((($x - $self->{myRandomFactory}->getNextInt($delta)) & 4294967295) ^ 2147483648) - 2147483648), (((($y - $delta) & 4294967295) ^ 2147483648) - 2147483648), 0);
                 $org::allbinary::game::combat::damage::PtsDamageFloaters::basicColorArrayIndexer->next();
             }
             $self->{lastDamage}->[$index] = 0;

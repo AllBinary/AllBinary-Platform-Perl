@@ -77,7 +77,7 @@ sub generateComponentsFromObjectConfig_j4 {
         my $size = $transformInfoObjectConfigComponentVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $transformInfoObjectConfigComponent = $transformInfoObjectConfigComponentVector->get($index);
-            ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'))->getInstance()->generate($abeClientInformation, $transformInfoObjectConfigComponent, $transformInfoInterface);
+            ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::generator::TransformGeneratorUtil'))->getInstance()->generate_jsig_AbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface($abeClientInformation, $transformInfoObjectConfigComponent, $transformInfoInterface);
         }
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Done Group: " . ($group // 'null'), $self, "generateComponentsFromObjectConfig()");

@@ -56,7 +56,7 @@ sub _new2_1 {
     my ($class, $transformInfoInterface, $abPath) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->new($transformInfoInterface, $abPath);
+        $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->_new2_1($transformInfoInterface, $abPath);
     return $self;
 }
 
@@ -65,7 +65,7 @@ sub _new2_2 {
     my ($class, $transformInfoInterface, $node) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->new($transformInfoInterface, $node);
+        $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->_new2_2($transformInfoInterface, $node);
     return $self;
 }
 
@@ -74,7 +74,7 @@ sub _new2_3 {
     my ($class, $transformInfoInterface, $categoryPropertiesHashMap) = @_;
     my $self = bless({}, $class);
     _init_fields($self);
-        $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->new($transformInfoInterface, $categoryPropertiesHashMap);
+        $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->_new2_3($transformInfoInterface, $categoryPropertiesHashMap);
     return $self;
 }
 

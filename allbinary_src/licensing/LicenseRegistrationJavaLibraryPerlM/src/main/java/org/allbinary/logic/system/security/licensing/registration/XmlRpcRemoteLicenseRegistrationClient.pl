@@ -61,7 +61,7 @@ sub get {
             $param->add($hashtable);
             my $result = $xmlRpcClient->executeWithCrypt($self->getRemoteMethod(), $param, $cryptInterface);
             $self->{logUtil}->putF((java::lang::Object::jstatic('org::allbinary::logic::system::security::licensing::registration::XmlRpcRemoteLicenseRegistrationClient', 'RESULT') // 'null') . (java::lang::Object::jstring($result) // 'null'), $self, $self->{commonStrings}->{GET});
-            $self->{isOnline} = 1;
+            $org::allbinary::logic::system::security::licensing::registration::XmlRpcRemoteLicenseRegistrationClient::isOnline = 1;
             return $result;
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);

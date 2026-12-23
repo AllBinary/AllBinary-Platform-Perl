@@ -69,7 +69,7 @@ sub _new1_1 {
             my $aBodyValueNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::data::tree::dom::DomData::VALUE // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'VALUE')), $aBodyNode->getChildNodes());
             $self->{body} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($aBodyValueNode);
             my $titleNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{NAME}, $aBodyNode->getChildNodes());
-            $self->{titleValidation} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'))->new($titleNode);
+            $self->{titleValidation} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'))->_new1_1($titleNode);
             if ($index > 1) {
                 if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("To Many Body Nodes", $self, $self->{commonStrings}->{CONSTRUCTOR});
@@ -97,7 +97,7 @@ sub getFormData {
     my ($self, $hashMap) = @_;
     return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getFormData');
         $self->{body} = $hashMap->get(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::bodies::BodyData'))->getInstance()->{NAME});
-        $self->{titleValidation} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'))->new($hashMap);
+        $self->{titleValidation} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleNotRequiredValidation'))->_new1_2($hashMap);
 }
 
 

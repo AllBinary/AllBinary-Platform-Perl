@@ -170,6 +170,7 @@ sub remove_j1_1 {
     my ($self, $obj) = @_;
         return $self->SUPER::remove($obj);
 }
+BEGIN { *remove_jsig_Object = \&remove_j1_1; }
 
 
 sub add_j2 {
@@ -190,6 +191,7 @@ sub remove_j1_2 {
     my ($self, $index) = @_;
         return $self->SUPER::remove($index);
 }
+BEGIN { *remove_jsig_INT = \&remove_j1_2; }
 
 sub remove {
     my ($invocant, @arguments) = @_;

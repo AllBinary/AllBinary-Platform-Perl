@@ -61,7 +61,7 @@ sub getInstance_j2_1 {
                 $pointsBasicArrayList->add($pointBasicArrayList);
             }
             for (my $index = 0; $index < scalar(@{$points}); $index++) {
-                $pointsBasicArrayList->add($self->getInstance($pointsBasicArrayList->{objectArray}->[$index], $width));
+                $pointsBasicArrayList->add($self->getInstance_jsig_BasicArrayList_INT($pointsBasicArrayList->{objectArray}->[$index], $width));
             }
             my $newPoints = $self->{vectorAnimationUtil}->toAnimationArrayFromListOfPointList($pointsBasicArrayList);
             return $newPoints;
@@ -73,6 +73,7 @@ sub getInstance_j2_1 {
             return ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_INT_ARRAY_ARRAY_ARRAY};
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_INTArrayArrayArray_INT = \&getInstance_j2_1; }
 
 
 # throws Exception
@@ -83,6 +84,7 @@ sub getInstance_j2_2 {
         $graphicsPipe->mirror($width);
         return $graphicsPipe->getMatrix();
 }
+BEGIN { *getInstance_jsig_BasicArrayList_INT = \&getInstance_j2_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

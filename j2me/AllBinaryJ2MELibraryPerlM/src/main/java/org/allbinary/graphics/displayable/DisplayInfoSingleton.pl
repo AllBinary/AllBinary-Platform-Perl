@@ -144,8 +144,8 @@ sub setLastSizeForce {
         if ($operatingSystemInterface->isScalable()) {
             if ($self->isPortraitWH($aLastWidth, $aLastHeight)) {
                 if ($aLastHeight > $self->{scaleLargestTo}) {
-                    $self->{displayRatio} = do { my $jl = $self->{scaleLargestTo}; my $jr = $aLastHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-                    $self->{ratio} = do { my $jl = $aLastHeight; my $jr = $self->{scaleLargestTo}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                    $self->{displayRatio} = do { my $jl = $self->{scaleLargestTo}; my $jr = $aLastHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+                    $self->{ratio} = do { my $jl = $aLastHeight; my $jr = $self->{scaleLargestTo}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                     $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                     $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_PORTRAIT})->appendfloat($self->{displayRatio})), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
                     $aLastWidth = java::lang::Object::jd2i(($aLastWidth * $self->{displayRatio}));
@@ -157,8 +157,8 @@ sub setLastSizeForce {
                 }
             } else {
                 if ($aLastWidth > $self->{scaleLargestTo}) {
-                    $self->{displayRatio} = do { my $jl = $self->{scaleLargestTo}; my $jr = $aLastWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-                    $self->{ratio} = do { my $jl = $aLastWidth; my $jr = $self->{scaleLargestTo}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                    $self->{displayRatio} = do { my $jl = $self->{scaleLargestTo}; my $jr = $aLastWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+                    $self->{ratio} = do { my $jl = $aLastWidth; my $jr = $self->{scaleLargestTo}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                     $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                     $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_LANDSCAPE})->appendfloat($self->{displayRatio})), $self, $self->{SET_LAST_SIZE_METHOD_NAME});
                     $aLastWidth = java::lang::Object::jd2i(($aLastWidth * $self->{displayRatio}));
@@ -266,8 +266,8 @@ sub update {
                 if ($operatingSystemInterface->isScalable()) {
                     if ($self->isPortraitWH($aLastWidth, $aLastHeight)) {
                         if ($aLastHeight > $self->{scaleLargestTo}) {
-                            $self->{displayRatio} = do { my $jl = $self->{scaleLargestTo}; my $jr = $aLastHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-                            $self->{ratio} = do { my $jl = $aLastHeight; my $jr = $self->{scaleLargestTo}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                            $self->{displayRatio} = do { my $jl = $self->{scaleLargestTo}; my $jr = $aLastHeight; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+                            $self->{ratio} = do { my $jl = $aLastHeight; my $jr = $self->{scaleLargestTo}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                             $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                             $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_PORTRAIT})->appendfloat($self->{displayRatio})), $self, $self->{commonStrings}->{UPDATE});
                             $aLastWidth = java::lang::Object::jd2i(($aLastWidth * $self->{displayRatio}));
@@ -279,8 +279,8 @@ sub update {
                         }
                     } else {
                         if ($aLastWidth > $self->{scaleLargestTo}) {
-                            $self->{displayRatio} = do { my $jl = $self->{scaleLargestTo}; my $jr = $aLastWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-                            $self->{ratio} = do { my $jl = $aLastWidth; my $jr = $self->{scaleLargestTo}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                            $self->{displayRatio} = do { my $jl = $self->{scaleLargestTo}; my $jr = $aLastWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+                            $self->{ratio} = do { my $jl = $aLastWidth; my $jr = $self->{scaleLargestTo}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                             $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
                             $self->{logUtil}->putF(java::lang::Object::jstring($stringMaker->append($self->{ADJUSTING_FOR_SCALING_IN_LANDSCAPE})->appendfloat($self->{displayRatio})), $self, $self->{commonStrings}->{UPDATE});
                             $aLastWidth = java::lang::Object::jd2i(($aLastWidth * $self->{displayRatio}));

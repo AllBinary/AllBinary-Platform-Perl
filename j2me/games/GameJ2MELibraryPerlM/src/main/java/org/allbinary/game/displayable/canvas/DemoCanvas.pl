@@ -456,7 +456,7 @@ sub demoStateChange {
 sub updateDemoState {
     my ($self) = @_;
     return $self->SUPER::updateDemoState(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateDemoState');
-        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->createInstance($self->{state})), $self, $self->{SET_STATE});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(("" . (($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->createInstance($self->{state}))), $self, $self->{SET_STATE});
         $self->getBasicGameDemoPaintable()->setState($self->{state});
         if ($self->{state} == 0) {
             $self->{highScoresPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::paint::NullPaintable'} // java::lang::Object::jload('org::allbinary::graphics::paint::NullPaintable'))->getInstance();

@@ -33,7 +33,7 @@ sub getNodeNoThrow {
         my $numberOfNodes = $nodeList->getLength();
         for (my $index = 0; $index < $numberOfNodes; $index++) {
             my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
+            if (($node->getNodeName() cmp $nodeName) == 0) {
                 return $node;
             }
         }
@@ -79,7 +79,7 @@ sub getAllNodesNoThrow {
         my $numberOfNodes = $nodeList->getLength();
         for (my $index = 0; $index < $numberOfNodes; $index++) {
             my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
+            if (($node->getNodeName() cmp $nodeName) == 0) {
                 $nodeVector->add($node);
             }
         }

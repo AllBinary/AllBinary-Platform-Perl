@@ -74,6 +74,7 @@ sub getFiles_j2_1 {
             } else { die $jexception; }}
         return undef;
 }
+BEGIN { *getFiles_jsig_String_StringArray = \&getFiles_j2_1; }
 
 
 sub getFiles_j2_2 {
@@ -92,6 +93,7 @@ sub getFiles_j2_2 {
             } else { die $jexception; }}
         return undef;
 }
+BEGIN { *getFiles_jsig_String_String = \&getFiles_j2_2; }
 
 
 sub getFiles_j3 {
@@ -145,6 +147,7 @@ sub getTrackedFiles_j2_1 {
             } else { die $jexception; }}
         return undef;
 }
+BEGIN { *getTrackedFiles_jsig_String_StringArray = \&getTrackedFiles_j2_1; }
 
 
 sub getTrackedFiles_j2_2 {
@@ -163,6 +166,7 @@ sub getTrackedFiles_j2_2 {
             } else { die $jexception; }}
         return undef;
 }
+BEGIN { *getTrackedFiles_jsig_String_String = \&getTrackedFiles_j2_2; }
 
 sub getTrackedFiles {
     my ($invocant, @arguments) = @_;

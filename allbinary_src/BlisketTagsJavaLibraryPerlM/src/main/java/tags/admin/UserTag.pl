@@ -48,31 +48,31 @@ sub doStartTag {
     return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
+                if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
                     $self->setName("New User View");
                     $self->setObjectFile("views.admin.user.NewUserView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0 || $self->getCommand()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{INSERT_INTO}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{INSERT}) == 0 || ($self->getCommand() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{INSERT_INTO}) == 0) {
                     $self->setName("Add Validation User View");
                     $self->setObjectFile("views.admin.user.AddValidationUserView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                     $self->setName("Validation User View");
                     $self->setObjectFile("views.admin.user.ViewValidationUserView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
                     $self->setName("Validation User View");
                     $self->setObjectFile("views.admin.user.EditValidationUserView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0 || $self->getCommand()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{UPDATE}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{UPDATE}) == 0 || ($self->getCommand() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{UPDATE}) == 0) {
                     $self->setName("Update Validation User View");
                     $self->setObjectFile("views.admin.user.UpdateValidationUserView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{DELETE}) == 0) {
                     $self->setName("Delete Validation User View");
                     $self->setObjectFile("views.admin.user.DeleteValidationUserView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
                     die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
                     die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DROP}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{DROP}) == 0) {
                     die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{CREATE}) == 0) {
                     die java::lang::Throwable::jnew('java::lang::Exception', "View not implemented");
                 } else {
                     die java::lang::Throwable::jnew('java::lang::Exception', "No Such View Command: " . ($self->getCommand() // 'null'));

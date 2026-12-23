@@ -108,7 +108,7 @@ sub isOverScan {
     my ($self) = @_;
     return $self->SUPER::isOverScan(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isOverScan');
         my $properties = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::android::AndroidSystemProperties'} // java::lang::Object::jload('org::allbinary::logic::system::os::android::AndroidSystemProperties'))->getInstance();
-        if (index(java::lang::Object::jstring_call($properties->getDevice(), 'toLowerCase'), $self->{OUYA}) >= 0) {
+        if (index(lc($properties->getDevice()), $self->{OUYA}) >= 0) {
             return 1;
         }
         return 0;

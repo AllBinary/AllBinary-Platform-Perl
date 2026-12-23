@@ -40,13 +40,13 @@ sub new {
 
 sub setRole {
     my ($self, $aRole) = @_;
-        $self->{session}->setAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::BasicUserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::BasicUserRoleData', 'NAME'))), $aRole);
+        $self->{session}->setAttribute(($org::allbinary::business::user::role::BasicUserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::BasicUserRoleData', 'NAME')), $aRole);
 }
 
 
 sub getRole {
     my ($self) = @_;
-        return $self->{session}->getAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::BasicUserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::BasicUserRoleData', 'NAME'))));
+        return $self->{session}->getAttribute(($org::allbinary::business::user::role::BasicUserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::BasicUserRoleData', 'NAME')));
 }
 
 
@@ -157,7 +157,7 @@ sub clear {
     my ($self) = @_;
         $self->{session}->removeAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')));
         $self->{session}->removeAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'TIMEOUT')));
-        $self->{session}->removeAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::BasicUserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::BasicUserRoleData', 'NAME'))));
+        $self->{session}->removeAttribute(($org::allbinary::business::user::role::BasicUserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::BasicUserRoleData', 'NAME')));
         $self->{session}->removeAttribute(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')));
 }
 

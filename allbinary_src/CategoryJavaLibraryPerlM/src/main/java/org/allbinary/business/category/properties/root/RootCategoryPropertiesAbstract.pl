@@ -59,6 +59,7 @@ sub setRootFilePath_j1_1 {
     my ($self, $value) = @_;
         die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
+BEGIN { *setRootFilePath_jsig_AbPath = \&setRootFilePath_j1_1; }
 
 
 # throws Exception
@@ -66,6 +67,7 @@ sub setRootFilePath_j1_2 {
     my ($self, $value) = @_;
         die java::lang::Throwable::jnew('java::lang::Exception', "No Value Allowed");
 }
+BEGIN { *setRootFilePath_jsig_String = \&setRootFilePath_j1_2; }
 
 sub setRootFilePath {
     my ($invocant, @arguments) = @_;

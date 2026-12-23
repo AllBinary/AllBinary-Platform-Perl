@@ -40,8 +40,8 @@ sub _new0 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{userEmailConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'))->new();
-        $self->{timeCreated} = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->new(0);
-        $self->{timeLastModified} = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModified'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModified'))->new(0);
+        $self->{timeCreated} = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->_new1_2(0);
+        $self->{timeLastModified} = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModified'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModified'))->_new1_2(0);
     return $self;
 }
 
@@ -51,8 +51,8 @@ sub _new1 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{userEmailConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'))->new($hashMap);
-        $self->{timeCreated} = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->new($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED}));
-        $self->{timeLastModified} = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModified'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModified'))->new($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}));
+        $self->{timeCreated} = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->_new1_1($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED}));
+        $self->{timeLastModified} = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModified'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModified'))->_new1_1($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}));
     return $self;
 }
 

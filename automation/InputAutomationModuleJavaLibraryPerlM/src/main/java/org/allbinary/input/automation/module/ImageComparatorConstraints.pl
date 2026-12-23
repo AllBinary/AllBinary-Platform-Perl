@@ -64,6 +64,7 @@ sub isCollisionWithAvoidRectangles_j1_1 {
         }
         return $isCollsionWithAvoidRectangles;
 }
+BEGIN { *isCollisionWithAvoidRectangles_jsig_Rectangle = \&isCollisionWithAvoidRectangles_j1_1; }
 
 
 sub isCollisionWithAvoidRectangles_j1_2 {
@@ -80,6 +81,7 @@ sub isCollisionWithAvoidRectangles_j1_2 {
         }
         return $isCollsionWithAvoidRectangles;
 }
+BEGIN { *isCollisionWithAvoidRectangles_jsig_GPoint = \&isCollisionWithAvoidRectangles_j1_2; }
 
 sub isCollisionWithAvoidRectangles {
     my ($invocant, @arguments) = @_;

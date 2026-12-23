@@ -78,6 +78,7 @@ sub mouseMove_j2_1 {
         my $message = java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("Moved Mouse To: x: ")->appendint($x)->append(" y: ")->appendint($y));
         $self->{logUtil}->putF($message, $self, "moveMouse");
 }
+BEGIN { *mouseMove_jsig_INT_INT = \&mouseMove_j2_1; }
 
 
 # throws Exception
@@ -140,6 +141,7 @@ sub mouseMove_j2_2 {
     my ($self, $x, $y) = @_;
         $self->{robot}->mouseMove($x, $y);
 }
+BEGIN { *mouseMove_jsig_Integer_Integer = \&mouseMove_j2_2; }
 
 sub mouseMove {
     my ($invocant, @arguments) = @_;

@@ -41,8 +41,8 @@ sub getInstance_j1 {
         my $httpTransformInfoInterface = $transformInfoInterface;
         my $httpServletRequest = $httpTransformInfoInterface->getPageContext()->getRequest();
         my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($httpServletRequest)->toHashMap();
-        my $role = $httpTransformInfoInterface->getPropertiesHashMap()->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
-        $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), $role);
+        my $role = $httpTransformInfoInterface->getPropertiesHashMap()->get(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')));
+        $hashMap->put(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')), $role);
         return ($java::lang::Object::jloaded{'org::allbinary::business::user::CreateUserFactory'} // java::lang::Object::jload('org::allbinary::business::user::CreateUserFactory'))->getInstance($hashMap);
 }
 
@@ -52,8 +52,8 @@ sub getInstance_j2 {
     my ($class, $httpServletRequest, $propertiesHashMap) = @_;
         if (defined($propertiesHashMap)) {
             my $requestHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($httpServletRequest)->toHashMap();
-            my $roleString = $propertiesHashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
-            $requestHashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), $roleString);
+            my $roleString = $propertiesHashMap->get(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')));
+            $requestHashMap->put(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')), $roleString);
             return ($java::lang::Object::jloaded{'org::allbinary::business::user::CreateUserFactory'} // java::lang::Object::jload('org::allbinary::business::user::CreateUserFactory'))->getInstance($requestHashMap);
         } else {
             die java::lang::Throwable::jnew('java::lang::Exception', "Null HashMap");

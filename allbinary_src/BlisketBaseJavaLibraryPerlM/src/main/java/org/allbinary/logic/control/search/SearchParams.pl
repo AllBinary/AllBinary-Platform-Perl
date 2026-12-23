@@ -172,7 +172,7 @@ sub getParamsNode {
 # throws Exception
 sub getFieldsNode {
     my ($self, $document) = @_;
-        my $fieldsNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::control::search::SearchData::FIELDS // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'FIELDS')), java::lang::Object::jstring($self->{columnsAndSearchValues}->size()));
+        my $fieldsNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::logic::control::search::SearchData::FIELDS // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'FIELDS')), ("" . ($self->{columnsAndSearchValues}->size())));
         my $set = $self->{columnsAndSearchValues}->keySet();
         my $searchValueArray = $set->toArray();
         my $size = scalar(@{$searchValueArray});

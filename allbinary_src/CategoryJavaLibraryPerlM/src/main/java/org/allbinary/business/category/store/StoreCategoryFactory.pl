@@ -59,7 +59,7 @@ sub getRootInstance_j1 {
     my ($self, $categoryPath) = @_;
         try {
             my $level = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryUtil'} // java::lang::Object::jload('org::allbinary::business::category::CategoryUtil'))->getPathLevel($categoryPath);
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'))->new($self->{transformInfoInterface}, $categoryPath);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'))->_new2_1($self->{transformInfoInterface}, $categoryPath);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::Category'} // java::lang::Object::jload('org::allbinary::business::category::Category'))->new($categoryPropertiesFactoryInterface, $level);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -84,7 +84,7 @@ sub getRootInstanceFromNode {
     my ($self, $node) = @_;
     return $self->SUPER::getRootInstanceFromNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Node'))) && __PACKAGE__->can('SUPER::getRootInstanceFromNode');
         try {
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'))->new($self->{transformInfoInterface}, $node);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::RootStoreCategoryPropertiesFactory'))->_new2_2($self->{transformInfoInterface}, $node);
             my $categoryPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryUtil'} // java::lang::Object::jload('org::allbinary::business::category::CategoryUtil'))->getNameFromNode($node), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
             my $level = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryUtil'} // java::lang::Object::jload('org::allbinary::business::category::CategoryUtil'))->getPathLevel($categoryPath);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::Category'} // java::lang::Object::jload('org::allbinary::business::category::Category'))->new($categoryPropertiesFactoryInterface, $level);

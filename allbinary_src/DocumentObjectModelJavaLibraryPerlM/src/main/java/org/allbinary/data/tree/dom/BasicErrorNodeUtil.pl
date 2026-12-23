@@ -33,7 +33,7 @@ sub get {
     my ($class, $document, $errorText) = @_;
         try {
             my $node = $document->createElement(($java::lang::Object::jloaded{'org::allbinary::business::error::ErrorData'} // java::lang::Object::jload('org::allbinary::business::error::ErrorData'))->getInstance()->{NAME});
-            $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::business::error::ErrorData'} // java::lang::Object::jload('org::allbinary::business::error::ErrorData'))->getInstance()->{TEXT}, $errorText));
+            $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes_jsig_Document_String_String($document, ($java::lang::Object::jloaded{'org::allbinary::business::error::ErrorData'} // java::lang::Object::jload('org::allbinary::business::error::ErrorData'))->getInstance()->{TEXT}, $errorText));
             return $node;
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);

@@ -50,7 +50,7 @@ sub getFileItemStreamList {
             my $items = 'java::util::ArrayList'->new();
             while ($iterator->hasNext()) {
                 my $fileItemStream = $iterator->next();
-                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->log($fileItemStream);
+                ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->log_jsig_FileItemStream($fileItemStream);
                 my $fileItem = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::AbFileItem'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::AbFileItem'))->new($fileItemStream->getName(), $fileItemStream->getFieldName(), ($java::lang::Object::jloaded{'org::apache::commons::fileupload::FileItemUtil'} // java::lang::Object::jload('org::apache::commons::fileupload::FileItemUtil'))->getInstance()->getBytes($fileItemStream));
                 $items->add($fileItem);
             }

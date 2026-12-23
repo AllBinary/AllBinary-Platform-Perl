@@ -298,23 +298,23 @@ sub doStartTag {
             }
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0 || $self->getCommand()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{INSERT_INTO}) == 0 || $self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0 || $self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0 || $self->getCommand()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{UPDATE}) == 0) {
+                    if (($self->getCommand() cmp $self->{commonStrings}->{INSERT}) == 0 || ($self->getCommand() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{INSERT_INTO}) == 0 || ($self->getCommand() cmp $self->{commonStrings}->{DELETE}) == 0 || ($self->getCommand() cmp $self->{commonStrings}->{UPDATE}) == 0 || ($self->getCommand() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{UPDATE}) == 0) {
                         $self->{requestObject} = $self->getTagRequestHelperFactoryInterface()->getInstance($self->getPropertiesHashMap(), $self->{pageContext});
                     }
-                    if ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0 || $self->getCommand()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{INSERT_INTO}) == 0) {
+                    if (($self->getCommand() cmp $self->{commonStrings}->{INSERT}) == 0 || ($self->getCommand() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{INSERT_INTO}) == 0) {
                         $self->insert();
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
+                    } elsif (($self->getCommand() cmp $self->{commonStrings}->{DELETE}) == 0) {
                         $self->delete();
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0 || $self->getCommand()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{UPDATE}) == 0) {
+                    } elsif (($self->getCommand() cmp $self->{commonStrings}->{UPDATE}) == 0 || ($self->getCommand() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::communication::sql::SqlStrings'} // java::lang::Object::jload('org::allbinary::logic::communication::sql::SqlStrings'))->getInstance()->{UPDATE}) == 0) {
                         $self->update();
                     }
-                    if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
+                    if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) == 0) {
                         my $output = $self->backup();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");
                         }
                         return ((((java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
-                    } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
+                    } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) == 0) {
                         $self->getPropertiesHashMap()->put("current", $self->getCurrent());
                         $self->getPropertiesHashMap()->put("total", $self->getTotal());
                         my $output = $self->restore();
@@ -322,29 +322,29 @@ sub doStartTag {
                             $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");
                         }
                         return ((((java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DROP}) == 0) {
+                    } elsif (($self->getCommand() cmp $self->{commonStrings}->{DROP}) == 0) {
                         my $output = $self->drop();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");
                         }
                         return ((((java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) == 0) {
+                    } elsif (($self->getCommand() cmp $self->{commonStrings}->{CREATE}) == 0) {
                         my $output = $self->create();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");
                         }
                         return ((((java::lang::Object::jstatic('admin::tags::TableTag', 'SKIP_BODY')) & 4294967295) ^ 2147483648) - 2147483648);
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
+                    } elsif (($self->getCommand() cmp $self->{commonStrings}->{INSERT}) == 0) {
                         my $output = $self->insert();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");
                         }
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
+                    } elsif (($self->getCommand() cmp $self->{commonStrings}->{DELETE}) == 0) {
                         my $output = $self->delete();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");
                         }
-                    } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{UPDATE}) == 0) {
+                    } elsif (($self->getCommand() cmp $self->{commonStrings}->{UPDATE}) == 0) {
                         my $output = $self->update();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");

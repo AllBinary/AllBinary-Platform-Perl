@@ -47,7 +47,7 @@ sub _new2 {
 
 sub _new2_1 {
     my ($class, $hashMap, $pageContext) = @_;
-    my $self = _new2($class, $hashMap, $pageContext->getRequest());
+    my $self = _new2_2($class, $hashMap, $pageContext->getRequest());
         # this(...) made $self above
     return $self;
 }
@@ -253,7 +253,7 @@ sub nextAttempt {
     my ($self) = @_;
     return $self->SUPER::nextAttempt(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextAttempt');
         if (defined($self->{attemptsInteger}) && int($self->{attemptsInteger} // java::lang::Object::jnpe()) > 0) {
-            $self->{weblisketSession}->setAttempts(int($self->{attemptsInteger} // java::lang::Object::jnpe()) + 1);
+            $self->{weblisketSession}->setAttempts(((((int($self->{attemptsInteger} // java::lang::Object::jnpe()) + 1) & 4294967295) ^ 2147483648) - 2147483648));
         } else {
             $self->{weblisketSession}->setAttempts(1);
         }

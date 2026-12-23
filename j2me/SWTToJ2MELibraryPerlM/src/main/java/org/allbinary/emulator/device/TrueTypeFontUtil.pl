@@ -130,14 +130,14 @@ sub getFontBitmap {
         my $x = 0;
         my $y = 0;
         for (my $index = 0; $index < $self->{size}; $index++) {
-            do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = java::lang::Object::jchar_at($self->{pattern}, $index) };
+            do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = (($index) >= 0 && ($index) < length($self->{pattern}) ? substr($self->{pattern}, $index, 1) : java::lang::Object::jsioobe($index, $self->{pattern})) };
             $self->{_characterWidth}->[$index] = $bounds->getMaxX();
             if ((((($bounds->getMaxY() - $bounds->getPoint()->getX()) & 4294967295) ^ 2147483648) - 2147483648) > $biggestHeight) {
                 $biggestHeight = (((($bounds->getMaxY() - $bounds->getPoint()->getX()) & 4294967295) ^ 2147483648) - 2147483648);
             }
             $x = (((((do { use integer; $index % $self->{CELLS_PER_ROW} }) * $cellSize) & 4294967295) ^ 2147483648) - 2147483648);
             $x = (((($x + ((do { use integer; $cellSize >> 1 }))) & 4294967295) ^ 2147483648) - 2147483648);
-            $x = (((($x - ((POSIX::floor(($self->{_characterWidth}->[$index]) / (2 ** (1)))))) & 4294967295) ^ 2147483648) - 2147483648);
+            $x = (((($x - ((do { use integer; $self->{_characterWidth}->[$index] >> 1 }))) & 4294967295) ^ 2147483648) - 2147483648);
             $y = ((((-((do { use integer; $cellSize >> 1 }))) & 4294967295) ^ 2147483648) - 2147483648);
             if ($index >= $self->{CELLS_PER_ROW}) {
                 $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
@@ -173,33 +173,33 @@ sub getFontWidths {
     return $self->SUPER::getFontWidths(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::getFontWidths');
         my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         for (my $index = 0; $index < $self->{size}; $index++) {
-            do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = java::lang::Object::jchar_at($self->{pattern}, $index) };
+            do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = (($index) >= 0 && ($index) < length($self->{pattern}) ? substr($self->{pattern}, $index, 1) : java::lang::Object::jsioobe($index, $self->{pattern})) };
             if ($self->{characterArray}->[0] eq " ") {
                 $self->{_characterWidth}->[$index] = (int($fontSize / 4));
             } else {
-                my $shortPatternIndex = $self->{shortPattern}->indexOf($self->{characterArray}->[0]);
+                my $shortPatternIndex = index($self->{shortPattern}, $self->{characterArray}->[0]);
                 my $w = ((((java::lang::Object::jd2i(($self->{widthFloatArray}->[$shortPatternIndex] / 75.0)) + 19) & 4294967295) ^ 2147483648) - 2147483648);
                 $self->{_characterWidth}->[$index] = $w;
                 if ($self->{characterArray}->[0] eq "." || $self->{characterArray}->[0] eq "1") {
-                    $self->{_characterWidth}->[$index] += 4;
+                    $self->{_characterWidth}->[$index] = (((($self->{_characterWidth}->[$index] + (4)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($self->{characterArray}->[0] ge "a" && $self->{characterArray}->[0] lt "k") {
-                    $self->{_characterWidth}->[$index] -= 2;
+                    $self->{_characterWidth}->[$index] = (((($self->{_characterWidth}->[$index] - (2)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($self->{characterArray}->[0] ge "k" && $self->{characterArray}->[0] lt "v") {
-                    $self->{_characterWidth}->[$index] -= 4;
+                    $self->{_characterWidth}->[$index] = (((($self->{_characterWidth}->[$index] - (4)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($self->{characterArray}->[0] ge "v" && $self->{characterArray}->[0] lt "z") {
-                    $self->{_characterWidth}->[$index] -= 8;
+                    $self->{_characterWidth}->[$index] = (((($self->{_characterWidth}->[$index] - (8)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($self->{characterArray}->[0] eq "D") {
-                    $self->{_characterWidth}->[$index] -= 4;
+                    $self->{_characterWidth}->[$index] = (((($self->{_characterWidth}->[$index] - (4)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
                 if ($self->{characterArray}->[0] ge "A" && $self->{characterArray}->[0] le "Z") {
-                    $self->{_characterWidth}->[$index] -= 2;
+                    $self->{_characterWidth}->[$index] = (((($self->{_characterWidth}->[$index] - (2)) & 4294967295) ^ 2147483648) - 2147483648);
                 }
             }
-            $self->{_characterWidth}->[$index] = int(($self->{_characterWidth}->[$index] * $self->{widthScale}));
+            $self->{_characterWidth}->[$index] = java::lang::Object::jd2i(($self->{_characterWidth}->[$index] * $self->{widthScale}));
         }
         return $self->{_characterWidth};
 }

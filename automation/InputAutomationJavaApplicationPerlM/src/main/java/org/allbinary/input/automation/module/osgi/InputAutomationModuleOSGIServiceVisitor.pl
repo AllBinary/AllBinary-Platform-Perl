@@ -37,8 +37,9 @@ sub new {
 
 sub visit_j1_1 {
     my ($self, $anyType) = @_;
-        return $self->visit($anyType);
+        return $self->visit_jsig_OSGIServiceInterface($anyType);
 }
+BEGIN { *visit_jsig_Object = \&visit_j1_1; }
 
 
 sub visit_j1_2 {
@@ -47,7 +48,7 @@ sub visit_j1_2 {
             my $inputAutomationModuleService = $osgiServiceInterface;
             my $inputAutomationModuleInterfaceArray = $inputAutomationModuleService->getInputAutomationModuleInterfaceArray();
             for (my $index = 0; $index < scalar(@{$inputAutomationModuleInterfaceArray}); $index++) {
-                ($java::lang::Object::jloaded{'org::allbinary::input::automation::InputAutomationJFrame'} // java::lang::Object::jload('org::allbinary::input::automation::InputAutomationJFrame'))->getInstance()->onAdd(($java::lang::Object::jloaded{'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'} // java::lang::Object::jload('org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'))->getChangeEvent($inputAutomationModuleInterfaceArray->[$index]));
+                ($java::lang::Object::jloaded{'org::allbinary::input::automation::InputAutomationJFrame'} // java::lang::Object::jload('org::allbinary::input::automation::InputAutomationJFrame'))->getInstance()->onAdd_jsig_InputAutomationConfigurationModuleChangeEvent(($java::lang::Object::jloaded{'org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'} // java::lang::Object::jload('org::allbinary::input::automation::configuration::InputAutomationConfigurationUtil'))->getChangeEvent($inputAutomationModuleInterfaceArray->[$index]));
             }
             return 1;
         } catch ($jexception) {
@@ -57,6 +58,7 @@ sub visit_j1_2 {
             return 0;
             } else { die $jexception; }}
 }
+BEGIN { *visit_jsig_OSGIServiceInterface = \&visit_j1_2; }
 
 sub visit {
     my ($invocant, @arguments) = @_;

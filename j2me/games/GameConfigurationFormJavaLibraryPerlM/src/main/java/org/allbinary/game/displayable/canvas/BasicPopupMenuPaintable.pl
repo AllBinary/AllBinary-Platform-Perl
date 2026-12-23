@@ -70,7 +70,7 @@ sub updateMeasurement {
             $BORDER = ((((($java::lang::Object::jloaded{'org::allbinary::graphics::font::MyFontProcessor'} // java::lang::Object::jload('org::allbinary::graphics::font::MyFontProcessor'))->defaultCharWidth($font) * 2) & 4294967295) ^ 2147483648) - 2147483648);
         }
         $self->{BORDER} = $BORDER;
-        $self->{heightOffset} = (((($self->{rectangle}->getHeight() - ((((($font->getHeight() * java::lang::Object::jstring_call($org::allbinary::game::displayable::canvas::BasicPopupMenuPaintable::NAME, 'length')) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
+        $self->{heightOffset} = (((($self->{rectangle}->getHeight() - ((((($font->getHeight() * length($org::allbinary::game::displayable::canvas::BasicPopupMenuPaintable::NAME)) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         if (($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLFeatureUtil'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLFeatureUtil'))->getInstance()->isAnyThreed()) {
             $self->{heightOffset} = (((((0 + $self->{heightOffset}) - ((((($font->getHeight() + 2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
             if (($java::lang::Object::jloaded{'org::allbinary::AndroidUtil'} // java::lang::Object::jload('org::allbinary::AndroidUtil'))->isAndroid()) {

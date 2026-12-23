@@ -51,16 +51,16 @@ sub _new1 {
             my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->startsWith(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KEY // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'KEY')))) {
+                if ((index($childNode->getNodeName(), ($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::KEY // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'KEY'))) == 0)) {
                     my $keyString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $vector->add(("" . ($keyString)));
-                } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::DELAY_BETWEEN_KEYS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS'))) == 0) {
+                } elsif (($childNode->getNodeName() cmp ($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::DELAY_BETWEEN_KEYS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS'))) == 0) {
                     my $time = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setDelayBetweenKeys(int(("" . ($time)) // java::lang::Object::jnpe()));
-                } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::PRESS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'PRESS'))) == 0) {
+                } elsif (($childNode->getNodeName() cmp ($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::PRESS // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'PRESS'))) == 0) {
                     my $value = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setPress(("" . (($value ? "true" : "false"))));
-                } elsif ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::RELEASE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'RELEASE'))) == 0) {
+                } elsif (($childNode->getNodeName() cmp ($org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData::RELEASE // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputData', 'RELEASE'))) == 0) {
                     my $value = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setRelease(("" . (($value ? "true" : "false"))));
                 } else {
@@ -200,7 +200,7 @@ sub getText_j1 {
             if (($java::lang::Object::jloaded{'org::allbinary::input::KeyUtil'} // java::lang::Object::jload('org::allbinary::input::KeyUtil'))->isNormallyDisplayed($nextInteger)) {
                 $stringBuffer->append('java::awt::event::KeyEvent'->getKeyText($nextInteger));
             } else {
-                $stringBuffer->append("&#" . $nextInteger . ";");
+                $stringBuffer->append("&#" . ($nextInteger // 'null') . ";");
             }
             (++$index > 2147483647 && ($index = -2147483648));
         }
@@ -236,7 +236,7 @@ sub integerArrayValue {
                     }
                 }
             }
-            $vector->add(($java::lang::Object::jloaded{'org::allbinary::input::KeySingletonFactory'} // java::lang::Object::jload('org::allbinary::input::KeySingletonFactory'))->getHashtable()->get(("" . ($aChar))));
+            $vector->add(($java::lang::Object::jloaded{'org::allbinary::input::KeySingletonFactory'} // java::lang::Object::jload('org::allbinary::input::KeySingletonFactory'))->getHashtable()->get(("" . (($aChar // 'null')))));
             (++$index > 2147483647 && ($index = -2147483648));
         }
         my $integerArray = $vector->toArrayType([(undef) x ($vector->size())]);

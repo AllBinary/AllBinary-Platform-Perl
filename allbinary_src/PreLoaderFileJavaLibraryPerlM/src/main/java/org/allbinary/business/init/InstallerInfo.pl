@@ -48,8 +48,8 @@ sub write {
             my $newFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFileFromAbPath($FILEABPATH);
             $newFile->createNewFile();
             my $dataOutputStream = ($java::lang::Object::jloaded{'org::allbinary::logic::io::DataOutputStreamFactory'} // java::lang::Object::jload('org::allbinary::logic::io::DataOutputStreamFactory'))->getInstance()->getInstanceForAbFile($newFile);
-            my $cryptedUserName = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::WeakCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::WeakCrypt'))->new(1)->encrypt($self->getUserName())->getBytes();
-            my $cryptedPassword = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::WeakCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::WeakCrypt'))->new(2)->encrypt($self->getPassword())->getBytes();
+            my $cryptedUserName = [unpack("C*", ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::WeakCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::WeakCrypt'))->new(1)->encrypt($self->getUserName()))];
+            my $cryptedPassword = [unpack("C*", ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::WeakCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::WeakCrypt'))->new(2)->encrypt($self->getPassword()))];
             $dataOutputStream->writeUTF(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->encode($cryptedUserName));
             $dataOutputStream->writeUTF(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->encode($cryptedPassword));
             $org::allbinary::business::init::InstallerInfo::hasRead = 0;
@@ -73,8 +73,8 @@ sub read {
             if ($file->isFile()) {
                 my $iFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileLocalInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileLocalInputStream'))->new($file);
                 my $iData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::AbDataInputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbDataInputStream'))->new($iFile);
-                my $decryptedUserName = ("" . ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->decode($iData->readUTF()));
-                my $decryptedPassword = ("" . ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->decode($iData->readUTF()));
+                my $decryptedUserName = pack("C*", @{($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->decode($iData->readUTF())});
+                my $decryptedPassword = pack("C*", @{($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::DatabaseEncoder'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::DatabaseEncoder'))->decode($iData->readUTF())});
                 $self->setUserName(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::WeakCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::WeakCrypt'))->new(1)->decrypt($decryptedUserName));
                 $self->setPassword(($java::lang::Object::jloaded{'org::allbinary::logic::system::security::crypt::WeakCrypt'} // java::lang::Object::jload('org::allbinary::logic::system::security::crypt::WeakCrypt'))->new(2)->decrypt($decryptedPassword));
             } else {

@@ -145,55 +145,55 @@ sub getTotalMemoryMegabytesLong {
 
 sub getFreeMemoryBytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getFreeMemoryBytesLong());
+        return ("" . ($self->getFreeMemoryBytesLong()));
 }
 
 
 sub getFreeMemoryKilobytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getFreeMemoryKilobytesLong());
+        return ("" . ($self->getFreeMemoryKilobytesLong()));
 }
 
 
 sub getFreeMemoryMegabytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getFreeMemoryMegabytesLong());
+        return ("" . ($self->getFreeMemoryMegabytesLong()));
 }
 
 
 sub getMaxMemoryBytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getMaxMemoryBytesLong());
+        return ("" . ($self->getMaxMemoryBytesLong()));
 }
 
 
 sub getMaxMemoryKilobytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getMaxMemoryKilobytesLong());
+        return ("" . ($self->getMaxMemoryKilobytesLong()));
 }
 
 
 sub getMaxMemoryMegabytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getMaxMemoryMegabytesLong());
+        return ("" . ($self->getMaxMemoryMegabytesLong()));
 }
 
 
 sub getTotalMemoryBytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getTotalMemoryBytesLong());
+        return ("" . ($self->getTotalMemoryBytesLong()));
 }
 
 
 sub getTotalMemoryKilobytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getTotalMemoryKilobytesLong());
+        return ("" . ($self->getTotalMemoryKilobytesLong()));
 }
 
 
 sub getTotalMemoryMegabytesString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getTotalMemoryMegabytesLong());
+        return ("" . ($self->getTotalMemoryMegabytesLong()));
 }
 
 
@@ -211,7 +211,7 @@ sub getNumberOfThreadsLong {
 
 sub getNumberOfThreadsString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getNumberOfThreadsLong());
+        return ("" . ($self->getNumberOfThreadsLong()));
 }
 
 

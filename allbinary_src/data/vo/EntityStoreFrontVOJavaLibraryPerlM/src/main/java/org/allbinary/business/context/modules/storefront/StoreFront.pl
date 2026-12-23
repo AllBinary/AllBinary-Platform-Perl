@@ -158,7 +158,7 @@ sub create {
             return $self->{EMPTY_STRING};
         } else {
             if ($self->isColumn($path)) {
-                return $hashMap->get($path) . ($append // 'null');
+                return ($hashMap->get($path) // 'null') . ($append // 'null');
             } else {
                 return $path;
             }
@@ -561,7 +561,7 @@ sub getSubStores {
     my ($self) = @_;
         try {
             my $tokenizer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::tokens::Tokenizer'} // java::lang::Object::jload('org::allbinary::logic::string::tokens::Tokenizer'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SEMICOLON});
-            my $subStoreVector = $tokenizer->getTokensFromString($self->{subStores}, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
+            my $subStoreVector = $tokenizer->getTokensFromString(do { my $jc = $self->{subStores}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
             return $subStoreVector;
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -977,7 +977,7 @@ sub toVector {
         $dataVector->add($self->{testFtpUserName});
         $dataVector->add($self->{testFtpPassword});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $dataVector->add($time);
         $dataVector->add($time);
         return $dataVector;
@@ -1016,7 +1016,7 @@ sub toHashMap {
         $dataHashMap->put($storeFrontData->{TESTFTPUSERNAME}, $self->{testFtpUserName});
         $dataHashMap->put($storeFrontData->{TESTFTPPASSWORD}, $self->{testFtpPassword});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $dataHashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $dataHashMap;
 }

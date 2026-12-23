@@ -111,17 +111,17 @@ sub doStartTag {
     return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::SEARCH // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'SEARCH'))) == 0) {
+                if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::SEARCH // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'SEARCH'))) == 0) {
                     $self->setName("Basic Search Inventory View");
                     $self->setObjectFile("views.generic.inventory.AutoSearchValidationInventoryView");
                     $self->search();
                     return ((((java::lang::Object::jstatic('tags::generic::inventory::InventoryTag', 'EVAL_BODY_INCLUDE')) & 4294967295) ^ 2147483648) - 2147483648);
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEWSUMMARY // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEWSUMMARY'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::VIEWSUMMARY // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEWSUMMARY'))) == 0) {
                     $self->setName("Basic Inventory View");
                     $self->setObjectFile("views.generic.inventory.AutoValidationInventoryView");
                     $self->viewSummary();
                     return ((((java::lang::Object::jstatic('tags::generic::inventory::InventoryTag', 'EVAL_BODY_INCLUDE')) & 4294967295) ^ 2147483648) - 2147483648);
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                     $self->setName("Basic Inventory View");
                     $self->setObjectFile("views.generic.inventory.AutoValidationInventoryView");
                     return (((($self->SUPER::doStartTag()) & 4294967295) ^ 2147483648) - 2147483648);

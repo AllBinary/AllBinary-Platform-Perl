@@ -63,7 +63,9 @@ sub new {
 
         sub new {
             my ($class, $lazyImageRotationAnimation) = @_;
-            my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{QUARTER_TOTAL_ANGLE}), ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(4), $self->{animationBehavior});
+            my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::math::AngleInfo'} // java::lang::Object::jload('org::allbinary::math::AngleInfo'))->getInstance(($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{QUARTER_TOTAL_ANGLE}), ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(4), $java::lang::Object::jcaptures->{animationBehavior});
+        $self->{jcaptures} = $java::lang::Object::jcaptures;
+        $self->{jouter} = $java::lang::Object::jouter;
             _init_fields($self);
                 # super(...) made $self above
                 $self->{lazyImageRotationAnimation} = $lazyImageRotationAnimation;
@@ -89,7 +91,7 @@ sub new {
             my ($self, $graphics, $x, $y) = @_;
             return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
                 try {
-                    ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->insertFirst($self);
+                    ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->insertFirst($self->{jouter});
                     $self->{lazyImageRotationAnimation}->{animation} = $self->{lazyImageRotationAnimation}->{NULL_INDEX_ANIMATION};
                 } catch ($jexception) {
                     $jexception = java::lang::Throwable::jwrap($jexception);
@@ -105,7 +107,7 @@ sub new {
             my ($self, $graphics, $x, $y, $z) = @_;
             return $self->SUPER::paintThreedXYZ(@_[1..$#_]) if (@_ != 5) && __PACKAGE__->can('SUPER::paintThreedXYZ');
                 try {
-                    ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->insertFirst($self);
+                    ($java::lang::Object::jloaded{'org::allbinary::image::ImageCacheFactory'} // java::lang::Object::jload('org::allbinary::image::ImageCacheFactory'))->getInstance()->insertFirst($self->{jouter});
                     $self->{lazyImageRotationAnimation}->{animation} = $self->{lazyImageRotationAnimation}->{NULL_INDEX_ANIMATION};
                 } catch ($jexception) {
                     $jexception = java::lang::Throwable::jwrap($jexception);
@@ -117,7 +119,7 @@ sub new {
         }
         }
 
-        $self->{animation} = 'org::allbinary::animation::image::ActualRotationAnimation'->new($self);
+        $self->{animation} = do { local $java::lang::Object::jcaptures = {animationBehavior => $animationBehavior}; local $java::lang::Object::jouter = $self; 'org::allbinary::animation::image::ActualRotationAnimation'->new($self) };
     return $self;
 }
 

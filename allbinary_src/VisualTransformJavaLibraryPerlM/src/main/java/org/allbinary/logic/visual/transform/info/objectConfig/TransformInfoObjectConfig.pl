@@ -148,7 +148,7 @@ sub containsView {
             my $viewNode = $viewNodeList->item($index);
             my $viewAttributes = $viewNode->getAttributes();
             my $attrNode = $viewAttributes->getNamedItem(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{NAME});
-            if ($transformInfoInterface->getName()->compareTo($attrNode->getValue()) == 0) {
+            if (($transformInfoInterface->getName() cmp $attrNode->getValue()) == 0) {
                 return 1;
             }
         }
@@ -209,7 +209,7 @@ sub getTransformDomNodes_j1 {
         my $size = $viewNodeVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $viewNode = $viewNodeVector->get($index);
-            $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->new($viewNode));
+            $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->_new1_1($viewNode));
         }
         return $viewVector;
 }
@@ -223,7 +223,7 @@ sub getTransforms_j1 {
         my $size = $viewNodeVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $viewNode = $viewNodeVector->get($index);
-            $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->new($viewNode)->getTransformInfoInterface());
+            $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->_new1_1($viewNode)->getTransformInfoInterface());
         }
         return $viewVector;
 }
@@ -259,7 +259,7 @@ sub getTransformsGroup {
             my $size = $viewNodeVector->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $viewNode = $viewNodeVector->get($index);
-                $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->new($viewNode));
+                $viewVector->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoDomNode'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoDomNode'))->_new1_1($viewNode));
             }
         } else {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {

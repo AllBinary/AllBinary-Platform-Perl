@@ -31,7 +31,7 @@ sub new {
 # throws Exception
 sub getInstance {
     my ($self, $hashMap) = @_;
-        return ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::User'} // java::lang::Object::jload('org::allbinary::business::user::modules::User'))->new($hashMap);
+        return ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::User'} // java::lang::Object::jload('org::allbinary::business::user::modules::User'))->_new1_2($hashMap);
 }
 
 use java::lang::Object ();

@@ -64,7 +64,7 @@ sub getInstance_j1_1 {
                 if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("Number Of Element Nodes Present: " . $cssElementStyleNodeList->size(), $self, $commonStrings->{GET_INSTANCE});
                 }
-                return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'))->getInstance($cssElementStyleNodeList);
+                return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::CssElementsValidationFactory'))->getInstance_jsig_BasicArrayList($cssElementStyleNodeList);
             }
         }
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
@@ -72,14 +72,16 @@ sub getInstance_j1_1 {
         }
         return ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
 }
+BEGIN { *getInstance_jsig_Document = \&getInstance_j1_1; }
 
 
 # throws Exception
 sub getInstance_j1_2 {
     my ($class, $hashMap) = @_;
         my $stylesDocument = $hashMap->get(($org::allbinary::logic::communication::http::request::NameSpaceRequestParamData::DOCUMENT // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::NameSpaceRequestParamData', 'DOCUMENT')));
-        return 'org::allbinary::logic::visual::dhtml::style::StylesValidationFactory'->getInstance()->getInstance($stylesDocument);
+        return 'org::allbinary::logic::visual::dhtml::style::StylesValidationFactory'->getInstance()->getInstance_jsig_Document($stylesDocument);
 }
+BEGIN { *getInstance_jsig_HashMap = \&getInstance_j1_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

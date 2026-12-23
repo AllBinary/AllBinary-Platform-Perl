@@ -141,11 +141,11 @@ sub save {
                 $gameActionInput = $inputObjectArray->[$index];
                 $list = $hashtable->get($inputObjectArray->[$index]);
                 for (my $index2 = 0; $index2 < $list->size(); $index2++) {
-                    my $gameActionInputIdAsString = java::lang::Object::jstring($smallIntegerSingletonFactory->getAt($gameActionInput->getId()));
+                    my $gameActionInputIdAsString = ("" . ($smallIntegerSingletonFactory->getAt($gameActionInput->getId())));
                     $outputStream->writeUTF($gameActionInputIdAsString);
                     $outputStream->writeUTF($commonSeps->{EQUALS});
                     $input = $list->{objectArray}->[$index2];
-                    my $inputIdAsString = java::lang::Object::jstring($smallIntegerSingletonFactory->getAt($input->getId()));
+                    my $inputIdAsString = ("" . ($smallIntegerSingletonFactory->getAt($input->getId())));
                     $outputStream->writeUTF($inputIdAsString);
                 }
             }

@@ -45,10 +45,10 @@ sub save_j1 {
                 my $imageComparisonResult = $imageComparisonResultFrameCacheable->getImageComparisonResult();
                 $self->save($imageComparisonResult, $imageComparisonResultFrameCacheable->getFrame());
             } else {
-                $self->{logUtil}->putF("Comparison Results Not Available for Output: " . $frame, $self, $commonStrings->{SAVE});
+                $self->{logUtil}->putF("Comparison Results Not Available for Output: " . ($frame // 'null'), $self, $commonStrings->{SAVE});
             }
         } else {
-            $self->{logUtil}->putF("No Comparison Results: for first frame: " . $frame, $self, $commonStrings->{SAVE});
+            $self->{logUtil}->putF("No Comparison Results: for first frame: " . ($frame // 'null'), $self, $commonStrings->{SAVE});
         }
 }
 

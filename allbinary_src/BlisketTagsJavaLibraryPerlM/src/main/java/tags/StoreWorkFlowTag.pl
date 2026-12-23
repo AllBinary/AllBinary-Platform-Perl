@@ -60,7 +60,7 @@ sub process {
             my $helperClass = ref($self->getHelper());
             my $method = $helperClass->getMethod($self->{commonStrings}->{PROCESS}, undef);
             my $result = $method->invoke($self->getHelper(), undef);
-            return ((((int($result // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+            return int($result // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

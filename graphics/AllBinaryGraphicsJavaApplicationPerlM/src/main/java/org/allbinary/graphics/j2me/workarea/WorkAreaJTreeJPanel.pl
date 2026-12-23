@@ -87,6 +87,7 @@ sub getNode_j1_1 {
         }
         return $basicArrayList;
 }
+BEGIN { *getNode_jsig_TreePathArray = \&getNode_j1_1; }
 
 
 sub getNode_j1_2 {
@@ -100,6 +101,7 @@ sub getNode_j1_2 {
         }
         return undef;
 }
+BEGIN { *getNode_jsig_TreePath = \&getNode_j1_2; }
 
 sub getNode {
     my ($invocant, @arguments) = @_;
@@ -158,7 +160,7 @@ sub removeCanvas {
 sub remove {
     my ($self, $treePath) = @_;
     return $self->SUPER::remove(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::remove');
-        my $node = $self->getNode($treePath);
+        my $node = $self->getNode_jsig_TreePath($treePath);
         if (defined($node)) {
             if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
                 $self->removeCanvas($node);
@@ -185,7 +187,7 @@ sub copy_j0 {
 # throws Exception
 sub copy_j1 {
     my ($self, $treePath) = @_;
-        my $node = $self->getNode($treePath);
+        my $node = $self->getNode_jsig_TreePath($treePath);
         if (defined($node)) {
             if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
                 'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::DUPLICATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'DUPLICATE')), $node)));
@@ -208,7 +210,7 @@ sub copy {
 sub rotate {
     my ($self, $treePath, $angle) = @_;
     return $self->SUPER::rotate(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::rotate');
-        my $node = $self->getNode($treePath);
+        my $node = $self->getNode_jsig_TreePath($treePath);
         if (defined($node)) {
             if ((Scalar::Util::blessed($node->getUserObject()) && $node->getUserObject()->isa('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))) {
                 'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService'->fire(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEvent'))->new(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventSource'))->new(($org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService::ROTATE // java::lang::Object::jstatic('org::allbinary::graphics::j2me::workarea::canvas::event::MyCanvasEventService', 'ROTATE')), $angle, $node)));
@@ -357,7 +359,7 @@ sub workAreaJTreeMousePressed {
     return $self->SUPER::workAreaJTreeMousePressed(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::workAreaJTreeMousePressed');
         try {
             my $selectedTreePathArray = $self->{workAreaJTree}->getSelectionPaths();
-            my $list = $self->getNode($selectedTreePathArray);
+            my $list = $self->getNode_jsig_TreePathArray($selectedTreePathArray);
             if ($list->size() > 0) {
                 if (java::lang::Object::jsame(($evt->getModifiers() & $evt->{BUTTON3_MASK}), $evt->{BUTTON3_MASK})
             ) {

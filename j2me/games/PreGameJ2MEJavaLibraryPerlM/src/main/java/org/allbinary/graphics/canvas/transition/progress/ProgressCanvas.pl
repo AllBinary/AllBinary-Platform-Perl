@@ -193,17 +193,17 @@ sub endIfPaintedSinceStart {
 sub addEarlyPortion {
     my ($self, $value, $text, $index) = @_;
     return $self->SUPER::addEarlyPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addEarlyPortion');
-        $self->setText(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($text)->append(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($index)))));
-        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        $self->setText(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($text)->append(("" . (($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($index))))));
+        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
 }
 
 
 sub addPortion {
     my ($self, $value, $text, $index) = @_;
     return $self->SUPER::addPortion(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::addPortion');
-        $self->setText(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($text)->append(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($index)))));
+        $self->setText(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($text)->append(("" . (($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt($index))))));
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($self->{text}, $self, $self->{ADD_PORTION});
-        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
 }
 
 
@@ -214,7 +214,7 @@ sub addNormalPortion {
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($text, $self, $self->{ADD_PORTION});
         }
         $self->setText($text);
-        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        $self->{gauge}->setValue($self->{gauge}->getValue() + do { my $jl = $self->getMaxValue(); my $jr = $value; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
 }
 
 

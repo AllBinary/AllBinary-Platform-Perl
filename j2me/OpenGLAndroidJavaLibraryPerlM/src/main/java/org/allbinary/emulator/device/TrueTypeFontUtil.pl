@@ -92,7 +92,7 @@ sub getFontBitmapGL {
             my $x = 0;
             my $y = 0;
             for (my $index = 0; $index < $self->{size}; $index++) {
-                do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = java::lang::Object::jchar_at($self->{pattern}, $index) };
+                do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = (($index) >= 0 && ($index) < length($self->{pattern}) ? substr($self->{pattern}, $index, 1) : java::lang::Object::jsioobe($index, $self->{pattern})) };
                 $paint->getTextBounds($self->{characterArray}, 0, 1, $bounds);
                 $self->{_characterWidth}->[$index] = $bounds->{right};
                 if ($bounds->{bottom} - $bounds->{top} > $biggestHeight) {
@@ -100,7 +100,7 @@ sub getFontBitmapGL {
                 }
                 $x = (((((do { use integer; $index % $self->{CELLS_PER_ROW} }) * $cellSize) & 4294967295) ^ 2147483648) - 2147483648);
                 $x = (((($x + ((do { use integer; $cellSize >> 1 }))) & 4294967295) ^ 2147483648) - 2147483648);
-                $x = (((($x - ((POSIX::floor(($self->{_characterWidth}->[$index]) / (2 ** (1)))))) & 4294967295) ^ 2147483648) - 2147483648);
+                $x = (((($x - ((do { use integer; $self->{_characterWidth}->[$index] >> 1 }))) & 4294967295) ^ 2147483648) - 2147483648);
                 $y = 0;
                 if ($index >= $self->{CELLS_PER_ROW}) {
                     $y = (((($y + ($cellSize)) & 4294967295) ^ 2147483648) - 2147483648);
@@ -147,7 +147,7 @@ sub getFontWidths {
         $paint->setARGB(255, 255, 255, 255);
         my $bounds = 'android::graphics::Rect'->new();
         for (my $index = 0; $index < $self->{size}; $index++) {
-            do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = java::lang::Object::jchar_at($self->{pattern}, $index) };
+            do { my $ja = $self->{characterArray}; my $ji = 0; $ja->[$ji] = (($index) >= 0 && ($index) < length($self->{pattern}) ? substr($self->{pattern}, $index, 1) : java::lang::Object::jsioobe($index, $self->{pattern})) };
             $paint->getTextBounds($self->{characterArray}, 0, 1, $bounds);
             if ($index < $self->{lastCapIndex}) {
                 if ($self->{characterArray}->[0] eq "1") {

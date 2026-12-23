@@ -40,8 +40,9 @@ sub getInstance_j1_1 {
     my ($self, $document) = @_;
         my $contextConfigurationData = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationData'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationData'))->getInstance();
         my $contextConfigurationNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode($contextConfigurationData->{NAME}, $document->getChildNodes());
-        return ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationView'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationView'))->new($contextConfigurationNode)->getContextConfigurationInterface();
+        return ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationView'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationView'))->_new1_1($contextConfigurationNode)->getContextConfigurationInterface();
 }
+BEGIN { *getInstance_jsig_Document = \&getInstance_j1_1; }
 
 
 # throws Exception
@@ -51,8 +52,9 @@ sub getInstance_j1_2 {
         my $contextConfigurationData = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationData'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationData'))->getInstance();
         my $documentString = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileReader'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileReader'))->new($contextConfigurationData->{UNCRYPTED_EXTENSION}, $contextConfigurationData->{ENCRYPTED_EXTENSION})->get($abPath);
         my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($documentString);
-        return $self->getInstance($document);
+        return $self->getInstance_jsig_Document($document);
 }
+BEGIN { *getInstance_jsig_String = \&getInstance_j1_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

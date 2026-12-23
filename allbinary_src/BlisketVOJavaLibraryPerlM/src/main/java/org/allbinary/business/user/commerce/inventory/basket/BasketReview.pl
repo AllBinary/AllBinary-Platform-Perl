@@ -58,7 +58,7 @@ sub removeItem {
         my $size = scalar(@{$itemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $itemArray->[$index];
-            if ($item->getId()->compareTo($id) == 0) {
+            if (($item->getId() cmp $id) == 0) {
                 $self->{items}->remove($item);
             }
         }
@@ -71,7 +71,7 @@ sub adjustItem {
         my $size = scalar(@{$itemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $itemArray->[$index];
-            if ($item->getId()->compareTo($id) == 0) {
+            if (($item->getId() cmp $id) == 0) {
                 $item->setNumber($num);
             }
         }
@@ -87,7 +87,7 @@ sub getTotalWeight {
             my $item = $itemArray->[$index];
             $weightFloat += ($item->getWeight() // java::lang::Object::jnpe());
         }
-        return java::lang::Object::jstring($weightFloat);
+        return ("" . ($weightFloat));
 }
 
 
@@ -116,7 +116,7 @@ sub getNumberOf {
         my $size = scalar(@{$itemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $itemArray->[$index];
-            if ($item->getId()->compareTo($id) == 0) {
+            if (($item->getId() cmp $id) == 0) {
                 return $item->getNumber();
             }
         }

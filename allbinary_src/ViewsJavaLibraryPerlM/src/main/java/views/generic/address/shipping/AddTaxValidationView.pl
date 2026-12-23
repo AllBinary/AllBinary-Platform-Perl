@@ -46,8 +46,7 @@ sub isValid {
             if (!defined($taxInterface)) {
                 return 0;
             }
-            if (java::lang::Object::jsame($taxInterface->isValid($self->{streetAddress}, $storeFrontInterface), 0)
-            ) {
+            if ($taxInterface->isValid($self->{streetAddress}, $storeFrontInterface) == 0) {
                 return 0;
             }
             my $billingAddressesEntity = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'))->new($self->getWeblisketSession()->getUserName());
@@ -58,7 +57,7 @@ sub isValid {
             my $size = $streetAddressList->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $aStreetAddress = $streetAddressList->get($index);
-                if ($aStreetAddress->getName()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
+                if (($aStreetAddress->getName() cmp ($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
                     return 0;
                 }
             }
@@ -85,8 +84,7 @@ sub validationInfo {
             if (!defined($taxInterface)) {
                 $stringBuffer->append("Unable to Load Tax Component<br/>");
             } else {
-                if (java::lang::Object::jsame($taxInterface->isValid($self->{streetAddress}, $storeFrontInterface), 0)
-            ) {
+                if ($taxInterface->isValid($self->{streetAddress}, $storeFrontInterface) == 0) {
                     $stringBuffer->append("Unable to validate address with Tax Component<br/>");
                 }
             }
@@ -95,7 +93,7 @@ sub validationInfo {
             my $size = $streetAddressList->size();
             for (my $index = 0; $index < $size; $index++) {
                 my $aStreetAddress = $streetAddressList->get($index);
-                if ($aStreetAddress->getName()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
+                if (($aStreetAddress->getName() cmp ($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
                     $stringBuffer->append("Not a valid tax location<br/>");
                 }
             }

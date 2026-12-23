@@ -73,6 +73,7 @@ sub insert_j1_1 {
             }
             } else { die $jexception; }}
 }
+BEGIN { *insert_jsig_Category = \&insert_j1_1; }
 
 
 sub delete {
@@ -136,6 +137,7 @@ sub insert_j1_2 {
     my ($self, $values) = @_;
         $self->SUPER::insert($values);
 }
+BEGIN { *insert_jsig_BasicArrayList = \&insert_j1_2; }
 
 sub insert {
     my ($invocant, @arguments) = @_;

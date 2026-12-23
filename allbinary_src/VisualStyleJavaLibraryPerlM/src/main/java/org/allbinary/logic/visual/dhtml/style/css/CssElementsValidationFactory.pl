@@ -42,6 +42,7 @@ sub getInstance_j1_1 {
         }
         return $styles;
 }
+BEGIN { *getInstance_jsig_BasicArrayList = \&getInstance_j1_1; }
 
 
 sub getInstance_j1_2 {
@@ -49,6 +50,7 @@ sub getInstance_j1_2 {
         my $styles = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         return $styles;
 }
+BEGIN { *getInstance_jsig_HashMap = \&getInstance_j1_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

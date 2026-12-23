@@ -114,7 +114,7 @@ sub toHashMap {
     return $self->SUPER::toHashMap(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toHashMap');
         my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $htmlMetaAttributeDataFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaAttributeDataFactory'))->getInstance();
-        $hashMap->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'))->getInstance()->{LABEL}), $self->{label});
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'))->getInstance()->{LABEL}, $self->{label});
         $hashMap->put(java::lang::Object::jstring($htmlMetaAttributeDataFactory->{NAME}), $self->{name});
         $hashMap->put(java::lang::Object::jstring($htmlMetaAttributeDataFactory->{HTTP_EQUIV}), $self->{httpEquiv});
         $hashMap->put(java::lang::Object::jstring($htmlMetaAttributeDataFactory->{CONTENT}), $self->{content});
@@ -126,7 +126,7 @@ sub toHashMap {
 sub toXmlNode {
     my ($self, $document) = @_;
     return $self->SUPER::toXmlNode(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::w3c::dom::Document'))) && __PACKAGE__->can('SUPER::toXmlNode');
-        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'))->getInstance()->{NAME}), $self->toHashMap());
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::html::head::meta::HtmlMetaData'))->getInstance()->{NAME}, $self->toHashMap());
         return $node;
 }
 

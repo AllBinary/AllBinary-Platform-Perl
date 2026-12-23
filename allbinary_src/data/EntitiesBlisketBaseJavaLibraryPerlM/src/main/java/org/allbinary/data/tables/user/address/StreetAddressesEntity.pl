@@ -94,7 +94,7 @@ sub add_j2 {
             $values->add($address->getCode());
             $values->add($address->getCountry());
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+            my $time = ("" . ("" . ($calendar->getTimeInMillis())));
             $values->add($time);
             $self->SUPER::insert($values);
             $self->setDefault($self->getLastId());

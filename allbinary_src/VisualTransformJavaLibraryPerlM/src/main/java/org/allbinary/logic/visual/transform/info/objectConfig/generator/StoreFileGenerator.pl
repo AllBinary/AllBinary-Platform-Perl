@@ -45,7 +45,7 @@ sub new {
         my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
         if ($stringValidationUtil->isEmpty($fileName)) {
             my $transformInfoHttpStoreInterface = $transformInfoInterface;
-            $fileName = java::lang::Object::jstring_call($transformInfoInterface->getName(), 'substring', java::lang::Object::jstring_call($transformInfoHttpStoreInterface->getStoreName(), 'length') + 1);
+            $fileName = do { my $js = $transformInfoInterface->getName(); my $jsb = length($transformInfoHttpStoreInterface->getStoreName()) + 1; $jsb >= 0 && $jsb <= length($js) ? substr($js, $jsb) : java::lang::Object::jsubstring($js, $jsb) };
             my $outputMappingHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
             $outputMappingHashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfosData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfosData'))->getInstance()->{PREVIEW}, "Preview");
             $outputMappingHashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfosData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfosData'))->getInstance()->{SMALL_PREVIEW}, "SmallPreview");

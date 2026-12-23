@@ -94,6 +94,7 @@ sub get_j1_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *get_jsig_CategoryInterface = \&get_j1_1; }
 
 
 sub get_j1_2 {
@@ -111,6 +112,7 @@ sub get_j1_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *get_jsig_Document = \&get_j1_2; }
 
 sub get {
     my ($invocant, @arguments) = @_;
@@ -130,7 +132,7 @@ sub getAll_j1_1 {
     my ($self, $categoryInterface) = @_;
         try {
             my $document = $self->getDoc($categoryInterface);
-            return $self->getAll($document);
+            return $self->getAll_jsig_Document($document);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -140,6 +142,7 @@ sub getAll_j1_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getAll_jsig_CategoryInterface = \&getAll_j1_1; }
 
 
 sub getAll_j1_2 {
@@ -157,6 +160,7 @@ sub getAll_j1_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getAll_jsig_Document = \&getAll_j1_2; }
 
 
 sub getAll_j2 {
@@ -165,7 +169,7 @@ sub getAll_j2 {
             if (defined($categoryNodeList)) {
                 for (my $index = 0; $index < $categoryNodeList->getLength(); $index++) {
                     my $categoryNode = $categoryNodeList->item($index);
-                    if (defined($categoryNode) && $categoryNode->getNodeName()->compareTo(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}) == 0) {
+                    if (defined($categoryNode) && ($categoryNode->getNodeName() cmp ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}) == 0) {
                         my $categoryInterface = $self->{categoryFactoryInterface}->getInstance($parentCategoryInterface->getHierarchy()->getRoot(), $parentCategoryInterface, $categoryNode);
                         $parentCategoryInterface->addChild($categoryInterface);
                     }
@@ -204,7 +208,7 @@ sub addProperties {
             if (defined($categoryNodeList)) {
                 for (my $index = 0; $index < $categoryNodeList->getLength(); $index++) {
                     my $categoryNode = $categoryNodeList->item($index);
-                    if (defined($categoryNode) && $categoryNode->getNodeName()->compareTo(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}) == 0) {
+                    if (defined($categoryNode) && ($categoryNode->getNodeName() cmp ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}) == 0) {
                         my $categoryPropertiesInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryProperties'))->new($categoryNode);
                         $loadedCategoryInterface->addChildProperty($categoryPropertiesInterface);
                     }

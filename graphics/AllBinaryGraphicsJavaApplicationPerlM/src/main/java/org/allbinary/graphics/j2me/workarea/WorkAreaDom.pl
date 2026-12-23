@@ -39,7 +39,7 @@ sub new {
             my $numberOfworkAreas = $workAreaNodeList->getLength();
             if ($numberOfworkAreas == 1) {
                 my $numberOfNodes = $workAreaNodeList->getLength();
-                my $nameNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList($org::allbinary::graphics::j2me::workarea::WorkAreaDom::NAME, $workAreaNodeList->item(0)->getChildNodes());
+                my $nameNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList_jsig_String_NodeList($org::allbinary::graphics::j2me::workarea::WorkAreaDom::NAME, $workAreaNodeList->item(0)->getChildNodes());
                 my $nameTextNode = $nameNode->getFirstChild();
                 $self->{name} = $nameTextNode->getNodeValue();
             } else {

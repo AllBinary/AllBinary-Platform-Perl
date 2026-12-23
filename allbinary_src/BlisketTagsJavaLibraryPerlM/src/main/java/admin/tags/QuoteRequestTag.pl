@@ -76,7 +76,7 @@ sub doStartTag {
         try {
             if (defined($self->getCommand())) {
                 $self->getPropertiesHashMap()->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}, $self->{storeName});
-                if ($self->getCommand()->compareTo("EMAIL") == 0) {
+                if (($self->getCommand() cmp "EMAIL") == 0) {
                     $self->email();
                     return (((($self->{EVAL_BODY_INCLUDE}) & 4294967295) ^ 2147483648) - 2147483648);
                 } else {

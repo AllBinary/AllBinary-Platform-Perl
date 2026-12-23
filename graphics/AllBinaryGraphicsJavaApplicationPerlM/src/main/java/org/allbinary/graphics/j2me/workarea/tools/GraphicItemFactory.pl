@@ -52,6 +52,7 @@ sub getInstance_j1_1 {
         }
         return $graphicsItemInterfaceFactoryInterface;
 }
+BEGIN { *getInstance_jsig_String = \&getInstance_j1_1; }
 
 
 # throws Exception
@@ -67,6 +68,7 @@ sub getInstance_j1_2 {
         }
         return $graphicItemHashMap;
 }
+BEGIN { *getInstance_jsig_BasicArrayList = \&getInstance_j1_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

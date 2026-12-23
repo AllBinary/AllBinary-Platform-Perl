@@ -116,8 +116,7 @@ sub isValid {
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Started", $self, $self->{commonStrings}->{IS_VALID});
         }
-        if (java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::business::user::username::UserName'} // java::lang::Object::jload('org::allbinary::business::user::username::UserName'))->getInstance()->isValid($self->{userName}), 1)
-            ) {
+        if (($java::lang::Object::jloaded{'org::allbinary::business::user::username::UserName'} // java::lang::Object::jload('org::allbinary::business::user::username::UserName'))->getInstance()->isValid($self->{userName}) == 1) {
             return 1;
         }
         return 0;
@@ -144,8 +143,7 @@ sub validationInfo {
         if (!defined($self->{userName})) {
             return "No User Name Specified<br />";
         }
-        if (java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::business::user::username::UserName'} // java::lang::Object::jload('org::allbinary::business::user::username::UserName'))->getInstance()->isValid($self->{userName}), 0)
-            ) {
+        if (($java::lang::Object::jloaded{'org::allbinary::business::user::username::UserName'} // java::lang::Object::jload('org::allbinary::business::user::username::UserName'))->getInstance()->isValid($self->{userName}) == 0) {
             return "Invalid User Name<br />";
         }
         return "Unknown Error<br />";

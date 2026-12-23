@@ -60,8 +60,7 @@ sub isValid {
                 $self->{logUtil}->putF("Started Validation", $self, $self->{commonStrings}->{IS_VALID});
             }
             my $themeValidation = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemeValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemeValidation'))->new($self->getTransformInfoInterface(), $self->{requestHashMap});
-            if (java::lang::Object::jsame($themeValidation->isValid(), 0)
-            ) {
+            if ($themeValidation->isValid() == 0) {
                 $isValid = 0;
             }
             $self->{validationInterface} = $themeValidation->getCssStyleValidation();

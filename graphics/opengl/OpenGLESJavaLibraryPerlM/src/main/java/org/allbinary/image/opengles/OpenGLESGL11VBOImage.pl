@@ -82,12 +82,12 @@ sub drawRegion {
         $self->{regionRectangleFloatArray}->[6] = $x;
         $self->{regionRectangleFloatArray}->[9] = $self->{regionRectangleFloatArray}->[3];
         $self->{regionRectangleFloatArray}->[10] = $self->{regionRectangleFloatArray}->[7];
-        do { my $ja = $self->{regionTextureRectangleFloatArray}; my $ji = 0; $ja->[$ji] = do { my $jl = $x_src; my $jr = $self->getWidth(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) } };
-        do { my $ja = $self->{regionTextureRectangleFloatArray}; my $ji = 1; $ja->[$ji] = do { my $jl = ($y_src + $height); my $jr = $self->getHeight(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) } };
-        do { my $ja = $self->{regionTextureRectangleFloatArray}; my $ji = 2; $ja->[$ji] = do { my $jl = ($x_src + $width); my $jr = $self->getWidth(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) } };
+        do { my $ja = $self->{regionTextureRectangleFloatArray}; my $ji = 0; $ja->[$ji] = do { my $jl = $x_src; my $jr = $self->getWidth(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) } };
+        do { my $ja = $self->{regionTextureRectangleFloatArray}; my $ji = 1; $ja->[$ji] = do { my $jl = ($y_src + $height); my $jr = $self->getHeight(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) } };
+        do { my $ja = $self->{regionTextureRectangleFloatArray}; my $ji = 2; $ja->[$ji] = do { my $jl = ($x_src + $width); my $jr = $self->getWidth(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) } };
         $self->{regionTextureRectangleFloatArray}->[3] = $self->{regionTextureRectangleFloatArray}->[1];
         $self->{regionTextureRectangleFloatArray}->[4] = $self->{regionTextureRectangleFloatArray}->[0];
-        do { my $ja = $self->{regionTextureRectangleFloatArray}; my $ji = 5; $ja->[$ji] = do { my $jl = $y_src; my $jr = $self->getHeight(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) } };
+        do { my $ja = $self->{regionTextureRectangleFloatArray}; my $ji = 5; $ja->[$ji] = do { my $jl = $y_src; my $jr = $self->getHeight(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) } };
         $self->{regionTextureRectangleFloatArray}->[6] = $self->{regionTextureRectangleFloatArray}->[2];
         $self->{regionTextureRectangleFloatArray}->[7] = $self->{regionTextureRectangleFloatArray}->[5];
         $self->{glUtil}->position($self->{regionRectangleVertexFloatBuffer}, 0);

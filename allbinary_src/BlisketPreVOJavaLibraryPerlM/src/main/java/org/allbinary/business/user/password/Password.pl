@@ -89,7 +89,7 @@ sub toVector {
         $self->{password} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getNonNull($self->{password});
         my $random = 'java::util::Random'->new()->nextInt(($org::allbinary::logic::control::crypt::SuperCrypt::KEYMAX // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::SuperCrypt', 'KEYMAX')));
         my $vector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
-        $vector->add(java::lang::Object::jstring($random));
+        $vector->add(("" . ($random)));
         $vector->add($secret);
         $vector->add('org::allbinary::logic::control::crypt::SuperCrypt'->new($random)->encrypt($self->{password}));
         return $vector;
@@ -101,7 +101,7 @@ sub toHashMap {
         $self->{password} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getNonNull($self->{password});
         my $values = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $random = 'java::util::Random'->new()->nextInt(($org::allbinary::logic::control::crypt::SuperCrypt::KEYMAX // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::SuperCrypt', 'KEYMAX')));
-        $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENCRYPTION}, java::lang::Object::jstring($random));
+        $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENCRYPTION}, ("" . ($random)));
         $values->put(($org::allbinary::business::user::UserData::SECRET // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'SECRET')), $secret);
         $values->put(($org::allbinary::business::user::UserData::PASSWORD // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PASSWORD')), 'org::allbinary::logic::control::crypt::SuperCrypt'->new($random)->encrypt($self->{password}));
         return $values;

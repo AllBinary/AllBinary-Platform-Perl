@@ -44,9 +44,9 @@ sub getInstance_j0 {
 
 sub getInstance_j1 {
     my ($self, $name) = @_;
-        if ($self->{DEMO}->getName()->compareTo($name) == 0) {
+        if (($self->{DEMO}->getName() cmp $name) == 0) {
             return $self->{DEMO};
-        } elsif ($self->{NORMAL}->getName()->compareTo($name) == 0) {
+        } elsif (($self->{NORMAL}->getName() cmp $name) == 0) {
             return $self->{NORMAL};
         }
         return $self->{UNKNOWN};

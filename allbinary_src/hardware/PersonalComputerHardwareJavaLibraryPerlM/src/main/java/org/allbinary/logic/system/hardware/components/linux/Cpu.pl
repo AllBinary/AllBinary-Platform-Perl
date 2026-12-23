@@ -191,12 +191,14 @@ sub compareTo_j1_1 {
     my ($self, $cpuInterface) = @_;
         return 1;
 }
+BEGIN { *compareTo_jsig_CpuInterface = \&compareTo_j1_1; }
 
 
 sub compareTo_j1_2 {
     my ($self, $componentInterface) = @_;
         return 1;
 }
+BEGIN { *compareTo_jsig_HardwareComponentInterface = \&compareTo_j1_2; }
 
 sub compareTo {
     my ($invocant, @arguments) = @_;

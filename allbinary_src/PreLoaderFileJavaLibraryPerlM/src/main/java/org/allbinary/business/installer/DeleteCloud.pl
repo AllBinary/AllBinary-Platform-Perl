@@ -65,7 +65,7 @@ sub delete {
                 for (my $index = $start; $index < $end; $index++) {
                     $nextFile = $fileBasicArrayList->get($index);
                     try {
-                        if ($nextFile->getPath()->indexOf(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::FileUploadData'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::FileUploadData'))->getInstance()->{FILE}) < 0) {
+                        if (index($nextFile->getPath(), ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::FileUploadData'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::FileUploadData'))->getInstance()->{FILE}) < 0) {
                             $nextFile->delete();
                         }
                     } catch ($jexception) {

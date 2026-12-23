@@ -63,7 +63,7 @@ sub onDownKeyEvent {
 sub onDownKey {
     my ($self, $gameKeyEvent) = @_;
     return $self->SUPER::onDownKey(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::onDownKey');
-        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->append(java::lang::Object::jstring($gameKeyEvent))), $self, $self->{gameInputStrings}->{ON_DOWN_GAME_KEY});
+        ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonLabels'} // java::lang::Object::jload('org::allbinary::string::CommonLabels'))->getInstance()->{START_LABEL})->append(("" . ($gameKeyEvent)))), $self, $self->{gameInputStrings}->{ON_DOWN_GAME_KEY});
 }
 
 

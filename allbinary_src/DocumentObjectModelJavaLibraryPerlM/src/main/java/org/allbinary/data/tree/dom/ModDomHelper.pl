@@ -56,7 +56,7 @@ sub createNameNode {
 # throws Exception
 sub createIndexNode {
     my ($class, $document, $index) = @_;
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::data::tree::dom::DomData::INDEX // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'INDEX')), java::lang::Object::jstring($index));
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createTextNode($document, ($org::allbinary::data::tree::dom::DomData::INDEX // java::lang::Object::jstatic('org::allbinary::data::tree::dom::DomData', 'INDEX')), ("" . ($index)));
 }
 
 
@@ -68,31 +68,35 @@ sub createNameValueNodes_j4_1 {
         $newNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createValueNode($document, $valueText));
         return $newNode;
 }
+BEGIN { *createNameValueNodes_jsig_Document_String_String_String = \&createNameValueNodes_j4_1; }
 
 
 # throws Exception
 sub createNameValueNodes_j3_1 {
     my ($class, $document, $elementNameAndNameText, $valueText) = @_;
-        my $newNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $elementNameAndNameText, $elementNameAndNameText, $valueText);
+        my $newNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes_jsig_Document_String_String_String($document, $elementNameAndNameText, $elementNameAndNameText, $valueText);
         return $newNode;
 }
+BEGIN { *createNameValueNodes_jsig_Document_String_String = \&createNameValueNodes_j3_1; }
 
 
 # throws Exception
 sub createNameValueIndexNodes_j4_1 {
     my ($class, $document, $elementNameAndNameText, $index, $valueText) = @_;
-        my $newNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $elementNameAndNameText, $valueText);
+        my $newNode = 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes_jsig_Document_String_String($document, $elementNameAndNameText, $valueText);
         $newNode->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createIndexNode($document, $index));
         return $newNode;
 }
+BEGIN { *createNameValueIndexNodes_jsig_Document_String_INT_String = \&createNameValueIndexNodes_j4_1; }
 
 
 # throws Exception
 sub createNameValueNodes_j3_2 {
     my ($class, $document, $rootNode, $hashMap) = @_;
         my $node = $document->createElement($rootNode);
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $node, $hashMap);
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes_jsig_Document_Node_HashMap($document, $node, $hashMap);
 }
+BEGIN { *createNameValueNodes_jsig_Document_String_HashMap = \&createNameValueNodes_j3_2; }
 
 
 # throws Exception
@@ -108,18 +112,19 @@ sub createNameValueNodes_j3_3 {
             my $anyType = $hashMap->get($objectKey);
             if (!defined($anyType)) {
                 my $value = $stringUtil->{EMPTY_STRING};
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
-            } elsif ((Scalar::Util::blessed($anyType) && $anyType->isa('String'))) {
+                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes_jsig_Document_String_String($document, $name, $value));
+            } elsif ((defined($anyType) && !ref($anyType))) {
                 my $value = $stringUtil->getNonNull($anyType);
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $value));
+                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes_jsig_Document_String_String($document, $name, $value));
             } elsif ((Scalar::Util::blessed($anyType) && $anyType->isa('java::util::HashMap'))) {
-                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $name, $hashMap));
+                $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes_jsig_Document_String_HashMap($document, $name, $hashMap));
             } else {
                 die java::lang::Throwable::jnew('java::lang::Exception', "HashMap value is the wrong instance and is: " . (($java::lang::Object::jloaded{'org::allbinary::logic::java::anyType::clazz::ClassUtil'} // java::lang::Object::jload('org::allbinary::logic::java::anyType::clazz::ClassUtil'))->viewAll($anyType, ($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{NEW_LINE}) // 'null'));
             }
         }
         return $node;
 }
+BEGIN { *createNameValueNodes_jsig_Document_Node_HashMap = \&createNameValueNodes_j3_3; }
 
 
 # throws Exception
@@ -130,10 +135,11 @@ sub createNameValueNodes_j4_2 {
         my $size = $valueVector->size();
         for (my $i = 0; $i < $size; $i++) {
             my $value = $stringUtil->getNonNull($valueVector->get($i));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes($document, $duplicateNodeName, $value));
+            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueNodes_jsig_Document_String_String($document, $duplicateNodeName, $value));
         }
         return $node;
 }
+BEGIN { *createNameValueNodes_jsig_Document_String_String_BasicArrayList = \&createNameValueNodes_j4_2; }
 
 sub createNameValueNodes {
     my ($invocant, @arguments) = @_;
@@ -164,10 +170,11 @@ sub createNameValueIndexNodes_j4_2 {
         my $size = $valueVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $value = $stringUtil->getNonNull($valueVector->get($index));
-            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueIndexNodes($document, $duplicateNodeName, $index, $value));
+            $node->appendChild('org::allbinary::data::tree::dom::ModDomHelper'->createNameValueIndexNodes_jsig_Document_String_INT_String($document, $duplicateNodeName, $index, $value));
         }
         return $node;
 }
+BEGIN { *createNameValueIndexNodes_jsig_Document_String_String_BasicArrayList = \&createNameValueIndexNodes_j4_2; }
 
 sub createNameValueIndexNodes {
     my ($invocant, @arguments) = @_;
@@ -186,8 +193,9 @@ sub createNameValueIndexNodes_j4 {
 sub createNodeWithValueNodes_j3_1 {
     my ($class, $document, $rootNode, $hashMap) = @_;
         my $node = $document->createElement($rootNode);
-        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes($document, $node, $hashMap);
+        return 'org::allbinary::data::tree::dom::ModDomHelper'->createNodeWithValueNodes_jsig_Document_Node_HashMap($document, $node, $hashMap);
 }
+BEGIN { *createNodeWithValueNodes_jsig_Document_String_HashMap = \&createNodeWithValueNodes_j3_1; }
 
 
 # throws Exception
@@ -205,6 +213,7 @@ sub createNodeWithValueNodes_j3_2 {
         }
         return $node;
 }
+BEGIN { *createNodeWithValueNodes_jsig_Document_Node_HashMap = \&createNodeWithValueNodes_j3_2; }
 
 sub createNodeWithValueNodes {
     my ($invocant, @arguments) = @_;

@@ -40,7 +40,7 @@ sub isValid {
         my $size = $streetAddressList->size();
         for (my $index = 0; $index < $size; $index++) {
             my $aStreetAddress = $streetAddressList->get($index);
-            if ($aStreetAddress->getName()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
+            if (($aStreetAddress->getName() cmp ($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
                 $self->{streetAddress} = $aStreetAddress;
                 return 1;
             }

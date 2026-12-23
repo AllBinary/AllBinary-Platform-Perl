@@ -72,7 +72,7 @@ sub processRequest {
                     $response->reset();
                     $response->setBufferSize($self->{DEFAULT_BUFFER_SIZE});
                     $response->setContentType($contentType);
-                    $response->setHeader("Content-Length", ("" . (java::lang::Object::jstring_call($file, 'length'))));
+                    $response->setHeader("Content-Length", ("" . ((java::lang::Object::jstring_call($file, 'length') // 'null'))));
                     my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
                     $stringBuffer->append("attachment; filename=\"");
                     $stringBuffer->append($file->getName());

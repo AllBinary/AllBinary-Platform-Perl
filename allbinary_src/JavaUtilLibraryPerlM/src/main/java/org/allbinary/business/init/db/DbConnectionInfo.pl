@@ -95,7 +95,7 @@ sub updateHost {
         $stringBuffer->append($self->getSchema());
         $stringBuffer->append($self->{SCHEMA_SEP});
         $stringBuffer->append($self->getServer());
-        if (defined($self->getPort()) && java::lang::Object::jstring_call($self->getPort(), 'length') > 1) {
+        if (defined($self->getPort()) && length($self->getPort()) > 1) {
             $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COLON});
             $stringBuffer->append($self->getPort());
         }

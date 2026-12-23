@@ -89,7 +89,7 @@ sub run {
                     my $inputTypeNameString = $inputTypeNameArray->[$index];
                     my $inputRobotInterface = $robotHashtable->get($inputTypeNameString);
                     $inputRobotInterface->mouseMoveToTarget($rectangle);
-                    if ($inputRobotInterface->getName()->compareTo(($org::allbinary::input::automation::robot::TempInputRobotNames::DX_NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::TempInputRobotNames', 'DX_NAME'))) == 0) {
+                    if (($inputRobotInterface->getName() cmp ($org::allbinary::input::automation::robot::TempInputRobotNames::DX_NAME // java::lang::Object::jstatic('org::allbinary::input::automation::robot::TempInputRobotNames', 'DX_NAME'))) == 0) {
                         $inputRobotInterface->mousePress(($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK')));
                         'java::lang::Thread'->sleep(300);
                         $inputRobotInterface->mouseRelease(($java::awt::event::InputEvent::BUTTON1_MASK // java::lang::Object::jstatic('java::awt::event::InputEvent', 'BUTTON1_MASK')));

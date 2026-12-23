@@ -59,6 +59,7 @@ sub init {
         sub new {
             my ($class, $pathFindingInfoFactory, $geographicMapInterface, $pathFindingInfo, $mapArray) = @_;
             my $self = bless({}, $class);
+        $self->{jcaptures} = $java::lang::Object::jcaptures;
             _init_fields($self);
                 $self->{pathFindingInfoFactory} = $pathFindingInfoFactory;
                 $self->{geographicMapInterface} = $geographicMapInterface;
@@ -84,7 +85,7 @@ sub init {
                     }
                     if ($geographicCellType == $self->{finishLineId}) {
                         if ($geographicCellType == $self->{startLineId}) {
-                            $self->{pathFindingInfoFactory}->addEndPathFindingNode($self->{pathFindingInfo}, $self->{geographicMapInterface}->getGeographicMapCellPositionFactoryInterface()->getInstance($self->{geographicMapInterface}, $cellPosition->getColumn(), $cellPosition->getRow(), $tiledLayer->getColumns(), $tiledLayer->getRows(), $tiledLayer->getCellWidth(), $tiledLayer->getCellHeight()));
+                            $self->{pathFindingInfoFactory}->addEndPathFindingNode(do { my $jc = $self->{pathFindingInfo}; $jc }, $self->{geographicMapInterface}->getGeographicMapCellPositionFactoryInterface()->getInstance($self->{geographicMapInterface}, $cellPosition->getColumn(), $cellPosition->getRow(), $tiledLayer->getColumns(), $tiledLayer->getRows(), $tiledLayer->getCellWidth(), $tiledLayer->getCellHeight()));
                         } else {
                             $self->{pathFindingInfoFactory}->addEndPathFindingNode($self->{pathFindingInfo}, $cellPosition);
                         }
@@ -106,7 +107,7 @@ sub init {
         }
         }
 
-        $geographicMapInterface->getGeographicMapCellPositionFactory()->visit('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellPositionFactoryInitVisitor'->new($self, $geographicMapInterface, $pathFindingInfo, $mapArray));
+        $geographicMapInterface->getGeographicMapCellPositionFactory()->visit(do { local $java::lang::Object::jcaptures = {}; local $java::lang::Object::jouter = $self; 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellPositionFactoryInitVisitor'->new($self, $geographicMapInterface, $pathFindingInfo, $mapArray) });
 }
 
 

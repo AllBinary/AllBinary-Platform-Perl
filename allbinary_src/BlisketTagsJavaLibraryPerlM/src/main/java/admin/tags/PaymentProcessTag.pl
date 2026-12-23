@@ -66,9 +66,9 @@ sub doStartTag {
     my ($self) = @_;
     return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
-            if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) == 0 || $self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::AUTHORIZEORDERANDEVALBODY // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDERANDEVALBODY'))) == 0 || $self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::AUTHORIZEFORMEVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEFORMEVALBODYONERROR'))) == 0) {
+            if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) == 0 || ($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::AUTHORIZEORDERANDEVALBODY // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDERANDEVALBODY'))) == 0 || ($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::AUTHORIZEFORMEVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEFORMEVALBODYONERROR'))) == 0) {
                 $self->{pageContext}->getOut()->print(($self->process() // 'null') . "<br />");
-                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) == 0) {
+                if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::AUTHORIZEORDEREVALBODYONERROR // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'AUTHORIZEORDEREVALBODYONERROR'))) == 0) {
                     return (((($self->{SKIP_BODY}) & 4294967295) ^ 2147483648) - 2147483648);
                 } else {
                     return (((($self->{EVAL_BODY_INCLUDE}) & 4294967295) ^ 2147483648) - 2147483648);

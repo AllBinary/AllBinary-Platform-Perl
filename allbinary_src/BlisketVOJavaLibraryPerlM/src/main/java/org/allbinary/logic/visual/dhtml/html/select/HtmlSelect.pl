@@ -108,11 +108,11 @@ sub getOptions {
         my $optionsSize = scalar(@{$optionsArray});
         for (my $i = 0; $i < $optionsSize; $i++) {
             my $value = $optionsArray->[$i];
-            if (defined($value) && $value->compareTo($stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $self->{STARTOPTION};
-                $result .= $self->{END};
-                $result .= $value;
-                $result .= $self->{ENDOPTION};
+            if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
+                ($result //= 'null') .= ($self->{STARTOPTION} // 'null');
+                ($result //= 'null') .= ($self->{END} // 'null');
+                ($result //= 'null') .= ($value // 'null');
+                ($result //= 'null') .= ($self->{ENDOPTION} // 'null');
             }
         }
         return $result;
@@ -127,30 +127,30 @@ sub toString {
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
         my $attributeSize = scalar(@{$attributeKeys});
         $result = $self->{before};
-        $result .= $self->{STARTSELECT};
-        $result .= $self->{NAME};
-        $result .= $self->{name};
-        $result .= "\" ";
-        $result .= $self->{SIZE};
-        $result .= $self->{size};
-        $result .= "\" ";
+        ($result //= 'null') .= ($self->{STARTSELECT} // 'null');
+        ($result //= 'null') .= ($self->{NAME} // 'null');
+        ($result //= 'null') .= ($self->{name} // 'null');
+        ($result //= 'null') .= "\" ";
+        ($result //= 'null') .= ($self->{SIZE} // 'null');
+        ($result //= 'null') .= ($self->{size} // 'null');
+        ($result //= 'null') .= "\" ";
         for (my $i = 0; $i < $attributeSize; $i++) {
             my $key = $attributeKeys->[$i];
             my $value = $self->{otherAttributes}->get($key);
-            if (defined($value) && $value->compareTo($stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+            if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
+                ($result //= 'null') .= ($key // 'null');
+                ($result //= 'null') .= "=\"";
+                ($result //= 'null') .= ($value // 'null');
+                ($result //= 'null') .= "\" ";
             }
         }
         if ($self->isMultiple()) {
-            $result .= " " . ($self->{multiple} // 'null') . " ";
+            ($result //= 'null') .= " " . ($self->{multiple} // 'null') . " ";
         }
-        $result .= $self->{END};
-        $result .= $self->getOptions();
-        $result .= $self->{ENDSELECT};
-        $result .= $self->{after};
+        ($result //= 'null') .= ($self->{END} // 'null');
+        ($result //= 'null') .= ($self->getOptions() // 'null');
+        ($result //= 'null') .= ($self->{ENDSELECT} // 'null');
+        ($result //= 'null') .= ($self->{after} // 'null');
         return $result;
 }
 

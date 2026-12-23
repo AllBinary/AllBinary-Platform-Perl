@@ -83,7 +83,7 @@ sub getHashMap {
         $values->put(($org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData::END_TIME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::permission::PermissionItemData', 'END_TIME')), $self->{endTime});
         $values->put($self->{basicItemData}->{PRICE}, $self->{price});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }
@@ -94,7 +94,7 @@ sub insert {
     return $self->SUPER::insert(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::insert');
         try {
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+            my $time = ("" . ("" . ($calendar->getTimeInMillis())));
             my $values = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $values->add($self->{id});
             $values->add($self->{number});

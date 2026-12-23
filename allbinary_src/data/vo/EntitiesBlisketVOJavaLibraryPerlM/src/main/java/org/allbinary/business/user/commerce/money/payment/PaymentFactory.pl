@@ -32,7 +32,7 @@ sub getInstance {
     my ($class, $request) = @_;
         my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
         try {
-            return ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::Payment'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::Payment'))->new($request);
+            return ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::payment::Payment'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::payment::Payment'))->_new1_2($request);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

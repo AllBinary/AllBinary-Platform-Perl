@@ -90,7 +90,7 @@ sub toHashMap {
     my ($self) = @_;
         my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         my $storeFrontOrdersHistoryStatisticsData = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::orders::history::StoreFrontOrdersHistoryStatisticsData'))->getInstance();
-        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{NUMBEROFORDERS}, java::lang::Object::jstring($self->getNumberOfOrders()));
+        $hashMap->put($storeFrontOrdersHistoryStatisticsData->{NUMBEROFORDERS}, ("" . ($self->getNumberOfOrders())));
         $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SUBTOTAL}, java::lang::Object::jstring($self->getSubTotal()));
         $hashMap->put($storeFrontOrdersHistoryStatisticsData->{SHIPPINGCOST}, java::lang::Object::jstring($self->getShippingCost()));
         $hashMap->put($storeFrontOrdersHistoryStatisticsData->{TAXES}, java::lang::Object::jstring($self->getTaxes()));

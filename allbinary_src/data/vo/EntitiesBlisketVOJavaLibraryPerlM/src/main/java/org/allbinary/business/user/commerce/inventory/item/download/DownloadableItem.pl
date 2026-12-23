@@ -114,7 +114,7 @@ sub _new1_2 {
 sub toVector {
     my ($self) = @_;
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = java::lang::Object::jstring($calendar->getTimeInMillis());
+        my $time = ("" . ($calendar->getTimeInMillis()));
         my $values = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $values->add($self->getId());
         $values->add($self->{basicItemId});
@@ -126,8 +126,8 @@ sub toVector {
         $values->add($self->getPlatform());
         $values->add($self->getLicenseFile());
         $values->add($self->getFile());
-        $values->add(java::lang::Object::jstring($self->getSize()));
-        $values->add(java::lang::Object::jstring($self->getValidTime()));
+        $values->add(("" . ($self->getSize())));
+        $values->add(("" . ($self->getValidTime())));
         $values->add($self->getRetries());
         $values->add($time);
         $values->add($time);
@@ -148,11 +148,11 @@ sub toHashMap {
         $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::CHANGES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'CHANGES')), $self->getChanges());
         $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::LICENSE_FILE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'LICENSE_FILE')), $self->getLicenseFile());
         $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::FILE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'FILE')), $self->getFile());
-        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SIZE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'SIZE')), java::lang::Object::jstring($self->getSize()));
-        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME')), java::lang::Object::jstring($self->getValidTime()));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::SIZE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'SIZE')), ("" . ($self->getSize())));
+        $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::VALID_TIME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'VALID_TIME')), ("" . ($self->getValidTime())));
         $values->put(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::RETRIES // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'RETRIES')), $self->getRetries());
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }

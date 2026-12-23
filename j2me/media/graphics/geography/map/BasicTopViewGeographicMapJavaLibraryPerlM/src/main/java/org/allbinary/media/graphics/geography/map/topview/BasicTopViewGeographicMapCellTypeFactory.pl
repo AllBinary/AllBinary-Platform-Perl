@@ -124,7 +124,7 @@ sub getEndType {
 sub getEmptyType {
     my ($self) = @_;
     return $self->SUPER::getEmptyType(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getEmptyType');
-        return (((($self->{FLOOR_CELL_TYPE}->getTypes()->[0]) & 4294967295) ^ 2147483648) - 2147483648);
+        return $self->{FLOOR_CELL_TYPE}->getTypes()->[0];
 }
 
 

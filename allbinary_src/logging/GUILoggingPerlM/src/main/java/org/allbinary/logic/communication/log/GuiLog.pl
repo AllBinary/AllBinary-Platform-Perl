@@ -68,6 +68,7 @@ sub put_j3_1 {
     my ($self, $specialMessage, $anyType, $functionName) = @_;
         return $self->put($specialMessage, $anyType, $functionName, undef);
 }
+BEGIN { *put_jsig_String_Object_String = \&put_j3_1; }
 
 
 sub put_j4_1 {
@@ -84,12 +85,14 @@ sub put_j4_1 {
             return "Logging Error";
             } else { die $jexception; }}
 }
+BEGIN { *put_jsig_String_Object_String_Exception = \&put_j4_1; }
 
 
 sub put_j3_2 {
     my ($self, $specialMessage, $className, $functionName) = @_;
         return $self->put($specialMessage, $className, $functionName, undef);
 }
+BEGIN { *put_jsig_String_String_String = \&put_j3_2; }
 
 
 sub put_j4_2 {
@@ -106,6 +109,7 @@ sub put_j4_2 {
             return "Logging Error";
             } else { die $jexception; }}
 }
+BEGIN { *put_jsig_String_String_String_Exception = \&put_j4_2; }
 
 sub put {
     my ($invocant, @arguments) = @_;

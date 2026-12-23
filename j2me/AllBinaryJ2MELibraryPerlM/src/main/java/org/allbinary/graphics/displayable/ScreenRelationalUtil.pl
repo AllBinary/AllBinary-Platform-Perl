@@ -44,7 +44,7 @@ sub getScaleWHA {
         if ($largestSize < $height) {
             $largestSize = $height;
         }
-        my $scale = do { my $jl = ($largestSize); my $jr = $aWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $scale = do { my $jl = ($largestSize); my $jr = $aWidth; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
         return $scale;
 }
 

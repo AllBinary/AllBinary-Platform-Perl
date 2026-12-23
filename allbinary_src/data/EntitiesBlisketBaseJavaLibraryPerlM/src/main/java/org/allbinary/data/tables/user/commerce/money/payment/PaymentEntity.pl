@@ -164,9 +164,9 @@ sub add {
             $vector->add($paymentInterface->getExpiration());
             my $random = 'java::util::Random'->new()->nextInt(($org::allbinary::logic::control::crypt::SuperCrypt::KEYMAX // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::SuperCrypt', 'KEYMAX')));
             $vector->add('org::allbinary::logic::control::crypt::SuperCrypt'->new($random)->encrypt($paymentInterface->getNumber()));
-            $vector->add(java::lang::Object::jstring($random));
+            $vector->add(("" . ($random)));
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+            my $time = ("" . ("" . ($calendar->getTimeInMillis())));
             $vector->add($time);
             $self->SUPER::insert($vector);
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {

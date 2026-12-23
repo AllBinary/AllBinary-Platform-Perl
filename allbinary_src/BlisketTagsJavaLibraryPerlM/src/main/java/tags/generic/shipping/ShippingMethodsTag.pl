@@ -36,7 +36,7 @@ sub doStartTag {
             if (defined($self->getCommand())) {
                 $self->setName("Basic Shipping View");
                 $self->setObjectFile("views.generic.shipping.ValidationView");
-                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
+                if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                 } else {
                     die java::lang::Throwable::jnew('java::lang::Exception', "No Such View Command: " . ($self->getCommand() // 'null'));
                 }

@@ -105,7 +105,7 @@ sub initComponents {
             sub paint {
                 my ($self, $graphics) = @_;
                 if (defined($self->{jouter}->{result})) {
-                    $graphics->drawImage($self->{jouter}->{result}, 0, 0, $self->{jouter}->{result}->getWidth(undef), $self->{jouter}->{result}->getHeight(undef), undef);
+                    $graphics->drawImage(do { my $jc = $self->{jouter}->{result}; $jc }, 0, 0, $self->{jouter}->{result}->getWidth(undef), $self->{jouter}->{result}->getHeight(undef), undef);
                 }
             }
             }

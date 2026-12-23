@@ -569,6 +569,7 @@ sub onAdd_j1_1 {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onAdd", $e);
             } else { die $jexception; }}
 }
+BEGIN { *onAdd_jsig_InputAutomationRobotChangeEvent = \&onAdd_j1_1; }
 
 
 sub onRemove_j1_1 {
@@ -582,6 +583,7 @@ sub onRemove_j1_1 {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onRemove", $e);
             } else { die $jexception; }}
 }
+BEGIN { *onRemove_jsig_InputAutomationRobotChangeEvent = \&onRemove_j1_1; }
 
 
 sub onAdd_j1_2 {
@@ -596,6 +598,7 @@ sub onAdd_j1_2 {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onAdd", $e);
             } else { die $jexception; }}
 }
+BEGIN { *onAdd_jsig_InputAutomationConfigurationModuleChangeEvent = \&onAdd_j1_2; }
 
 sub onAdd {
     my ($invocant, @arguments) = @_;
@@ -632,6 +635,7 @@ sub onRemove_j1_2 {
             $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onRemove", $e);
             } else { die $jexception; }}
 }
+BEGIN { *onRemove_jsig_InputAutomationConfigurationModuleChangeEvent = \&onRemove_j1_2; }
 
 sub onRemove {
     my ($invocant, @arguments) = @_;

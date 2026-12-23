@@ -39,8 +39,9 @@ sub new {
 
 sub visit_j1_1 {
     my ($self, $anyType) = @_;
-        return $self->visit($anyType);
+        return $self->visit_jsig_AbFile($anyType);
 }
+BEGIN { *visit_jsig_Object = \&visit_j1_1; }
 
 
 sub visit_j1_2 {
@@ -56,6 +57,7 @@ sub visit_j1_2 {
         }
         return 0;
 }
+BEGIN { *visit_jsig_AbFile = \&visit_j1_2; }
 
 
 sub getFilterStringBasicArrayList {

@@ -248,7 +248,7 @@ sub getSubStores {
     my ($self) = @_;
         try {
             my $tokenizer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::tokens::Tokenizer'} // java::lang::Object::jload('org::allbinary::logic::string::tokens::Tokenizer'))->new(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SEMICOLON});
-            my $subStoreVector = $tokenizer->getTokensFromString($self->{subStores}, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
+            my $subStoreVector = $tokenizer->getTokensFromString(do { my $jc = $self->{subStores}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
             return $subStoreVector;
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);

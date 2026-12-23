@@ -37,15 +37,17 @@ sub getInstance {
 # throws Exception
 sub translate_j2_1 {
     my ($self, $xslFile, $xmlFile) = @_;
-        return $self->translate($xslFile->getAbsolutePath(), $xmlFile->getAbsolutePath());
+        return $self->translate_jsig_String_String($xslFile->getAbsolutePath(), $xmlFile->getAbsolutePath());
 }
+BEGIN { *translate_jsig_AbFile_AbFile = \&translate_j2_1; }
 
 
 # throws Exception
 sub translate_j2_2 {
     my ($self, $xslPath, $xmlPath) = @_;
-        return $self->translate($xslPath->getPath(), $xmlPath->getPath());
+        return $self->translate_jsig_String_String($xslPath->getPath(), $xmlPath->getPath());
 }
+BEGIN { *translate_jsig_AbPath_AbPath = \&translate_j2_2; }
 
 
 # throws Exception
@@ -60,6 +62,7 @@ sub translate_j2_3 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *translate_jsig_String_String = \&translate_j2_3; }
 
 sub translate {
     my ($invocant, @arguments) = @_;

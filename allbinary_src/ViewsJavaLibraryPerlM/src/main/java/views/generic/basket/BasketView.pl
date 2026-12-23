@@ -56,7 +56,7 @@ sub toXmlNode {
                 if (defined($itemInterface)) {
                     my $basicItemView = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemView'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemView'))->new($itemInterface, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
                     my $node = $basicItemView->toXmlNode($document);
-                    my $numberInBasket = java::lang::Object::jstring($basketInterface->getNumberOf($product));
+                    my $numberInBasket = ("" . ($basketInterface->getNumberOf($product)));
                     $node->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::commerce::inventory::basket::BasketData::ITEMTOTALINBASKET // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'ITEMTOTALINBASKET')), $numberInBasket));
                     my $itemPrice = $itemInterface->getPrice();
                     my $itemTotal = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new($itemPrice);
@@ -69,10 +69,10 @@ sub toXmlNode {
                 (++$numberOfResults > 2147483647 && ($numberOfResults = -2147483648));
             }
             my $totalNumberNode = $document->createElement(($org::allbinary::logic::control::search::SearchData::TOTAL_NUMBER_ITEMS // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'TOTAL_NUMBER_ITEMS')));
-            my $totalNumberTextNode = $document->createTextNode(java::lang::Object::jstring($basketInterface->getNumberOfItems()));
+            my $totalNumberTextNode = $document->createTextNode(("" . ($basketInterface->getNumberOfItems())));
             $totalNumberNode->appendChild($totalNumberTextNode);
             my $totalWeightNode = $document->createElement(($org::allbinary::business::user::commerce::inventory::basket::BasketData::TOTALWEIGHT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'TOTALWEIGHT')));
-            my $totalWeightTextNode = $document->createTextNode(java::lang::Object::jstring($basketInterface->getTotalWeight()));
+            my $totalWeightTextNode = $document->createTextNode($basketInterface->getTotalWeight());
             $totalWeightNode->appendChild($totalWeightTextNode);
             my $subTotalNode = $document->createElement(($org::allbinary::business::user::commerce::inventory::basket::BasketData::SUBTOTAL // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::basket::BasketData', 'SUBTOTAL')));
             my $subTotalTextNode = $document->createTextNode(java::lang::Object::jstring($basketInterface->getSubTotal()));

@@ -34,13 +34,14 @@ sub getInstance_j1_1 {
         my $propertiesVector = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'))->getInstance()->{NAME}) == 0) {
+            if (($node->getNodeName() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyData'))->getInstance()->{NAME}) == 0) {
                 my $cssPropertyValidationInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssPropertyValidationFactory'))->getInstance($node);
                 $propertiesVector->add($cssPropertyValidationInterface);
             }
         }
         return $propertiesVector;
 }
+BEGIN { *getInstance_jsig_NodeList = \&getInstance_j1_1; }
 
 
 sub getInstance_j1_2 {
@@ -48,6 +49,7 @@ sub getInstance_j1_2 {
         my $styles = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         return $styles;
 }
+BEGIN { *getInstance_jsig_HashMap = \&getInstance_j1_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

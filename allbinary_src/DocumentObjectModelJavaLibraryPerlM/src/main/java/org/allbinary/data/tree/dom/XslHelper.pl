@@ -74,6 +74,7 @@ sub translate_j3_1 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *translate_jsig_StreamSource_StreamSource_StreamResult = \&translate_j3_1; }
 
 
 # throws Exception
@@ -114,13 +115,14 @@ sub translate_j2_1 {
     my ($self, $xsltStreamSource, $xmlDocument) = @_;
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return java::lang::Object::jstring($self->translate($xsltStreamSource, 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
+            return java::lang::Object::jstring($self->translate_jsig_StreamSource_StreamSource_StreamResult($xsltStreamSource, 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *translate_jsig_StreamSource_Document = \&translate_j2_1; }
 
 
 # throws Exception
@@ -128,13 +130,14 @@ sub translate_j2_2 {
     my ($self, $xsltStreamSource, $xmlStreamSource) = @_;
         try {
             my $outputStream = 'java::io::ByteArrayOutputStream'->new();
-            return java::lang::Object::jstring($self->translate($xsltStreamSource, $xmlStreamSource, 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
+            return java::lang::Object::jstring($self->translate_jsig_StreamSource_StreamSource_StreamResult($xsltStreamSource, $xmlStreamSource, 'javax::xml::transform::stream::StreamResult'->new($outputStream)));
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *translate_jsig_StreamSource_StreamSource = \&translate_j2_2; }
 
 
 # throws Exception
@@ -149,6 +152,7 @@ sub translate_j3_2 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *translate_jsig_URIResolver_StreamSource_StreamSource = \&translate_j3_2; }
 
 sub translate {
     my ($invocant, @arguments) = @_;
@@ -176,7 +180,7 @@ sub export {
     my ($self, $outputFile, $xsltFilePath, $xmlDocument) = @_;
         try {
             $outputFile->createNewFile();
-            $self->translate('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputFile));
+            $self->translate_jsig_StreamSource_StreamSource_StreamResult('javax::xml::transform::stream::StreamSource'->new($xsltFilePath), 'javax::xml::transform::stream::StreamSource'->new('java::io::StringBufferInputStream'->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::XmlDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::XmlDocumentHelper'))->toString($xmlDocument))), 'javax::xml::transform::stream::StreamResult'->new($outputFile));
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

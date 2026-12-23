@@ -37,7 +37,7 @@ sub doStartTag {
         try {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) != 0 && $self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{CREATE}) != 0 && $self->getCommand()->compareTo($self->{commonStrings}->{DROP}) != 0) {
+                    if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::BACKUP // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'BACKUP'))) != 0 && ($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::RESTORE // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'RESTORE'))) != 0 && ($self->getCommand() cmp $self->{commonStrings}->{CREATE}) != 0 && ($self->getCommand() cmp $self->{commonStrings}->{DROP}) != 0) {
                         my $parentTag = $self->getParent();
                         'admin::tags::ParentInventoryTagHelper'->getInstance()->isValid($self, $parentTag);
                         $self->getPropertiesHashMap()->put(($admin::tags::AbTagData::PARENT // java::lang::Object::jstatic('admin::tags::AbTagData', 'PARENT')), $parentTag);

@@ -66,8 +66,8 @@ sub adjust_j3 {
         my $newPoints = [map { [(0) x (2)] } 1 .. (scalar(@{$points}))];
         for (my $index2 = 0; $index2 < scalar(@{$points}); $index2++) {
             if ($points->[$index2]->[0] != 1000) {
-                $newPoints->[$index2]->[0] = $points->[$index2]->[0] + $x;
-                $newPoints->[$index2]->[1] = $points->[$index2]->[1] + $y;
+                $newPoints->[$index2]->[0] = (((($points->[$index2]->[0] + $x) & 4294967295) ^ 2147483648) - 2147483648);
+                $newPoints->[$index2]->[1] = (((($points->[$index2]->[1] + $y) & 4294967295) ^ 2147483648) - 2147483648);
             } else {
                 $newPoints->[$index2]->[0] = 1000;
                 $newPoints->[$index2]->[1] = 1000;

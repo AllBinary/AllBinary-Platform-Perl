@@ -80,9 +80,9 @@ sub changeColor {
     my ($self, $unusedOriginalImage, $image, $imageIndex, $basicColor) = @_;
         my $newBufferedImage = $self->{imageUtil}->getBufferedImage($image);
         my $MAX = 255.0;
-        my $r = do { my $jl = ($basicColor->{red}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-        my $g = do { my $jl = ($basicColor->{green}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-        my $b = do { my $jl = ($basicColor->{blue}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $r = do { my $jl = ($basicColor->{red}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+        my $g = do { my $jl = ($basicColor->{green}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+        my $b = do { my $jl = ($basicColor->{blue}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
         my $width = $image->getWidth();
         my $height = $image->getHeight();
         my $colorModel = undef;

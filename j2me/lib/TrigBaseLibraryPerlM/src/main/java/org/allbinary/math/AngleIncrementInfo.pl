@@ -68,19 +68,19 @@ sub toString {
 sub getClosestGeneralDirection {
     my ($self, $angle) = @_;
         my $closestDirection = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->getAt(360);
-        if (int($self->{UP_FRAME} // java::lang::Object::jnpe()) - $angle < int($closestDirection // java::lang::Object::jnpe()) - $angle) {
+        if (((((int($self->{UP_FRAME} // java::lang::Object::jnpe()) - $angle) & 4294967295) ^ 2147483648) - 2147483648) < ((((int($closestDirection // java::lang::Object::jnpe()) - $angle) & 4294967295) ^ 2147483648) - 2147483648)) {
             $closestDirection = $self->{UP_FRAME};
         }
-        if (int($self->{DOWN_FRAME} // java::lang::Object::jnpe()) - $angle < int($closestDirection // java::lang::Object::jnpe()) - $angle) {
+        if (((((int($self->{DOWN_FRAME} // java::lang::Object::jnpe()) - $angle) & 4294967295) ^ 2147483648) - 2147483648) < ((((int($closestDirection // java::lang::Object::jnpe()) - $angle) & 4294967295) ^ 2147483648) - 2147483648)) {
             $closestDirection = $self->{DOWN_FRAME};
         }
-        if (int($self->{LEFT_FRAME} // java::lang::Object::jnpe()) - $angle < int($closestDirection // java::lang::Object::jnpe()) - $angle) {
+        if (((((int($self->{LEFT_FRAME} // java::lang::Object::jnpe()) - $angle) & 4294967295) ^ 2147483648) - 2147483648) < ((((int($closestDirection // java::lang::Object::jnpe()) - $angle) & 4294967295) ^ 2147483648) - 2147483648)) {
             $closestDirection = $self->{LEFT_FRAME};
         }
-        if (int($self->{RIGHT_FRAME} // java::lang::Object::jnpe()) - $angle < int($closestDirection // java::lang::Object::jnpe()) - $angle) {
+        if (((((int($self->{RIGHT_FRAME} // java::lang::Object::jnpe()) - $angle) & 4294967295) ^ 2147483648) - 2147483648) < ((((int($closestDirection // java::lang::Object::jnpe()) - $angle) & 4294967295) ^ 2147483648) - 2147483648)) {
             $closestDirection = $self->{RIGHT_FRAME};
         }
-        return ((((int($closestDirection // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+        return int($closestDirection // java::lang::Object::jnpe());
 }
 
 use java::lang::Object ();

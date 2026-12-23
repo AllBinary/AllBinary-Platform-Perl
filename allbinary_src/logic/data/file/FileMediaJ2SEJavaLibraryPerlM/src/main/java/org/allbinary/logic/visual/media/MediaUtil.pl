@@ -83,7 +83,7 @@ sub getImageBufferPropertyHashMap {
         if (defined($propertyStringArray)) {
             for (my $index = 0; $index < scalar(@{$propertyStringArray}); $index++) {
                 my $propertyObject = $bufferedImage->getProperty($propertyStringArray->[$index]);
-                $hashMap->put($propertyStringArray->[$index], java::lang::Object::jstring($propertyObject));
+                $hashMap->put(do { my $jc = $propertyStringArray->[$index]; $jc }, java::lang::Object::jstring($propertyObject));
             }
         }
         return $hashMap;

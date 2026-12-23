@@ -67,6 +67,7 @@ sub isImplemented_j2_1 {
         }
         return 0;
 }
+BEGIN { *isImplemented_jsig_Class_Object = \&isImplemented_j2_1; }
 
 
 sub isImplemented_j2_2 {
@@ -79,6 +80,7 @@ sub isImplemented_j2_2 {
         }
         return 0;
 }
+BEGIN { *isImplemented_jsig_String_Object = \&isImplemented_j2_2; }
 
 sub isImplemented {
     my ($invocant, @arguments) = @_;

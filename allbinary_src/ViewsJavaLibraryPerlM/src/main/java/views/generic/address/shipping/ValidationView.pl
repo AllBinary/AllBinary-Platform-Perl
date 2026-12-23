@@ -40,8 +40,7 @@ sub isValid {
         my $size = $self->{streetAddressList}->size();
         for (my $index = 0; $index < $size; $index++) {
             my $streetAddress = $self->{streetAddressList}->get($index);
-            if (java::lang::Object::jsame($streetAddress->isValid(), 0)
-            ) {
+            if ($streetAddress->isValid() == 0) {
                 $self->{streetAddressList}->remove($streetAddress);
             }
         }

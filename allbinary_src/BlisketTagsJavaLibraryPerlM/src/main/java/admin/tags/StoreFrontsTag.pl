@@ -116,17 +116,16 @@ sub doStartTag {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
                     my $storeFrontData = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance();
-                    if ($self->getCommand()->compareTo($storeFrontData->{SELECT}) == 0) {
+                    if (($self->getCommand() cmp $storeFrontData->{SELECT}) == 0) {
                         $self->{pageContext}->getOut()->print($self->generateSelect());
-                    } elsif ($self->getCommand()->compareTo($storeFrontData->{INSTALL}) == 0) {
+                    } elsif (($self->getCommand() cmp $storeFrontData->{INSTALL}) == 0) {
                         $self->getPropertiesHashMap()->put("current", $self->getCurrent());
                         $self->getPropertiesHashMap()->put("total", $self->getTotal());
-                        if (java::lang::Object::jsame(int($self->getCurrent() // java::lang::Object::jnpe()), int($self->getTotal() // java::lang::Object::jnpe()))
-            ) {
+                        if (int($self->getCurrent() // java::lang::Object::jnpe()) == int($self->getTotal() // java::lang::Object::jnpe())) {
                             return ((((($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE'))) & 4294967295) ^ 2147483648) - 2147483648);
                         }
                         $self->install();
-                    } elsif ($self->getCommand()->compareTo($storeFrontData->{INSTALL_COMPLETE}) == 0) {
+                    } elsif (($self->getCommand() cmp $storeFrontData->{INSTALL_COMPLETE}) == 0) {
                         $self->sendStoreCreatedEmails();
                     } else {
                         return (((($self->SUPER::doStartTag()) & 4294967295) ^ 2147483648) - 2147483648);

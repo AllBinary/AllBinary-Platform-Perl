@@ -36,12 +36,14 @@ sub isCollision_j2_1 {
             return 1;
         }
 }
+BEGIN { *isCollision_jsig_Rectangle_GPoint = \&isCollision_j2_1; }
 
 
 sub isCollision_j2_2 {
     my ($class, $rectangle1, $rectangle2) = @_;
         return 'org::allbinary::collision::RectangleCollisionUtil'->isCollision($rectangle1->{x}, $rectangle1->{y}, $rectangle1->{x} + $rectangle1->{width}, $rectangle1->{y} + $rectangle1->{height}, $rectangle2->{x}, $rectangle2->{y}, $rectangle2->{x} + $rectangle2->{width}, $rectangle2->{y} + $rectangle2->{height});
 }
+BEGIN { *isCollision_jsig_Rectangle_Rectangle = \&isCollision_j2_2; }
 
 
 sub isCollision_j8 {

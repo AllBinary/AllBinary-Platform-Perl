@@ -27,7 +27,7 @@ sub flattenCubicBezier {
         my $fixedPoint = ($java::lang::Object::jloaded{'org::allbinary::animation::FixedPoint'} // java::lang::Object::jload('org::allbinary::animation::FixedPoint'))->getInstance();
         my $steps = 10;
         for (my $i = 1; $i <= $steps; $i++) {
-            my $t = $fixedPoint->div($fixedPoint->toFixed($i), $fixedPoint->toFixed($steps));
+            my $t = $fixedPoint->div($fixedPoint->toFixed_jsig_DOUBLE($i), $fixedPoint->toFixed_jsig_FLOAT($steps));
             my $mt = (((($fixedPoint->{ONE} - $t) & 4294967295) ^ 2147483648) - 2147483648);
             my $mt3 = $fixedPoint->mul($fixedPoint->mul($mt, $mt), $mt);
             my $mt2t3 = ((((3 * $fixedPoint->mul($fixedPoint->mul($mt, $mt), $t)) & 4294967295) ^ 2147483648) - 2147483648);

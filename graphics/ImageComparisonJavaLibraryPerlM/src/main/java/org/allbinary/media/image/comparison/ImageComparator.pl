@@ -52,7 +52,7 @@ sub process {
             my $colorCacheable2 = $automaticCacheInterface->get($colorInteger);
             my $color2 = $colorCacheable->getColor();
             if ($self->{imageComparatorConstraintsInterface}->isColorAllowed(0, $point, $color) || $self->{imageComparatorConstraintsInterface}->isColorAllowed(1, $point, $color2)) {
-                if (abs((((($rgb1 - $rgb2) & 4294967295) ^ 2147483648) - 2147483648)) <= $imageComparisonInfo->getTolerance()) {
+                if (((((abs((((($rgb1 - $rgb2) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648) <= $imageComparisonInfo->getTolerance()) {
                     (++$imageComparisonInfo->{pixelsThatMatch} > 2147483647 && ($imageComparisonInfo->{pixelsThatMatch} = -2147483648));
                 } else {
                     $imageComparisonInfo->add(($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::pixel::PixelDeltaFactory'} // java::lang::Object::jload('org::allbinary::media::image::comparison::pixel::PixelDeltaFactory'))->getInstance($point->getX(), $point->getY(), $rgb1, $rgb2));

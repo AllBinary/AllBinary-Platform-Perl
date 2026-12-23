@@ -34,7 +34,7 @@ sub encode {
             my $array = $value;
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             for (my $index = 0; $index < scalar(@{$array}); $index++) {
-                $stringBuffer->append(java::lang::Object::jstring($array->[$index]));
+                $stringBuffer->append(("" . ($array->[$index])));
                 if ($index < ((((scalar(@{$array}) - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
                     $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
                 }

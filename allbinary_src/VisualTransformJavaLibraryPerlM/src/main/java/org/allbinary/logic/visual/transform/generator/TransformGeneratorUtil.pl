@@ -48,7 +48,7 @@ sub generate_j3_1 {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                 $self->{logUtil}->putF("Generating View: " . ($transformInfoInterface->getName() // 'null'), $self, "generate()");
             }
-            my $componentInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::TransformFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::TransformFactory'))->getInstance()->getInstance($abeClientInformation, $transformInfoInterface->getName(), $ownerTransformInfoInterface);
+            my $componentInterface = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::TransformFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::TransformFactory'))->getInstance()->getInstance_jsig_AbeClientInformationInterface_String_TransformInfoInterface($abeClientInformation, $transformInfoInterface->getName(), $ownerTransformInfoInterface);
             my $result = $componentInterface->view();
             my $httpTransformInfoInterface = $componentInterface->getTransformInfoInterface();
             my $inputOutputTypeData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::InputOutputTypeData'} // java::lang::Object::jload('org::allbinary::logic::io::InputOutputTypeData'))->getInstance();
@@ -67,13 +67,15 @@ sub generate_j3_1 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *generate_jsig_AbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface = \&generate_j3_1; }
 
 
 # throws Exception
 sub generate_j3_2 {
     my ($self, $abeClientInformation, $transformInfoDomNode, $ownerTransformInfoInterface) = @_;
-        $self->generate($abeClientInformation, $transformInfoDomNode->getTransformInfoInterface(), $ownerTransformInfoInterface);
+        $self->generate_jsig_AbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface($abeClientInformation, $transformInfoDomNode->getTransformInfoInterface(), $ownerTransformInfoInterface);
 }
+BEGIN { *generate_jsig_AbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface = \&generate_j3_2; }
 
 sub generate {
     my ($invocant, @arguments) = @_;

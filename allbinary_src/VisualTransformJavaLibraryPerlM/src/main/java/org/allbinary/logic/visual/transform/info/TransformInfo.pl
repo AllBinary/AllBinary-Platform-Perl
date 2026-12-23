@@ -267,7 +267,7 @@ sub setObjectConfigFileName {
 sub setObjectConfigFile {
     my ($self, $value) = @_;
         $self->{objectConfigFileName} = $value;
-        $self->setObjectConfigInterface(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'))->getInstance()->getInstance($self->{abeClientInformation}, $self, $self->getObjectConfigFilePath()));
+        $self->setObjectConfigInterface(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'))->getInstance()->getInstance_jsig_AbeClientInformationInterface_TransformInfoInterface_AbPath($self->{abeClientInformation}, $self, $self->getObjectConfigFilePath()));
 }
 
 
@@ -275,7 +275,7 @@ sub setObjectConfigFile {
 sub setObjectConfig {
     my ($self, $value) = @_;
         my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($value);
-        $self->setObjectConfigInterface(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'))->getInstance()->getInstance($self->{abeClientInformation}, $self, $document));
+        $self->setObjectConfigInterface(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigAndManipulatorFactory'))->getInstance()->getInstance_jsig_AbeClientInformationInterface_TransformInfoInterface_Document($self->{abeClientInformation}, $self, $document));
 }
 
 
@@ -438,7 +438,7 @@ sub toHashMap {
         $hashMap->put($transformInfoData->{DATAFILENAME}, $self->{dataFileName});
         $hashMap->put($transformInfoData->{DATA}, ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->encode([unpack("C*", $self->{data})]));
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $hashMap;
 }
@@ -458,7 +458,7 @@ sub toVector {
         $vector->add($self->{dataFileName});
         $vector->add(($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->encode([unpack("C*", $self->{data})]));
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $vector->add($time);
         $vector->add($time);
         return $vector;

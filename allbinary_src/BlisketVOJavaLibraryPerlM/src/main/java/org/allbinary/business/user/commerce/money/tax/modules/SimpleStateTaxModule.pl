@@ -105,7 +105,7 @@ sub isValid {
                 }
                 my $taxableStreetAddress = ($java::lang::Object::jloaded{'org::allbinary::business::user::address::StreetAddress'} // java::lang::Object::jload('org::allbinary::business::user::address::StreetAddress'))->new($streetAddressNode);
                 my $stringValidationUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance();
-                if (!($stringValidationUtil->isEmpty($country)) && !($stringValidationUtil->isEmpty($taxableStreetAddress->getCountry())) && $taxableStreetAddress->getCountry()->compareTo($self->{ALL}) == 0) {
+                if (!($stringValidationUtil->isEmpty($country)) && !($stringValidationUtil->isEmpty($taxableStreetAddress->getCountry())) && ($taxableStreetAddress->getCountry() cmp $self->{ALL}) == 0) {
                     return 1;
                 }
                 if (!($stringValidationUtil->isEmpty($country)) && !($stringValidationUtil->isEmpty($taxableStreetAddress->getCountry())) && ($country cmp $taxableStreetAddress->getCountry()) == 0) {

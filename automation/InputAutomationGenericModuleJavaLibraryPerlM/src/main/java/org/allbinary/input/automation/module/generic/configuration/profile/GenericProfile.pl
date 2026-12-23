@@ -52,7 +52,7 @@ sub _new1_1 {
         $self->{logUtil}->putF("Name: " . ($self->getName() // 'null') . " Child Nodes: " . $nodeList->getLength(), $self, "Contructor");
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $profileNode = $nodeList->item($index);
-            if ($profileNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData', 'NAME'))) == 0) {
+            if (($profileNode->getNodeName() cmp ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerData', 'NAME'))) == 0) {
                 my $genericProfileDataWorkerType = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileDataWorkerType'))->getInstance($profileNode);
                 $self->{logUtil}->putF("Adding GenericProfileDataWorkerType: " . (java::lang::Object::jstring($genericProfileDataWorkerType) // 'null'), $self, "Contructor");
                 $self->{vector}->add($genericProfileDataWorkerType);

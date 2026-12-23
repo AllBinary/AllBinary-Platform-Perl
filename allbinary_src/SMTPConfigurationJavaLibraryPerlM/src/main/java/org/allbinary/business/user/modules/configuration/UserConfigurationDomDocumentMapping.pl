@@ -39,7 +39,7 @@ sub new {
 sub toXmlDoc {
     my ($self) = @_;
         my $document = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create();
-        my $node = ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfigurationView'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfigurationView'))->new($self->{userConfigurationInterface})->toXmlNode($document);
+        my $node = ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfigurationView'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfigurationView'))->_new1_2($self->{userConfigurationInterface})->toXmlNode($document);
         $document->appendChild($node);
         return $document;
 }

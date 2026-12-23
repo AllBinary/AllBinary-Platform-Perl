@@ -64,6 +64,7 @@ sub overwrite_j2_1 {
         }
         $self->write($abFile, $data);
 }
+BEGIN { *overwrite_jsig_String_String = \&overwrite_j2_1; }
 
 
 # throws Exception
@@ -86,6 +87,7 @@ sub overwrite_j2_2 {
         }
         $self->write($abFile, $data);
 }
+BEGIN { *overwrite_jsig_AbFile_String = \&overwrite_j2_2; }
 
 sub overwrite {
     my ($invocant, @arguments) = @_;

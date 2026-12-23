@@ -129,19 +129,19 @@ sub updateImageColorRangeResults {
     my ($self, $imageAnalysisResults) = @_;
     return $self->SUPER::updateImageColorRangeResults(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::image::analysis::ImageAnalysisResults'))) && __PACKAGE__->can('SUPER::updateImageColorRangeResults');
         my $imageColorRangeResults = $imageAnalysisResults->getImageColorRangeResults();
-        $self->{matchingPixelsJTextField}->setText(java::lang::Object::jstring($imageColorRangeResults->getMatchingPixelsChecked()));
-        $self->{totalPixelsJTextField}->setText(java::lang::Object::jstring($imageColorRangeResults->getTotalPixelsChecked()));
-        $self->{percentMatchingJTextField}->setText(java::lang::Object::jstring($imageColorRangeResults->getPercent()));
+        $self->{matchingPixelsJTextField}->setText(("" . ($imageColorRangeResults->getMatchingPixelsChecked())));
+        $self->{totalPixelsJTextField}->setText(("" . ($imageColorRangeResults->getTotalPixelsChecked())));
+        $self->{percentMatchingJTextField}->setText(("" . ($imageColorRangeResults->getPercent())));
         my $imageColorResults = $imageAnalysisResults->getImageColorResults();
-        $self->{avgRedJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorAverage()->getAvgRed()));
-        $self->{avgGreenJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorAverage()->getAvgGreen()));
-        $self->{avgBlueJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorAverage()->getAvgBlue()));
-        $self->{minRedJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorRange()->getMinRed()));
-        $self->{minGreenJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorRange()->getMinGreen()));
-        $self->{minBlueJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorRange()->getMinBlue()));
-        $self->{maxRedJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorRange()->getMaxRed()));
-        $self->{maxGreenJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorRange()->getMaxGreen()));
-        $self->{maxBlueJTextField}->setText(java::lang::Object::jstring($imageColorResults->getColorRange()->getMaxBlue()));
+        $self->{avgRedJTextField}->setText(("" . ($imageColorResults->getColorAverage()->getAvgRed())));
+        $self->{avgGreenJTextField}->setText(("" . ($imageColorResults->getColorAverage()->getAvgGreen())));
+        $self->{avgBlueJTextField}->setText(("" . ($imageColorResults->getColorAverage()->getAvgBlue())));
+        $self->{minRedJTextField}->setText(("" . ($imageColorResults->getColorRange()->getMinRed())));
+        $self->{minGreenJTextField}->setText(("" . ($imageColorResults->getColorRange()->getMinGreen())));
+        $self->{minBlueJTextField}->setText(("" . ($imageColorResults->getColorRange()->getMinBlue())));
+        $self->{maxRedJTextField}->setText(("" . ($imageColorResults->getColorRange()->getMaxRed())));
+        $self->{maxGreenJTextField}->setText(("" . ($imageColorResults->getColorRange()->getMaxGreen())));
+        $self->{maxBlueJTextField}->setText(("" . ($imageColorResults->getColorRange()->getMaxBlue())));
 }
 
 use java::lang::Object ();

@@ -73,7 +73,7 @@ sub getWhithoutDashesAndSkipNumberOnlyTokens {
                     my $cleanString = $keywordVector->get($forIndex);
                     $cleanString = ($cleanString =~ s/^\s+|\s+$//gr);
                     if (index($cleanString, "-") != -1) {
-                        $cleanString = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->new("-", $commonSeps->{SPACE})->all($cleanString);
+                        $cleanString = ($java::lang::Object::jloaded{'org::allbinary::logic::string::regex::replace::Replace'} // java::lang::Object::jload('org::allbinary::logic::string::regex::replace::Replace'))->_new2_1("-", $commonSeps->{SPACE})->all($cleanString);
                     }
                     $hashSet->add($cleanString);
                     if (index($cleanString, " ") != -1) {

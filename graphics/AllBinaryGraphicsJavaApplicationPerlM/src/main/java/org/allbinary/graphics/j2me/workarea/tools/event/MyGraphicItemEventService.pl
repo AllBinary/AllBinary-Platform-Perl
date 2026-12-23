@@ -53,15 +53,15 @@ sub fire {
         for (my $i = 0; $i < scalar(@{$listeners}); $i = (((($i + (2)) & 4294967295) ^ 2147483648) - 2147483648)) {
             if (java::lang::Object::jsame(do { my $jc = $listeners->[$i]; $jc }, ref($listeners->[$i + 1]))
             ) {
-                if ($evt->getCommand()->compareTo($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::SELECT) == 0) {
+                if (($evt->getCommand() cmp $org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::SELECT) == 0) {
                     ($listeners->[$i + 1])->highlight($evt);
-                } elsif ($evt->getCommand()->compareTo($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DESELECT) == 0) {
+                } elsif (($evt->getCommand() cmp $org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DESELECT) == 0) {
                     ($listeners->[$i + 1])->deselect($evt);
-                } elsif ($evt->getCommand()->compareTo($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DELETE) == 0) {
+                } elsif (($evt->getCommand() cmp $org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DELETE) == 0) {
                     ($listeners->[$i + 1])->delete($evt);
-                } elsif ($evt->getCommand()->compareTo($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DUPLICATE) == 0) {
+                } elsif (($evt->getCommand() cmp $org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::DUPLICATE) == 0) {
                     ($listeners->[$i + 1])->duplicate($evt);
-                } elsif ($evt->getCommand()->compareTo($org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::ROTATE) == 0) {
+                } elsif (($evt->getCommand() cmp $org::allbinary::graphics::j2me::workarea::tools::event::MyGraphicItemEventService::ROTATE) == 0) {
                     ($listeners->[$i + 1])->rotate($evt);
                 }
             }

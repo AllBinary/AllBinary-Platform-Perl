@@ -33,7 +33,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         $self->setURIResolver(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::StoreUriResolver'} // java::lang::Object::jload('org::allbinary::data::tree::dom::StoreUriResolver'))->new($self->getTransformInfoInterface(), $self->getURIResolver()));
-        my $objectConfig = 'views::compound::objectConfig::CompoundContextTransformInfoObjectConfig'->new($self->{abeClientInformation}, $self->getTransformInfoInterface(), $self->getTransformInfoInterface()->getObjectConfigInterface()->toXmlDoc());
+        my $objectConfig = 'views::compound::objectConfig::CompoundContextTransformInfoObjectConfig'->new(do { my $jc = $self->{abeClientInformation}; $jc }, $self->getTransformInfoInterface(), $self->getTransformInfoInterface()->getObjectConfigInterface()->toXmlDoc());
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("\nObjectConfig: \n" . (java::lang::Object::jstring($objectConfig) // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         }

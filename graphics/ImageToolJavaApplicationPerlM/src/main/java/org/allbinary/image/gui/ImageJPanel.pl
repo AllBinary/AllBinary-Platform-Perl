@@ -46,7 +46,7 @@ sub paint {
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         if (!($self->{isDrawn})) {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{canvasStrings}->{PAINT});
-            $graphics->drawImage($self->{bufferedImage}, 0, 0, $self->{bufferedImage}->getWidth(undef), $self->{bufferedImage}->getHeight(undef), undef);
+            $graphics->drawImage(do { my $jc = $self->{bufferedImage}; $jc }, 0, 0, $self->{bufferedImage}->getWidth(undef), $self->{bufferedImage}->getHeight(undef), undef);
             $self->{isDrawn} = 1;
         }
 }

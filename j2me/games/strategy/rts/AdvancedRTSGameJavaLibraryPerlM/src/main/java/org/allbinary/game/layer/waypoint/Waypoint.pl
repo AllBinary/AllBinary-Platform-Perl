@@ -53,7 +53,7 @@ sub setAllBinaryGameLayerManager {
             die java::lang::Throwable::jnew('java::lang::RuntimeException');
         }
         $self->{endList} = $self->{ownerLayer}->getEndGeographicMapCellPositionList();
-        $self->{paths} = [map { [(undef) x ($tiledLayer->getRows())] } 1 .. ($tiledLayer->getColumns())];
+        $self->{paths} = (do { my $jd1 = $tiledLayer->getColumns(); my $jd2 = $tiledLayer->getRows(); [map { [(undef) x ($jd2)] } 1 .. ($jd1)] });
         $self->clearPaths();
 }
 

@@ -72,7 +72,7 @@ sub write {
         my $filePath = java::lang::Object::jstring($filePathStringBuffer);
         my $fileOutputStream = 'java::io::FileOutputStream'->new('java::io::File'->new($filePath));
         $fileOutputStream->write($org::allbinary::input::automation::log::FrameLog::frameBytes);
-        $fileOutputStream->write([unpack("C*", java::lang::Object::jstring($self->getFrame()))]);
+        $fileOutputStream->write([unpack("C*", ("" . ($self->getFrame())))]);
         $fileOutputStream->write("\n");
         $fileOutputStream->write($org::allbinary::input::automation::log::FrameLog::info);
         $fileOutputStream->write([unpack("C*", java::lang::Object::jstring($self->{infoStringBuffer}))]);

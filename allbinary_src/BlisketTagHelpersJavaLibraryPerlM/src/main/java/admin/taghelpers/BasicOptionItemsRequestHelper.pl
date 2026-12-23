@@ -102,7 +102,7 @@ sub getHashMap {
         $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_ITEM // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_NINE_ITEM')), $self->{optionItem}->get(8));
         $values->put(($org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData::OPTION_ONE_NINE_VALUE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::option::BasicOptionItemData', 'OPTION_ONE_NINE_VALUE')), $self->{optionValue}->get(8));
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }
@@ -113,7 +113,7 @@ sub insert {
     return $self->SUPER::insert(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::insert');
         try {
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+            my $time = ("" . ("" . ($calendar->getTimeInMillis())));
             my $values = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
             $values->add($self->{id});
             my $size = $self->{optionValue}->size();

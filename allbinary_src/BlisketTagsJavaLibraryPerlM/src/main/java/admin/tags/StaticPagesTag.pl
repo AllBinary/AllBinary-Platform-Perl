@@ -101,13 +101,13 @@ sub doStartTag {
         try {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo(($org::allbinary::logic::control::search::SearchData::GENERATESTATICPAGES // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'GENERATESTATICPAGES'))) == 0) {
+                    if (($self->getCommand() cmp ($org::allbinary::logic::control::search::SearchData::GENERATESTATICPAGES // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'GENERATESTATICPAGES'))) == 0) {
                         $self->getPropertiesHashMap()->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoData'))->getInstance()->{TEMPLATEFILENAME}, $self->{xslFile});
                         my $output = $self->generateStaticPages();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output);
                         }
-                    } elsif ($self->getCommand()->compareTo(($org::allbinary::logic::control::search::SearchData::MAKEPUBLIC // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'MAKEPUBLIC'))) == 0) {
+                    } elsif (($self->getCommand() cmp ($org::allbinary::logic::control::search::SearchData::MAKEPUBLIC // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'MAKEPUBLIC'))) == 0) {
                         my $output = $self->makePublic();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print($output);

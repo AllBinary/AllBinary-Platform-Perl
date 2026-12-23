@@ -41,7 +41,7 @@ sub new {
 sub setMaxLength {
     my ($self, $length) = @_;
     return $self->SUPER::setMaxLength(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setMaxLength');
-        $self->{length} = ("" . $length);
+        $self->{length} = ("" . ("" . ($length)));
         $self->addAttribute($self->{MAXLENGTH}, $self->{length});
 }
 
@@ -49,7 +49,7 @@ sub setMaxLength {
 sub setSize {
     my ($self, $size) = @_;
     return $self->SUPER::setSize(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setSize');
-        $self->{size} = ("" . $size);
+        $self->{size} = ("" . ("" . ($size)));
         $self->addAttribute($self->{MAXLENGTH}, $self->{size});
 }
 

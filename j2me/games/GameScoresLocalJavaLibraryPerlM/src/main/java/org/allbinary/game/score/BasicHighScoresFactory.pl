@@ -41,7 +41,7 @@ sub fetchHighScoresPreload {
     my ($self, $gameInfo, $highScoresResultsListener, $preload) = @_;
     return $self->SUPER::fetchHighScoresPreload(@_[1..$#_]) if (@_ != 4 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::game::GameInfo'))) && __PACKAGE__->can('SUPER::fetchHighScoresPreload');
         try {
-            do { my $ja = $self->{highScoresArray}; my $ji = 0; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::score::RecordStoreHighScores'} // java::lang::Object::jload('org::allbinary::game::score::RecordStoreHighScores'))->getInstance($self->{abeClientInformation}, $gameInfo, $self->{TOP}, $self->{PERSONAL_HIGH_SCORES}, $self->{SCORES}, ($java::lang::Object::jloaded{'org::allbinary::game::score::ScoreComparator'} // java::lang::Object::jload('org::allbinary::game::score::ScoreComparator'))->new(1)) };
+            do { my $ja = $self->{highScoresArray}; my $ji = 0; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::game::score::RecordStoreHighScores'} // java::lang::Object::jload('org::allbinary::game::score::RecordStoreHighScores'))->getInstance(do { my $jc = $self->{abeClientInformation}; $jc }, $gameInfo, $self->{TOP}, $self->{PERSONAL_HIGH_SCORES}, $self->{SCORES}, ($java::lang::Object::jloaded{'org::allbinary::game::score::ScoreComparator'} // java::lang::Object::jload('org::allbinary::game::score::ScoreComparator'))->new(1)) };
             $highScoresResultsListener->setHighScoresArray($self->{highScoresArray});
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);

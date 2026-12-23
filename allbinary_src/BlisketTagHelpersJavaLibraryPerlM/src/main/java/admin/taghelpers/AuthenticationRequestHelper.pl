@@ -67,9 +67,9 @@ sub generateNewPassword {
     my ($self) = @_;
     return $self->SUPER::generateNewPassword(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::generateNewPassword');
         if (defined($self->{weblisketSession}) && defined($self->{weblisketSession}->getId())) {
-            my $startIndex = java::lang::Object::jstring_call($self->{weblisketSession}->getId(), 'length');
+            my $startIndex = length($self->{weblisketSession}->getId());
             if ($startIndex >= 8) {
-                return java::lang::Object::jstring_call($self->{weblisketSession}->getId(), 'substring', $startIndex - 8);
+                return do { my $js = $self->{weblisketSession}->getId(); my $jsb = $startIndex - 8; $jsb >= 0 && $jsb <= length($js) ? substr($js, $jsb) : java::lang::Object::jsubstring($js, $jsb) };
             } else {
                 die java::lang::Throwable::jnew('java::lang::Exception', "Error Generating New Password");
             }
@@ -90,8 +90,8 @@ sub newPassword {
             }
             my $userEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::UserEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::UserEntityFactory'))->getInstance();
             my $userInterface = $userEntityInterface->getUser($userName);
-            if ($userInterface->getMainEmail()->compareTo($email) != 0) {
-                if (defined($userInterface->getSecondaryEmail()) && $userInterface->getSecondaryEmail()->compareTo($email) != 0) {
+            if (($userInterface->getMainEmail() cmp $email) != 0) {
+                if (defined($userInterface->getSecondaryEmail()) && ($userInterface->getSecondaryEmail() cmp $email) != 0) {
                     if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{TAGHELPER})) {
                         $self->{logUtil}->putF("Requested Email Is Not In User Profile", $self, "newPassword()");
                     }

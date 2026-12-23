@@ -46,7 +46,7 @@ sub getInstance_j3_1 {
     my ($self, $abeClientInformation, $transformInfoInterface, $objectConfigFileAbPath) = @_;
         try {
             my $data = ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::file::CryptFileReader'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::file::CryptFileReader'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{UNCRYPTED_EXTENSION}, ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::objectConfig::TransformInfoObjectConfigData'))->getInstance()->{ENCRYPTED_EXTENSION})->get($objectConfigFileAbPath);
-            return $self->getInstance($abeClientInformation, $transformInfoInterface, ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($data));
+            return $self->getInstance_jsig_AbeClientInformationInterface_TransformInfoInterface_Document($abeClientInformation, $transformInfoInterface, ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($data));
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -56,6 +56,7 @@ sub getInstance_j3_1 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_AbeClientInformationInterface_TransformInfoInterface_AbPath = \&getInstance_j3_1; }
 
 
 # throws Exception
@@ -106,6 +107,7 @@ sub getInstance_j3_2 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_AbeClientInformationInterface_TransformInfoInterface_Document = \&getInstance_j3_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

@@ -210,29 +210,29 @@ sub isValid {
                     my $rangeDate = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
                     if (($self->{command} cmp $self->{VIEWORDERSINLASTHOUR}) == 0) {
                         my $oneHour = do { use integer; do { use integer; 60 * 60 } * 1000 };
-                        $rangeDate = java::lang::Object::jstring($oneHour);
+                        $rangeDate = ("" . ($oneHour));
                     } elsif (($self->{command} cmp $self->{VIEWORDERSINLASTDAY}) == 0) {
                         my $oneDay = do { use integer; do { use integer; do { use integer; 24 * 60 } * 60 } * 1000 };
-                        $rangeDate = java::lang::Object::jstring($oneDay);
+                        $rangeDate = ("" . ($oneDay));
                     } elsif (($self->{command} cmp $self->{VIEWORDERSINLASTWEEK}) == 0) {
                         my $oneWeek = do { use integer; do { use integer; do { use integer; do { use integer; 7 * 24 } * 60 } * 60 } * 1000 };
-                        $rangeDate = java::lang::Object::jstring($oneWeek);
+                        $rangeDate = ("" . ($oneWeek));
                     } elsif (($self->{command} cmp $self->{VIEWORDERSINLAST30DAYS}) == 0) {
                         my $thirtyDays = do { use integer; do { use integer; do { use integer; do { use integer; 30 * 24 } * 60 } * 60 } * 1000 };
-                        $rangeDate = java::lang::Object::jstring($thirtyDays);
+                        $rangeDate = ("" . ($thirtyDays));
                     } elsif (($self->{command} cmp $self->{VIEWALLORDERS}) == 0) {
-                        $rangeDate = java::lang::Object::jstring($currentTime);
+                        $rangeDate = ("" . ($currentTime));
                     }
                     my $rangeDateLong = int($rangeDate // java::lang::Object::jnpe());
-                    $self->{fromDate} = java::lang::Object::jstring(do { use integer; $currentTime - $rangeDateLong });
-                    my $time = ("" . java::lang::Object::jstring($currentTime));
+                    $self->{fromDate} = ("" . (do { use integer; $currentTime - $rangeDateLong }));
+                    my $time = ("" . ("" . ($currentTime)));
                     $self->{toDate} = $time;
                 } elsif (($self->{dateType} cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TYPECAESAR // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'TYPECAESAR'))) == 0) {
                     my $calendar = 'java::util::Calendar'->getInstance();
                     ($java::lang::Object::jloaded{'org::allbinary::time::TimeUtil'} // java::lang::Object::jload('org::allbinary::time::TimeUtil'))->getInstance()->setCalendar($calendar, $self->{fromYear}, $self->{fromMonth}, $self->{fromDay}, $self->{fromHour});
-                    $self->{fromDate} = java::lang::Object::jstring($calendar->getTimeInMillis());
+                    $self->{fromDate} = ("" . ($calendar->getTimeInMillis()));
                     ($java::lang::Object::jloaded{'org::allbinary::time::TimeUtil'} // java::lang::Object::jload('org::allbinary::time::TimeUtil'))->getInstance()->setCalendar($calendar, $self->{toYear}, $self->{toMonth}, $self->{toDay}, $self->{toHour});
-                    $self->{toDate} = java::lang::Object::jstring($calendar->getTimeInMillis());
+                    $self->{toDate} = ("" . ($calendar->getTimeInMillis()));
                 }
                 if (($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isEmpty($self->{toDate}) || length($self->{toDate}) > $self->{MAXLEN}) {
                     $isValid = 0;

@@ -77,11 +77,11 @@ sub load {
             for (my $index = 0; $index < $size; $index++) {
                 my $key = $objectArray->[$index];
                 my $value = $svg->opt($key);
-                if (java::lang::Object::jequals($self->{shapeTypeFactory}->{KEY_LINE}, $key)) {
+                if (($self->{shapeTypeFactory}->{KEY_LINE} eq $key)) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{LINE});
                 } elsif (java::lang::Object::jequals($self->{shapeTypeFactory}, $key)) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{CIRCLE});
-                } elsif (java::lang::Object::jequals($self->{shapeTypeFactory}->{KEY_RECT}, $key) || java::lang::Object::jequals($self->{shapeTypeFactory}->{KEY_RECTANGLE}, $key)) {
+                } elsif (($self->{shapeTypeFactory}->{KEY_RECT} eq $key) || ($self->{shapeTypeFactory}->{KEY_RECTANGLE} eq $key)) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{RECTANGLE});
                 }
             }
@@ -214,10 +214,10 @@ sub readInt {
 
 sub toInt {
     my ($self, $value, $key) = @_;
-        if ((Scalar::Util::blessed($value) && $value->isa('org::allbinary::animation::Number'))) {
+        if ((defined($value) && !ref($value) && Scalar::Util::looks_like_number($value))) {
             return int(java::lang::Object::jround_long((($value) // java::lang::Object::jnpe())));
         }
-        if ((Scalar::Util::blessed($value) && $value->isa('String'))) {
+        if ((defined($value) && !ref($value))) {
             return int(java::lang::Object::jround_long(($value + 0)));
         }
         die java::lang::Throwable::jnew('java::lang::IllegalArgumentException', ($self->{ERROR_INVALID_NUMBER_PREFIX} // 'null') . ($key // 'null'));
@@ -257,7 +257,7 @@ sub main {
         for (my $index = 0; $index < $size; $index++) {
             my $size2 = scalar(@{$points->[$index]});
             for (my $index2 = 0; $index2 < $size2; $index2++) {
-                $stringBuilder->appendint(int($points->[$index]->[$index2]));
+                $stringBuilder->appendint($points->[$index]->[$index2]);
                 $stringBuilder->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{COMMA});
             }
         }

@@ -30,7 +30,7 @@ sub new {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyData'))->getInstance()->{VALUE}));
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'))->_new1_1(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyData'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::font::FontFamilyData'))->getInstance()->{VALUE}));
         # super(...) made $self above
     return $self;
 }
@@ -38,7 +38,7 @@ sub _new0 {
 
 sub _new1 {
     my ($class, $node) = @_;
-    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'))->new($node));
+    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'))->_new1_2($node));
         # super(...) made $self above
     return $self;
 }

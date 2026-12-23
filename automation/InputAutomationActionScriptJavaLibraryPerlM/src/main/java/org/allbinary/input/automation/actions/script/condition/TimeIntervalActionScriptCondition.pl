@@ -46,7 +46,7 @@ sub _new1 {
             my $nodeList = $actionNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::TIME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'TIME'))) == 0) {
+                if (($childNode->getNodeName() cmp ($org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData::TIME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionData', 'TIME'))) == 0) {
                     my $interval = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setTimeDelayHelper(($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(("" . ($interval))));
                 } else {

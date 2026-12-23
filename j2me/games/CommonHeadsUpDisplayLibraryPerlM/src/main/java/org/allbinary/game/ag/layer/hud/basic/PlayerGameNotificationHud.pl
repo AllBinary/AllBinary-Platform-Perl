@@ -139,7 +139,7 @@ sub setAndRemoveProcess {
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
         my $time = $self->{gameNotification}->{timeList}->removeAt(0);
-        my $iTime = int($time // java::lang::Object::jnpe()) * 1000;
+        my $iTime = ((((int($time // java::lang::Object::jnpe()) * 1000) & 4294967295) ^ 2147483648) - 2147483648);
         if ($iTime == 0) {
             $iTime = 500;
         }
@@ -168,7 +168,7 @@ sub setNextUnremoveableProcess {
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
         my $time = $self->{permanentGameNotification}->{timeList}->{objectArray}->[$index];
-        do { my $jo = $self->{timeDelayHelper}; $jo->{delay} = int($time // java::lang::Object::jnpe()) * 1000 };
+        do { my $jo = $self->{timeDelayHelper}; $jo->{delay} = ((((int($time // java::lang::Object::jnpe()) * 1000) & 4294967295) ^ 2147483648) - 2147483648) };
         $self->setBasicColorP($self->{permanentGameNotification}->{colorList}->{objectArray}->[$index]);
         $self->{circularIndexUtil}->next();
 }

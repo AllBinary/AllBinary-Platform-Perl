@@ -45,7 +45,7 @@ sub init {
     return $self->SUPER::init(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'))) && __PACKAGE__->can('SUPER::init');
         $self->{geographicMapInterface} = $geographicMapInterface;
         my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        $self->{costArray} = [map { [(undef) x ($tiledLayer->getRows())] } 1 .. ($tiledLayer->getColumns())];
+        $self->{costArray} = (do { my $jd1 = $tiledLayer->getColumns(); my $jd2 = $tiledLayer->getRows(); [map { [(undef) x ($jd2)] } 1 .. ($jd1)] });
         my $basicGeographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
         my $node = undef;
         my $sizeX = scalar(@{$self->{costArray}});

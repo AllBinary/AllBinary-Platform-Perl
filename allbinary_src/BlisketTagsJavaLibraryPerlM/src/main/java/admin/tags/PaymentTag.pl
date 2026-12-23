@@ -79,7 +79,7 @@ sub doStartTag {
                 $self->{propertiesHashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
                 $self->{propertiesHashMap}->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}, $self->{storeName});
                 if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'SELECT'))) == 0) {
+                    if (($self->getCommand() cmp ($org::allbinary::business::user::commerce::money::payment::PaymentData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'SELECT'))) == 0) {
                         my $output = $self->select();
                         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                             $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");

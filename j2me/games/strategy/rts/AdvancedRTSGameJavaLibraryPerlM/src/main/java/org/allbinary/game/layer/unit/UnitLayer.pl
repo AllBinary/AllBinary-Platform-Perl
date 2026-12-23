@@ -556,7 +556,7 @@ sub turnTo {
             ) {
                 if (!java::lang::Object::jsame($self->{steeringInsideGeographicMapCellPosition}, $nextUnvisitedPathGeographicMapCellPosition)
             ) {
-                    if (abs($dx) > abs($dy) && $dy != 0) {
+                    if (((((abs($dx)) & 4294967295) ^ 2147483648) - 2147483648) > ((((abs($dy)) & 4294967295) ^ 2147483648) - 2147483648) && $dy != 0) {
                         $self->handleDeltalY($dx, $dy);
                     } elsif ($dx != 0) {
                         $self->handleDeltalX($dx, $dy);

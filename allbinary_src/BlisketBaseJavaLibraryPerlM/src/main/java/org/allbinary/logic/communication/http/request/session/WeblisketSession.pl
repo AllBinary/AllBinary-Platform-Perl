@@ -41,7 +41,7 @@ sub _new2 {
 
 sub _new2_1 {
     my ($class, $hashMap, $pageContext) = @_;
-    my $self = _new2($class, $hashMap, $pageContext->getRequest());
+    my $self = _new2_2($class, $hashMap, $pageContext->getRequest());
         # this(...) made $self above
     return $self;
 }
@@ -93,7 +93,7 @@ sub setAuthenticated_j0 {
 
 sub setRole {
     my ($self, $aRole) = @_;
-        $self->{session}->setAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), $aRole);
+        $self->{session}->setAttribute(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')), $aRole);
 }
 
 
@@ -166,7 +166,7 @@ sub getStoreName {
 # throws Exception
 sub getRole {
     my ($self) = @_;
-        my $userRole = $self->{session}->getAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
+        my $userRole = $self->{session}->getAttribute(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')));
         if (defined($userRole)) {
             return ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleB'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleB'))->getRole($userRole->getBasicUserRole()->getRole());
         } else {
@@ -210,7 +210,7 @@ sub clear {
     my ($self) = @_;
         $self->{session}->removeAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::AUTHENTICATED // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'AUTHENTICATED')));
         $self->{session}->removeAttribute(($org::allbinary::logic::communication::http::request::session::WeblisketSessionData::TIMEOUT // java::lang::Object::jstatic('org::allbinary::logic::communication::http::request::session::WeblisketSessionData', 'TIMEOUT')));
-        $self->{session}->removeAttribute(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
+        $self->{session}->removeAttribute(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')));
         $self->{session}->removeAttribute(($org::allbinary::business::user::UserData::USERNAME // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'USERNAME')));
 }
 

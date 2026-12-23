@@ -101,10 +101,10 @@ sub doStartTag {
         try {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
-                    if ($self->getCommand()->compareTo(($org::allbinary::business::user::address::BillingAddressData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'SELECT'))) == 0) {
+                    if (($self->getCommand() cmp ($org::allbinary::business::user::address::BillingAddressData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'SELECT'))) == 0) {
                         $self->set();
                         return (((($self->{EVAL_BODY_INCLUDE}) & 4294967295) ^ 2147483648) - 2147483648);
-                    } elsif ($self->getCommand()->compareTo(($org::allbinary::business::user::address::BillingAddressData::SETTOSHIPPINGADDRESS // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'SETTOSHIPPINGADDRESS'))) == 0) {
+                    } elsif (($self->getCommand() cmp ($org::allbinary::business::user::address::BillingAddressData::SETTOSHIPPINGADDRESS // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'SETTOSHIPPINGADDRESS'))) == 0) {
                         $self->setToShippingAddress();
                     } else {
                         return (((($self->SUPER::doStartTag()) & 4294967295) ^ 2147483648) - 2147483648);

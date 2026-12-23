@@ -313,7 +313,7 @@ sub toString {
         $stringBuffer->append(" GL_EXTENSIONS: ");
         try {
             my $tokenizer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::tokens::Tokenizer'} // java::lang::Object::jload('org::allbinary::logic::string::tokens::Tokenizer'))->new($commonSeps->{SPACE});
-            my $list = $tokenizer->getTokensFromString($self->{glExtensions}, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
+            my $list = $tokenizer->getTokensFromString(do { my $jc = $self->{glExtensions}; $jc }, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new());
             my $size = $list->size();
             for (my $index = 0; $index < $size; $index++) {
                 $stringBuffer->append($commonSeps->{NEW_LINE});

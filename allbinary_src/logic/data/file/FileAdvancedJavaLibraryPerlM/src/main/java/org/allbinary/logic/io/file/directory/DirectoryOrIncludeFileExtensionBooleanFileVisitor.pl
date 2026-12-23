@@ -59,7 +59,7 @@ sub visit_jsig_AbFile {
         if ($file->isDirectory()) {
             return 1;
         }
-        if (!defined($self->{includesString}) || $file->getAbsolutePath()->indexOf($self->{includesString}) >= 0) {
+        if (!defined($self->{includesString}) || index($file->getAbsolutePath(), $self->{includesString}) >= 0) {
             return $self->SUPER::visit($file);
         } else {
             return 0;
@@ -68,7 +68,7 @@ sub visit_jsig_AbFile {
 
 sub visit {
 return $_[0]->visit_jsig_AbFile(@_[1..$#_]) if @_ == 2 && (!defined($_[1]) || UNIVERSAL::isa($_[1], 'org::allbinary::logic::io::file::AbFile'));
-return $_[0]->SUPER::visit(@_[1..$#_]) if @_ == 2;
+return $_[0]->visit_jsig_Object(@_[1..$#_]) if @_ == 2;
     return $_[0]->SUPER::visit(@_[1..$#_]) if @_ != 2 && __PACKAGE__->can('SUPER::visit');
     return $_[0]->visit_jsig_AbFile(@_[1..$#_]);
 }

@@ -52,12 +52,12 @@ sub getEventHandler {
             $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "getEventHandler");
         }
         my $userEmailEventHandler = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::event::handler::UserEmailEventHandler'))->new();
-        $userEmailEventHandler->addListener(($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'))->new());
+        $userEmailEventHandler->addListener_jsig_UserEmailEventListenerInterface(($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::event::modules::log::LogUserEmailEventListenerModule'))->new());
         my $size = $userVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $userInterface = $userVector->get($index);
             my $vector = 'org::allbinary::logic::communication::smtp::event::handler::EmailEventHandlerUtil'->getUserEmailEventListenerVector($abeClientInformation, $userEmailEventNameData, $userInterface);
-            $userEmailEventHandler->addListener($vector);
+            $userEmailEventHandler->addListener_jsig_BasicArrayList($vector);
         }
         return $userEmailEventHandler;
 }

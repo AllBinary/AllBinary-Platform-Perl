@@ -129,8 +129,8 @@ sub createBufferedImage6 {
         my $height = $imageData->{height};
         my $d_newWidth = $newWidth;
         my $d_newHeight = $newHeight;
-        my $widthRatio = do { my $jl = $d_newWidth; my $jr = $width; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-        my $heightRatio = do { my $jl = $d_newHeight; my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $widthRatio = do { my $jl = $d_newWidth; my $jr = $width; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+        my $heightRatio = do { my $jl = $d_newHeight; my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
         my $ratioX = 1.0;
         my $ratioY = 1.0;
         if ($scale) {

@@ -33,6 +33,7 @@ sub getInstance_j1_1 {
     my ($class, $hashMap) = @_;
         return ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::Item'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::Item'))->new($hashMap);
 }
+BEGIN { *getInstance_jsig_HashMap = \&getInstance_j1_1; }
 
 
 # throws Exception, MoneyException
@@ -40,6 +41,7 @@ sub getInstance_j1_2 {
     my ($class, $request) = @_;
         return ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::Item'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::Item'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($request)->toHashMap());
 }
+BEGIN { *getInstance_jsig_HttpServletRequest = \&getInstance_j1_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

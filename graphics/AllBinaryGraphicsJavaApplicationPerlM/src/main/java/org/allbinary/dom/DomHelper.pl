@@ -122,7 +122,7 @@ sub getChildNodeList {
         my $numberOfNodes = $nodeList->getLength();
         for (my $index = 0; $index < $numberOfNodes; $index++) {
             my $node = $nodeList->item($index);
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
+            if (($node->getNodeName() cmp $nodeName) == 0) {
                 return $node->getChildNodes();
             }
         }
@@ -168,12 +168,13 @@ sub searchNodeList_j2_1 {
         for (my $index = 0; $index < $numberOfNodes; $index++) {
             my $node = $nodeList->item($index);
             $self->{logUtil}->putF("NodeName: " . ($node->getNodeName() // 'null'), $self, "searchNodeList");
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
+            if (($node->getNodeName() cmp $nodeName) == 0) {
                 return $node;
             }
         }
         die java::lang::Throwable::jnew('java::lang::Exception', ($nodeName // 'null') . " Node Not Found in search");
 }
+BEGIN { *searchNodeList_jsig_String_NodeList = \&searchNodeList_j2_1; }
 
 
 # throws Exception
@@ -183,12 +184,13 @@ sub searchNodeList_j2_2 {
         for (my $index = 0; $index < $numberOfNodes; $index++) {
             my $node = $nodeList->get($index);
             $self->{logUtil}->putF("NodeName: " . ($node->getNodeName() // 'null'), $self, "searchNodeList");
-            if ($node->getNodeName()->compareTo($nodeName) == 0) {
+            if (($node->getNodeName() cmp $nodeName) == 0) {
                 return $node;
             }
         }
         die java::lang::Throwable::jnew('java::lang::Exception', ($nodeName // 'null') . " Node Not Found in search");
 }
+BEGIN { *searchNodeList_jsig_String_BasicArrayList = \&searchNodeList_j2_2; }
 
 sub searchNodeList {
     my ($invocant, @arguments) = @_;

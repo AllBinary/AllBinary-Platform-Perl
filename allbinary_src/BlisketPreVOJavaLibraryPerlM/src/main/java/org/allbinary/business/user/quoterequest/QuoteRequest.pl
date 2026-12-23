@@ -158,7 +158,7 @@ sub toVector {
         $values->add($self->{timeFrame});
         $values->add($self->{comments});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $values->add($time);
         $values->add($time);
         return $values;
@@ -176,7 +176,7 @@ sub toHashMap {
         $values->put($quoteRequestData->{TIMEFRAME}, $self->{timeFrame});
         $values->put($quoteRequestData->{COMMENTS}, $self->{comments});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }

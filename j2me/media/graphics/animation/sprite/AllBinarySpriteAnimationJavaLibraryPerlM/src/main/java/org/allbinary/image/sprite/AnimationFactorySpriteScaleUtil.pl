@@ -51,8 +51,8 @@ sub createImage {
         my $sprite = undef;
         my $scaledImage = undef;
         if ($scaleWidth != 0 && $scaleHeight != 0) {
-            my $scaleX = do { my $jl = ($scaleWidth); my $jr = ($width); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-            my $scaleY = do { my $jl = ($scaleHeight); my $jr = ($height); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+            my $scaleX = do { my $jl = ($scaleWidth); my $jr = ($width); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+            my $scaleY = do { my $jl = ($scaleHeight); my $jr = ($height); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
             if (($scaleX == 1.0 && $scaleY == 1.0) || ($scaleX == 0.0 || $scaleY == 0.0)) {
                 $scaledImage = $self->{openGLUtil}->addImage($image);
                 $sprite = $spriteFactory->createSprite($scaledImage, $width, $height);
@@ -62,10 +62,10 @@ sub createImage {
                     my $height2 = $self->{j2seMath}->round(($scaleHeight) - 0.5);
                     my $multiplesOf16Width = int($width2 / 16);
                     my $by16Width = (((($multiplesOf16Width * 16) & 4294967295) ^ 2147483648) - 2147483648);
-                    $scaleX = do { my $jl = ($by16Width); my $jr = $width; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                    $scaleX = do { my $jl = ($by16Width); my $jr = $width; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                     my $multiplesOf16Height = int($height2 / 16);
                     my $by16Height = (((($multiplesOf16Height * 16) & 4294967295) ^ 2147483648) - 2147483648);
-                    $scaleY = do { my $jl = ($by16Height); my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                    $scaleY = do { my $jl = ($by16Height); my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                     if ($scaleWidth < $width) {
                         $scaleX = $scaleX * 2.35;
                     }

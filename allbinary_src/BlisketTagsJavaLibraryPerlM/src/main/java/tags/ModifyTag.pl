@@ -120,17 +120,17 @@ sub doStartTag {
             if (defined($self->getCommand())) {
                 $self->setHelper();
                 my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
-                if ($self->getCommand()->compareTo($commonStrings->{INSERT}) == 0) {
+                if (($self->getCommand() cmp $commonStrings->{INSERT}) == 0) {
                     my $output = $self->insert();
                     if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                         $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");
                     }
-                } elsif ($self->getCommand()->compareTo($commonStrings->{DELETE}) == 0) {
+                } elsif (($self->getCommand() cmp $commonStrings->{DELETE}) == 0) {
                     my $output = $self->delete();
                     if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                         $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");
                     }
-                } elsif ($self->getCommand()->compareTo($commonStrings->{UPDATE}) == 0) {
+                } elsif (($self->getCommand() cmp $commonStrings->{UPDATE}) == 0) {
                     my $output = $self->update();
                     if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{JSPTAGEXTRAOUTPUT})) {
                         $self->{pageContext}->getOut()->print(($output // 'null') . "<br />");

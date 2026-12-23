@@ -40,19 +40,16 @@ sub isValid {
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $valid = 1;
-            if (java::lang::Object::jsame($self->{order}->isIdValid(), 0)
-            ) {
+            if ($self->{order}->isIdValid() == 0) {
                 return 0;
             } else {
                 $self->{orderHistory} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'))->getInstance($self->{order}->getId());
-                if (!defined($self->{orderHistory}) || java::lang::Object::jsame($self->{orderHistory}->isValid(), 0)
-            ) {
+                if (!defined($self->{orderHistory}) || $self->{orderHistory}->isValid() == 0) {
                     return 0;
                 }
                 my $orderItems = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::order::OrderItemsEntity'))->new();
                 $self->{basketReview} = $orderItems->getBasketReview($self->{order}->getId());
-                if (!defined($self->{basketReview}) || java::lang::Object::jsame($self->{basketReview}->isValid(), 0)
-            ) {
+                if (!defined($self->{basketReview}) || $self->{basketReview}->isValid() == 0) {
                     return 0;
                 }
             }
@@ -73,13 +70,11 @@ sub validationInfo {
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
-            if (java::lang::Object::jsame($self->{order}->isIdValid(), 0)
-            ) {
+            if ($self->{order}->isIdValid() == 0) {
                 $stringBuffer->append($self->{order}->getIdValidationInfo());
             } else {
                 $self->{orderHistory} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::order::OrderHistoryFactory'))->getInstance($self->{order}->getId());
-                if (!defined($self->{orderHistory}) || java::lang::Object::jsame($self->{orderHistory}->isValid(), 0)
-            ) {
+                if (!defined($self->{orderHistory}) || $self->{orderHistory}->isValid() == 0) {
                     $stringBuffer->append("Order History data error for: ");
                     $stringBuffer->append($self->{order}->getId());
                     $stringBuffer->append("<br />");
@@ -90,8 +85,7 @@ sub validationInfo {
                     $stringBuffer->append("Order Items data error - does not exist for: ");
                     $stringBuffer->append($self->{order}->getId());
                     $stringBuffer->append("<br />");
-                } elsif (java::lang::Object::jsame($self->{basketReview}->isValid(), 0)
-            ) {
+                } elsif ($self->{basketReview}->isValid() == 0) {
                     $stringBuffer->append("Order Items data error - not valid for: ");
                     $stringBuffer->append($self->{order}->getId());
                     $stringBuffer->append("<br />");

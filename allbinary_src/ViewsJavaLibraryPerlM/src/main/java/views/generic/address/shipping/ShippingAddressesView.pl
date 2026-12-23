@@ -57,7 +57,7 @@ sub toXmlNode {
                 my $streetAddress = $self->{streetAddressList}->get($index);
                 $billingAddressesNode->appendChild($streetAddress->toXmlNode($document));
             }
-            $billingAddressesNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::address::StreetAddressData::NUMBEROFADDRESSES // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NUMBEROFADDRESSES')), java::lang::Object::jstring($self->{streetAddressList}->size())));
+            $billingAddressesNode->appendChild(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::ModDomHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::ModDomHelper'))->createNameValueNodes($document, ($org::allbinary::business::user::address::StreetAddressData::NUMBEROFADDRESSES // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NUMBEROFADDRESSES')), ("" . ($self->{streetAddressList}->size()))));
             return $billingAddressesNode;
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);

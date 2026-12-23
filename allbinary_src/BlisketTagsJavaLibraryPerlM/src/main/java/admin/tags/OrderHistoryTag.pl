@@ -87,7 +87,7 @@ sub doStartTag {
             if ($self->isEnabled()) {
                 if (defined($self->getCommand())) {
                     $self->getPropertiesHashMap()->put(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')), $self->{status});
-                    if ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'SETSTATUS'))) == 0) {
+                    if (($self->getCommand() cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::SETSTATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'SETSTATUS'))) == 0) {
                         $self->setOrderStatus();
                     } else {
                         return (((($self->SUPER::doStartTag()) & 4294967295) ^ 2147483648) - 2147483648);

@@ -50,7 +50,7 @@ sub getHelpSet_j1_1 {
         try {
             my $helpSetURI = 'java::io::File'->new($filePath)->toURI();
             my $helpSetURL = $helpSetURI->toURL();
-            return $self->getHelpSet($helpSetURL);
+            return $self->getHelpSet_jsig_URL($helpSetURL);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -58,6 +58,7 @@ sub getHelpSet_j1_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getHelpSet_jsig_String = \&getHelpSet_j1_1; }
 
 
 sub getHelpSet_j1_2 {
@@ -71,6 +72,7 @@ sub getHelpSet_j1_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getHelpSet_jsig_URL = \&getHelpSet_j1_2; }
 
 sub getHelpSet {
     my ($invocant, @arguments) = @_;
@@ -105,7 +107,7 @@ sub main {
     my ($class, $args) = @_;
         try {
             my $javaHelpUtil = 'org::allbinary::logic::java::help::JavaHelpUtil'->getInstance();
-            $javaHelpUtil->show($javaHelpUtil->getHelpSet("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"));
+            $javaHelpUtil->show($javaHelpUtil->getHelpSet_jsig_String("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"));
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

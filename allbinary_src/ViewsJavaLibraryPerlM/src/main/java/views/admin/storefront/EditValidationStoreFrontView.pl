@@ -40,8 +40,7 @@ sub isValid {
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         try {
             my $valid = 1;
-            if (java::lang::Object::jsame($self->{newStoreFrontInterface}->isNameValid(), 0)
-            ) {
+            if ($self->{newStoreFrontInterface}->isNameValid() == 0) {
                 $valid = 0;
             }
             if (!defined(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->{newStoreFrontInterface}->getName()))) {
@@ -65,8 +64,7 @@ sub validationInfo {
     return $self->SUPER::validationInfo(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::validationInfo');
         try {
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
-            if (java::lang::Object::jsame($self->{newStoreFrontInterface}->isNameValid(), 0)
-            ) {
+            if ($self->{newStoreFrontInterface}->isNameValid() == 0) {
                 $stringBuffer->append($self->{newStoreFrontInterface}->nameValidationInfo());
             }
             if (!defined(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->{newStoreFrontInterface}->getName()))) {

@@ -69,6 +69,7 @@ sub create_j1_1 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *create_jsig_InputStream = \&create_j1_1; }
 
 
 # throws Exception
@@ -85,6 +86,7 @@ sub create_j1_2 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *create_jsig_String = \&create_j1_2; }
 
 sub create {
     my ($invocant, @arguments) = @_;

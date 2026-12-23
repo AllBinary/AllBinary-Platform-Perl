@@ -34,13 +34,15 @@ sub getString_j1_1 {
     my ($self, $byteArray) = @_;
         return pack("C*", @{$byteArray});
 }
+BEGIN { *getString_jsig_BYTEArray = \&getString_j1_1; }
 
 
 # throws Exception
 sub getString_j1_2 {
     my ($self, $fileItem) = @_;
-        return 'String'->new($self->getBytes($fileItem), $self->{DEFAULT_CHARSET});
+        return pack("C*", @{$self->getBytes($fileItem)});
 }
+BEGIN { *getString_jsig_FileItemStream = \&getString_j1_2; }
 
 sub getString {
     my ($invocant, @arguments) = @_;

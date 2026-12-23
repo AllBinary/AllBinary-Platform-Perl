@@ -546,7 +546,7 @@ sub toHashMap {
         $hashMap->put($self->{basicItemData}->{MEDIUMIMAGE}, $self->{mediumImage});
         $hashMap->put($self->{basicItemData}->{LARGEIMAGE}, $self->{largeImage});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = java::lang::Object::jstring($calendar->getTimeInMillis());
+        my $time = ("" . ($calendar->getTimeInMillis()));
         $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         $hashMap->put($self->{basicItemData}->{PRICE}, java::lang::Object::jstring($self->{price}));
         $hashMap->put($self->{basicItemData}->{COMMENT}, $self->{comment});
@@ -586,7 +586,7 @@ sub toVector {
         $values->add($self->getMediumImage());
         $values->add($self->getLargeImage());
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = java::lang::Object::jstring($calendar->getTimeInMillis());
+        my $time = ("" . ($calendar->getTimeInMillis()));
         $values->add($time);
         $values->add($time);
         $values->add(java::lang::Object::jstring($self->{price}));

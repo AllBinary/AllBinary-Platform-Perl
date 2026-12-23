@@ -56,8 +56,7 @@ sub isValid_j0 {
                 return 0;
             }
             my $basicItemValidation = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'))->new($self->{itemInterface});
-            if (java::lang::Object::jsame($basicItemValidation->isValid(), 0)
-            ) {
+            if ($basicItemValidation->isValid() == 0) {
                 if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF($basicItemValidation->validationInfo(), $self, $self->{commonStrings}->{IS_VALID});
                 }
@@ -85,8 +84,7 @@ sub isValid_j0 {
                 my $fileName = $fileItem->getName();
                 my $size = $fileItem->getSize();
                 ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->log($fileItem);
-                if (java::lang::Object::jsame($self->isValid($fileName, $size), 0)
-            ) {
+                if ($self->isValid($fileName, $size) == 0) {
                     return 0;
                 }
             }
@@ -125,8 +123,7 @@ sub validationInfo_j0 {
                 return ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
             }
             my $basicItemValidation = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'))->new($self->{itemInterface});
-            if (java::lang::Object::jsame($basicItemValidation->isValid(), 0)
-            ) {
+            if ($basicItemValidation->isValid() == 0) {
                 $stringBuffer->append($basicItemValidation->validationInfo());
                 $stringBuffer->append("<br/>");
             }

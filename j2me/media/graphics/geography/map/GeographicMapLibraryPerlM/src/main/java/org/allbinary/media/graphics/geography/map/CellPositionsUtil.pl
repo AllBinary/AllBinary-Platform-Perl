@@ -88,8 +88,8 @@ sub getAllSurroundingAt {
         my $row = 0;
         my $column = 0;
         for (my $index = 0; $index < 8; $index++) {
-            $column = $layerGeographicMapCellPosition->getColumn() + $self->{surroundArray}->[$index]->[0];
-            $row = $layerGeographicMapCellPosition->getRow() + $self->{surroundArray}->[$index]->[1];
+            $column = (((($layerGeographicMapCellPosition->getColumn() + $self->{surroundArray}->[$index]->[0]) & 4294967295) ^ 2147483648) - 2147483648);
+            $row = (((($layerGeographicMapCellPosition->getRow() + $self->{surroundArray}->[$index]->[1]) & 4294967295) ^ 2147483648) - 2147483648);
             if ($tiledLayer->isOnTileLayer($column, $row)) {
                 my $geographicMapCellPosition = $geographicMapCellPositionFactory->getAt($column, $row);
                 $reusableSurroundingList->add($geographicMapCellPosition);

@@ -90,9 +90,9 @@ sub disposeNewDialog {
             my $canvasHeight = $self->{ySizeJTextField}->getText();
             my $newName = $self->{nameJTextField}->getText();
             if (!defined($newName)) {
-                die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->new("No Name", $self, "disposeNewDialog");
+                die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->_new3_1("No Name", $self, "disposeNewDialog");
             }
-            my $workAreaJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'))->new($newName, $self->{dimension}, int($canvasWidth // java::lang::Object::jnpe()), int($canvasHeight // java::lang::Object::jnpe()));
+            my $workAreaJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::WorkAreaJPanel'))->new($newName, do { my $jc = $self->{dimension}; $jc }, int($canvasWidth // java::lang::Object::jnpe()), int($canvasHeight // java::lang::Object::jnpe()));
             $workAreaJPanel->setLayout('java::awt::GridLayout'->new(1, 1));
             $self->{parent}->add($workAreaJPanel);
             $self->dispose();

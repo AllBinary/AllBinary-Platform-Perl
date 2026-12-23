@@ -79,7 +79,7 @@ sub makeFloatBuffer {
         my $v = 0.0;
         while ($byteBuffer->hasRemaining()) {
             $unsigned = (((((int($byteBuffer->get())) & 0xFF) & 4294967295) ^ 2147483648) - 2147483648);
-            $v = do { my $jl = ($unsigned); my $jr = 255; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+            $v = do { my $jl = ($unsigned); my $jr = 255; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
             $buffer->put($v);
         }
         $self->position($buffer, 0);

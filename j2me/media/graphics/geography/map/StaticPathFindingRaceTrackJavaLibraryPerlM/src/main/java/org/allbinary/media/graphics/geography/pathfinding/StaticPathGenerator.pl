@@ -71,7 +71,7 @@ sub createList {
                 $list = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
                 my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
                 my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-                my $id = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::PathData'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::PathData'))->getInstance()->{OFFSET} + int($mapIdInteger // java::lang::Object::jnpe());
+                my $id = ((((($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::PathData'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::PathData'))->getInstance()->{OFFSET} + int($mapIdInteger // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
                 my $basicList = $pathCacheFactory->getOrCreate($smallIntegerSingletonFactory->getAt($id));
                 my $size = $basicList->size();
                 my $pathList = undef;

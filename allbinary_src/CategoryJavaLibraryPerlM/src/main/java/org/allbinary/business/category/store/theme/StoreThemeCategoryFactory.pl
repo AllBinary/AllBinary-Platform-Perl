@@ -60,7 +60,7 @@ sub getRootInstance_j1 {
     my ($self, $categoryAbPath) = @_;
         try {
             my $level = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryUtil'} // java::lang::Object::jload('org::allbinary::business::category::CategoryUtil'))->getPathLevel($categoryAbPath);
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryPropertiesFactory'))->new($self->{transformInfoInterface}, $categoryAbPath);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryPropertiesFactory'))->_new2_1($self->{transformInfoInterface}, $categoryAbPath);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->new($self->{transformInfoInterface}, $categoryPropertiesFactoryInterface, $level);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -83,10 +83,10 @@ sub getRootInstance {
 sub getRootInstanceFromNode {
     my ($self, $node) = @_;
         try {
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryPropertiesFactory'))->new($self->{transformInfoInterface}, $node);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryPropertiesFactory'))->_new2_2($self->{transformInfoInterface}, $node);
             my $categoryPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryUtil'} // java::lang::Object::jload('org::allbinary::business::category::CategoryUtil'))->getNameFromNode($node), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
             my $level = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryUtil'} // java::lang::Object::jload('org::allbinary::business::category::CategoryUtil'))->getPathLevel($categoryPath);
-            return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->new($self->{transformInfoInterface}, $node, $categoryPropertiesFactoryInterface, $level);
+            return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->_new4_2($self->{transformInfoInterface}, $node, $categoryPropertiesFactoryInterface, $level);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -101,7 +101,7 @@ sub getRootInstanceFromNode {
 sub getInstance_j2_1 {
     my ($self, $categoryPath, $level) = @_;
         try {
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($categoryPath);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_1($categoryPath);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->new($self->{transformInfoInterface}, $categoryPropertiesFactoryInterface, $level);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -112,13 +112,14 @@ sub getInstance_j2_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_String_INT = \&getInstance_j2_1; }
 
 
 sub getInstance_j3_1 {
     my ($self, $rootCategoryInterface, $parentCategoryInterface, $categoryPath) = @_;
         try {
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($categoryPath);
-            return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->new($self->{transformInfoInterface}, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_1($categoryPath);
+            return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->_new4_1($self->{transformInfoInterface}, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -128,12 +129,13 @@ sub getInstance_j3_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_CategoryInterface_CategoryInterface_String = \&getInstance_j3_1; }
 
 
 sub getInstance_j2_2 {
     my ($self, $node, $level) = @_;
         try {
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($node);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_2($node);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->new($self->{transformInfoInterface}, $categoryPropertiesFactoryInterface, $level);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -144,13 +146,14 @@ sub getInstance_j2_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_Node_INT = \&getInstance_j2_2; }
 
 
 sub getInstance_j3_2 {
     my ($self, $rootCategoryInterface, $parentCategoryInterface, $node) = @_;
         try {
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($node);
-            return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->new($self->{transformInfoInterface}, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_2($node);
+            return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->_new4_1($self->{transformInfoInterface}, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -160,12 +163,13 @@ sub getInstance_j3_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_CategoryInterface_CategoryInterface_Node = \&getInstance_j3_2; }
 
 
 sub getInstance_j2_3 {
     my ($self, $categoryPropertiesHashMap, $level) = @_;
         try {
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($categoryPropertiesHashMap);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_3($categoryPropertiesHashMap);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->new($self->{transformInfoInterface}, $categoryPropertiesFactoryInterface, $level);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -176,13 +180,14 @@ sub getInstance_j2_3 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_HashMap_INT = \&getInstance_j2_3; }
 
 
 sub getInstance_j3_3 {
     my ($self, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesHashMap) = @_;
         try {
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($categoryPropertiesHashMap);
-            return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->new($self->{transformInfoInterface}, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_3($categoryPropertiesHashMap);
+            return ($java::lang::Object::jloaded{'org::allbinary::business::category::store::theme::StoreThemeCategory'} // java::lang::Object::jload('org::allbinary::business::category::store::theme::StoreThemeCategory'))->_new4_1($self->{transformInfoInterface}, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -192,6 +197,7 @@ sub getInstance_j3_3 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_CategoryInterface_CategoryInterface_HashMap = \&getInstance_j3_3; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

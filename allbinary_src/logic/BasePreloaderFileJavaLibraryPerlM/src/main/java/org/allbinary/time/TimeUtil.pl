@@ -59,12 +59,12 @@ sub setCalendarWithTime {
 
 sub setExpirationCalendar {
     my ($self, $calendar, $yearsString, $monthsString, $daysString, $hoursString, $minutesString, $secondsString) = @_;
-        my $year = $calendar->get(($java::util::Calendar::YEAR // java::lang::Object::jstatic('java::util::Calendar', 'YEAR'))) + int($yearsString // java::lang::Object::jnpe());
-        my $month = $calendar->get(($java::util::Calendar::MONTH // java::lang::Object::jstatic('java::util::Calendar', 'MONTH'))) + int($monthsString // java::lang::Object::jnpe());
-        my $day = $calendar->get(($java::util::Calendar::DAY_OF_MONTH // java::lang::Object::jstatic('java::util::Calendar', 'DAY_OF_MONTH'))) + int($daysString // java::lang::Object::jnpe());
-        my $hour = $calendar->get(($java::util::Calendar::HOUR // java::lang::Object::jstatic('java::util::Calendar', 'HOUR'))) + int($hoursString // java::lang::Object::jnpe());
-        my $minute = $calendar->get(($java::util::Calendar::MINUTE // java::lang::Object::jstatic('java::util::Calendar', 'MINUTE'))) + int($minutesString // java::lang::Object::jnpe());
-        my $second = $calendar->get(($java::util::Calendar::SECOND // java::lang::Object::jstatic('java::util::Calendar', 'SECOND'))) + int($secondsString // java::lang::Object::jnpe());
+        my $year = (((($calendar->get(($java::util::Calendar::YEAR // java::lang::Object::jstatic('java::util::Calendar', 'YEAR'))) + int($yearsString // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $month = (((($calendar->get(($java::util::Calendar::MONTH // java::lang::Object::jstatic('java::util::Calendar', 'MONTH'))) + int($monthsString // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $day = (((($calendar->get(($java::util::Calendar::DAY_OF_MONTH // java::lang::Object::jstatic('java::util::Calendar', 'DAY_OF_MONTH'))) + int($daysString // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $hour = (((($calendar->get(($java::util::Calendar::HOUR // java::lang::Object::jstatic('java::util::Calendar', 'HOUR'))) + int($hoursString // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $minute = (((($calendar->get(($java::util::Calendar::MINUTE // java::lang::Object::jstatic('java::util::Calendar', 'MINUTE'))) + int($minutesString // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+        my $second = (((($calendar->get(($java::util::Calendar::SECOND // java::lang::Object::jstatic('java::util::Calendar', 'SECOND'))) + int($secondsString // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
         $calendar->set($year, $month, $day, $hour, $minute, $second);
 }
 

@@ -71,7 +71,7 @@ sub getlong {
 
 sub toString {
     my ($self) = @_;
-        return java::lang::Object::jstring($self->getLong());
+        return ("" . ($self->getLong()));
 }
 
 use java::lang::Object ();

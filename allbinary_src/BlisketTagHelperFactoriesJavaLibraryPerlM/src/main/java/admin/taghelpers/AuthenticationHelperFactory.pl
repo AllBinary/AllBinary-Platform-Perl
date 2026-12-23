@@ -48,6 +48,7 @@ sub getInstance_j2_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_HashMap_PageContext = \&getInstance_j2_1; }
 
 
 # throws LicensingException
@@ -64,6 +65,7 @@ sub getInstance_j2_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_HashMap_HttpServletRequest = \&getInstance_j2_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

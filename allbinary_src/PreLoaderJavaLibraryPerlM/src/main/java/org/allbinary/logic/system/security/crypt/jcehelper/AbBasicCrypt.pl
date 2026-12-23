@@ -35,7 +35,7 @@ sub new {
     _init_fields($self);
         try {
             $self->{algorithm} = $algorithm;
-            $self->{key} = $key->getBytes();
+            $self->{key} = [unpack("C*", $key)];
             $self->init();
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);

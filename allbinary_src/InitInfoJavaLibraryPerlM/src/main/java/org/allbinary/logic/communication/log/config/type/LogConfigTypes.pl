@@ -68,7 +68,7 @@ sub getInstance {
         my $logConfigType = undef;
         for (my $index = 0; $index < $size; $index++) {
             $logConfigType = $availableLogConfigTypes->get($index);
-            if ($logConfigType->getName()->compareTo($name) == 0) {
+            if (($logConfigType->getName() cmp $name) == 0) {
                 return $logConfigType;
             }
         }

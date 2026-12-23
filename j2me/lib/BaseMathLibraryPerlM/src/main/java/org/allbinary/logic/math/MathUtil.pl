@@ -66,7 +66,7 @@ sub sqrtd {
         }
         my $result = $x;
         for (my $index = 0; $index < $self->{ACCURACY}; $index++) {
-            $result = ($result + (do { my $jl = $x; my $jr = $result; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) })) / 2.0;
+            $result = ($result + (do { my $jl = $x; my $jr = $result; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) })) / 2.0;
         }
         return $result;
 }

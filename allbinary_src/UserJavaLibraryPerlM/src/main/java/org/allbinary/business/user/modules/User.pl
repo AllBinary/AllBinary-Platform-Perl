@@ -122,7 +122,7 @@ sub getFormData {
         $self->{otherContact} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::OTHERCONTACT // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'OTHERCONTACT'))));
         $self->{electronicDevice} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::ELECTRONICDEVICE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'ELECTRONICDEVICE'))));
         $self->{fax} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::FAX // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'FAX'))));
-        $self->{role} = ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleB'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleB'))->getRole($userHashMap->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')))));
+        $self->{role} = ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleB'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleB'))->getRole($userHashMap->get(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
         $self->{permissions} = $stringUtil->getNonNull($userHashMap->get(($org::allbinary::business::user::UserData::PERMISSIONS // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'PERMISSIONS'))));
         if (!($stringValidationUtil->isEmpty($self->{permissions})) && ($self->{permissions} cmp ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}) == 0) {
             $self->{permissions} = $stringUtil->getNonNull($userHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME}));
@@ -491,7 +491,7 @@ sub toVector {
         $values->addAllList($self->{password}->toVector($self->{secret}));
         $values->add($self->{enable});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $values->add($time);
         $values->add($time);
         return $values;
@@ -519,7 +519,7 @@ sub toHashMap {
         $values->put(($org::allbinary::business::user::UserData::ELECTRONICDEVICE // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'ELECTRONICDEVICE')), $self->{electronicDevice});
         $values->put(($org::allbinary::business::user::UserData::FAX // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'FAX')), $self->{fax});
         if (defined($self->getRole())) {
-            $values->put(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))), java::lang::Object::jstring($self->getRole()));
+            $values->put(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')), java::lang::Object::jstring($self->getRole()));
         }
         my $userConfigurationDomDocumentMapping = ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfigurationDomDocumentMapping'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfigurationDomDocumentMapping'))->new($self->getUserConfigurationInterface());
         $values->put(($org::allbinary::business::user::UserData::CONFIGURATION // java::lang::Object::jstatic('org::allbinary::business::user::UserData', 'CONFIGURATION')), $userConfigurationDomDocumentMapping->toDomDocumentString());
@@ -527,7 +527,7 @@ sub toHashMap {
         $values->putAll($self->{password}->toHashMap($self->{secret}));
         $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{ENABLE}, $self->{enable});
         my $calendar = 'java::util::Calendar'->getInstance();
-        my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+        my $time = ("" . ("" . ($calendar->getTimeInMillis())));
         $values->put(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $time);
         return $values;
 }

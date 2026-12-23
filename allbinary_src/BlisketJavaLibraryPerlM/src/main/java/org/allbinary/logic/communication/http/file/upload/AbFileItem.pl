@@ -112,6 +112,7 @@ sub write_j1_1 {
     my ($self, $file) = @_;
         die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
+BEGIN { *write_jsig_File = \&write_j1_1; }
 
 
 # throws Exception
@@ -119,6 +120,7 @@ sub write_j1_2 {
     my ($self, $file) = @_;
         die java::lang::Throwable::jnew('java::lang::Exception', $self->{commonStrings}->{NOT_IMPLEMENTED});
 }
+BEGIN { *write_jsig_AbFile = \&write_j1_2; }
 
 sub write {
     my ($invocant, @arguments) = @_;

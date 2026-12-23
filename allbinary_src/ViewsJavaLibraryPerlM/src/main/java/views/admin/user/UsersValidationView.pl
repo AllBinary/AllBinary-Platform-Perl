@@ -32,7 +32,7 @@ sub new {
     _init_fields($self);
         # super(...) made $self above
         my $httpTransformInfoInterface = $self->getTransformInfoInterface();
-        my $role = $httpTransformInfoInterface->getPropertiesHashMap()->get(java::lang::Object::jstring(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME'))));
+        my $role = $httpTransformInfoInterface->getPropertiesHashMap()->get(($org::allbinary::business::user::role::UserRoleData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::role::UserRoleData', 'NAME')));
         my $userRole = ($java::lang::Object::jloaded{'org::allbinary::business::user::role::UserRoleB'} // java::lang::Object::jload('org::allbinary::business::user::role::UserRoleB'))->getRole($role);
         $self->{userVector} = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::UserEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::UserEntityFactory'))->getInstance()->getUsersWithRole($userRole);
     return $self;

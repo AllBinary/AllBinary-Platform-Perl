@@ -71,9 +71,9 @@ sub setColor {
             for (my $index = 0; $index < $width; $index++) {
                 for (my $index2 = 0; $index2 < $height; $index2++) {
                     $index3 = ((((((((($index2 * $imageData->{bytesPerLine}) & 4294967295) ^ 2147483648) - 2147483648)) + ((((($index * 4) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
-                    $rx = ($imageData->{data}->[$index3] & 0xFF) << 16;
-                    $gx = ($imageData->{data}->[$index3 + 1] & 0xFF) << 8;
-                    $bx = ($imageData->{data}->[$index3 + 2] & 0xFF);
+                    $rx = ((((((((($imageData->{data}->[$index3] & 0xFF) & 4294967295) ^ 2147483648) - 2147483648)) << 16) & 4294967295) ^ 2147483648) - 2147483648);
+                    $gx = ((((((((($imageData->{data}->[$index3 + 1] & 0xFF) & 4294967295) ^ 2147483648) - 2147483648)) << 8) & 4294967295) ^ 2147483648) - 2147483648);
+                    $bx = ((((($imageData->{data}->[$index3 + 2] & 0xFF) & 4294967295) ^ 2147483648) - 2147483648));
                     if ($rx != 0 || $gx != 0 || $bx != 0) {
                         $imageData->{data}->[$index3] = ((int($r) + 128) % 256 - 128);
                         $imageData->{data}->[$index3 + 1] = ((int($g) + 128) % 256 - 128);
@@ -106,9 +106,9 @@ sub changeColor {
             $newBufferedImage = $swtImage->getImage();
         }
         my $MAX = 255.0;
-        my $r = do { my $jl = ($basicColor->{red}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-        my $g = do { my $jl = ($basicColor->{green}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-        my $b = do { my $jl = ($basicColor->{blue}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $r = do { my $jl = ($basicColor->{red}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+        my $g = do { my $jl = ($basicColor->{green}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+        my $b = do { my $jl = ($basicColor->{blue}); my $jr = $MAX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
         my $rx = 0;
         my $gx = 0;
         my $bx = 0;
@@ -116,9 +116,9 @@ sub changeColor {
         if ($imageData->{depth} == 24) {
             my $size = scalar(@{$imageData->{data}});
             for (my $index = 0; $index < $size; $index = (((($index + (4)) & 4294967295) ^ 2147483648) - 2147483648)) {
-                $rx = ($imageData->{data}->[$index] & 0xFF) << 16;
-                $gx = ($imageData->{data}->[$index + 1] & 0xFF) << 8;
-                $bx = ($imageData->{data}->[$index + 2] & 0xFF);
+                $rx = ((((((((($imageData->{data}->[$index] & 0xFF) & 4294967295) ^ 2147483648) - 2147483648)) << 16) & 4294967295) ^ 2147483648) - 2147483648);
+                $gx = ((((((((($imageData->{data}->[$index + 1] & 0xFF) & 4294967295) ^ 2147483648) - 2147483648)) << 8) & 4294967295) ^ 2147483648) - 2147483648);
+                $bx = ((((($imageData->{data}->[$index + 2] & 0xFF) & 4294967295) ^ 2147483648) - 2147483648));
                 $rx = java::lang::Object::jd2i($rx * $r);
                 $gx = java::lang::Object::jd2i($gx * $g);
                 $bx = java::lang::Object::jd2i($bx * $b);
@@ -136,7 +136,7 @@ sub setAlpha {
             if ($image->getType() >= ($org::allbinary::image::opengles::OpenGLESImage::TYPE // java::lang::Object::jstatic('org::allbinary::image::opengles::OpenGLESImage', 'TYPE'))) {
                 my $openGLESImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::SwtOpenGLESImageBridge'} // java::lang::Object::jload('org::allbinary::media::image::SwtOpenGLESImageBridge'))->getOpenGLESImage($image);
                 $openGLESImage->{imageProcessor} = ($java::lang::Object::jloaded{'org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'} // java::lang::Object::jload('org::allbinary::image::opengles::ModifierOpenGLESImageProcessor'))->getInstance();
-                $openGLESImage->{openGLESImageProperties}->{alphaf} = do { my $jl = ($alphaInt); my $jr = 255; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+                $openGLESImage->{openGLESImageProperties}->{alphaf} = do { my $jl = ($alphaInt); my $jr = 255; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
                 return;
             }
         }

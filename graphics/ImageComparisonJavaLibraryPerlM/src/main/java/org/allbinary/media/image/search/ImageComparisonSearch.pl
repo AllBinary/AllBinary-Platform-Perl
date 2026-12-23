@@ -78,7 +78,7 @@ sub new {
 sub getMatchingPercent {
     my ($self) = @_;
         if ($self->{matchingPercent} == -1) {
-            $self->{matchingPercent} = do { my $jl = $self->{pixelsThatMatch}; my $jr = ((((($self->{imageWidth} * $self->{imageHeight}) & 4294967295) ^ 2147483648) - 2147483648)); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+            $self->{matchingPercent} = do { my $jl = $self->{pixelsThatMatch}; my $jr = ((((($self->{imageWidth} * $self->{imageHeight}) & 4294967295) ^ 2147483648) - 2147483648)); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
         }
         return $self->{matchingPercent};
 }

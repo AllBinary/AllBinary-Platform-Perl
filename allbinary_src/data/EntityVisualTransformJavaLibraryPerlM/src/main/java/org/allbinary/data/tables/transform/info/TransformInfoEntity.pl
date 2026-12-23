@@ -92,12 +92,12 @@ sub get {
             my $anyType = $hashMap->get($transformInfoData->{OBJECTCONFIG});
             if (defined($anyType)) {
                 my $string = $anyType;
-                $hashMap->put($transformInfoData->{OBJECTCONFIG}, ("" . ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($string)));
+                $hashMap->put($transformInfoData->{OBJECTCONFIG}, pack("C*", @{($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($string)}));
             }
             my $objectData = $hashMap->get($transformInfoData->{DATA});
             if (defined($objectData)) {
                 my $string = $objectData;
-                $hashMap->put($transformInfoData->{DATA}, ("" . ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($string)));
+                $hashMap->put($transformInfoData->{DATA}, pack("C*", @{($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($string)}));
             }
             return $self->{transformInfoFactoryInterface}->getInstance($hashMap, $propertiesHashMap, $pageContext);
         } else {
@@ -115,8 +115,8 @@ sub getObjectConfigs {
         my $size = $objectConfigColumnVector->size();
         for (my $i = 0; $i < $size; $i++) {
             my $objectConfigString = $objectConfigColumnVector->get($i);
-            $objectConfigString = ("" . ($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($objectConfigString));
-            $objectConfigVector->add($self->{transformInfoObjectConfigAndManipulatorFactoryInterface}->getInstance($self->{abeClientInformation}, $self, ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($objectConfigString)));
+            $objectConfigString = pack("C*", @{($java::lang::Object::jloaded{'org::allbinary::logic::control::crypt::Encoder'} // java::lang::Object::jload('org::allbinary::logic::control::crypt::Encoder'))->decode($objectConfigString)});
+            $objectConfigVector->add($self->{transformInfoObjectConfigAndManipulatorFactoryInterface}->getInstance(do { my $jc = $self->{abeClientInformation}; $jc }, $self, ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create($objectConfigString)));
         }
         return $objectConfigVector;
 }

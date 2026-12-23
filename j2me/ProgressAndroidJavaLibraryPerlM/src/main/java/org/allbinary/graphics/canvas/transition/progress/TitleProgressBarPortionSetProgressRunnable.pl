@@ -40,7 +40,7 @@ sub run {
     return $self->SUPER::run(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::run');
         try {
             my $progressCanvas = $self->{progressCanvas};
-            $self->{midletActivity}->onSetProgress(int(($self->{progressCanvas}->getValue() + $self->{progressCanvas}->getMaxValue() / $progressCanvas->getPortion())), $self->{progressCanvas}->getText());
+            $self->{midletActivity}->onSetProgress(java::lang::Object::jd2i(($self->{progressCanvas}->getValue() + do { my $jl = $self->{progressCanvas}->getMaxValue(); my $jr = $progressCanvas->getPortion(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) })), $self->{progressCanvas}->getText());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

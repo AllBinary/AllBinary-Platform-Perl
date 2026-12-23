@@ -40,9 +40,9 @@ sub getInstance_j1 {
     my ($class, $os) = @_;
         try {
             my $operatingSystems = ($java::lang::Object::jloaded{'org::allbinary::logic::system::os::OperatingSystems'} // java::lang::Object::jload('org::allbinary::logic::system::os::OperatingSystems'))->getInstance();
-            if ($os->getName()->compareTo($operatingSystems->{LINUX}) == 0) {
+            if (($os->getName() cmp $operatingSystems->{LINUX}) == 0) {
                 return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::linux::LinuxHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::linux::LinuxHardware'))->new();
-            } elsif ($os->getName()->indexOf($operatingSystems->{WINDOWS}) >= 0) {
+            } elsif (index($os->getName(), $operatingSystems->{WINDOWS}) >= 0) {
                 return ($java::lang::Object::jloaded{'org::allbinary::logic::system::hardware::windows::WindowsHardware'} // java::lang::Object::jload('org::allbinary::logic::system::hardware::windows::WindowsHardware'))->new();
             }
             die java::lang::Throwable::jnew('java::lang::Exception', "No Hardware Imp for: " . ($os->getName() // 'null'));

@@ -39,7 +39,7 @@ sub new {
         my $abeClientInformationData = ($java::lang::Object::jloaded{'org::allbinary::logic::system::security::licensing::AbeClientInformationData'} // java::lang::Object::jload('org::allbinary::logic::system::security::licensing::AbeClientInformationData'))->getInstance();
         my $keyValue = $hashtable->get($abeClientInformationData->{KEY});
         if (defined($keyValue)) {
-            if ((Scalar::Util::blessed($keyValue) && $keyValue->isa('String'))) {
+            if ((defined($keyValue) && !ref($keyValue))) {
                 $self->{hashtable}->put($abeClientInformationData->{KEY}, $keyValue);
             }
         }

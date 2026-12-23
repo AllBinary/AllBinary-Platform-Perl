@@ -33,12 +33,14 @@ sub toFixed_j1_1 {
     my ($self, $val) = @_;
         return java::lang::Object::jd2i(($val * 65536.0));
 }
+BEGIN { *toFixed_jsig_DOUBLE = \&toFixed_j1_1; }
 
 
 sub toFixed_j1_2 {
     my ($self, $val) = @_;
         return java::lang::Object::jd2i(($val * 65536.0));
 }
+BEGIN { *toFixed_jsig_FLOAT = \&toFixed_j1_2; }
 
 sub toFixed {
     my ($invocant, @arguments) = @_;

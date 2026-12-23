@@ -27,7 +27,7 @@ sub _init_fields {
     $self->{TOUCH_BUTTON_SOURCE_ID} = 2;
     $self->{MOTION_GESTURE_SOURCE_ID} = 3;
     $self->{MAX_SOURCES} = 4;
-    $self->{ARRAY} = [map { [(undef) x (($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX})] } 1 .. ($self->{MAX_SOURCES})];
+    $self->{ARRAY} = (do { my $jd1 = $self->{MAX_SOURCES}; my $jd2 = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX}; [map { [(undef) x ($jd2)] } 1 .. ($jd1)] });
 }
 
 

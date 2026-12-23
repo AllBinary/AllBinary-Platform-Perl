@@ -63,7 +63,7 @@ sub getLargestIntegerInColumnWhere {
                     $largest = $intValue;
                 }
             }
-            my $largestAsString = java::lang::Object::jstring($largest);
+            my $largestAsString = ("" . ($largest));
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLLOGGING})) {
                 $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));
                 $stringBuffer->append($self->{sqlStrings}->{SQL_STATEMENT_LABEL});

@@ -73,15 +73,14 @@ sub isValid {
                     $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "insert()");
                 }
                 my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
-                my $title = java::lang::Object::jstring_call($specifiedTransformInfoInterface->getName(), 'substring', java::lang::Object::jstring_call($self->getTransformInfoInterface()->getStoreName(), 'length'));
+                my $title = do { my $js = $specifiedTransformInfoInterface->getName(); my $jsb = length($self->getTransformInfoInterface()->getStoreName()); $jsb >= 0 && $jsb <= length($js) ? substr($js, $jsb) : java::lang::Object::jsubstring($js, $jsb) };
                 if (($title cmp "index") == 0) {
                     $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{TEXT}, ($self->getTransformInfoInterface()->getStoreName() // 'null') . " - Home Page");
                 } else {
                     $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{TEXT}, ($self->getTransformInfoInterface()->getStoreName() // 'null') . " -" . ($title // 'null'));
                 }
                 my $pageValidation = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::page::PageValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::page::PageValidation'))->new($hashMap);
-                if (java::lang::Object::jsame($pageValidation->isValid(), 0)
-            ) {
+                if ($pageValidation->isValid() == 0) {
                     $isValid = 0;
                 }
                 if ($isValid == 1) {
@@ -127,15 +126,14 @@ sub validationInfo {
                 my $viewNameOfViewToBeModified = $transformInfoInterface->getName();
                 my $specifiedTransformInfoInterface = $transformInfoEntityInterface->get($viewNameOfViewToBeModified, $httpTransformInfoInterface->getPropertiesHashMap(), $httpTransformInfoInterface->getPageContext());
                 my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
-                my $title = java::lang::Object::jstring_call($specifiedTransformInfoInterface->getName(), 'substring', java::lang::Object::jstring_call($self->getTransformInfoInterface()->getStoreName(), 'length'));
+                my $title = do { my $js = $specifiedTransformInfoInterface->getName(); my $jsb = length($self->getTransformInfoInterface()->getStoreName()); $jsb >= 0 && $jsb <= length($js) ? substr($js, $jsb) : java::lang::Object::jsubstring($js, $jsb) };
                 if (($title cmp "index") == 0) {
                     $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{TEXT}, ($self->getTransformInfoInterface()->getStoreName() // 'null') . " - Home Page");
                 } else {
                     $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{TEXT}, ($self->getTransformInfoInterface()->getStoreName() // 'null') . " -" . ($title // 'null'));
                 }
                 my $pageValidation = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::page::PageValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::page::PageValidation'))->new($hashMap);
-                if (java::lang::Object::jsame($pageValidation->isValid(), 0)
-            ) {
+                if ($pageValidation->isValid() == 0) {
                     $stringBuffer->append("TransformInfo Name for PageValidation:" . ($specifiedTransformInfoInterface->getName() // 'null'));
                     $stringBuffer->append("PageValidation:" . ($hashMap // 'null'));
                     $stringBuffer->append("PageValidation Info:" . ($pageValidation->validationInfo() // 'null'));

@@ -48,15 +48,17 @@ sub new {
 # throws Exception
 sub getExtension_j1_1 {
     my ($self, $abFilePath) = @_;
-        return $self->getExtension(java::lang::Object::jstring($abFilePath));
+        return $self->getExtension_jsig_String(java::lang::Object::jstring($abFilePath));
 }
+BEGIN { *getExtension_jsig_AbFilePath = \&getExtension_j1_1; }
 
 
 # throws Exception
 sub getExtension_j1_2 {
     my ($self, $abPath) = @_;
-        return $self->getExtension(java::lang::Object::jstring($abPath));
+        return $self->getExtension_jsig_String(java::lang::Object::jstring($abPath));
 }
+BEGIN { *getExtension_jsig_AbPath = \&getExtension_j1_2; }
 
 
 # throws Exception
@@ -72,6 +74,7 @@ sub getExtension_j1_3 {
         }
         return $extension;
 }
+BEGIN { *getExtension_jsig_String = \&getExtension_j1_3; }
 
 sub getExtension {
     my ($invocant, @arguments) = @_;
@@ -90,15 +93,17 @@ sub getExtension_j1 {
 # throws Exception
 sub getWithoutExtension_j1_1 {
     my ($self, $abFilePath) = @_;
-        return $self->getWithoutExtension(java::lang::Object::jstring($abFilePath));
+        return $self->getWithoutExtension_jsig_String(java::lang::Object::jstring($abFilePath));
 }
+BEGIN { *getWithoutExtension_jsig_AbFilePath = \&getWithoutExtension_j1_1; }
 
 
 # throws Exception
 sub getWithoutExtension_j1_2 {
     my ($self, $abPath) = @_;
-        return $self->getWithoutExtension(java::lang::Object::jstring($abPath));
+        return $self->getWithoutExtension_jsig_String(java::lang::Object::jstring($abPath));
 }
+BEGIN { *getWithoutExtension_jsig_AbPath = \&getWithoutExtension_j1_2; }
 
 
 # throws Exception
@@ -114,6 +119,7 @@ sub getWithoutExtension_j1_3 {
         }
         return $pathWithoutExtension;
 }
+BEGIN { *getWithoutExtension_jsig_String = \&getWithoutExtension_j1_3; }
 
 sub getWithoutExtension {
     my ($invocant, @arguments) = @_;

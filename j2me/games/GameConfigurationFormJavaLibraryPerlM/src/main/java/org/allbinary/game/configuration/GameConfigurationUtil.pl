@@ -63,14 +63,14 @@ sub update {
         my $gameConfigurationSingleton = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationSingleton'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationSingleton'))->getInstance();
         my $gameConfiguration = $gameConfigurationSingleton->getInstanceByName($gauge->getLabel());
         my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
-        my $value = $smallIntegerSingletonFactory->getAt($gauge->getValue() + int($gameConfiguration->getMinValue() // java::lang::Object::jnpe()));
+        my $value = $smallIntegerSingletonFactory->getAt((((($gauge->getValue() + int($gameConfiguration->getMinValue() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648));
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
         $stringBuffer->append($self->{GAUGE_UPDATE});
         $stringBuffer->append($gameConfiguration->getName());
         $stringBuffer->append($self->{FROM});
-        $stringBuffer->appendint(int(int($gameConfiguration->getValue() // java::lang::Object::jnpe())));
+        $stringBuffer->appendint(int($gameConfiguration->getValue() // java::lang::Object::jnpe()));
         $stringBuffer->append($self->{TO});
-        $stringBuffer->appendint(int(int($value // java::lang::Object::jnpe())));
+        $stringBuffer->appendint(int($value // java::lang::Object::jnpe()));
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, $self->{commonStrings}->{UPDATE});
         $gameConfiguration->setValue($value);
 }
@@ -85,9 +85,9 @@ sub setDefault {
         $stringBuffer->append("Gauge Default: ");
         $stringBuffer->append($gameConfiguration->getName());
         $stringBuffer->append($self->{TO});
-        $stringBuffer->appendint(int(int($gameConfiguration->getDefaultValue() // java::lang::Object::jnpe())));
+        $stringBuffer->appendint(int($gameConfiguration->getDefaultValue() // java::lang::Object::jnpe()));
         $self->{logUtil}->putF(java::lang::Object::jstring($stringBuffer), $self, "setDefault");
-        $gauge->setValue(int($gameConfiguration->getDefaultValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe()));
+        $gauge->setValue(((((int($gameConfiguration->getDefaultValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648));
         $gameConfiguration->setValue($gameConfiguration->getDefaultValue());
 }
 
@@ -113,16 +113,16 @@ sub updateChallange {
                     my $nextGameConfiguration = $gameConfigurationSingleton->getInstanceByName($name);
                     if (java::lang::Object::jsame($nextGameConfiguration, $gameConfigurationCentral->{COLLIDE_DAMAGE})
             ) {
-                        $gauge->setValue(int($gameConfigurationCentral->{COLLIDE_DAMAGE}->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe()));
+                        $gauge->setValue(((((int($gameConfigurationCentral->{COLLIDE_DAMAGE}->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648));
                     } elsif (java::lang::Object::jsame($nextGameConfiguration, $gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL})
             ) {
-                        $gauge->setValue(int($gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe()));
+                        $gauge->setValue(((((int($gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648));
                     } elsif (java::lang::Object::jsame($nextGameConfiguration, $gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL})
             ) {
-                        $gauge->setValue(int($gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe()));
+                        $gauge->setValue(((((int($gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648));
                     } elsif (java::lang::Object::jsame($nextGameConfiguration, $gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL})
             ) {
-                        $gauge->setValue(int($gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe()));
+                        $gauge->setValue(((((int($gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) - int($gameConfiguration->getMinValue() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648));
                     }
                 }
             }
@@ -134,7 +134,7 @@ sub updateCompetitionValue {
     my ($self) = @_;
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "updateCompetitionValue");
         my $gameConfigurationCentral = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance();
-        $self->{COMPETITION_VALUE} = int($gameConfigurationCentral->{COLLIDE_DAMAGE}->getValue() // java::lang::Object::jnpe()) + int($gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) + int($gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) + int($gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe());
+        $self->{COMPETITION_VALUE} = ((((int($gameConfigurationCentral->{COLLIDE_DAMAGE}->getValue() // java::lang::Object::jnpe()) + int($gameConfigurationCentral->{ATTACK_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) + int($gameConfigurationCentral->{DURABILITY_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe()) + int($gameConfigurationCentral->{SPEED_CHALLENGE_LEVEL}->getValue() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{COMPETITION_VALUE} = (do { use integer; $self->{COMPETITION_VALUE} >> 2 });
 }
 

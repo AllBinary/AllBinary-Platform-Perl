@@ -38,7 +38,7 @@ sub new {
 # throws Exception
 sub getInstance_j3 {
     my ($self, $databaseHashMap, $propertiesHashMap, $pageContext) = @_;
-        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'))->new($databaseHashMap, $propertiesHashMap, $pageContext);
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfoHttpStore'))->_new3_1($databaseHashMap, $propertiesHashMap, $pageContext);
 }
 
 sub getInstance {

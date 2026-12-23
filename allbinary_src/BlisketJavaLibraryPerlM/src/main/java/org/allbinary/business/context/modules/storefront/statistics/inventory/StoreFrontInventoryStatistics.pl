@@ -62,7 +62,7 @@ sub getTotal {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
-        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'))->getInstance()->{NUMBEROFITEMS}, java::lang::Object::jstring($self->getNumber()));
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'))->getInstance()->{NUMBEROFITEMS}, ("" . ($self->getNumber())));
         $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::inventory::StoreFrontInventoryStatisticsData'))->getInstance()->{TOTALVALUE}, java::lang::Object::jstring($self->getTotal()));
         return $hashMap;
 }

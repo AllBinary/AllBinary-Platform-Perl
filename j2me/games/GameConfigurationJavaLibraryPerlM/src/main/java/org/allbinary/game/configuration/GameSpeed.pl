@@ -31,14 +31,14 @@ sub new {
 sub getSpeed {
     my ($self) = @_;
         my $speedGameConfiguration = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SPEED};
-        return (((((int($speedGameConfiguration->getMaxValue() // java::lang::Object::jnpe()) - int($speedGameConfiguration->getValue() // java::lang::Object::jnpe()) + 1)) & 4294967295) ^ 2147483648) - 2147483648);
+        return (((((int($speedGameConfiguration->getMaxValue() // java::lang::Object::jnpe()) - int($speedGameConfiguration->getValue() // java::lang::Object::jnpe()) + 1) & 4294967295) ^ 2147483648) - 2147483648));
 }
 
 
 sub getDelay {
     my ($self) = @_;
         my $speedGameConfiguration = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfigurationCentral'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfigurationCentral'))->getInstance()->{SPEED};
-        return ((((19 * (int($speedGameConfiguration->getMaxValue() // java::lang::Object::jnpe()) - int($speedGameConfiguration->getValue() // java::lang::Object::jnpe()))) & 4294967295) ^ 2147483648) - 2147483648);
+        return ((((19 * (((((int($speedGameConfiguration->getMaxValue() // java::lang::Object::jnpe()) - int($speedGameConfiguration->getValue() // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
 }
 
 

@@ -62,8 +62,8 @@ sub createImage3 {
         }
         my $width = $originalImage->getWidth();
         my $height = $originalImage->getHeight();
-        my $scaleX = do { my $jl = $scaleNominatorX; my $jr = $scaleDenominatorX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-        my $scaleY = do { my $jl = $scaleNominatorY; my $jr = $scaleDenominatorY; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $scaleX = do { my $jl = $scaleNominatorX; my $jr = $scaleDenominatorX; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+        my $scaleY = do { my $jl = $scaleNominatorY; my $jr = $scaleDenominatorY; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
         my $scaledImage = $self->{imageCopyUtil}->createImageWH($originalImage, java::lang::Object::jd2i(($scaleX * $width)), java::lang::Object::jd2i(($scaleY * $height)), $mutable);
         return $scaledImage;
 }

@@ -32,12 +32,14 @@ sub texImage2D_j8_1 {
     my ($self, $gl, $glVersion, $target, $level, $generateMipMap, $openGLESImage, $border, $flip) = @_;
         die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
+BEGIN { *texImage2D_jsig_GL10_String_INT_INT_BOOLEAN_OpenGLESImage_INT_BOOLEAN = \&texImage2D_j8_1; }
 
 
 sub texImage2D_j8_2 {
     my ($self, $gl, $glVersion, $target, $level, $generateMipMap, $bitmap, $border, $flip) = @_;
         die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
+BEGIN { *texImage2D_jsig_GL10_String_INT_INT_BOOLEAN_OpenGLBitmap_INT_BOOLEAN = \&texImage2D_j8_2; }
 
 sub texImage2D {
     my ($invocant, @arguments) = @_;

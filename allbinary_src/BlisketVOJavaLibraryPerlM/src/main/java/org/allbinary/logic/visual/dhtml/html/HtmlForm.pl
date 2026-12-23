@@ -77,18 +77,18 @@ sub toString {
         my $inputArray = $self->{inputs}->toArray();
         my $inputSize = scalar(@{$inputArray});
         $result = $self->{FORMBEGIN};
-        $result .= $self->{METHOD};
-        $result .= $self->{method};
-        $result .= "\" ";
-        $result .= $self->{ACTION};
-        $result .= $self->{action};
-        $result .= "\" ";
-        $result .= $self->{END};
+        ($result //= 'null') .= ($self->{METHOD} // 'null');
+        ($result //= 'null') .= ($self->{method} // 'null');
+        ($result //= 'null') .= "\" ";
+        ($result //= 'null') .= ($self->{ACTION} // 'null');
+        ($result //= 'null') .= ($self->{action} // 'null');
+        ($result //= 'null') .= "\" ";
+        ($result //= 'null') .= ($self->{END} // 'null');
         for (my $i = 0; $i < $inputSize; $i++) {
-            $result .= java::lang::Object::jstring($inputArray->[$i]);
-            $result .= " ";
+            ($result //= 'null') .= (java::lang::Object::jstring($inputArray->[$i]) // 'null');
+            ($result //= 'null') .= " ";
         }
-        $result .= $self->{FORMEND};
+        ($result //= 'null') .= ($self->{FORMEND} // 'null');
         return $result;
 }
 

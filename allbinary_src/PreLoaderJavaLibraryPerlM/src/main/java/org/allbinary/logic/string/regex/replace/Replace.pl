@@ -188,11 +188,11 @@ sub main {
             $appUrlGlobals->setWebappPath("G:/mnt/bc/mydev/work/allbinary_src/ToolsJavaLibrary/tools");
             ($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->init($appUrlGlobals);
             my $testString = "\"super gun\" big tank \"goodgunriflegun";
-            my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->new("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz");
+            my $replace = 'org::allbinary::logic::string::regex::replace::Replace'->_new2_1("gun", "abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz");
             print("Old String: " . ($testString // 'null'), "\n");
             $testString = $replace->all($testString);
             print("New String: " . ($testString // 'null'), "\n");
-            my $replaceCat = 'org::allbinary::logic::string::regex::replace::Replace'->new("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", $stringUtil->{EMPTY_STRING});
+            my $replaceCat = 'org::allbinary::logic::string::regex::replace::Replace'->_new2_1("abcdefghijklmnopqrstuxwxyzabcdefghijklmnopqrstuxwxyz", $stringUtil->{EMPTY_STRING});
             $testString = $replaceCat->all($testString);
             print("New String: " . ($testString // 'null'), "\n");
         } catch ($jexception) {

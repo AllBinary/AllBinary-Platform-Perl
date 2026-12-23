@@ -65,7 +65,7 @@ sub insert_j2 {
             $vector->add($userName);
             $vector->add($order->getStoreName());
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+            my $time = ("" . ("" . ($calendar->getTimeInMillis())));
             $vector->add($ZERO);
             $vector->add($time);
             $vector->add($ZERO);
@@ -78,7 +78,7 @@ sub insert_j2 {
                 $vector->add($paymentInterface->getExpiration());
                 my $random = 'java::util::Random'->new()->nextInt(($org::allbinary::logic::control::crypt::SuperCrypt::KEYMAX // java::lang::Object::jstatic('org::allbinary::logic::control::crypt::SuperCrypt', 'KEYMAX')));
                 $vector->add('org::allbinary::logic::control::crypt::SuperCrypt'->new($random)->encrypt($paymentInterface->getNumber()));
-                $vector->add(java::lang::Object::jstring($random));
+                $vector->add(("" . ($random)));
             } else {
                 $vector->add($empty);
                 $vector->add($empty);
@@ -170,7 +170,7 @@ sub setStatus {
     return $self->SUPER::setStatus(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setStatus');
         try {
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+            my $time = ("" . ("" . ($calendar->getTimeInMillis())));
             my $updateHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
             $updateHashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::STATUS // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'STATUS')), $status);
             if (($status cmp ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::CANCELLED // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'CANCELLED'))) == 0) {
@@ -194,7 +194,7 @@ sub setPaymentMethod {
     return $self->SUPER::setPaymentMethod(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::setPaymentMethod');
         try {
             my $calendar = 'java::util::Calendar'->getInstance();
-            my $time = ("" . java::lang::Object::jstring($calendar->getTimeInMillis()));
+            my $time = ("" . ("" . ($calendar->getTimeInMillis())));
             my $updateHashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
             $updateHashMap->put(($org::allbinary::business::user::commerce::money::payment::PaymentData::METHOD // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'METHOD')), $paymentMethod);
             $updateHashMap->put(($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::TRANSDATE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'TRANSDATE')), $time);

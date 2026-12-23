@@ -65,6 +65,7 @@ sub getInstance_j5_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_AbeClientInformationInterface_String_String_HashMap_HttpServletRequest = \&getInstance_j5_1; }
 
 
 # throws LicensingException
@@ -98,6 +99,7 @@ sub getInstance_j5_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_AbeClientInformationInterface_String_String_HashMap_PageContext = \&getInstance_j5_2; }
 
 
 # throws LicensingException

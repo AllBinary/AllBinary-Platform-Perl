@@ -103,8 +103,8 @@ sub addThemes {
         my $nodeList = $themesNode->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $themeNode = $nodeList->item($index);
-            if ($themeNode->getNodeName()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemeData'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemeData'))->getInstance()->{NAME}) == 0) {
-                $self->{themeVector}->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemeValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemeValidation'))->new($self, $themeNode));
+            if (($themeNode->getNodeName() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemeData'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemeData'))->getInstance()->{NAME}) == 0) {
+                $self->{themeVector}->add(($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemeValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemeValidation'))->_new2_2($self, $themeNode));
             }
         }
 }

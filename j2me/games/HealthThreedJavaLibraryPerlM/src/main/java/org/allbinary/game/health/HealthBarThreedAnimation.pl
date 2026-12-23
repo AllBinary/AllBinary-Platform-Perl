@@ -66,8 +66,8 @@ sub updateSize {
         my $col = 0;
         my $w = ((((int($width / $segsW)) & 4294967295) ^ 2147483648) - 2147483648);
         my $h = ((((int($height / $segsH)) & 4294967295) ^ 2147483648) - 2147483648);
-        my $width5 = do { my $jl = $width; my $jr = 2; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-        my $height5 = do { my $jl = $height; my $jr = 2; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
+        my $width5 = do { my $jl = $width; my $jr = 2; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+        my $height5 = do { my $jl = $height; my $jr = 2; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
         my $index = 0;
         for ($row = 0; $row <= $segsH; $row++) {
             for ($col = 0; $col <= $segsW; $col++) {

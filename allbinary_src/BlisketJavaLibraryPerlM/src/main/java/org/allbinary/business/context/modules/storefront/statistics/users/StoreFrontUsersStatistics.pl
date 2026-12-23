@@ -52,7 +52,7 @@ sub getNewTotal {
         if (!defined($numberOfUsersForRoleLong)) {
             $numberOfUsersForRoleLong = 0;
         }
-        return int($numberOfUsersForRoleLong // java::lang::Object::jnpe()) + 1;
+        return do { use integer; int($numberOfUsersForRoleLong // java::lang::Object::jnpe()) + 1 };
 }
 
 
@@ -72,7 +72,7 @@ sub getNumberOfUsersByRole {
 sub toHashMap {
     my ($self) = @_;
         my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
-        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'))->getInstance()->{NUMBEROFUSERS}, java::lang::Object::jstring($self->getNumberOfUsers()));
+        $hashMap->put(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatisticsData'))->getInstance()->{NUMBEROFUSERS}, ("" . ($self->getNumberOfUsers())));
         my $setOfUserRoles = $self->{totalUsersByRoleHashMap}->keySet();
         my $nextUserRole = undef;
         my $userRoleArray = $setOfUserRoles->toArray();

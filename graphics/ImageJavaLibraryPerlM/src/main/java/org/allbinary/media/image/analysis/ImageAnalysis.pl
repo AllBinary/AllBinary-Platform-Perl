@@ -52,6 +52,7 @@ sub process_j2_1 {
         }
         return $imageAnalysisResultsArray;
 }
+BEGIN { *process_jsig_BufferedImageArray_ColorRangeInterface = \&process_j2_1; }
 
 
 # throws Exception
@@ -75,11 +76,12 @@ sub process_j2_2 {
         }
         my $totalPixels = $imageAnalysisResults->getImageColorRangeResults()->getTotalPixelsChecked();
         my $colorAverage = $imageAnalysisResults->getImageColorResults()->getColorAverage();
-        $colorAverage->setAvgRed(do { my $jl = $redTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
-        $colorAverage->setAvgGreen(do { my $jl = $greenTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
-        $colorAverage->setAvgBlue(do { my $jl = $blueTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        $colorAverage->setAvgRed(do { my $jl = $redTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
+        $colorAverage->setAvgGreen(do { my $jl = $greenTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
+        $colorAverage->setAvgBlue(do { my $jl = $blueTotal; my $jr = $totalPixels; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
         return $imageAnalysisResults;
 }
+BEGIN { *process_jsig_BufferedImage_ColorRangeInterface = \&process_j2_2; }
 
 sub process {
     my ($invocant, @arguments) = @_;

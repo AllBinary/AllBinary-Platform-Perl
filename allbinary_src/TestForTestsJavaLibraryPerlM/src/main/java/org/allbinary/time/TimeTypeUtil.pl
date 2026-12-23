@@ -93,7 +93,7 @@ sub getNightOrDay {
 use java::lang::Object ();
 use java::lang::LazyStatic ();
 use java::util::Calendar ();
-# use java::util::TimeZone ();
+use java::util::TimeZone ();
 
 1;
 

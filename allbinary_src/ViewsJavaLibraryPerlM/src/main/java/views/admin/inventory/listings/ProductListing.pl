@@ -112,7 +112,7 @@ sub create {
             }
             my $indexStr = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
             if ($index > 0) {
-                $indexStr = java::lang::Object::jstring($index);
+                $indexStr = ("" . ($index));
             }
             $keywordFilenameHashMap->put($keywordData, ($pageName // 'null') . ($indexStr // 'null'));
             $stringBuffer->delete(0, java::lang::Object::jstring_call($stringBuffer, 'length'));

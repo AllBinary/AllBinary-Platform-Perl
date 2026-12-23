@@ -35,8 +35,7 @@ sub isValid {
     return $self->SUPER::isValid(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::isValid');
         $self->{streetAddress} = ($java::lang::Object::jloaded{'org::allbinary::business::user::address::StreetAddress'} // java::lang::Object::jload('org::allbinary::business::user::address::StreetAddress'))->new($self->getRequest());
         my $storeFrontInterface = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontFactory'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontFactory'))->getInstance($self->getTransformInfoInterface()->getStoreName());
-        if (java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::tax::TaxFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::tax::TaxFactory'))->getInstance()->getInstance($self->{abeClientInformation}, $storeFrontInterface)->isValid($self->{streetAddress}, $storeFrontInterface), 0)
-            ) {
+        if (($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::tax::TaxFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::tax::TaxFactory'))->getInstance()->getInstance($self->{abeClientInformation}, $storeFrontInterface)->isValid($self->{streetAddress}, $storeFrontInterface) == 0) {
             return 0;
         }
         my $billingAddressesEntity = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'} // java::lang::Object::jload('org::allbinary::data::tables::user::address::shipping::ShippingAddressesEntity'))->new($self->getWeblisketSession()->getUserName());
@@ -48,7 +47,7 @@ sub isValid {
         my $size = $streetAddressList->size();
         for (my $index = 0; $index < $size; $index++) {
             my $aStreetAddress = $streetAddressList->get($index);
-            if ($aStreetAddress->getName()->compareTo(($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
+            if (($aStreetAddress->getName() cmp ($org::allbinary::business::user::address::ShippingAddressData::TAX // java::lang::Object::jstatic('org::allbinary::business::user::address::ShippingAddressData', 'TAX'))) == 0) {
                 (++$count > 2147483647 && ($count = -2147483648));
             }
         }

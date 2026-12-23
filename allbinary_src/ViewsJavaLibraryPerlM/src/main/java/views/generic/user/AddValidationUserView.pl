@@ -47,8 +47,7 @@ sub isValid {
                 }
                 return 0;
             }
-            if (java::lang::Object::jsame($self->{user}->isValid(), 0)
-            ) {
+            if ($self->{user}->isValid() == 0) {
                 return 0;
             }
             return 1;
@@ -74,8 +73,7 @@ sub validationInfo {
                 }
                 $stringBuffer->append("The User Name you selected is already in use.<br/>  Please select another User Name.<br />");
             }
-            if (java::lang::Object::jsame($self->{user}->isValid(), 0)
-            ) {
+            if ($self->{user}->isValid() == 0) {
                 $stringBuffer->append($self->{user}->validationInfo());
             }
             return java::lang::Object::jstring($stringBuffer);

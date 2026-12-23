@@ -116,9 +116,9 @@ sub install {
         try {
             my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();
             $stringBuffer->append("Intall StoreFront Successfully: ");
-            $stringBuffer->appendint(int(int($self->{portion}->getCurrent() // java::lang::Object::jnpe())));
+            $stringBuffer->appendint(int($self->{portion}->getCurrent() // java::lang::Object::jnpe()));
             $stringBuffer->append(" of ");
-            $stringBuffer->appendint(int(int($self->{portion}->getTotal() // java::lang::Object::jnpe())));
+            $stringBuffer->appendint(int($self->{portion}->getTotal() // java::lang::Object::jnpe()));
             my $success = java::lang::Object::jstring($stringBuffer);
             $self->{modifyingStoreFrontInterface}->install(int($self->{portion}->getCurrent() // java::lang::Object::jnpe()), int($self->{portion}->getTotal() // java::lang::Object::jnpe()));
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGS})) {

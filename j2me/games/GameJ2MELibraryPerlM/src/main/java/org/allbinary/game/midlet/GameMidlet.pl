@@ -536,7 +536,7 @@ sub getInputMappingInstructionsCanvas {
 sub getInputMappingCanvas {
     my ($self) = @_;
     return $self->SUPER::getInputMappingCanvas(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getInputMappingCanvas');
-        return 'org::allbinary::game::displayable::canvas::GameInputMappingCanvas'->new($self->{abeClientInformation}, $self, $self->createGameLayerManager(), $self->getHelpPaintable());
+        return 'org::allbinary::game::displayable::canvas::GameInputMappingCanvas'->new(do { my $jc = $self->{abeClientInformation}; $jc }, $self, $self->createGameLayerManager(), $self->getHelpPaintable());
 }
 
 

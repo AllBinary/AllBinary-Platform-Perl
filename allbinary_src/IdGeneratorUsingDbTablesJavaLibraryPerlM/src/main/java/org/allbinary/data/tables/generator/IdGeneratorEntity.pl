@@ -48,7 +48,7 @@ sub get {
         my $keysAndValues = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $keysAndValues->put($self->{NAME}, $name);
         my $hashMap = $self->SUPER::getRow($keysAndValues);
-        if (($hashMap->get($self->{NAME}))->compareTo($name) != 0) {
+        if ((($hashMap->get($self->{NAME})) cmp $name) != 0) {
             die java::lang::Throwable::jnew('java::lang::Exception', "results do not match");
         }
         my $value = $hashMap->get($self->{VALUE});
@@ -88,7 +88,7 @@ sub update_j2 {
     my ($self, $name, $value) = @_;
         my $map = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $map->put($self->{NAME}, $name);
-        $map->put($self->{VALUE}, $value);
+        $map->put($self->{VALUE}, ("" . ($value)));
         $self->update($map);
 }
 

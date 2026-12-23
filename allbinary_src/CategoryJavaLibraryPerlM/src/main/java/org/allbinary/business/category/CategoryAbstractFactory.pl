@@ -66,7 +66,7 @@ sub getInstance_j1_1 {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(String)");
             }
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($categoryName);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_1($categoryName);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::Category'} // java::lang::Object::jload('org::allbinary::business::category::Category'))->new($categoryPropertiesFactoryInterface);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -77,6 +77,7 @@ sub getInstance_j1_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_String = \&getInstance_j1_1; }
 
 
 sub getInstance_j3_1 {
@@ -85,7 +86,7 @@ sub getInstance_j3_1 {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(CategoryInterface, CategoryInterface, String)");
             }
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($categoryName);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_1($categoryName);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::Category'} // java::lang::Object::jload('org::allbinary::business::category::Category'))->new($rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -96,6 +97,7 @@ sub getInstance_j3_1 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_CategoryInterface_CategoryInterface_String = \&getInstance_j3_1; }
 
 
 sub getInstance_j1_2 {
@@ -104,7 +106,7 @@ sub getInstance_j1_2 {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(Node)");
             }
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($node);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_2($node);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::Category'} // java::lang::Object::jload('org::allbinary::business::category::Category'))->new($categoryPropertiesFactoryInterface);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -115,6 +117,7 @@ sub getInstance_j1_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_Node = \&getInstance_j1_2; }
 
 
 sub getInstance_j3_2 {
@@ -123,7 +126,7 @@ sub getInstance_j3_2 {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(CategoryInterface, CategoryInterface, Node)");
             }
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($node);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_2($node);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::Category'} // java::lang::Object::jload('org::allbinary::business::category::Category'))->new($rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -134,6 +137,7 @@ sub getInstance_j3_2 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_CategoryInterface_CategoryInterface_Node = \&getInstance_j3_2; }
 
 
 sub getInstance_j3_3 {
@@ -142,7 +146,7 @@ sub getInstance_j3_3 {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
                 $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "getInstance(CategoryInterface, CategoryInterface, HashMap)");
             }
-            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->new($categoryPropertiesHashMap);
+            my $categoryPropertiesFactoryInterface = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryPropertiesFactory'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryPropertiesFactory'))->_new1_3($categoryPropertiesHashMap);
             return ($java::lang::Object::jloaded{'org::allbinary::business::category::Category'} // java::lang::Object::jload('org::allbinary::business::category::Category'))->new($rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface);
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -153,6 +157,7 @@ sub getInstance_j3_3 {
             return undef;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_CategoryInterface_CategoryInterface_HashMap = \&getInstance_j3_3; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

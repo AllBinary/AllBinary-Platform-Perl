@@ -107,7 +107,7 @@ sub nextAttempt {
     my ($self) = @_;
     return $self->SUPER::nextAttempt(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::nextAttempt');
         if (defined($self->{attemptsInteger}) && int($self->{attemptsInteger} // java::lang::Object::jnpe()) > 0) {
-            $self->{weblisketSession}->setAttempts(int($self->{attemptsInteger} // java::lang::Object::jnpe()) + 1);
+            $self->{weblisketSession}->setAttempts(((((int($self->{attemptsInteger} // java::lang::Object::jnpe()) + 1) & 4294967295) ^ 2147483648) - 2147483648));
         } else {
             $self->{weblisketSession}->setAttempts(1);
         }
@@ -154,7 +154,7 @@ sub invalidateSession {
     return $self->SUPER::invalidateSession(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::invalidateSession');
         try {
             $self->{weblisketSession}->clear();
-            return ((((int(($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE')) // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
+            return int(($javax::servlet::jsp::tagext::TagSupport::EVAL_BODY_INCLUDE // java::lang::Object::jstatic('javax::servlet::jsp::tagext::TagSupport', 'EVAL_BODY_INCLUDE')) // java::lang::Object::jnpe());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;

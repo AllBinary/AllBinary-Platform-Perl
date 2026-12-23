@@ -220,7 +220,7 @@ sub paint {
             my $logUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::LogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::LogUtil'))->getInstance();
             my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
             try {
-                my $value = java::lang::Object::jd2i(($self->{androidTitleProgressBar}->getValue() + do { my $jl = $self->{androidTitleProgressBar}->getMaxValue(); my $jr = $self->{androidTitleProgressBar}->{portion}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) }));
+                my $value = java::lang::Object::jd2i(($self->{androidTitleProgressBar}->getValue() + do { my $jl = $self->{androidTitleProgressBar}->getMaxValue(); my $jr = $self->{androidTitleProgressBar}->{portion}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }));
                 $self->{androidTitleProgressBar}->{progressActivity}->onTitleProgressBarSetProgress($value);
             } catch ($jexception) {
                 $jexception = java::lang::Throwable::jwrap($jexception);

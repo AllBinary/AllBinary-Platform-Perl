@@ -37,8 +37,9 @@ sub new {
 
 sub visit_j1_1 {
     my ($self, $anyType) = @_;
-        return $self->visit($anyType);
+        return $self->visit_jsig_OSGIServiceInterface($anyType);
 }
+BEGIN { *visit_jsig_Object = \&visit_j1_1; }
 
 
 sub visit_j1_2 {
@@ -59,6 +60,7 @@ sub visit_j1_2 {
             return 0;
             } else { die $jexception; }}
 }
+BEGIN { *visit_jsig_OSGIServiceInterface = \&visit_j1_2; }
 
 sub visit {
     my ($invocant, @arguments) = @_;

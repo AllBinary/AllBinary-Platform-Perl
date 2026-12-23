@@ -42,7 +42,7 @@ sub getInstance_j1_1 {
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{PAYMENT})) {
                 $self->{logUtil}->putF("Getting", $self, $commonStrings->{GET_INSTANCE});
             }
-            return $self->getInstance(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($httpServletRequest)->toHashMap());
+            return $self->getInstance_jsig_HashMap(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($httpServletRequest)->toHashMap());
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -52,6 +52,7 @@ sub getInstance_j1_1 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_HttpServletRequest = \&getInstance_j1_1; }
 
 
 # throws Exception
@@ -59,8 +60,9 @@ sub getInstance_j1_2 {
     my ($self, $paymentType) = @_;
         my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $hashMap->put(java::lang::Object::jstring(($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayData', 'NAME'))), $paymentType->getName());
-        return $self->getInstance($hashMap);
+        return $self->getInstance_jsig_HashMap($hashMap);
 }
+BEGIN { *getInstance_jsig_BasicPaymentType = \&getInstance_j1_2; }
 
 
 # throws Exception
@@ -84,6 +86,7 @@ sub getInstance_j1_3 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_HashMap = \&getInstance_j1_3; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

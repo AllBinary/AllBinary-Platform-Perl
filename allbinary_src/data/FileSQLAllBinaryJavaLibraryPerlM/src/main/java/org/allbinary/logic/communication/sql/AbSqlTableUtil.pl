@@ -214,7 +214,7 @@ sub restoreTable {
             my $backupFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($path, ($tableName // 'null') . ($self->{EXTENSION} // 'null'));
             my $bufferedLineReader = ($java::lang::Object::jloaded{'org::allbinary::logic::io::BufferedLineReader'} // java::lang::Object::jload('org::allbinary::logic::io::BufferedLineReader'))->new($backupFile);
             my $size = $bufferedLineReader->getSize();
-            my $section = $size / int($portion->getTotal() // java::lang::Object::jnpe()) + 1;
+            my $section = do { use integer; do { use integer; $size / int($portion->getTotal() // java::lang::Object::jnpe()) } + 1 };
             my $start = do { use integer; $section * $current };
             my $end = do { use integer; $start + $section };
             if ($end > $size) {

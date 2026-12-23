@@ -64,22 +64,22 @@ sub toString {
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
         my $attributeSize = scalar(@{$attributeKeys});
         $result = $self->{before};
-        $result .= $self->{START};
-        $result .= " ";
+        ($result //= 'null') .= ($self->{START} // 'null');
+        ($result //= 'null') .= " ";
         for (my $i = 0; $i < $attributeSize; $i++) {
             my $key = $attributeKeys->[$i];
             my $value = $self->{otherAttributes}->get($key);
             if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+                ($result //= 'null') .= ($key // 'null');
+                ($result //= 'null') .= "=\"";
+                ($result //= 'null') .= ($value // 'null');
+                ($result //= 'null') .= "\" ";
             }
         }
-        $result .= $self->{END};
-        $result .= $self->{body};
-        $result .= $self->{ENDTAG};
-        $result .= $self->{after};
+        ($result //= 'null') .= ($self->{END} // 'null');
+        ($result //= 'null') .= ($self->{body} // 'null');
+        ($result //= 'null') .= ($self->{ENDTAG} // 'null');
+        ($result //= 'null') .= ($self->{after} // 'null');
         return $result;
 }
 

@@ -100,8 +100,7 @@ sub containsDuplicate {
             my $integer = $self->{hashMap}->get($objectArray->[$index]);
             if ($resource ne $objectArray->[$index]) {
                 if ($value != $integer) {
-                    if (java::lang::Object::jsame(int($value // java::lang::Object::jnpe()), int($integer // java::lang::Object::jnpe()))
-            ) {
+                    if (int($value // java::lang::Object::jnpe()) == int($integer // java::lang::Object::jnpe())) {
                         return 1;
                     }
                 }

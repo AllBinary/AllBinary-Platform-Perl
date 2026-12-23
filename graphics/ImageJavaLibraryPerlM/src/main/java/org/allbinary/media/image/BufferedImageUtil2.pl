@@ -49,7 +49,7 @@ sub createSpriteImage {
                 (++$rowIndex > 2147483647 && ($rowIndex = -2147483648));
                 $columnIndex = 0;
             }
-            $g->drawImage($bufferedImageArray->[$index], $bufferedImageArray->[$index]->getWidth(undef) * $columnIndex, $bufferedImageArray->[$index]->getHeight(undef) * $rowIndex, $bufferedImageArray->[$index]->getWidth(undef), $bufferedImageArray->[$index]->getHeight(undef), undef);
+            $g->drawImage(do { my $jc = $bufferedImageArray->[$index]; $jc }, $bufferedImageArray->[$index]->getWidth(undef) * $columnIndex, $bufferedImageArray->[$index]->getHeight(undef) * $rowIndex, $bufferedImageArray->[$index]->getWidth(undef), $bufferedImageArray->[$index]->getHeight(undef), undef);
             (++$columnIndex > 2147483647 && ($columnIndex = -2147483648));
         }
         $g->dispose();

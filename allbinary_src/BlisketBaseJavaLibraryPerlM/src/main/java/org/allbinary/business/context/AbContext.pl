@@ -44,7 +44,7 @@ sub new {
 
 sub getWeblisketSession {
     my ($self) = @_;
-        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::session::WeblisketSession'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::session::WeblisketSession'))->new($self->{propertiesHashMap}, $self->{pageContext});
+        return ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::session::WeblisketSession'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::session::WeblisketSession'))->_new2_1($self->{propertiesHashMap}, $self->{pageContext});
 }
 
 

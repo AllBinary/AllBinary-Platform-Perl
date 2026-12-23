@@ -34,25 +34,25 @@ sub doStartTag {
     return $self->SUPER::doStartTag(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::doStartTag');
         try {
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
+                if (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::VIEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'VIEW'))) == 0) {
                     $self->setName("Basic Billing Address View");
                     $self->setObjectFile("views.generic.address.billing.ValidationView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::EDIT // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'EDIT'))) == 0) {
                     $self->setName("Basic Billing Address View");
                     $self->setObjectFile("views.generic.address.billing.EditValidationView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::globals::GLOBALS2::NEW // java::lang::Object::jstatic('org::allbinary::globals::GLOBALS2', 'NEW'))) == 0) {
                     $self->setName("Basic Billing Address View");
                     $self->setObjectFile("views.generic.address.billing.NewValidationView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{INSERT}) == 0) {
                     $self->setName("Basic Billing Address View");
                     $self->setObjectFile("views.generic.address.billing.AddValidationView");
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{DELETE}) == 0) {
                     $self->setName("Basic Billing Address View");
                     $self->setObjectFile("views.generic.address.billing.DeleteValidationView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::business::user::address::BillingAddressData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'SELECT'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::business::user::address::BillingAddressData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'SELECT'))) == 0) {
                     $self->setName("Basic Billing Address View");
                     $self->setObjectFile("views.generic.address.billing.SelectValidationView");
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::business::user::address::BillingAddressData::SETTOSHIPPINGADDRESS // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'SETTOSHIPPINGADDRESS'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::business::user::address::BillingAddressData::SETTOSHIPPINGADDRESS // java::lang::Object::jstatic('org::allbinary::business::user::address::BillingAddressData', 'SETTOSHIPPINGADDRESS'))) == 0) {
                     $self->setName("Basic Billing Address View");
                     $self->setObjectFile("views.generic.address.billing.SetValidationView");
                 } else {

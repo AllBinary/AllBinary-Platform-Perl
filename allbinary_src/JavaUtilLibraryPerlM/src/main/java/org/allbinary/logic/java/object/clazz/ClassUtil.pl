@@ -36,6 +36,7 @@ sub viewAll_j2_1 {
             return "Object Null";
         }
 }
+BEGIN { *viewAll_jsig_Object_String = \&viewAll_j2_1; }
 
 
 sub viewAll_j2_2 {
@@ -68,6 +69,7 @@ sub viewAll_j2_2 {
             return "Class Null";
         }
 }
+BEGIN { *viewAll_jsig_Class_String = \&viewAll_j2_2; }
 
 sub viewAll {
     my ($invocant, @arguments) = @_;

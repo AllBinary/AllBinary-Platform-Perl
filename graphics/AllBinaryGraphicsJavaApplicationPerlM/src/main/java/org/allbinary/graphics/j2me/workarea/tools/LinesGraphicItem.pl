@@ -81,11 +81,11 @@ sub _new1 {
         for (my $index = 0; $index < $numberOfLines; $index++) {
             my $lineNode = $lineNodes->get($index);
             my $pointNodes = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->getWithoutTextNodes($lineNode->getChildNodes());
-            my $pointOneNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->{POINTONE}, $pointNodes);
-            $self->addPoint($pointOneNode->getChildNodes());
+            my $pointOneNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList_jsig_String_BasicArrayList(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->{POINTONE}, $pointNodes);
+            $self->addPoint_jsig_NodeList($pointOneNode->getChildNodes());
             if ($index == (((($numberOfLines - 1) & 4294967295) ^ 2147483648) - 2147483648)) {
-                my $pointTwoNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->{POINTTWO}, $pointNodes);
-                $self->addPoint($pointTwoNode->getChildNodes());
+                my $pointTwoNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList_jsig_String_BasicArrayList(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::PointsDomUtil'))->getInstance()->{POINTTWO}, $pointNodes);
+                $self->addPoint_jsig_NodeList($pointTwoNode->getChildNodes());
             }
         }
         if ($numberOfLines == 0) {
@@ -169,15 +169,16 @@ sub getStaticName {
 sub addPoint_j1_1 {
     my ($self, $pointNodes) = @_;
         my $list = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->getWithoutTextNodes($pointNodes);
-        my $xNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{X}, $list);
+        my $xNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList_jsig_String_BasicArrayList(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{X}, $list);
         my $xTextNode = $xNode->getFirstChild();
         my $xInteger = $xTextNode->getNodeValue();
-        my $yNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{Y}, $list);
+        my $yNode = ($java::lang::Object::jloaded{'org::allbinary::dom::DomHelper'} // java::lang::Object::jload('org::allbinary::dom::DomHelper'))->getInstance()->searchNodeList_jsig_String_BasicArrayList(($java::lang::Object::jloaded{'org::allbinary::math::PositionStrings'} // java::lang::Object::jload('org::allbinary::math::PositionStrings'))->getInstance()->{Y}, $list);
         my $yTextNode = $yNode->getFirstChild();
         my $yInteger = $yTextNode->getNodeValue();
         my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(int($xInteger // java::lang::Object::jnpe()), int($yInteger // java::lang::Object::jnpe()));
-        $self->addPoint($point);
+        $self->addPoint_jsig_GPoint($point);
 }
+BEGIN { *addPoint_jsig_NodeList = \&addPoint_j1_1; }
 
 
 sub addPoint_j1_2 {
@@ -187,6 +188,7 @@ sub addPoint_j1_2 {
         $self->{pointTreeNodeVector}->add('javax::swing::tree::DefaultMutableTreeNode'->new(java::lang::Object::jstring($point)));
         $self->{treeNode}->add($self->{pointTreeNodeVector}->get((((($self->{pointTreeNodeVector}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648)));
 }
+BEGIN { *addPoint_jsig_GPoint = \&addPoint_j1_2; }
 
 sub addPoint {
     my ($invocant, @arguments) = @_;
@@ -348,7 +350,7 @@ sub mouseClicked {
             ) {
                 my $point = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(((((int($mousePoint->getX() / $x)) & 4294967295) ^ 2147483648) - 2147483648), ((((int($mousePoint->getY() / $y)) & 4294967295) ^ 2147483648) - 2147483648));
                 ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Line Point Added: " . (java::lang::Object::jstring($point) // 'null'));
-                $self->addPoint($point);
+                $self->addPoint_jsig_GPoint($point);
             } elsif (java::lang::Object::jsame(($mouseEvent->getModifiers() & $mouseEvent->{BUTTON3_MASK}), $mouseEvent->{BUTTON3_MASK})
             ) {
                 ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Line Point Removed");

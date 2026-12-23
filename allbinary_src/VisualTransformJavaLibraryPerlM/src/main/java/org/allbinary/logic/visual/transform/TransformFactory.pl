@@ -70,6 +70,7 @@ sub getInstance_j3_1 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_AbeClientInformationInterface_String_TransformInfoInterface = \&getInstance_j3_1; }
 
 
 # throws Exception
@@ -105,6 +106,7 @@ sub getInstance_j3_2 {
             die $e;
             } else { die $jexception; }}
 }
+BEGIN { *getInstance_jsig_AbeClientInformationInterface_HashMap_PageContext = \&getInstance_j3_2; }
 
 
 # throws Exception

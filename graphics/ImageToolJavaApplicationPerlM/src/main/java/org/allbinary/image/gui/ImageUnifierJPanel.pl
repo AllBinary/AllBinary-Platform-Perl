@@ -78,8 +78,8 @@ sub init {
                 my $width = $bufferedImageArray->[$index]->getWidth();
                 my $height = $bufferedImageArray->[$index]->getHeight();
                 my $newWidth = 52;
-                my $oldRatio = do { my $jl = $width; my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) };
-                my $newHeight = java::lang::Object::jd2i((do { my $jl = $newWidth; my $jr = $oldRatio; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) }));
+                my $oldRatio = do { my $jl = $width; my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) };
+                my $newHeight = java::lang::Object::jd2i((do { my $jl = $newWidth; my $jr = $oldRatio; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }));
                 my $iconBufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance()->createBufferedImage($bufferedImageArray->[$index], $newWidth, $newHeight, 1);
                 do { my $ja = $self->{icon}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::image::gui::ImageIconUnique'} // java::lang::Object::jload('org::allbinary::image::gui::ImageIconUnique'))->new($iconBufferedImage, $index) };
                 $defaultListModel->addElement($self->{icon}->[$index]);
@@ -104,9 +104,9 @@ sub updateImage_j0 {
                 my $bufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance()->createBufferedImage($bufferedImageArray->[$indexedImageIcon->getId()], $self->{imageUnifierProperties}->getImageUnifierCell()->getWidth(), $self->{imageUnifierProperties}->getImageUnifierCell()->getHeight(), 0);
                 $tempBufferedImageArray->[$index] = $bufferedImage;
             }
-            my $totalImages = $self->{imageUnifierProperties}->getRows() * $self->{imageUnifierProperties}->getColumns();
+            my $totalImages = (((($self->{imageUnifierProperties}->getRows() * $self->{imageUnifierProperties}->getColumns()) & 4294967295) ^ 2147483648) - 2147483648);
             my $averageRatio = $self->{imagesRatioUtil}->getAverage($tempBufferedImageArray, $totalImages);
-            my $averageRatioString = java::lang::Object::jstring($averageRatio);
+            my $averageRatioString = ("" . ($averageRatio));
             if (length($averageRatioString) > 4) {
                 $averageRatioString = (4 <= length($averageRatioString) ? substr($averageRatioString, 0, 4) : java::lang::Object::jsubstring($averageRatioString, 0, 4));
             }
@@ -137,7 +137,7 @@ sub updateImageWithFudgedImages {
                 my $bufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUtil'))->getInstance()->createBufferedImage($bufferedImageArray->[$indexedImageIcon->getId()], $self->{imageUnifierProperties}->getImageUnifierCell()->getWidth(), $self->{imageUnifierProperties}->getImageUnifierCell()->getHeight(), 0);
                 $tempBufferedImageArray->[$index] = $bufferedImage;
             }
-            my $totalImages = $self->{imageUnifierProperties}->getRows() * $self->{imageUnifierProperties}->getColumns();
+            my $totalImages = (((($self->{imageUnifierProperties}->getRows() * $self->{imageUnifierProperties}->getColumns()) & 4294967295) ^ 2147483648) - 2147483648);
             my $averageRatio = $self->{imagesRatioUtil}->getAverage($tempBufferedImageArray, $totalImages);
             my $fudgedBufferedImageArray = $self->{imagesRatioUtil}->fudge($tempBufferedImageArray, $totalImages, $averageRatio);
             $self->updateImage($fudgedBufferedImageArray);
@@ -176,8 +176,8 @@ sub updateOnPropertiesChange {
             $self->{imageUnifierProperties}->setColumns($self->{columnsJTextField}->getText());
             my $imageUnifierCell = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUnifierCell'} // java::lang::Object::jload('org::allbinary::media::image::ImageUnifierCell'))->new($self->{cellWidthJTextField}->getText(), $self->{cellHeightJTextField}->getText());
             $self->{imageUnifierProperties}->setImageUnifierCell($imageUnifierCell);
-            my $cellRatio = ($imageUnifierCell->getWidth() / $imageUnifierCell->getHeight());
-            my $cellRatioString = java::lang::Object::jstring($cellRatio);
+            my $cellRatio = (do { my $jl = $imageUnifierCell->getWidth(); my $jr = $imageUnifierCell->getHeight(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
+            my $cellRatioString = ("" . ($cellRatio));
             if (length($cellRatioString) > 4) {
                 $cellRatioString = (4 <= length($cellRatioString) ? substr($cellRatioString, 0, 4) : java::lang::Object::jsubstring($cellRatioString, 0, 4));
             }

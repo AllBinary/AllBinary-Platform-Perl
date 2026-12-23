@@ -46,14 +46,14 @@ sub _new1_1 {
         $self->{userConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfiguration'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfiguration'))->new();
         my $childNodeList = $node->getChildNodes();
         my $emailConfigurationNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationData', 'NAME')), $childNodeList);
-        my $userEmailConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'))->new($emailConfigurationNode);
+        my $userEmailConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'))->_new1_1($emailConfigurationNode);
         my $userEmailConfigurationInterface = $userEmailConfigurationView->getEmailConfigurationInterface();
         $self->{userConfigurationInterface}->setUserEmailConfigurationInterface($userEmailConfigurationInterface);
         my $timeCreatedNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED}, $childNodeList);
-        my $timeCreatedView = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreatedView'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreatedView'))->new($timeCreatedNode);
+        my $timeCreatedView = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreatedView'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreatedView'))->_new1_2($timeCreatedNode);
         $self->{userConfigurationInterface}->setTimeCreated($timeCreatedView->getTimeCreated());
         my $timeLastModifiedNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{LASTMODIFIED}, $childNodeList);
-        my $timeLastModifiedView = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModifiedView'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModifiedView'))->new($timeLastModifiedNode);
+        my $timeLastModifiedView = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModifiedView'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModifiedView'))->_new1_2($timeLastModifiedNode);
         $self->{userConfigurationInterface}->setTimeLastModified($timeLastModifiedView->getTimeLastModified());
     return $self;
 }
@@ -78,11 +78,11 @@ sub getUserConfigurationInterface {
 sub toXmlNode {
     my ($self, $document) = @_;
         my $node = $document->createElement(($org::allbinary::business::user::modules::configuration::UserConfigurationData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::configuration::UserConfigurationData', 'NAME')));
-        my $userEmailConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'))->new($self->{userConfigurationInterface}->getUserEmailConfigurationInterface());
+        my $userEmailConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfigurationView'))->_new1_2($self->{userConfigurationInterface}->getUserEmailConfigurationInterface());
         $node->appendChild($userEmailConfigurationView->toXmlNode($document));
-        my $timeCreatedView = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreatedView'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreatedView'))->new($self->{userConfigurationInterface}->getTimeCreated());
+        my $timeCreatedView = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreatedView'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreatedView'))->_new1_1($self->{userConfigurationInterface}->getTimeCreated());
         $node->appendChild($timeCreatedView->toXmlNode($document));
-        my $timeLastModifiedView = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModifiedView'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModifiedView'))->new($self->{userConfigurationInterface}->getTimeLastModified());
+        my $timeLastModifiedView = ($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModifiedView'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModifiedView'))->_new1_1($self->{userConfigurationInterface}->getTimeLastModified());
         $node->appendChild($timeLastModifiedView->toXmlNode($document));
         return $node;
 }

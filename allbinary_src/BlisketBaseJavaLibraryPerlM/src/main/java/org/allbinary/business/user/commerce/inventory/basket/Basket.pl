@@ -40,7 +40,7 @@ sub addItem {
             my $oldNumStr = ("" . $self->{items}->get($id));
             my $oldNumInt = ("" . ($oldNumStr));
             my $numInt = ("" . ($num));
-            my $newNumInt = int($oldNumInt // java::lang::Object::jnpe()) + int($numInt // java::lang::Object::jnpe());
+            my $newNumInt = ((((int($oldNumInt // java::lang::Object::jnpe()) + int($numInt // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
             $self->{items}->put($id, ("" . ($newNumInt)));
         } else {
             $self->{items}->put($id, $num);

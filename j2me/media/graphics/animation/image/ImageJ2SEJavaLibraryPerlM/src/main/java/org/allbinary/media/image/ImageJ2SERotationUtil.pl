@@ -89,7 +89,7 @@ sub getRotatedImages {
         my $arc = ($self->{TWO_PIE}) * $totalAngle / 360.0;
         my $size = scalar(@{$bufferedImageArray});
         for (my $index = 0; $index < $size; $index++) {
-            my $radians = (do { my $jl = $arc; my $jr = $size; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) }) * $index;
+            my $radians = (do { my $jl = $arc; my $jr = $size; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }) * $index;
             $bufferedImageArray->[$index] = $self->getRotatedImageRadians($bufferedImage, $radians);
         }
         return $bufferedImageArray;

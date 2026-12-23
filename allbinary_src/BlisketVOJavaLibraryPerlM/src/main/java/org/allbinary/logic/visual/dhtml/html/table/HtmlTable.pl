@@ -85,26 +85,26 @@ sub toString {
         my $result = $stringUtil->{EMPTY_STRING};
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
         $result = $self->{before};
-        $result .= $self->{START};
-        $result .= " ";
+        ($result //= 'null') .= ($self->{START} // 'null');
+        ($result //= 'null') .= " ";
         for (my $i = 0; $i < scalar(@{$attributeKeys}); $i++) {
             my $key = $attributeKeys->[$i];
             my $value = $self->{otherAttributes}->get($key);
             if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+                ($result //= 'null') .= ($key // 'null');
+                ($result //= 'null') .= "=\"";
+                ($result //= 'null') .= ($value // 'null');
+                ($result //= 'null') .= "\" ";
             }
         }
-        $result .= $self->{END};
+        ($result //= 'null') .= ($self->{END} // 'null');
         my $size = $self->{htmlRowsVector}->size();
         for (my $i = 0; $i < $size; $i++) {
-            $result .= java::lang::Object::jstring($self->{htmlRowsVector}->get($i));
-            $result .= " ";
+            ($result //= 'null') .= (java::lang::Object::jstring($self->{htmlRowsVector}->get($i)) // 'null');
+            ($result //= 'null') .= " ";
         }
-        $result .= $self->{ENDTAG};
-        $result .= $self->{after};
+        ($result //= 'null') .= ($self->{ENDTAG} // 'null');
+        ($result //= 'null') .= ($self->{after} // 'null');
         return $result;
 }
 

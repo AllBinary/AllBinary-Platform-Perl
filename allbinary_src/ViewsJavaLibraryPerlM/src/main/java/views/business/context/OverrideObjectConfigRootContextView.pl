@@ -51,9 +51,9 @@ sub view {
             $stringBuffer->append($self->getTransformInfoInterface()->getStoreName());
             $stringBuffer->append(($java::lang::Object::jloaded{'org::allbinary::string::CommonSeps'} // java::lang::Object::jload('org::allbinary::string::CommonSeps'))->getInstance()->{SPACE});
             my $nameStart = java::lang::Object::jstring($stringBuffer);
-            if ($self->getTransformInfoInterface()->getName()->indexOf(($org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData', 'NAME'))) > 0) {
+            if (index($self->getTransformInfoInterface()->getName(), ($org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData', 'NAME'))) > 0) {
                 $rootTransformInfoInterface->setName(($nameStart // 'null') . (($org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::GeneratorTransformInfoData', 'NAME')) // 'null'));
-            } elsif ($self->getTransformInfoInterface()->getName()->indexOf(($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::RootTransformInfoData', 'NAME'))) > 0) {
+            } elsif (index($self->getTransformInfoInterface()->getName(), ($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::RootTransformInfoData', 'NAME'))) > 0) {
                 $rootTransformInfoInterface->setName(($nameStart // 'null') . (($org::allbinary::logic::visual::transform::info::RootTransformInfoData::NAME // java::lang::Object::jstatic('org::allbinary::logic::visual::transform::info::RootTransformInfoData', 'NAME')) // 'null'));
             } else {
                 die java::lang::Throwable::jnew('java::lang::Exception', "Override Currently Not Supported");

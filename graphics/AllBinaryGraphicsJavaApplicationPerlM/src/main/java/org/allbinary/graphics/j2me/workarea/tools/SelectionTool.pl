@@ -129,9 +129,9 @@ sub getAngle {
 sub makeSelection {
     my ($self) = @_;
         my $xRect = $self->getXRect();
-        my $xRect2 = ((((abs((((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648)) + $xRect) & 4294967295) ^ 2147483648) - 2147483648);
+        my $xRect2 = ((((((((abs((((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648) + $xRect) & 4294967295) ^ 2147483648) - 2147483648);
         my $yRect = $self->getYRect();
-        my $yRect2 = ((((abs((((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648)) + $yRect) & 4294967295) ^ 2147483648) - 2147483648);
+        my $yRect2 = ((((((((abs((((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648) + $yRect) & 4294967295) ^ 2147483648) - 2147483648);
         my $hashMap = $self->{canvasJPanel}->getGraphicItemHashMap();
         my $graphicItemArray = $hashMap->keySet()->toArray();
         my $size = scalar(@{$graphicItemArray});
@@ -176,9 +176,9 @@ sub paint {
     my ($self, $g, $canvasAngle, $dimension, $x, $y) = @_;
         $g->setColor($self->{rectColor});
         my $xRect = $self->getXRect();
-        my $width = abs((((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648));
+        my $width = ((((abs((((($self->{endPoint}->getX() - $self->{startPoint}->getX()) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         my $yRect = $self->getYRect();
-        my $height = abs((((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648));
+        my $height = ((((abs((((($self->{endPoint}->getY() - $self->{startPoint}->getY()) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         $g->drawRect($xRect, $yRect, $width, $height);
 }
 

@@ -61,34 +61,34 @@ sub getMousePoint {
 sub keyPress {
     my ($self, $keycode) = @_;
     return $self->SUPER::keyPress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyPress');
-        $self->{logUtil}->putF("KeyCode: " . $keycode, $self, "keyPress");
+        $self->{logUtil}->putF("KeyCode: " . ($keycode // 'null'), $self, "keyPress");
 }
 
 
 sub keyRelease {
     my ($self, $keycode) = @_;
     return $self->SUPER::keyRelease(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::keyRelease');
-        $self->{logUtil}->putF("KeyCode: " . $keycode, $self, "keyRelease");
+        $self->{logUtil}->putF("KeyCode: " . ($keycode // 'null'), $self, "keyRelease");
 }
 
 
 sub mouseMove_j2 {
     my ($self, $x, $y) = @_;
-        $self->{logUtil}->putF("X: " . $x . " Y: " . $y, $self, "mouseMove");
+        $self->{logUtil}->putF("X: " . ($x // 'null') . " Y: " . ($y // 'null'), $self, "mouseMove");
 }
 
 
 sub mousePress {
     my ($self, $buttons) = @_;
     return $self->SUPER::mousePress(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mousePress');
-        $self->{logUtil}->putF("Buttons: " . $buttons, $self, "mousePress");
+        $self->{logUtil}->putF("Buttons: " . ($buttons // 'null'), $self, "mousePress");
 }
 
 
 sub mouseRelease {
     my ($self, $buttons) = @_;
     return $self->SUPER::mouseRelease(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::mouseRelease');
-        $self->{logUtil}->putF("Buttons: " . $buttons, $self, "mouseRelease");
+        $self->{logUtil}->putF("Buttons: " . ($buttons // 'null'), $self, "mouseRelease");
 }
 
 

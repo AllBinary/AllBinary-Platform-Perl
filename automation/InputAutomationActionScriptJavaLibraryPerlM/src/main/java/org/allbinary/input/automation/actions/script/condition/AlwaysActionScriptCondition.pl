@@ -46,7 +46,7 @@ sub _new1 {
             my $nodeList = $actionNode->getChildNodes();
             for (my $index = 0; $index < $nodeList->getLength(); $index++) {
                 my $childNode = $nodeList->item($index);
-                if ($childNode->getNodeName()->compareTo(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::IS_ON // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'IS_ON'))) == 0) {
+                if (($childNode->getNodeName() cmp ($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::IS_ON // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'IS_ON'))) == 0) {
                     my $booleanString = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($childNode);
                     $self->setIsOn(($booleanString // java::lang::Object::jnpe()));
                 } else {

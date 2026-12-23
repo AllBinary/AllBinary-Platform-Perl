@@ -32,24 +32,28 @@ sub new {
 sub write_j1_1 {
     my ($self, $c) = @_;
 }
+BEGIN { *write_jsig_INT = \&write_j1_1; }
 
 
 # throws IOException
 sub write_j3_1 {
     my ($self, $cbuf, $off, $len) = @_;
 }
+BEGIN { *write_jsig_CHARArray_INT_INT = \&write_j3_1; }
 
 
 # throws IOException
 sub write_j1_2 {
     my ($self, $str) = @_;
 }
+BEGIN { *write_jsig_String = \&write_j1_2; }
 
 
 # throws IOException
 sub write_j3_2 {
     my ($self, $str, $off, $len) = @_;
 }
+BEGIN { *write_jsig_String_INT_INT = \&write_j3_2; }
 
 sub write {
     my ($invocant, @arguments) = @_;

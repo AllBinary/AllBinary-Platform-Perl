@@ -78,7 +78,7 @@ sub get {
         my $size = $self->{paymentTypeVector}->size();
         for (my $i = 0; $i < $size; $i++) {
             my $paymentType = $self->{paymentTypeVector}->get($i);
-            if ($paymentType->getBasicPaymentType()->getName()->compareTo($paymentTypeString) == 0) {
+            if (($paymentType->getBasicPaymentType()->getName() cmp $paymentTypeString) == 0) {
                 return $paymentType;
             }
         }

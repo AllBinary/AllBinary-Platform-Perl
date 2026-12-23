@@ -41,6 +41,7 @@ sub accept_j1_1 {
         my $isFileAcceptable = (($self->{booleanVisitorInterface}->visit($abFile)) // java::lang::Object::jnpe());
         return $isFileAcceptable || $file->isDirectory();
 }
+BEGIN { *accept_jsig_File = \&accept_j1_1; }
 
 
 sub accept_j1_2 {
@@ -48,6 +49,7 @@ sub accept_j1_2 {
         my $isFileAcceptable = (($self->{booleanVisitorInterface}->visit($file)) // java::lang::Object::jnpe());
         return $isFileAcceptable || $file->isDirectory();
 }
+BEGIN { *accept_jsig_AbFile = \&accept_j1_2; }
 
 sub accept {
     my ($invocant, @arguments) = @_;

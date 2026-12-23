@@ -38,6 +38,7 @@ sub getInstance_j3_1 {
     my ($self, $abeClientInformation, $transformInfoInterface, $objectConfigFileAbPath) = @_;
         die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
+BEGIN { *getInstance_jsig_AbeClientInformationInterface_TransformInfoInterface_AbPath = \&getInstance_j3_1; }
 
 
 # throws Exception
@@ -52,6 +53,7 @@ sub getInstance_j3_2 {
     my ($self, $abeClientInformation, $transformInfoInterface, $document) = @_;
         die java::lang::Throwable::jnew('java::lang::RuntimeException');
 }
+BEGIN { *getInstance_jsig_AbeClientInformationInterface_TransformInfoInterface_Document = \&getInstance_j3_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

@@ -46,9 +46,9 @@ sub new {
         $self->setSize((((($maxX - $minX) & 4294967295) ^ 2147483648) - 2147483648));
         for (my $index = 0; $index < scalar(@{$bufferedImage}); $index++) {
             my $nominator = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::game::GraphicsAnalysisUtil'} // java::lang::Object::jload('org::allbinary::input::automation::module::game::GraphicsAnalysisUtil'))->getNominator($bufferedImage->[$index], $self->getMinX(), $self->getMaxX(), $self->getY());
-            do { my $ja = $self->getRatios(); my $ji = $index; $ja->[$ji] = $nominator / $self->getSize() };
+            do { my $ja = $self->getRatios(); my $ji = $index; $ja->[$ji] = do { my $jl = $nominator; my $jr = $self->getSize(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) } };
         }
-        if (($self->getRatios()->[scalar(@{$bufferedImage}) - 1] // java::lang::Object::jnpe()) > 0.93) {
+        if (($self->getRatios()->[scalar(@{$bufferedImage}) - 1] // java::lang::Object::jnpe()) > unpack('f', pack('f', 0.93))) {
             $self->setGood(1);
         } else {
             $self->setGood(0);

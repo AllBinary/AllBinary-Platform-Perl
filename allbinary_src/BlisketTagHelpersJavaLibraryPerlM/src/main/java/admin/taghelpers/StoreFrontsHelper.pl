@@ -138,7 +138,7 @@ sub generateSelect {
                 my $storeName = $storeNamesVector->get($index);
                 $storeSelect->addOption($storeName);
             }
-            $success .= $storeSelect;
+            ($success //= 'null') .= ($storeSelect // 'null');
             if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{SQLTAGS})) {
                 $self->{logUtil}->putF($success, $self, "generateSelect()");
             }

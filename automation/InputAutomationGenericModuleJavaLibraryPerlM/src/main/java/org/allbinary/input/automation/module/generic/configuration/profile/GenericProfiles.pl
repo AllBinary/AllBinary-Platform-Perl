@@ -68,8 +68,8 @@ sub initProfiles {
         my $nodeList = $node->getChildNodes();
         for (my $index = 0; $index < $nodeList->getLength(); $index++) {
             my $profileNameNode = $nodeList->item($index);
-            if ($profileNameNode->getNodeName()->compareTo(($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData', 'NAME'))) == 0) {
-                my $genericProfile = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'))->new($profileNameNode);
+            if (($profileNameNode->getNodeName() cmp ($org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfileData', 'NAME'))) == 0) {
+                my $genericProfile = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'))->_new1_1($profileNameNode);
                 $self->{hashMap}->put($genericProfile->getName(), $genericProfile);
                 $self->getDefaultListModelHelper()->add($genericProfile->getName());
             }
@@ -98,7 +98,7 @@ sub get {
 # throws Exception
 sub add {
     my ($self, $name) = @_;
-        $self->{hashMap}->put($name, ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'))->new($name));
+        $self->{hashMap}->put($name, ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::GenericProfile'))->_new1_2($name));
         $self->getDefaultListModelHelper()->add($name);
         $self->getDefaultListModelHelper()->initDefaultModelList();
         $self->save();

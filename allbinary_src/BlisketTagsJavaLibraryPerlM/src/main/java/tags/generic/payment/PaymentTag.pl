@@ -36,11 +36,11 @@ sub doStartTag {
             $self->setName("Basic Payment View");
             $self->setObjectFile("views.generic.payment.ValidationView");
             if (defined($self->getCommand())) {
-                if ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::VIEW // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'VIEW'))) == 0 || $self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::CHANGE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'CHANGE'))) == 0 || $self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::ADDNEW // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ADDNEW'))) == 0) {
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{INSERT}) == 0) {
-                } elsif ($self->getCommand()->compareTo($self->{commonStrings}->{DELETE}) == 0) {
+                if (($self->getCommand() cmp ($org::allbinary::business::user::commerce::money::payment::PaymentData::VIEW // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'VIEW'))) == 0 || ($self->getCommand() cmp ($org::allbinary::business::user::commerce::money::payment::PaymentData::CHANGE // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'CHANGE'))) == 0 || ($self->getCommand() cmp ($org::allbinary::business::user::commerce::money::payment::PaymentData::ADDNEW // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'ADDNEW'))) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{INSERT}) == 0) {
+                } elsif (($self->getCommand() cmp $self->{commonStrings}->{DELETE}) == 0) {
                     return (((($self->{EVAL_BODY_INCLUDE}) & 4294967295) ^ 2147483648) - 2147483648);
-                } elsif ($self->getCommand()->compareTo(($org::allbinary::business::user::commerce::money::payment::PaymentData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'SELECT'))) == 0) {
+                } elsif (($self->getCommand() cmp ($org::allbinary::business::user::commerce::money::payment::PaymentData::SELECT // java::lang::Object::jstatic('org::allbinary::business::user::commerce::money::payment::PaymentData', 'SELECT'))) == 0) {
                     return (((($self->{EVAL_BODY_INCLUDE}) & 4294967295) ^ 2147483648) - 2147483648);
                 } else {
                     die java::lang::Throwable::jnew('java::lang::Exception', "No Such View Command: " . ($self->getCommand() // 'null'));

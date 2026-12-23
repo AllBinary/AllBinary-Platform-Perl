@@ -48,7 +48,7 @@ sub getAll {
         my $size = $vector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $file = $vector->get($index);
-            my $fileLock = $self->getLock($file);
+            my $fileLock = $self->getLock_jsig_AbFile($file);
             if (defined($fileLock)) {
                 $self->{logUtil}->putF("File Lock Obtained: " . ($file->getAbsolutePath() // 'null'), $self, "getAll");
                 $fileLockVector->add($fileLock);
@@ -85,7 +85,7 @@ sub getAllOrNone {
 sub getLock_j1_1 {
     my ($self, $file) = @_;
         try {
-            return $self->getLock(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileOutputStream'))->createFromAbFileAppend($file, 1));
+            return $self->getLock_jsig_AbFileOutputStream(($java::lang::Object::jloaded{'org::allbinary::logic::io::AbFileOutputStream'} // java::lang::Object::jload('org::allbinary::logic::io::AbFileOutputStream'))->createFromAbFileAppend($file, 1));
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
@@ -94,13 +94,14 @@ sub getLock_j1_1 {
             } else { die $jexception; }} finally {
         }
 }
+BEGIN { *getLock_jsig_AbFile = \&getLock_j1_1; }
 
 
 # throws Exception
 sub getLock_j1_2 {
     my ($self, $fileOutputStream) = @_;
         try {
-            my $fileLock = $self->getLock($fileOutputStream->getChannel());
+            my $fileLock = $self->getLock_jsig_FileChannel($fileOutputStream->getChannel());
             return $fileLock;
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -112,6 +113,7 @@ sub getLock_j1_2 {
             ($java::lang::Object::jloaded{'org::allbinary::logic::io::StreamUtil'} // java::lang::Object::jload('org::allbinary::logic::io::StreamUtil'))->getInstance()->close($fileOutputStream);
         }
 }
+BEGIN { *getLock_jsig_AbFileOutputStream = \&getLock_j1_2; }
 
 
 # throws Exception
@@ -130,6 +132,7 @@ sub getLock_j1_3 {
             $fileChannel->close();
         }
 }
+BEGIN { *getLock_jsig_FileChannel = \&getLock_j1_3; }
 
 sub getLock {
     my ($invocant, @arguments) = @_;

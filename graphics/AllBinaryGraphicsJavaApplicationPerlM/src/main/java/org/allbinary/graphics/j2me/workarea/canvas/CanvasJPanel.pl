@@ -106,7 +106,7 @@ sub _new3 {
 sub initMyComponents {
     my ($self) = @_;
     return $self->SUPER::initMyComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initMyComponents');
-        $self->{frameLabel} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))->new("FrameLabel" . (java::lang::Object::jstring($org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::frame) // 'null'));
+        $self->{frameLabel} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasTreeLabel'))->new("FrameLabel" . (("" . ($org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::frame)) // 'null'));
         $self->{canvasTreeNode} = 'javax::swing::tree::DefaultMutableTreeNode'->new($self->{frameLabel});
         $org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel::frame++;
         $self->{workAreaJTreeJPanel}->add($self->getTreeNode());
@@ -234,7 +234,7 @@ sub explodeAll {
             my $graphicItem = $self->getGraphicItemHashMap()->get($graphicItemNode);
             if ($graphicItem->getName() eq ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName()) {
                 while ($graphicItem->getPointsInterface()->getSize() > 2) {
-                    my $newGraphicItem = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'))->getInstance()->getInstance($graphicItem->getName())->getInstance($self);
+                    my $newGraphicItem = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'))->getInstance()->getInstance_jsig_String($graphicItem->getName())->getInstance($self);
                     my $pointOne = ($java::lang::Object::jloaded{'org::allbinary::graphics::GPoint'} // java::lang::Object::jload('org::allbinary::graphics::GPoint'))->getInstance($graphicItem->removePoint());
                     my $pointTwo = ($java::lang::Object::jloaded{'org::allbinary::graphics::GPoint'} // java::lang::Object::jload('org::allbinary::graphics::GPoint'))->getInstance($graphicItem->removePoint());
                     if (defined($pointOne) && defined($pointTwo)) {
@@ -313,7 +313,7 @@ sub setNewTool {
             $self->getGraphicItemHashMap()->put($newNode, $self->{selectedTool});
             $self->{canvasTreeNode}->add($newNode);
             if (!defined($self->getSelectedTool())) {
-                die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->new("No Tool Selected", $self, "setSelectedTool");
+                die ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::GraphicsException'} // java::lang::Object::jload('org::allbinary::graphics::j2me::GraphicsException'))->_new3_1("No Tool Selected", $self, "setSelectedTool");
             }
         } catch ($jexception) {
             $jexception = java::lang::Throwable::jwrap($jexception);
@@ -428,7 +428,7 @@ sub paint {
                     $self->drawGrid($graphics);
                 }
                 $self->drawItems($graphics);
-                $graphics->drawString(java::lang::Object::jstring($self->getAngle()), $self->getWidth() - 75, $self->getHeight() - 15);
+                $graphics->drawString(("" . ($self->getAngle())), $self->getWidth() - 75, $self->getHeight() - 15);
                 $self->{grid}->{isChanged} = 0;
             }
         } catch ($jexception) {
@@ -452,7 +452,7 @@ sub repaint {
 sub toDom {
     my ($self) = @_;
     return $self->SUPER::toDom(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::toDom');
-        return ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'))->new($self)->toDom();
+        return ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'))->_new1_2($self)->toDom();
 }
 
 

@@ -31,7 +31,7 @@ sub tokenize {
                     $tokens->add(java::lang::Object::jstring($sb));
                     $sb->setLength(0);
                 }
-                $tokens->add(("" . ($c)));
+                $tokens->add(("" . (($c // 'null'))));
             } else {
                 $sb->append($c);
             }

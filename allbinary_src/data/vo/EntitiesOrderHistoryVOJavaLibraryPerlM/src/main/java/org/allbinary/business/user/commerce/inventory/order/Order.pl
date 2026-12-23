@@ -69,7 +69,7 @@ sub _new6 {
 
 sub isIdValid {
     my ($self) = @_;
-        if (!defined($self->getId()) || $self->getId()->compareTo(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) == 0 || java::lang::Object::jstring_call($self->getId(), 'length') > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($self->getId()))) {
+        if (!defined($self->getId()) || ($self->getId() cmp ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}) == 0 || length($self->getId()) > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($self->getId()))) {
             return 0;
         }
         return 1;
@@ -85,7 +85,7 @@ sub isValid {
 sub getIdValidationInfo {
     my ($self) = @_;
         my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
-        if (!defined($self->getId()) || $self->getId()->compareTo($EMPTY_STRING) == 0 || java::lang::Object::jstring_call($self->getId(), 'length') > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($self->getId()))) {
+        if (!defined($self->getId()) || ($self->getId() cmp $EMPTY_STRING) == 0 || length($self->getId()) > ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) || !(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($self->getId()))) {
             return "Please enter a valid order Id < " . ($org::allbinary::business::user::commerce::inventory::order::OrderHistoryData::MAXIDLEN // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::order::OrderHistoryData', 'MAXIDLEN')) . " digits in length.<br>";
         }
         return $EMPTY_STRING;

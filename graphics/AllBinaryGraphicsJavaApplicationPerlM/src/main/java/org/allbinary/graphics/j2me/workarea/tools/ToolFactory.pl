@@ -61,7 +61,7 @@ sub getSelectedToolFactory {
     my ($self) = @_;
         ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Tool In Use: " . ($self->{tool} // 'null'));
         if (defined($self->{tool})) {
-            $self->{selectedTool} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'))->getInstance()->getInstance($self->{tool});
+            $self->{selectedTool} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'))->getInstance()->getInstance_jsig_String($self->{tool});
             $self->{logUtil}->putF("New Tool: " . ($self->{selectedTool} // 'null'), $self, "getSelectedToolFactory");
             return $self->{selectedTool};
         } else {

@@ -54,26 +54,26 @@ sub toString {
         my $attributeKeys = $self->{otherAttributes}->keySet()->toArray();
         my $attributeSize = scalar(@{$attributeKeys});
         $result = $self->{before};
-        $result .= $self->{STARTINPUT};
-        $result .= $self->{TYPE};
-        $result .= $self->{type};
-        $result .= "\" ";
-        $result .= $self->{NAME};
-        $result .= $self->{name};
-        $result .= "\" ";
+        ($result //= 'null') .= ($self->{STARTINPUT} // 'null');
+        ($result //= 'null') .= ($self->{TYPE} // 'null');
+        ($result //= 'null') .= ($self->{type} // 'null');
+        ($result //= 'null') .= "\" ";
+        ($result //= 'null') .= ($self->{NAME} // 'null');
+        ($result //= 'null') .= ($self->{name} // 'null');
+        ($result //= 'null') .= "\" ";
         for (my $i = 0; $i < $attributeSize; $i++) {
             my $key = $attributeKeys->[$i];
             my $value = $self->{otherAttributes}->get($key);
             if (defined($value) && ($value cmp $stringUtil->{EMPTY_STRING}) != 0) {
-                $result .= $key;
-                $result .= "=\"";
-                $result .= $value;
-                $result .= "\" ";
+                ($result //= 'null') .= ($key // 'null');
+                ($result //= 'null') .= "=\"";
+                ($result //= 'null') .= ($value // 'null');
+                ($result //= 'null') .= "\" ";
             }
         }
-        $result .= $self->{END};
-        $result .= $self->{ENDINPUT};
-        $result .= $self->{after};
+        ($result //= 'null') .= ($self->{END} // 'null');
+        ($result //= 'null') .= ($self->{ENDINPUT} // 'null');
+        ($result //= 'null') .= ($self->{after} // 'null');
         return $result;
 }
 

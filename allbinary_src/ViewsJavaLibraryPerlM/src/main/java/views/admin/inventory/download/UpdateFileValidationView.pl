@@ -63,8 +63,7 @@ sub isValid_j0 {
                 }
                 return 0;
             }
-            if (java::lang::Object::jsame(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'))->new($self->{itemInterface})->isValid(), 0)
-            ) {
+            if (($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'))->new($self->{itemInterface})->isValid() == 0) {
                 if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("BasicItem is not valid", $self, $self->{commonStrings}->{IS_VALID});
                 }
@@ -85,8 +84,7 @@ sub isValid_j0 {
                 my $fileName = $fileItem->getName();
                 my $size = $fileItem->getSize();
                 ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->log($fileItem);
-                if (java::lang::Object::jsame($self->isValid($fileName, $size), 0)
-            ) {
+                if ($self->isValid($fileName, $size) == 0) {
                     return 0;
                 } else {
                     $self->processFile($fileItem);
@@ -101,8 +99,7 @@ sub isValid_j0 {
                 my $fileName = $fileItem->getName();
                 my $size = $fileItem->getSize();
                 ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->log($fileItem);
-                if (java::lang::Object::jsame($self->isValid($fileName, $size), 0)
-            ) {
+                if ($self->isValid($fileName, $size) == 0) {
                 } else {
                     $self->processFile($fileItem);
                 }
@@ -115,8 +112,7 @@ sub isValid_j0 {
                 my $fileName = $fileItem->getName();
                 my $size = $fileItem->getSize();
                 ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::http::file::upload::HttpFileUploadUtil'))->log($fileItem);
-                if (java::lang::Object::jsame($self->isValid($fileName, $size), 0)
-            ) {
+                if ($self->isValid($fileName, $size) == 0) {
                 } else {
                     $self->processFile($fileItem);
                     $self->unzip($fileItem);
@@ -140,8 +136,7 @@ sub isValid_j0 {
             }
             $self->{downloadableItem} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItem'))->new($hashMap);
             my $downloadableItemValidation = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemValidation'))->new($self->{downloadableItem});
-            if (java::lang::Object::jsame($downloadableItemValidation->isValid(), 0)
-            ) {
+            if ($downloadableItemValidation->isValid() == 0) {
                 if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                     $self->{logUtil}->putF("DownloadableItem is not valid", $self, $self->{commonStrings}->{IS_VALID});
                 }
@@ -189,8 +184,7 @@ sub validationInfo_j0 {
                 return $ITEM_NOT_FOUND;
             }
             my $basicItemValidation = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemValidation'))->new($self->{itemInterface});
-            if (java::lang::Object::jsame($basicItemValidation->isValid(), 0)
-            ) {
+            if ($basicItemValidation->isValid() == 0) {
                 $stringBuffer->append($basicItemValidation->validationInfo());
                 $stringBuffer->append("<br/>");
             }
@@ -234,8 +228,7 @@ sub validationInfo_j0 {
             }
             if (defined($self->{downloadableItem})) {
                 my $downloadableItemValidation = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemValidation'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::download::DownloadableItemValidation'))->new($self->{downloadableItem});
-                if (java::lang::Object::jsame($downloadableItemValidation->isValid(), 0)
-            ) {
+                if ($downloadableItemValidation->isValid() == 0) {
                     my $log = $downloadableItemValidation->validationInfo();
                     if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
                         $self->{logUtil}->putF($log, $self, $self->{commonStrings}->{IS_VALID});

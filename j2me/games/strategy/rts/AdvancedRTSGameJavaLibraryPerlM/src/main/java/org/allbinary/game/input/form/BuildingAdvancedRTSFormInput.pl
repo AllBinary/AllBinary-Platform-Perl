@@ -66,7 +66,7 @@ sub isBuildAttemptValid {
         my $advancedRTSPlayerLayerInterface = $rtsPlayerLayerInterface;
         my $advancedPlayerOwnedRTSLayers = $advancedRTSPlayerLayerInterface->getAdvancedPlayerOwnedRTSLayers();
         my $totalHouses = $advancedPlayerOwnedRTSLayers->getHouseList()->size();
-        if ($totalHouses < 1 && $layerInterface->getName()->indexOf(" House") < 0) {
+        if ($totalHouses < 1 && index($layerInterface->getName(), " House") < 0) {
             $rtsPlayerLayerInterface->add(($java::lang::Object::jloaded{'org::allbinary::media::audio::ErrorSound'} // java::lang::Object::jload('org::allbinary::media::audio::ErrorSound'))->getInstance());
             if (!($rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface())) {
                 ($java::lang::Object::jloaded{'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::hud::event::GameNotificationEventHandler'))->getInstance()->fireEvent($self->{atLeastOneHouseGameNotificationEvent});

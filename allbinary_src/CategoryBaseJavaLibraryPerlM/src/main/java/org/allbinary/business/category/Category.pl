@@ -61,7 +61,7 @@ sub _new2 {
     my $self = bless({}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
-        $self->{categoryHierarchyInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::hierarchy::CategoryHierarchy'} // java::lang::Object::jload('org::allbinary::business::category::hierarchy::CategoryHierarchy'))->new($self, $self, $level);
+        $self->{categoryHierarchyInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::hierarchy::CategoryHierarchy'} // java::lang::Object::jload('org::allbinary::business::category::hierarchy::CategoryHierarchy'))->_new3_1($self, $self, $level);
         $self->log();
     return $self;
 }
@@ -157,7 +157,7 @@ sub removeChild {
             if ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
                 my $anyType = $self->{childCategoryVector}->get($index);
                 my $currentCategoryInterface = $anyType;
-                if ($currentCategoryInterface->getProperties()->getValue()->compareTo($categoryInterface->getProperties()->getValue()) == 0) {
+                if (($currentCategoryInterface->getProperties()->getValue() cmp $categoryInterface->getProperties()->getValue()) == 0) {
                     $removalVector->add($currentCategoryInterface);
                     $bool_return = 1;
                 }
@@ -189,7 +189,7 @@ sub removeDuplicateChild {
             my $anyType = $self->{childCategoryVector}->get($index);
             if ($self->{PROPERTIES} == $self->{typeVector}->get($index)) {
                 my $categoryPropertiesInterface = $anyType;
-                if ($categoryInterface->getProperties()->getValue()->compareTo($categoryPropertiesInterface->getValue()) == 0) {
+                if (($categoryInterface->getProperties()->getValue() cmp $categoryPropertiesInterface->getValue()) == 0) {
                     $removalVector->add($categoryPropertiesInterface);
                     $bool_return = 1;
                     last;
@@ -197,7 +197,7 @@ sub removeDuplicateChild {
             } elsif ($self->{CATEGORY} == $self->{typeVector}->get($index)) {
                 my $existingCategoryInterface = $anyType;
                 my $categoryPropertiesInterface = $existingCategoryInterface->getProperties();
-                if ($categoryInterface->getProperties()->getValue()->compareTo($categoryPropertiesInterface->getValue()) == 0) {
+                if (($categoryInterface->getProperties()->getValue() cmp $categoryPropertiesInterface->getValue()) == 0) {
                     $removalVector->add($existingCategoryInterface);
                     $bool_return = 1;
                     last;

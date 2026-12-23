@@ -35,6 +35,7 @@ sub getInstance_j2_1 {
     my ($self, $hashMap, $pageContext) = @_;
         return 'admin::taghelpers::HelperFactory'->getInstance($admin::taghelpers::AuthenticationRequestHelperFactory::FACTORYNAME, $admin::taghelpers::AuthenticationRequestHelperFactory::CLASSNAME, $hashMap, $pageContext);
 }
+BEGIN { *getInstance_jsig_HashMap_PageContext = \&getInstance_j2_1; }
 
 
 # throws LicensingException
@@ -42,6 +43,7 @@ sub getInstance_j2_2 {
     my ($self, $hashMap, $httpServletRequest) = @_;
         return 'admin::taghelpers::HelperFactory'->getInstance($admin::taghelpers::AuthenticationRequestHelperFactory::FACTORYNAME, $admin::taghelpers::AuthenticationRequestHelperFactory::CLASSNAME, $hashMap, $httpServletRequest);
 }
+BEGIN { *getInstance_jsig_HashMap_HttpServletRequest = \&getInstance_j2_2; }
 
 sub getInstance {
     my ($invocant, @arguments) = @_;

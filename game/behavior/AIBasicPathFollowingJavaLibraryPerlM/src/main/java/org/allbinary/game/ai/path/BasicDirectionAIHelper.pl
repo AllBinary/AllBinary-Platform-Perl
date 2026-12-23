@@ -44,7 +44,7 @@ sub turnAI {
         my $keyDirection = -1;
         my $directionAngle = $self->{angleInfo}->getAngleIncrementInfo()->getFrameAngle($frame);
         my $angle = $self->{angleInfo}->getAngle();
-        my $degrees = abs((((($directionAngle - $angle) & 4294967295) ^ 2147483648) - 2147483648));
+        my $degrees = ((((abs((((($directionAngle - $angle) & 4294967295) ^ 2147483648) - 2147483648))) & 4294967295) ^ 2147483648) - 2147483648);
         if ($degrees < 180) {
             if ($angle > $directionAngle) {
                 $keyDirection = ($javax::microedition::lcdui::Canvas::LEFT // java::lang::Object::jstatic('javax::microedition::lcdui::Canvas', 'LEFT'));

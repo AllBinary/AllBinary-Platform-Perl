@@ -39,7 +39,7 @@ sub getNominator {
             my $color = $colorCacheable->getColor();
             if ($color->getRed() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX && $color->getGreen() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX && $color->getBlue() < $org::allbinary::input::automation::module::game::GraphicsAnalysisUtil::MAX) {
             } else {
-                return $index - int($min_x // java::lang::Object::jnpe());
+                return (((($index - int($min_x // java::lang::Object::jnpe())) & 4294967295) ^ 2147483648) - 2147483648);
             }
         }
         return 0.0;

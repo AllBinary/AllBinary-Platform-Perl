@@ -337,7 +337,8 @@ sub getIndex {
         my $resourceStringArray = $gdResources->{resourceStringArray};
         my $size = scalar(@{$resourceStringArray});
         for (my $index = 0; $index < $size; $index++) {
-            if ($resourceStringArray->[$index] eq $key) {
+            if (java::lang::Object::jsame($resourceStringArray->[$index], $key)
+            ) {
                 return $index;
             }
         }
@@ -354,7 +355,8 @@ sub createImageFromInputStream {
         my $resourceStringArray = $gdLazyResources->{requiredResourcesBeforeLoadingArray};
         my $size = scalar(@{$resourceStringArray});
         for (my $index = 0; $index < $size; $index++) {
-            if ($key eq $resourceStringArray->[$index]) {
+            if (java::lang::Object::jsame($key, $resourceStringArray->[$index])
+            ) {
                 return $self->creatImage($key);
             }
         }
@@ -532,7 +534,7 @@ sub isLazy {
             } elsif ($self->{jouter}->{totalLoaded} > int($size / 12)) {
                 my $progressCanvas = ($java::lang::Object::jloaded{'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'} // java::lang::Object::jload('org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'))->getInstance();
                 $progressCanvas->endIfPaintedSinceStart();
-                $self->{jouter}->{endProcessor} = do { local $java::lang::Object::jouter = $self; 'org::allbinary::image::NotHTMLEndProcessor'->new() };
+                $self->{jouter}->{endProcessor} = do { local $java::lang::Object::jouter = $self->{jouter}; 'org::allbinary::image::NotHTMLEndProcessor'->new() };
             }
     }
     }

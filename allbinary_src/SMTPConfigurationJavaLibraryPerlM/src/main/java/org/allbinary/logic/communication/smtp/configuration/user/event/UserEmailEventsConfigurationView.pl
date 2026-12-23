@@ -51,7 +51,7 @@ sub _new1_1 {
         my $size = $emailEventConfigurationNodeVector->size();
         for (my $index = 0; $index < $size; $index++) {
             my $userEmailConfigurationNode = $emailEventConfigurationNodeVector->get($index);
-            my $userEmailEventConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView'))->new($userEmailConfigurationNode);
+            my $userEmailEventConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView'))->_new1_1($userEmailConfigurationNode);
             $self->{userEmailEventsConfigurationInterface}->addUserEmailEventConfiguration($userEmailEventConfigurationView->getUserEmailEventConfigurationInterface());
         }
     return $self;
@@ -88,7 +88,7 @@ sub toXmlNode {
         for (my $index = 0; $index < $size; $index++) {
             my $eventName = $eventNameArray->[$index];
             my $userEmailEventsConfigurationInterface = $emailEventHashMap->get($eventName);
-            my $userEmailEventConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView'))->new($userEmailEventsConfigurationInterface);
+            my $userEmailEventConfigurationView = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventConfigurationView'))->_new1_2($userEmailEventsConfigurationInterface);
             $node->appendChild($userEmailEventConfigurationView->toXmlNode($document));
         }
         return $node;

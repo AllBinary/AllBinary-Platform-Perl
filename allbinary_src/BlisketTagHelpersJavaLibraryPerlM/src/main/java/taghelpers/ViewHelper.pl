@@ -55,7 +55,7 @@ sub view {
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $error = "Failed to View: ";
             if (defined($self->{componentInterface})) {
-                $error .= ref($self->{componentInterface});
+                $error .= (ref($self->{componentInterface}) // 'null');
             } else {
                 $error .= "Unknown";
             }
@@ -77,7 +77,7 @@ sub toXmlDoc {
             if ($jexception->isa('java::lang::Exception')) { my $e = $jexception;
             my $error = "Failed to View: ";
             if (defined($self->{componentInterface})) {
-                $error .= ref($self->{componentInterface});
+                $error .= (ref($self->{componentInterface}) // 'null');
             } else {
                 $error .= "Unknown";
             }

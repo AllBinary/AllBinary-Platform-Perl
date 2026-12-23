@@ -78,7 +78,7 @@ sub _new2 {
             my $numberOfFrames = $canvasNodeList->size();
             for (my $index = 0; $index < $numberOfFrames; $index++) {
                 my $node = $canvasNodeList->get($index);
-                my $canvasJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'))->new($self->{workAreaJTreeJPanel}, $self->getSize(), ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'))->new($node));
+                my $canvasJPanel = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'))->new(do { my $jc = $self->{workAreaJTreeJPanel}; $jc }, $self->getSize(), ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::CanvasDom'))->_new1_1($node));
                 $self->{canvasJPanelList}->add($canvasJPanel);
             }
             $self->{selectedFrame} = 0;
@@ -244,7 +244,7 @@ sub initDuplicate {
     return $self->SUPER::initDuplicate(@_[1..$#_]) if (@_ != 2 || (defined($_[1]) && !UNIVERSAL::isa($_[1], 'org::allbinary::graphics::j2me::workarea::canvas::CanvasJPanel'))) && __PACKAGE__->can('SUPER::initDuplicate');
         if (defined($newCanvasJPanel)) {
             $self->{canvasJPanelList}->add($newCanvasJPanel);
-            $self->select((((($self->{canvasJPanelList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648));
+            $self->select_jsig_INT((((($self->{canvasJPanelList}->size() - 1) & 4294967295) ^ 2147483648) - 2147483648));
         }
 }
 
@@ -259,6 +259,7 @@ sub duplicate_j1_1 {
             $self->initDuplicate($canvasJPanel->duplicate());
         }
 }
+BEGIN { *duplicate_jsig_MutableTreeNode = \&duplicate_j1_1; }
 
 
 # throws Exception
@@ -320,6 +321,7 @@ sub select_j1_1 {
             }
         }
 }
+BEGIN { *select_jsig_INT = \&select_j1_1; }
 
 
 sub select_j1_2 {
@@ -327,9 +329,10 @@ sub select_j1_2 {
         my $canvasJPanelHashMap = $self->getCanvasHashMap();
         my $frameInteger = $canvasJPanelHashMap->get($treeNode);
         if (defined($frameInteger)) {
-            $self->select(int($frameInteger // java::lang::Object::jnpe()));
+            $self->select_jsig_INT(int($frameInteger // java::lang::Object::jnpe()));
         }
 }
+BEGIN { *select_jsig_MutableTreeNode = \&select_j1_2; }
 
 
 sub getDocument {
@@ -440,7 +443,7 @@ sub delete {
             $self->{canvasHolderJPanel}->removeAll();
             my $frameInt = $canvasJPanelHashMap->get($evt->getTreeNode());
             $self->{canvasJPanelList}->remove(int($frameInt // java::lang::Object::jnpe()));
-            $self->select(int($frameInt // java::lang::Object::jnpe()));
+            $self->select_jsig_INT(int($frameInt // java::lang::Object::jnpe()));
         }
 }
 
@@ -448,8 +451,9 @@ sub delete {
 # throws Exception
 sub duplicate_j1_2 {
     my ($self, $evt) = @_;
-        $self->duplicate($evt->getTreeNode());
+        $self->duplicate_jsig_MutableTreeNode($evt->getTreeNode());
 }
+BEGIN { *duplicate_jsig_MyCanvasEvent = \&duplicate_j1_2; }
 
 sub duplicate {
     my ($invocant, @arguments) = @_;
@@ -467,9 +471,10 @@ sub duplicate_j1 {
 
 sub select_j1_3 {
     my ($self, $evt) = @_;
-        $self->select($evt->getTreeNode());
+        $self->select_jsig_MutableTreeNode($evt->getTreeNode());
         ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Frame Selected");
 }
+BEGIN { *select_jsig_MyCanvasEvent = \&select_j1_3; }
 
 sub select {
     my ($invocant, @arguments) = @_;
@@ -496,7 +501,7 @@ sub rotate {
         my $canvasJPanel = $self->{canvasJPanelList}->get(int($frameInt // java::lang::Object::jnpe()));
         if (defined($canvasJPanel)) {
             $canvasJPanel->addAngle($evt->getAngle());
-            $self->select(int($frameInt // java::lang::Object::jnpe()));
+            $self->select_jsig_INT(int($frameInt // java::lang::Object::jnpe()));
         }
         ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::StatusFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::StatusFactory'))->getInstance()->setStatus("Canvas Rotated");
 }
@@ -558,7 +563,7 @@ sub run {
                         if (!($self->isPlaying())) {
                             last;
                         }
-                        $self->select($index);
+                        $self->select_jsig_INT($index);
                         'java::lang::Thread'->sleep(100);
                     }
                 } else {

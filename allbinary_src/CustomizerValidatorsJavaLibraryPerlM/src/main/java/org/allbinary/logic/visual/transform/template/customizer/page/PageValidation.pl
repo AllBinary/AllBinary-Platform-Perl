@@ -55,7 +55,7 @@ sub _new1_1 {
     my $self = $class->SUPER::new();
     _init_fields($self);
         my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleData'))->getInstance()->{NAME}, $document->getElementsByTagName(($java::lang::Object::jloaded{'org::allbinary::business::page::PageData'} // java::lang::Object::jload('org::allbinary::business::page::PageData'))->getInstance()->{NAME}));
-        $self->{title} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'))->new($node);
+        $self->{title} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'))->_new1_1($node);
     return $self;
 }
 
@@ -72,7 +72,7 @@ sub _new1_2 {
 sub getFormData {
     my ($self, $hashMap) = @_;
     return $self->SUPER::getFormData(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::getFormData');
-        $self->{title} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'))->new($hashMap);
+        $self->{title} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::title::TitleValidation'))->_new1_2($hashMap);
 }
 
 

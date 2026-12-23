@@ -87,7 +87,7 @@ sub setTotalPixelsChecked {
 
 sub getPercent {
     my ($self) = @_;
-        return (do { my $jl = $self->getMatchingPixelsChecked(); my $jr = $self->getTotalPixelsChecked(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl) });
+        return (do { my $jl = $self->getMatchingPixelsChecked(); my $jr = $self->getTotalPixelsChecked(); $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
 }
 
 use java::lang::Object ();

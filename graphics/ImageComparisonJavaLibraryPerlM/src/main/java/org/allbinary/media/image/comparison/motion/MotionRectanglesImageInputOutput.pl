@@ -50,7 +50,7 @@ sub save_j1 {
             $motionRectangles = $motionRectanglesResultsFrameCacheable->getMotionRectangles();
             $self->save($motionRectangles, $frame);
         } else {
-            $self->{logUtil}->putF("No Motion Rectangle Results for Frame: " . $frame, $self, $commonStrings->{SAVE});
+            $self->{logUtil}->putF("No Motion Rectangle Results for Frame: " . ($frame // 'null'), $self, $commonStrings->{SAVE});
         }
 }
 

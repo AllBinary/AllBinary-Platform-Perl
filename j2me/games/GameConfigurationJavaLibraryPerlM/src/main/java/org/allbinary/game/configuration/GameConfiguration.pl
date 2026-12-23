@@ -52,7 +52,7 @@ sub setValue {
         if ($self->{value} != $value) {
             my $oldValue = $self->{value};
             $self->{value} = $value;
-            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEventHandler'))->getInstance()->fireEvent(($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEvent'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEvent'))->new($self, java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{name})->append(" value: from: ")->appendint(int(int($oldValue // java::lang::Object::jnpe())))->append(" to ")->appendint(int(int($self->{value} // java::lang::Object::jnpe()))))));
+            ($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEventHandler'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEventHandler'))->getInstance()->fireEvent(($java::lang::Object::jloaded{'org::allbinary::game::configuration::event::GameFeatureEvent'} // java::lang::Object::jload('org::allbinary::game::configuration::event::GameFeatureEvent'))->new($self, java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{name})->append(" value: from: ")->appendint(int($oldValue // java::lang::Object::jnpe()))->append(" to ")->appendint(int($self->{value} // java::lang::Object::jnpe())))));
         }
 }
 
@@ -124,13 +124,13 @@ sub toString {
         $stringBuffer->append("Name: ");
         $stringBuffer->append($self->{name});
         $stringBuffer->append(" Min: ");
-        $stringBuffer->appendint(int(int($self->getMinValue() // java::lang::Object::jnpe())));
+        $stringBuffer->appendint(int($self->getMinValue() // java::lang::Object::jnpe()));
         $stringBuffer->append(" Max: ");
-        $stringBuffer->appendint(int(int($self->getMaxValue() // java::lang::Object::jnpe())));
+        $stringBuffer->appendint(int($self->getMaxValue() // java::lang::Object::jnpe()));
         $stringBuffer->append(" Value: ");
-        $stringBuffer->appendint(int(int($self->getValue() // java::lang::Object::jnpe())));
+        $stringBuffer->appendint(int($self->getValue() // java::lang::Object::jnpe()));
         $stringBuffer->append(" Default: ");
-        $stringBuffer->appendint(int(int($self->getDefaultValue() // java::lang::Object::jnpe())));
+        $stringBuffer->appendint(int($self->getDefaultValue() // java::lang::Object::jnpe()));
         $stringBuffer->append(" Modifiable: ");
         $stringBuffer->appendboolean(($self->isModifiable() // java::lang::Object::jnpe()));
         return java::lang::Object::jstring($stringBuffer);

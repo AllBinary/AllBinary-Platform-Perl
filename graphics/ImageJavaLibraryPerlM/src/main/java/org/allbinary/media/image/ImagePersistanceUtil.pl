@@ -50,8 +50,9 @@ sub saveWithBatik {
 
 sub saveWithImageIO_j2_1 {
     my ($self, $filePath, $bufferedImage) = @_;
-        $self->saveWithImageIO('java::io::File'->new($filePath), $bufferedImage);
+        $self->saveWithImageIO_jsig_File_BufferedImage('java::io::File'->new($filePath), $bufferedImage);
 }
+BEGIN { *saveWithImageIO_jsig_String_BufferedImage = \&saveWithImageIO_j2_1; }
 
 
 sub saveWithImageIO_j2_2 {
@@ -103,6 +104,7 @@ sub saveWithImageIO_j2_2 {
         }
         }
 }
+BEGIN { *saveWithImageIO_jsig_File_BufferedImage = \&saveWithImageIO_j2_2; }
 
 sub saveWithImageIO {
     my ($invocant, @arguments) = @_;

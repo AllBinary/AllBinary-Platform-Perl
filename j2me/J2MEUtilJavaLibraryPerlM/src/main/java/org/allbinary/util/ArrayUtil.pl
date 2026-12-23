@@ -146,7 +146,7 @@ sub toStringFromTwoDimensionaArray {
         for (my $index = 0; $index < $endIndex; $index++) {
             $stringBuffer->append($commonSeps->{BRACE_OPEN});
             for (my $index2 = 0; $index2 < $endIndex2; $index2++) {
-                $stringBuffer->appendint(int($twoDimensionalIntArray->[$index]->[$index2]));
+                $stringBuffer->appendint($twoDimensionalIntArray->[$index]->[$index2]);
                 $stringBuffer->append($commonSeps->{COMMA_SEP});
             }
             $stringBuffer->append($commonSeps->{BRACE_CLOSE});

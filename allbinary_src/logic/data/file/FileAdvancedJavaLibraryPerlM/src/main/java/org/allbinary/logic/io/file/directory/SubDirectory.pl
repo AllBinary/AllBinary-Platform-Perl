@@ -43,26 +43,29 @@ sub new {
 
 sub search_j2_1 {
     my ($self, $fileFilter, $file) = @_;
-        return $self->{directory}->search($fileFilter, $file, 1);
+        return $self->{directory}->search_jsig_FileFilter_AbFile_BOOLEAN($fileFilter, $file, 1);
 }
+BEGIN { *search_jsig_FileFilter_AbFile = \&search_j2_1; }
 
 
 sub search_j1 {
     my ($self, $file) = @_;
-        return $self->{directory}->search($file, 1);
+        return $self->{directory}->search_jsig_AbFile_BOOLEAN($file, 1);
 }
 
 
 sub search_j2_2 {
     my ($self, $searchValue, $file) = @_;
-        return $self->{directory}->search($searchValue, $file, 1);
+        return $self->{directory}->search_jsig_String_AbFile_BOOLEAN($searchValue, $file, 1);
 }
+BEGIN { *search_jsig_String_AbFile = \&search_j2_2; }
 
 
 sub search_j2_3 {
     my ($self, $level, $file) = @_;
-        return $self->{directory}->search($level, $file, 1);
+        return $self->{directory}->search_jsig_INT_AbFile_BOOLEAN($level, $file, 1);
 }
+BEGIN { *search_jsig_INT_AbFile = \&search_j2_3; }
 
 sub search {
     my ($invocant, @arguments) = @_;
