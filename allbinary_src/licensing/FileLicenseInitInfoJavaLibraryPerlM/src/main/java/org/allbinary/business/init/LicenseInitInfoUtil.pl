@@ -54,7 +54,7 @@ sub setFilePath {
 # throws Exception
 sub write {
     my ($self, $initData) = @_;
-        if ($self->{filePath} eq $self->{stringUtil}->{EMPTY_STRING}) {
+        if (($self->{filePath} // "\x{110000}") eq ($self->{stringUtil}->{EMPTY_STRING} // "\x{110000}")) {
             $self->{filePath} = (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} // 'null');
         }
         try {
@@ -90,7 +90,7 @@ sub read {
 sub readAgain {
     my ($self, $initializeCounter) = @_;
         my $METHOD_NAME = "readAgain";
-        if ($self->{filePath} eq $self->{stringUtil}->{EMPTY_STRING}) {
+        if (($self->{filePath} // "\x{110000}") eq ($self->{stringUtil}->{EMPTY_STRING} // "\x{110000}")) {
             $self->{filePath} = (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getMainPath() // 'null') . (($java::lang::Object::jloaded{'org::allbinary::globals::PATH_GLOBALS'} // java::lang::Object::jload('org::allbinary::globals::PATH_GLOBALS'))->getInstance()->{INIT_PATH} // 'null');
         }
         try {

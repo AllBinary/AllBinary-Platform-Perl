@@ -63,25 +63,25 @@ sub new {
         for (my $index = 0; $index < $size; $index++) {
             $key = $keyArray->[$index];
             $idsWithTypeList = $tileTypeToTileIdsMap->get($key);
-            if (($key eq $basicTopViewGeographicMapStrings->{WALL})) {
+            if (($key eq ($basicTopViewGeographicMapStrings->{WALL} // "\x{110000}"))) {
                 $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{WALL}, $idsWithTypeList, 1000);
                 $BLOCK_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{OFF_MAP})) {
+            } elsif (($key eq ($basicTopViewGeographicMapStrings->{OFF_MAP} // "\x{110000}"))) {
                 $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{OFF_MAP}, $idsWithTypeList, 1001);
                 $OFF_MAP_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{FLOOR})) {
+            } elsif (($key eq ($basicTopViewGeographicMapStrings->{FLOOR} // "\x{110000}"))) {
                 $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{FLOOR}, $idsWithTypeList, 1);
                 $FLOOR_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{DOOR})) {
+            } elsif (($key eq ($basicTopViewGeographicMapStrings->{DOOR} // "\x{110000}"))) {
                 $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{DOOR}, $idsWithTypeList, 1);
                 $DOOR_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{STAIRS_UP})) {
+            } elsif (($key eq ($basicTopViewGeographicMapStrings->{STAIRS_UP} // "\x{110000}"))) {
                 $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{STAIRS_UP}, $idsWithTypeList, 1);
                 $STAIRS_UP_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{STAIRS_DOWN})) {
+            } elsif (($key eq ($basicTopViewGeographicMapStrings->{STAIRS_DOWN} // "\x{110000}"))) {
                 $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{STAIRS_DOWN}, $idsWithTypeList, 1);
                 $STAIRS_DOWN_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{OTHER})) {
+            } elsif (($key eq ($basicTopViewGeographicMapStrings->{OTHER} // "\x{110000}"))) {
                 $basicPlatormGeographicMapCellType = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'))->new($basicTopViewGeographicMapStrings->{OTHER}, $idsWithTypeList, 1);
                 $OTHER_CELL_TYPE = $basicPlatormGeographicMapCellType;
             }

@@ -532,7 +532,7 @@ sub start {
 sub preDemoProcess {
     my ($self) = @_;
     return $self->SUPER::preDemoProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::preDemoProcess');
-        if (!($self->{gameCanvas}->isInitialized()) || $self->{gameCanvas}->getTitle() eq ($org::allbinary::game::displayable::canvas::NullGameCanvas::NO_GAME // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvas', 'NO_GAME'))) {
+        if (!($self->{gameCanvas}->isInitialized()) || ($self->{gameCanvas}->getTitle() // "\x{110000}") eq (($org::allbinary::game::displayable::canvas::NullGameCanvas::NO_GAME // java::lang::Object::jstatic('org::allbinary::game::displayable::canvas::NullGameCanvas', 'NO_GAME')) // "\x{110000}")) {
             if (($java::lang::Object::jloaded{'org::allbinary::media::audio::AllBinaryMediaManager'} // java::lang::Object::jload('org::allbinary::media::audio::AllBinaryMediaManager'))->update()) {
                 if (!(($java::lang::Object::jloaded{'org::allbinary::media::audio::PrimaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::PrimaryPlayerQueueFactory'))->getInstance()->process())) {
                     ($java::lang::Object::jloaded{'org::allbinary::media::audio::SecondaryPlayerQueueFactory'} // java::lang::Object::jload('org::allbinary::media::audio::SecondaryPlayerQueueFactory'))->getInstance()->process();

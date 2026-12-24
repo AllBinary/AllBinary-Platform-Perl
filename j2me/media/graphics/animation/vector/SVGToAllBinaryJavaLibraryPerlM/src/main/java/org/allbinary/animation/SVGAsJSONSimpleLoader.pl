@@ -77,11 +77,11 @@ sub load {
             for (my $index = 0; $index < $size; $index++) {
                 my $key = $objectArray->[$index];
                 my $value = $svg->opt($key);
-                if (($self->{shapeTypeFactory}->{KEY_LINE} eq $key)) {
+                if (($self->{shapeTypeFactory}->{KEY_LINE} eq ($key // "\x{110000}"))) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{LINE});
                 } elsif (java::lang::Object::jequals($self->{shapeTypeFactory}, $key)) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{CIRCLE});
-                } elsif (($self->{shapeTypeFactory}->{KEY_RECT} eq $key) || ($self->{shapeTypeFactory}->{KEY_RECTANGLE} eq $key)) {
+                } elsif (($self->{shapeTypeFactory}->{KEY_RECT} eq ($key // "\x{110000}")) || ($self->{shapeTypeFactory}->{KEY_RECTANGLE} eq ($key // "\x{110000}"))) {
                     $self->addShapes($pointVector, $value, $self->{shapeTypeFactory}->{RECTANGLE});
                 }
             }

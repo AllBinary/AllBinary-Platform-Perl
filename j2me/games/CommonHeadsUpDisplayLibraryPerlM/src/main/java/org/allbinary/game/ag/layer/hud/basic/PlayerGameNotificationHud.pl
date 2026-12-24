@@ -87,7 +87,7 @@ sub add {
     my ($self, $string, $seconds, $basicColor, $permanent) = @_;
     return $self->SUPER::add(@_[1..$#_]) if (@_ != 5 || (defined($_[3]) && !UNIVERSAL::isa($_[3], 'org::allbinary::graphics::color::BasicColor'))) && __PACKAGE__->can('SUPER::add');
         if (($permanent // java::lang::Object::jnpe())) {
-            if ($self->{lastString} ne $string) {
+            if (($self->{lastString} // "\x{110000}") ne ($string // "\x{110000}")) {
                 $self->{lastString} = $string;
                 $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append($self->{PERMANENT_GAME_NOTIFICATION})->append($string)), $self, $self->{commonStrings}->{ADD});
             }

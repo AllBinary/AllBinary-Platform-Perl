@@ -232,7 +232,7 @@ sub explodeAll {
         for (my $index = 0; $index < $size; $index++) {
             my $graphicItemNode = $graphicItemArray->[$index];
             my $graphicItem = $self->getGraphicItemHashMap()->get($graphicItemNode);
-            if ($graphicItem->getName() eq ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName()) {
+            if (($graphicItem->getName() // "\x{110000}") eq (($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName() // "\x{110000}")) {
                 while ($graphicItem->getPointsInterface()->getSize() > 2) {
                     my $newGraphicItem = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::GraphicItemFactory'))->getInstance()->getInstance_jsig_String($graphicItem->getName())->getInstance($self);
                     my $pointOne = ($java::lang::Object::jloaded{'org::allbinary::graphics::GPoint'} // java::lang::Object::jload('org::allbinary::graphics::GPoint'))->getInstance($graphicItem->removePoint());

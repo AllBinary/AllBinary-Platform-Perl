@@ -206,7 +206,7 @@ sub stop {
     sub playerUpdate {
         my ($self, $player, $event, $eventData) = @_;
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($event, $self, $self->{musicManager}->{commonStrings}->{PROCESS});
-            if ($event eq ($javax::microedition::media::PlayerListener::END_OF_MEDIA // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'END_OF_MEDIA')) || $event eq ($javax::microedition::media::PlayerListener::STOPPED // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'STOPPED')) || $event eq ($javax::microedition::media::PlayerListener::CLOSED // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'CLOSED'))) {
+            if (($event // "\x{110000}") eq (($javax::microedition::media::PlayerListener::END_OF_MEDIA // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'END_OF_MEDIA')) // "\x{110000}") || ($event // "\x{110000}") eq (($javax::microedition::media::PlayerListener::STOPPED // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'STOPPED')) // "\x{110000}") || ($event // "\x{110000}") eq (($javax::microedition::media::PlayerListener::CLOSED // java::lang::Object::jstatic('javax::microedition::media::PlayerListener', 'CLOSED')) // "\x{110000}")) {
                 $self->{musicManager}->reset();
             }
     }

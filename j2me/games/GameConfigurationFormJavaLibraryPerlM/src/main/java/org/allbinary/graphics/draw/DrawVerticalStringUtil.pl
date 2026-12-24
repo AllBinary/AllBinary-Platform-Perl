@@ -102,7 +102,7 @@ sub drawCenterStrings {
         my $extraLines = 0;
         for (my $index = 0; $index < scalar(@{$stringArray}); $index++) {
             my $string = $stringArray->[$index];
-            if ($string ne $self->{EMPTY_STRING}) {
+            if (($string // "\x{110000}") ne ($self->{EMPTY_STRING} // "\x{110000}")) {
                 my $width = $graphics->getFont()->stringWidth($string);
                 my $minTotalLines = 1;
                 if ($width > $maxWidth) {

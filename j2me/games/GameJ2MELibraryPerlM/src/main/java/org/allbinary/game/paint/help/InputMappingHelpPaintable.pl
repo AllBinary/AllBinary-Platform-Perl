@@ -108,7 +108,7 @@ sub updateMeasurement {
                         }
                     }
                 }
-                if ($updateMyFontProperties->{sepArray}->[$index]->[$index2] ne $self->{EMPTY_STRING}) {
+                if (($updateMyFontProperties->{sepArray}->[$index]->[$index2] // "\x{110000}") ne ($self->{EMPTY_STRING} // "\x{110000}")) {
                     do { my $ja = $updateMyFontProperties->{sepWidthArray}->[$index]; my $ji = $index2; $ja->[$ji] = $font->stringWidth($updateMyFontProperties->{sepArray}->[$index]->[$index2]) };
                 }
             }

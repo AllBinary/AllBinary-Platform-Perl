@@ -57,7 +57,7 @@ sub process {
         for (my $index = 0; $index < scalar(@{$bufferedImageArray}); $index++) {
             $bufferedImage = $bufferedImageArray->[$index];
             $self->{logUtil}->putF($spriteType, $self, $self->{commonStrings}->{RUN});
-            if ($spriteType eq $self->{HORIZONTAL_SPRITE}) {
+            if (($spriteType // "\x{110000}") eq $self->{HORIZONTAL_SPRITE}) {
                 my $cellHeight = $bufferedImage->getHeight() / $totalAnimations;
                 my $cellWidth = $bufferedImage->getWidth() / $totalFrames;
                 my $columns = $totalFrames;
@@ -97,8 +97,8 @@ sub process {
                     my $generatedBufferedImage = ($java::lang::Object::jloaded{'org::allbinary::media::image::ImageUnifierUtil'} // java::lang::Object::jload('org::allbinary::media::image::ImageUnifierUtil'))->getInstance()->getImage($tempBufferedImageArray, $imageUnifierProperties);
                     $visitor->visit($generatedBufferedImage, $nameEnding, $index);
                 }
-            } elsif ($spriteType eq $self->{HORIZONTAL_ANIMATIONS}) {
-            } elsif ($spriteType eq $self->{DIRECTIONAL_ANIMATIONS}) {
+            } elsif (($spriteType // "\x{110000}") eq $self->{HORIZONTAL_ANIMATIONS}) {
+            } elsif (($spriteType // "\x{110000}") eq $self->{DIRECTIONAL_ANIMATIONS}) {
                 my $totalFrames2 = 4;
                 my $cellHeight = $bufferedImage->getHeight() / $totalFrames2;
                 my $cellWidth = $bufferedImage->getWidth() / $totalAnimations;

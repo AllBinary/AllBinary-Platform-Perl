@@ -46,9 +46,9 @@ sub getInstance {
 sub process {
     my ($self, $imageProcessorInput, $input, $visitor) = @_;
         my $totalAngle = undef;
-        if ($input eq $self->{commonStrings}->{UP}) {
+        if (($input // "\x{110000}") eq ($self->{commonStrings}->{UP} // "\x{110000}")) {
             $totalAngle = ("" . (-90));
-        } elsif ($input eq $self->{commonStrings}->{DOWN}) {
+        } elsif (($input // "\x{110000}") eq ($self->{commonStrings}->{DOWN} // "\x{110000}")) {
             $totalAngle = ("" . (90));
         } else {
             $totalAngle = ("" . ($input));

@@ -137,7 +137,7 @@ sub makeSelection {
         my $size = scalar(@{$graphicItemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $hashMap->get($graphicItemArray->[$index]);
-            if ($item->getName() eq ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName()) {
+            if (($item->getName() // "\x{110000}") eq (($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName() // "\x{110000}")) {
                 if (($java::lang::Object::jloaded{'org::allbinary::math::RectangleCollisionPointUtil'} // java::lang::Object::jload('org::allbinary::math::RectangleCollisionPointUtil'))->allPointsInsideCell($xRect, $yRect, $xRect2, $yRect2, $item->getPointsInterface()->getPoints(), $self->{canvasJPanel}->getXPixelsPerWorkAreaPixel(), $self->{canvasJPanel}->getYPixelsPerWorkAreaPixel())) {
                     $item->setColor(($java::awt::Color::YELLOW // java::lang::Object::jstatic('java::awt::Color', 'YELLOW')));
                     $item->activate();

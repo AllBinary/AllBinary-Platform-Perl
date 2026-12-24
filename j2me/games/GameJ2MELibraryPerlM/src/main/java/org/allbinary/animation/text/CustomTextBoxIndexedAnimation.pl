@@ -73,7 +73,7 @@ sub updateMeasurement {
 sub setText {
     my ($self, $text) = @_;
     return $self->SUPER::setText(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::setText');
-        if ($self->{lastText} ne $text) {
+        if (($self->{lastText} // "\x{110000}") ne ($text // "\x{110000}")) {
             $self->{hasChanged} = 1;
             $self->{lastText} = $text;
             $self->{customTextBox}->getTextFieldItem()->setString($text);

@@ -98,7 +98,7 @@ sub containsDuplicate {
         my $objectArray = ($java::lang::Object::jloaded{'org::allbinary::util::HashtableUtil'} // java::lang::Object::jload('org::allbinary::util::HashtableUtil'))->getInstance()->getKeysAsArray($self->{hashMap});
         for (my $index = scalar(@{$objectArray}); (--$index < -2147483648 ? ($index = 2147483647) : $index) >= 0; ) {
             my $integer = $self->{hashMap}->get($objectArray->[$index]);
-            if ($resource ne $objectArray->[$index]) {
+            if (($resource // "\x{110000}") ne ($objectArray->[$index] // "\x{110000}")) {
                 if ($value != $integer) {
                     if (int($value // java::lang::Object::jnpe()) == int($integer // java::lang::Object::jnpe())) {
                         return 1;

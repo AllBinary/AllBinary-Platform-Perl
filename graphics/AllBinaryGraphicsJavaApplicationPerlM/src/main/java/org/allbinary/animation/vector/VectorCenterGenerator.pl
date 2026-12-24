@@ -50,7 +50,7 @@ sub calculate {
         my $size = scalar(@{$graphicItemArray});
         for (my $index = 0; $index < $size; $index++) {
             my $item = $hashMap->get($graphicItemArray->[$index]);
-            if ($item->getName() eq ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName()) {
+            if (($item->getName() // "\x{110000}") eq (($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName() // "\x{110000}")) {
                 $self->getInstance($item->getPointsInterface()->getPoints());
             }
         }

@@ -210,7 +210,7 @@ sub addPortion {
 sub addNormalPortion {
     my ($self, $value, $text) = @_;
     return $self->SUPER::addNormalPortion(@_[1..$#_]) if (@_ != 3) && __PACKAGE__->can('SUPER::addNormalPortion');
-        if ($self->{text} ne $text) {
+        if (($self->{text} // "\x{110000}") ne ($text // "\x{110000}")) {
             ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put($text, $self, $self->{ADD_PORTION});
         }
         $self->setText($text);

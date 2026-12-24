@@ -109,7 +109,7 @@ sub handleImage {
     my ($self, $imageArray, $index, $image) = @_;
         my $image3 = ($image)->getImage();
         if (defined($image3)) {
-            if ($image3->isReady() || $image3->width() + $image3->height() <= 0.0 || $image->getName() eq $self->{resourceCallbackStrings}->{FROM_DATA}) {
+            if ($image3->isReady() || $image3->width() + $image3->height() <= 0.0 || ($image->getName() // "\x{110000}") eq ($self->{resourceCallbackStrings}->{FROM_DATA} // "\x{110000}")) {
                 $self->copy($imageArray, $index, $image, $image3);
             } else {
                 my $callback = do {
