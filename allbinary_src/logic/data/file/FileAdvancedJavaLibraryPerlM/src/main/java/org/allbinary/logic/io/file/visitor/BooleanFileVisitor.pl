@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $filterStringBasicArrayList) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setFilterStringBasicArrayList($filterStringBasicArrayList);
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Filter BasicArrayList: " . (java::lang::Object::jstring($self->getFilterStringBasicArrayList()) // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});

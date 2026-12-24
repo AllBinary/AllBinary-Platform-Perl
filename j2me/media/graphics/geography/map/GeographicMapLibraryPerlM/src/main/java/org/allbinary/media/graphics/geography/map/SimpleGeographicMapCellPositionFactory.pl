@@ -23,7 +23,7 @@ tie our $NULL_GEOGRAPHIC_MAP_CELL_POSITION, 'java::lang::LazyStatic', sub { ($ja
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

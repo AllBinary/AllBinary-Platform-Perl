@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $imageSearchConstraintsInterface) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'index', 'running'} = (0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{imageComparisonInfoVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->{imageSearchConstraintsInterface} = $imageSearchConstraintsInterface;

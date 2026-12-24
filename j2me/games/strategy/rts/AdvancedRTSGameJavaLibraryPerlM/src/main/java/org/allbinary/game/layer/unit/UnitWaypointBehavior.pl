@@ -46,7 +46,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $associatedAdvancedRTSGameLayer, $fakeWaypoint) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'longWeaponRange', 'moving', 'movingFromStopped', 'currentTargetDistance', 'trackingWaypoint'} = (0, 0, 0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{associatedAdvancedRTSGameLayer} = $associatedAdvancedRTSGameLayer;
         $self->{completeTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(30000);

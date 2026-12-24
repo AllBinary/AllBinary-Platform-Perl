@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $animationInterface, $movieIndexedAnimationInterface, $player, $captionDx, $captionDy, $dx, $dy, $time, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'captionDx', 'captionDy', 'dx', 'dy', 'time'} = (0, 0, 0, 0, 0); my $self = $class->SUPER::new($animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{animationInterface} = $animationInterface;

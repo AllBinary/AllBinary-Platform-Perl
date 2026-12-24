@@ -17,7 +17,7 @@ tie our $REMOTE_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::game::mul
 
 sub new {
     my ($class, $username, $actorSessionId, $playerInputId, $id) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

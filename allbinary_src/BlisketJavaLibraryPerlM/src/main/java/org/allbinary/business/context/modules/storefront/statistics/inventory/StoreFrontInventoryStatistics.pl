@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{totalInventorySaleValueMoney} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::money::Money'} // java::lang::Object::jload('org::allbinary::business::user::commerce::money::Money'))->new();
         my $inventoryEntityInterface = ($java::lang::Object::jloaded{'org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'} // java::lang::Object::jload('org::allbinary::data::tables::user::commerce::inventory::item::InventoryEntityFactory'))->getInstance()->getInventoryEntityInstance();

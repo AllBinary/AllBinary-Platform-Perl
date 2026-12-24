@@ -38,7 +38,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $gameKeyEventList, $playerInputId, $gameCanvas, $form) = @_;
-    my $self = $class->SUPER::new($gameKeyEventList, $playerInputId, $gameCanvas);
+    @{$java::lang::Object::jpre{$class}}{'MOTION_GESTURE_SOURCE_ID', 'CLICK_DELAY', 'DOUBLE_CLICK_DELAY', 'isSingleKeyProcessing', 'hasPressed'} = (0, 0, 0, 0, 0); my $self = $class->SUPER::new($gameKeyEventList, $playerInputId, $gameCanvas);
     _init_fields($self);
         # super(...) made $self above
         $self->{form} = $form;

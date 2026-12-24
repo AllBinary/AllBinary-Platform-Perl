@@ -39,7 +39,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $TOTAL_ANGLE = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance()->{TOTAL_ANGLE};
         my $MAX_VALUE = (2147483647);

@@ -25,7 +25,7 @@ tie our $index, 'java::lang::LazyStatic', sub { $org::allbinary::media::graphics
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

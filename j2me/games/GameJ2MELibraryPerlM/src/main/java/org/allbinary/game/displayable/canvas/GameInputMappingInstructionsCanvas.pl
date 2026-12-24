@@ -36,7 +36,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $commandListener, $allBinaryGameLayerManager) = @_;
-    my $self = $class->SUPER::new($commandListener, $org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::NAME, $allBinaryGameLayerManager->getBackgroundBasicColor(), $allBinaryGameLayerManager->getForegroundBasicColor());
+    @{$java::lang::Object::jpre{$class}}{'anchor'} = (0); my $self = $class->SUPER::new($commandListener, $org::allbinary::game::displayable::canvas::GameInputMappingInstructionsCanvas::NAME, $allBinaryGameLayerManager->getBackgroundBasicColor(), $allBinaryGameLayerManager->getForegroundBasicColor());
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});

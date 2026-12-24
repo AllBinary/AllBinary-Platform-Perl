@@ -26,7 +26,7 @@ tie our $ENCRYPTED_EXTENSION, 'java::lang::LazyStatic', sub { ($java::lang::Obje
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

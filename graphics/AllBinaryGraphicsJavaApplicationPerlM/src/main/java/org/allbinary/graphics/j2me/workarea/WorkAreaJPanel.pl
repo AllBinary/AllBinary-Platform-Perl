@@ -45,7 +45,7 @@ sub new {
 
 sub _new4 {
     my ($class, $name, $dimension, $x, $y) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'selectedFrame', 'isPlaying'} = (0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         try {
             $self->initComponents();
@@ -68,7 +68,7 @@ sub _new4 {
 
 sub _new2 {
     my ($class, $workAreaDom, $dimension) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'selectedFrame', 'isPlaying'} = (0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         try {
             $self->initComponents();
@@ -369,7 +369,7 @@ sub initComponents {
         $self->{innerJPanel} = 'javax::swing::JPanel'->new();
         $self->setLayout('java::awt::GridLayout'->new(1, 1));
         $self->{innerJPanel}->addKeyListener(do {
-            package org::allbinary::graphics::j2me::workarea::WorkAreaJPanel::AnonymousN73513 { our @ISA = ('java::awt::event::KeyAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJPanel::AnonymousN73513 { our @ISA = ('java::lang::Object');
             
 
             sub keyTyped {

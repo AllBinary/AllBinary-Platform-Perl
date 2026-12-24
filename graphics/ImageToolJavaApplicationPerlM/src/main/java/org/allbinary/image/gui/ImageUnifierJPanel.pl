@@ -58,7 +58,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $imageProcessorInput) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'isImageFillIn'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->initComponents();
         $self->setImageProcessorInput($imageProcessorInput);
@@ -219,7 +219,7 @@ sub initComponents {
         $self->{jScrollPane1}->setViewportView($self->{imageJList});
         $self->{jButton1}->setText("Save");
         $self->{jButton1}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN71869 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN71869 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -231,7 +231,7 @@ sub initComponents {
         });
         $self->{upJButton}->setText("Up");
         $self->{upJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72008 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72008 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -243,7 +243,7 @@ sub initComponents {
         });
         $self->{downJButton}->setText("Down");
         $self->{downJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72147 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72147 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -255,7 +255,7 @@ sub initComponents {
         });
         $self->{fudgeItJButton}->setText("Fudge It!");
         $self->{fudgeItJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72286 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72286 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -268,7 +268,7 @@ sub initComponents {
         $self->{jLabel2}->setText("Columns:");
         $self->{columnsJTextField}->setText($commonPhoneStrings->{TWO});
         $self->{columnsJTextField}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -279,7 +279,7 @@ sub initComponents {
             my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72467'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{columnsJTextField}->addPropertyChangeListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576 { our @ISA = ('java::beans::PropertyChangeListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576 { our @ISA = ('java::lang::Object');
             
 
             sub propertyChange {
@@ -290,7 +290,7 @@ sub initComponents {
             my $anonymous = 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576'->can('new') ? 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576'->new() : bless({}, 'org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72576'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{columnsJTextField}->addKeyListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72685 { our @ISA = ('java::awt::event::KeyAdapter', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72685 { our @ISA = ('java::lang::Object');
             
 
             sub keyPressed {
@@ -309,7 +309,7 @@ sub initComponents {
         $self->{jLabel1}->setText("Rows:");
         $self->{rowsJTextField}->setText($commonPhoneStrings->{TWO});
         $self->{rowsJTextField}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72934 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN72934 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -322,7 +322,7 @@ sub initComponents {
         $self->{jLabel3}->setText("Cell Width:");
         $self->{cellWidthJTextField}->setText("200");
         $self->{cellWidthJTextField}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73103 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73103 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -335,7 +335,7 @@ sub initComponents {
         $self->{jLabel4}->setText("Cell Height:");
         $self->{cellHeightJTextField}->setText("150");
         $self->{cellHeightJTextField}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73272 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73272 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -351,7 +351,7 @@ sub initComponents {
         $self->{avgRatioJTextField}->setEditable(0);
         $self->{jButton2}->setText($self->{commonStrings}->{UPDATE});
         $self->{jButton2}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73546 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73546 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -363,7 +363,7 @@ sub initComponents {
         });
         $self->{jButtonOrder}->setText("Order");
         $self->{jButtonOrder}->addActionListener(do {
-            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73685 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageUnifierJPanel::AnonymousN73685 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

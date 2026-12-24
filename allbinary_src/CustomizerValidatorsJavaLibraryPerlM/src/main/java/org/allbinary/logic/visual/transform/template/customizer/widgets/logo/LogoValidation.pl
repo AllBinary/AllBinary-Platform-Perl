@@ -46,7 +46,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'isFile'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{isFile} = 0;
         $self->{logoAbPath} = undef;
@@ -57,7 +57,7 @@ sub _new0 {
 
 sub _new1_1 {
     my ($class, $node) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'isFile'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{isFile} = 0;
         $self->{logoAbPath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::template::customizer::widgets::logo::LogoData'))->getInstance()->{IMAGEPATH}, $node->getChildNodes())->getNodeValue(), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
@@ -68,7 +68,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $hashMap) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'isFile'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{isFile} = 1;
         $self->getFormData($hashMap);

@@ -49,7 +49,7 @@ sub new {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
     return $self;
 }
@@ -57,7 +57,7 @@ sub _new0 {
 
 sub _new1 {
     my ($class, $name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setName($name);
     return $self;
@@ -66,7 +66,7 @@ sub _new1 {
 
 sub _new5 {
     my ($class, $name, $objectFileName, $objectConfigFileName, $templateFileName, $dataFileName) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setName($name);
         $self->setObjectFile($objectFileName);

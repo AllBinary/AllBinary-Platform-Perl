@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'running'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{screenScavangerRobot} = ($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::ScreenScavangerRobot'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::ScreenScavangerRobot'))->new();
         $org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker::index = ($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::ProcessingFrameIndexFactory'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::ProcessingFrameIndexFactory'))->next();

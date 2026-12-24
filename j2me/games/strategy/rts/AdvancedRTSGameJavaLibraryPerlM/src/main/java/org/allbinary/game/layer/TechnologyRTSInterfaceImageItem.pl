@@ -42,7 +42,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $label, $img, $layout, $altText, $basicColor, $rtsInterface) = @_;
-    my $self = $class->SUPER::new($label, $img, $layout, $altText, $basicColor, 0);
+    @{$java::lang::Object::jpre{$class}}{'costLength', 'levelLength', 'adjustedCostLabelY', 'adjustedCostX', 'adjustedCostY', 'adjustedLevelX', 'adjustedLevelY'} = (0, 0, 0, 0, 0, 0, 0); my $self = $class->SUPER::new($label, $img, $layout, $altText, $basicColor, 0);
     _init_fields($self);
         # super(...) made $self above
         $self->{rtsInterface} = $rtsInterface;

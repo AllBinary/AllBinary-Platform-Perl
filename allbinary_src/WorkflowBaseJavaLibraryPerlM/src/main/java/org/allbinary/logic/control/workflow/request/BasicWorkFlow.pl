@@ -40,7 +40,7 @@ sub new {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{workFlowName} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         $self->{workFlowDoc} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentHelper'))->create();
@@ -52,7 +52,7 @@ sub _new0 {
 
 sub _new2 {
     my ($class, $hashMap, $pageContext) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $weblisketSession = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::session::WeblisketSession'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::session::WeblisketSession'))->new($hashMap, $pageContext);
         $self->{storeName} = $weblisketSession->getStoreName();
@@ -65,7 +65,7 @@ sub _new2 {
 
 sub _new1 {
     my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{workFlowName} = $hashMap->get(($java::lang::Object::jloaded{'org::allbinary::logic::control::workflow::WorkFlowData'} // java::lang::Object::jload('org::allbinary::logic::control::workflow::WorkFlowData'))->getInstance()->{NAME});
         $self->{storeName} = $hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::StoreFrontData'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::StoreFrontData'))->getInstance()->{NAME});

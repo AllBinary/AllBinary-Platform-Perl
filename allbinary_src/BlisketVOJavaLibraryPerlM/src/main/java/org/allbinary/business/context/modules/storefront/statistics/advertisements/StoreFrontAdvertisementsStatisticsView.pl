@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $storeFrontAdvertisementsStatisticsInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{storeFrontAdvertisementsStatisticsInterface} = $storeFrontAdvertisementsStatisticsInterface;
     return $self;

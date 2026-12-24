@@ -21,7 +21,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $playerId) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{playerId} = $playerId;
         $self->{customGPoint} = ($java::lang::Object::jloaded{'org::allbinary::graphics::CustomGPoint'} // java::lang::Object::jload('org::allbinary::graphics::CustomGPoint'))->new(0, 0, 0);

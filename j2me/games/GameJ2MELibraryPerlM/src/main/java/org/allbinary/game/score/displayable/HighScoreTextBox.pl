@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $highScoresFactoryInterface, $highScoresHelper, $abeClientInformation, $gameInfo, $cmdListener, $name, $highScore, $backgrounBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($cmdListener, "New High Score Enter Name:", $name, 12, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY')), ($java::lang::Object::jloaded{'javax::microedition::lcdui::Font'} // java::lang::Object::jload('javax::microedition::lcdui::Font'))->getDefaultFont(), $backgrounBasicColor, $foregroundBasicColor);
+    @{$java::lang::Object::jpre{$class}}{'submitted'} = (0); my $self = $class->SUPER::new($cmdListener, "New High Score Enter Name:", $name, 12, ($javax::microedition::lcdui::TextField::ANY // java::lang::Object::jstatic('javax::microedition::lcdui::TextField', 'ANY')), ($java::lang::Object::jloaded{'javax::microedition::lcdui::Font'} // java::lang::Object::jload('javax::microedition::lcdui::Font'))->getDefaultFont(), $backgrounBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{highScoreUtil} = 'org::allbinary::game::score::displayable::HighScoreUtil'->new($highScoresFactoryInterface, $highScoresHelper, $abeClientInformation, $gameInfo, $cmdListener, $name, $highScore);

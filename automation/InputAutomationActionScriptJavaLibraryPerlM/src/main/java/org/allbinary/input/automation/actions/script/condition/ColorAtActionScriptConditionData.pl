@@ -32,7 +32,7 @@ our $MAX_BLUE = "COLOR_AT_ACTION_CONDITION_MAX_BLUE";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

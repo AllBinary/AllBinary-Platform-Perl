@@ -24,7 +24,7 @@ tie our $calendar, 'java::lang::LazyStatic', sub { 'java::util::Calendar'->getIn
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

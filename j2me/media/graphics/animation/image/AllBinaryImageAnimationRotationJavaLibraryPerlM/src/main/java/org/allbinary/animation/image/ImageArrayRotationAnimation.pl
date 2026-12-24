@@ -36,7 +36,7 @@ sub createAnimation {
 
 sub new {
     my ($class, $imageArray, $angleInfo, $totalAngle, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($imageArray, $angleInfo, $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'expectedTotalFrames'} = (0); my $self = $class->SUPER::new($imageArray, $angleInfo, $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->initImageArray($imageArray, $angleInfo, $totalAngle);

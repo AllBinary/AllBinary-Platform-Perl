@@ -28,7 +28,7 @@ our $RELEASE = "KEY_ACTION_INPUT_RELEASE";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

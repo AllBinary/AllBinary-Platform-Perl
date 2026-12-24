@@ -54,7 +54,7 @@ sub new {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{points} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::Points'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::Points'))->new();
         try {
@@ -71,7 +71,7 @@ sub _new0 {
 
 sub _new1 {
     my ($class, $linesNode) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{points} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::Points'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::Points'))->new();
         $self->init();

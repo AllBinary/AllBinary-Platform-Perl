@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $text, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'anchor', 'fontHeight', 'offsetY'} = (0, 0, 0); my $self = $class->SUPER::new($animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->setText($text);

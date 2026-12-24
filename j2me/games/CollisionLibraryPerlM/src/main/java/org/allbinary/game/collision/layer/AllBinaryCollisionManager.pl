@@ -24,7 +24,7 @@ tie our $allBinaryCollisionManager, 'java::lang::LazyStatic', sub { 'org::allbin
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

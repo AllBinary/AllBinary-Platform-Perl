@@ -49,7 +49,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $commandListener, $childNameList, $hasParam) = @_;
-    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{UNKNOWN}, $childNameList);
+    @{$java::lang::Object::jpre{$class}}{'running', 'pauseWait', 'notified'} = (0, 0, 0); my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance()->{UNKNOWN}, $childNameList);
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF(java::lang::Object::jstring(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new()->append("RunnableCanvas delay: ")->appendint($self->{loopTimeHelper}->{delay})), $self, $self->{commonStrings}->{CONSTRUCTOR});

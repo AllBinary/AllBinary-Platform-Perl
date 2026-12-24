@@ -88,7 +88,7 @@ sub initComponents {
         $self->setLayout('java::awt::GridLayout'->new(1, 0));
         $self->{actionScriptJTree}->setPreferredSize('java::awt::Dimension'->new(500, 500));
         $self->{actionScriptJTree}->addMouseListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel::AnonymousN66909 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScriptJPanel::AnonymousN66909 { our @ISA = ('java::lang::Object');
             
 
             sub mouseClicked {

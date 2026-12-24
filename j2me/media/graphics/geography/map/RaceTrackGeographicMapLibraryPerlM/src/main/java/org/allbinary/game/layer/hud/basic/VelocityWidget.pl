@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $powerOfTenVelocity, $location, $direction, $basicColor) = @_;
-    my $self = $class->SUPER::new($location, $direction, 2, $basicColor);
+    @{$java::lang::Object::jpre{$class}}{'totalChars', 'velocity', 'maxVelocity', 'totalDigits', 'powerOfTenVelocity', 'offset', 'offset2'} = (0, 0, 0, 0, 0, 0, 0); my $self = $class->SUPER::new($location, $direction, 2, $basicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{powerOfTenVelocity} = $powerOfTenVelocity;

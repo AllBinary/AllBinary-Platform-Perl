@@ -23,7 +23,7 @@ tie our $TOP_LEFT, 'java::lang::LazyStatic', sub { ((((($javax::microedition::lc
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

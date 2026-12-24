@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $anyType) = @_;
-    my $self = $class->SUPER::new($anyType);
+    @{$java::lang::Object::jpre{$class}}{'level'} = (0); my $self = $class->SUPER::new($anyType);
     _init_fields($self);
         # super(...) made $self above
     return $self;

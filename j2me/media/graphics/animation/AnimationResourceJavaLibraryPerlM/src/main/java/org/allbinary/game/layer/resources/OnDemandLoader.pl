@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $onDemandResourcesFactory, $gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, $resourceAnimationInterfaceFactoryInterfaceFactory) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{onDemandResourcesFactory} = $onDemandResourcesFactory;
         $self->{gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory} = $gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory;

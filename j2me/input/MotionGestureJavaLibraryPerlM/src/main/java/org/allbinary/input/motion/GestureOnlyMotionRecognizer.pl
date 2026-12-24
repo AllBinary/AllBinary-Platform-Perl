@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'id'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{id} = $org::allbinary::input::motion::GestureOnlyMotionRecognizer::index++;
         $self->{motionGestureRecognizer} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::MotionGestureRecognizer'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::MotionGestureRecognizer'))->new($self->{id});

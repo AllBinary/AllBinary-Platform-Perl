@@ -152,7 +152,7 @@ sub initComponents {
         $self->{autoShrinkJMenuItem} = 'javax::swing::JMenuItem'->new();
         $self->{jMenu1} = 'javax::swing::JMenu'->new();
         $self->addWindowListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69289 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69289 { our @ISA = ('java::lang::Object');
             
 
             sub windowClosing {
@@ -164,7 +164,7 @@ sub initComponents {
         });
         $self->{jButton2}->setText("New");
         $self->{jButton2}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69428 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69428 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -177,7 +177,7 @@ sub initComponents {
         $self->{jToolBar1}->add($self->{jButton2});
         $self->{saveJButton}->setText("Save");
         $self->{saveJButton}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69604 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69604 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -190,7 +190,7 @@ sub initComponents {
         $self->{jToolBar1}->add($self->{saveJButton});
         $self->{jButton1}->setText("Export");
         $self->{jButton1}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69780 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69780 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -203,7 +203,7 @@ sub initComponents {
         $self->{jToolBar1}->add($self->{jButton1});
         $self->{openJButton}->setText("Open");
         $self->{openJButton}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69956 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN69956 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -226,7 +226,7 @@ sub initComponents {
         $self->{jToolBar1}->add($self->{animateJButton});
         $self->{playJButton}->setText("Play");
         $self->{playJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70467 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70467 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -239,7 +239,7 @@ sub initComponents {
         $self->{jToolBar1}->add($self->{playJButton});
         $self->{stopJjButton}->setText("Stop");
         $self->{stopJjButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70643 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70643 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -255,7 +255,7 @@ sub initComponents {
         $self->{mainJPanel}->setLayout('java::awt::GridLayout'->new(1, 0));
         $self->{jTabbedPane}->setMinimumSize('java::awt::Dimension'->new(550, 400));
         $self->{jTabbedPane}->addChangeListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70986 { our @ISA = ('javax::swing::event::ChangeListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN70986 { our @ISA = ('java::lang::Object');
             
 
             sub stateChanged {
@@ -274,7 +274,7 @@ sub initComponents {
         $self->getContentPane()->add($self->{statusJPanel}, ($java::awt::BorderLayout::SOUTH // java::lang::Object::jstatic('java::awt::BorderLayout', 'SOUTH')));
         $self->{fileJMenu}->setText("File");
         $self->{fileJMenu}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71425 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71425 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -286,7 +286,7 @@ sub initComponents {
         });
         $self->{newJMenuItem}->setText("New");
         $self->{newJMenuItem}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71564 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71564 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -299,7 +299,7 @@ sub initComponents {
         $self->{fileJMenu}->add($self->{newJMenuItem});
         $self->{openJMenuItem}->setText("Open");
         $self->{openJMenuItem}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71740 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71740 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -312,7 +312,7 @@ sub initComponents {
         $self->{fileJMenu}->add($self->{openJMenuItem});
         $self->{saveJMenuItem}->setText("Save");
         $self->{saveJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71916 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN71916 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -327,7 +327,7 @@ sub initComponents {
         $self->{fileJMenu}->add($self->{saveAsJMenuItem});
         $self->{exportJMenuItem1}->setText("Export");
         $self->{exportJMenuItem1}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72159 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72159 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -340,7 +340,7 @@ sub initComponents {
         $self->{fileJMenu}->add($self->{exportJMenuItem1});
         $self->{exitJMenuItem}->setText("Exit");
         $self->{exitJMenuItem}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72335 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72335 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -355,7 +355,7 @@ sub initComponents {
         $self->{viewJMenu}->setText("View");
         $self->{zoomInJMenuItem}->setText("Zoom In");
         $self->{zoomInJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72578 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72578 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -368,7 +368,7 @@ sub initComponents {
         $self->{viewJMenu}->add($self->{zoomInJMenuItem});
         $self->{zoomOutJMenuItem}->setText("Zoom Out");
         $self->{zoomOutJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72754 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72754 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -383,7 +383,7 @@ sub initComponents {
         $self->{objectJMenu}->setText("Objects");
         $self->{explodeAllJMenuItem}->setText("Explode All");
         $self->{explodeAllJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72997 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN72997 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -397,7 +397,7 @@ sub initComponents {
         $self->{menuJMenuBar}->add($self->{objectJMenu});
         $self->{frameJMenu}->setText("Frame");
         $self->{frameJMenu}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN73210 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN73210 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -423,7 +423,7 @@ sub initComponents {
         $self->{generateJMenu}->setText("Generate");
         $self->{centerJMenuItem}->setText("Center");
         $self->{centerJMenuItem}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN73838 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN73838 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -438,7 +438,7 @@ sub initComponents {
         $self->{generateJMenu}->add($self->{autoDamageJMenuItem});
         $self->{autoExplodeJMenuItem}->setText("Explode");
         $self->{autoExplodeJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74081 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74081 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -453,7 +453,7 @@ sub initComponents {
         $self->{generateJMenu}->add($self->{autoGrowJMenuItem});
         $self->{jMenuItem1}->setText("Mirror");
         $self->{jMenuItem1}->addActionListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74324 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74324 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -466,7 +466,7 @@ sub initComponents {
         $self->{generateJMenu}->add($self->{jMenuItem1});
         $self->{autoRotateGenerationJMenuItem}->setText("Rotate");
         $self->{autoRotateGenerationJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74500 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::MyFrame::AnonymousN74500 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {

@@ -41,7 +41,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $time) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{timeLong} = $time;
     return $self;
@@ -50,7 +50,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $time) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{timeLong} = $time;
     return $self;

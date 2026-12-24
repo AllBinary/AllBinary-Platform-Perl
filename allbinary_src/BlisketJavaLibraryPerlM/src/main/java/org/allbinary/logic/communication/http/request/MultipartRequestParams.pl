@@ -42,7 +42,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $request) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'special'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         # super(...) made $self above
         $self->processMultipartRequest($request);
@@ -52,7 +52,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $pageContext) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'special'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         # super(...) made $self above
         $self->processMultipartRequest($pageContext->getRequest());

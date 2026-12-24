@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $itemInterface) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'MAXWEIGHT', 'MAXPRICE'} = (0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{itemInterface} = $itemInterface;
     return $self;

@@ -43,7 +43,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{userEmailEventsConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::event::UserEmailEventsConfiguration'))->new();
         my $childNodeList = $node->getChildNodes();
@@ -60,7 +60,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $userEmailEventsConfigurationInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{userEmailEventsConfigurationInterface} = $userEmailEventsConfigurationInterface;
     return $self;

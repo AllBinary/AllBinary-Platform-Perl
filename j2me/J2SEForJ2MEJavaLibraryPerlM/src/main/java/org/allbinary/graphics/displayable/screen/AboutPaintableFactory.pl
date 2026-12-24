@@ -35,7 +35,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $INFO = ["Built with the", "AllBinary Platform", ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING}, "Comments or Questions:", "support\@allbinary.com"];
         my $DEVELOPERS = ["Developed By:", "Travis Berthelot"];

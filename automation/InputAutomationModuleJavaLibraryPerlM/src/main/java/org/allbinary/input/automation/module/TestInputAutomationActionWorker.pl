@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $sleep, $inputAutomationActionInterface, $imageComparatorConstraintsInterface, $motionRectangleConstraintsInterface) = @_;
-    my $self = $class->SUPER::new($inputAutomationActionInterface);
+    @{$java::lang::Object::jpre{$class}}{'sleep'} = (0); my $self = $class->SUPER::new($inputAutomationActionInterface);
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF("BasicTestAttackWorder", $self, $self->{commonStrings}->{CONSTRUCTOR});

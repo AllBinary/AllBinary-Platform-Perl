@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $basicColor) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'foregroundColor'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{foregroundBasicColor} = $basicColor;
         $self->{foregroundColor} = int($basicColor // java::lang::Object::jnpe());

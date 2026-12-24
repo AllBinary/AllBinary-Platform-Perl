@@ -128,7 +128,7 @@ sub initComponents {
         $self->{aboveJButton} = 'javax::swing::JButton'->new();
         $self->{aboveJButton}->setText("Process");
         $self->{aboveJButton}->addActionListener(do {
-            package org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN68899 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::CreateIconImagesJPanel::AnonymousN68899 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

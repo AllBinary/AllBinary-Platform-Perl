@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $motionRectangleConstraintsInterface) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'index', 'running'} = (0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{motionRectangleConstraintsInterface} = $motionRectangleConstraintsInterface;
     return $self;

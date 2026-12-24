@@ -11,7 +11,7 @@ use parent -norequire,'java::lang::Object';
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         die java::lang::Throwable::jnew('java::lang::RuntimeException');
     return $self;
 }

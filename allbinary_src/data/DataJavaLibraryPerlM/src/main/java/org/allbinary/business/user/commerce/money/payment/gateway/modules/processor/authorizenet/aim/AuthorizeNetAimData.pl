@@ -31,7 +31,7 @@ our $X_DRIVERS_LICENSE_DOB = "x_drivers_license_dob";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

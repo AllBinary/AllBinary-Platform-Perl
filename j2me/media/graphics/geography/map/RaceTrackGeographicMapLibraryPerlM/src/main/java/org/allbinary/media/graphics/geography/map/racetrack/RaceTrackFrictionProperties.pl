@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $roadFriction, $groundFriction) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{ROAD_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $roadFriction) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{GROUND_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $groundFriction) & 4294967295) ^ 2147483648) - 2147483648);

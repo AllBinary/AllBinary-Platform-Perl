@@ -39,7 +39,7 @@ sub createType {
 
 sub new {
     my ($class, $name, $types, $cost) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $size = $types->size();
         my $typeArray = [(0) x ($size)];

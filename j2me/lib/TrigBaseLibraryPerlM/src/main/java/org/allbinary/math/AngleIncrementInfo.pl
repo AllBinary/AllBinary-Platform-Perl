@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $angleIncrement) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{angleIncrement} = $angleIncrement;
         my $angleFactory = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();

@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'textLine2Y'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{keyvalueDrawString} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::KeyValueDrawString'} // java::lang::Object::jload('org::allbinary::graphics::draw::KeyValueDrawString'))->new("Owner: ", $self->{textX});
     return $self;

@@ -38,7 +38,7 @@ sub new {
 
 sub _new2 {
     my ($class, $genericProfileActionJPanel, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $actionNameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionData', 'NAME')), $node->getChildNodes());
         if (defined($actionNameNode)) {
@@ -53,7 +53,7 @@ sub _new2 {
 
 sub _new1 {
     my ($class, $name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{name} = $name;
         $self->setGenericProfileActionScript(($java::lang::Object::jloaded{'org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript'} // java::lang::Object::jload('org::allbinary::input::automation::module::generic::configuration::profile::actions::script::GenericProfileActionScript'))->new($self->{genericProfileActionJPanel}));

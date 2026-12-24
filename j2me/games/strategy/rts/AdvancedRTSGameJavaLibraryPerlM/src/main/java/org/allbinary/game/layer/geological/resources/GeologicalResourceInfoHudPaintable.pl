@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'fontHeight'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{keyvalueDrawString} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::KeyValueDrawCharArray'} // java::lang::Object::jload('org::allbinary::graphics::draw::KeyValueDrawCharArray'))->new($org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintable::RESOURCES, $self->{textX});
     return $self;

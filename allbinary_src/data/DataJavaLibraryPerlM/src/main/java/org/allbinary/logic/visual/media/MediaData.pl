@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $a_Name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{name} = $a_Name;
         $self->{extension} = "." . ($self->{name} // 'null');

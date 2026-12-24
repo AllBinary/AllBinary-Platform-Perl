@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $demoGameMidlet) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{demoGameMidlet} = $demoGameMidlet;
         $self->{startDemoGameMidletEvent} = ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletEvent'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletEvent'))->new($self->{demoGameMidlet}, ($java::lang::Object::jloaded{'org::allbinary::game::midlet::DemoGameMidletStateFactory'} // java::lang::Object::jload('org::allbinary::game::midlet::DemoGameMidletStateFactory'))->getInstance()->{START_DEMO});

@@ -46,7 +46,7 @@ sub new {
 
 sub _new7 {
     my ($class, $from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{isDebug} = 0;
         $self->init($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase);
@@ -56,7 +56,7 @@ sub _new7 {
 
 sub _new8 {
     my ($class, $from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase, $isDebug) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{isDebug} = $isDebug;
         $self->init($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase);

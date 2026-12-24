@@ -46,7 +46,7 @@ sub createW {
 
 sub new {
     my ($class, $width, $height, $basicColor) = @_;
-    my $self = $class->SUPER::new($width, $height, $basicColor);
+    @{$java::lang::Object::jpre{$class}}{'xAdjustment', 'yAdjustment'} = (0, 0); my $self = $class->SUPER::new($width, $height, $basicColor);
     _init_fields($self);
         # super(...) made $self above
     return $self;

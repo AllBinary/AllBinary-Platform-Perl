@@ -38,7 +38,7 @@ sub createBigDecimal {
 
 sub new {
     my ($class, $units) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{units} = $units;
         $self->updateScaled();

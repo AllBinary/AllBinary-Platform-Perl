@@ -23,7 +23,7 @@ tie our $NULL_AUDIO_FORMAT, 'java::lang::LazyStatic', sub { 'javax::sound::sampl
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

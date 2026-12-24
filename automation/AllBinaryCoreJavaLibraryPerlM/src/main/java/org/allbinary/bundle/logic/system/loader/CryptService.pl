@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         ($java::lang::Object::jloaded{'org::allbinary::globals::Globals'} // java::lang::Object::jload('org::allbinary::globals::Globals'))->getInstance()->init(ref($self)->getClassLoader(), "./");
         $self->{logUtil}->putF("Set Globals: " . (($java::lang::Object::jloaded{'org::allbinary::globals::URLGLOBALS'} // java::lang::Object::jload('org::allbinary::globals::URLGLOBALS'))->getWebappPath() // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});

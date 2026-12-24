@@ -64,7 +64,7 @@ sub createCanvas {
 
 sub new {
     my ($class, $gameLayerManager) = @_;
-    my $self = $class->SUPER::new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), $gameLayerManager, ($java::lang::Object::jloaded{'org::allbinary::game::score::NoHighScoresFactory'} // java::lang::Object::jload('org::allbinary::game::score::NoHighScoresFactory'))->getInstance(), ($org::allbinary::game::init::BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::init::BasicBuildGameInitializerFactory', 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY')), 0);
+    @{$java::lang::Object::jpre{$class}}{'runningNull'} = (0); my $self = $class->SUPER::new(($javax::microedition::lcdui::NullCommandListener::NULL_COMMAND_LISTENER // java::lang::Object::jstatic('javax::microedition::lcdui::NullCommandListener', 'NULL_COMMAND_LISTENER')), $gameLayerManager, ($java::lang::Object::jloaded{'org::allbinary::game::score::NoHighScoresFactory'} // java::lang::Object::jload('org::allbinary::game::score::NoHighScoresFactory'))->getInstance(), ($org::allbinary::game::init::BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY // java::lang::Object::jstatic('org::allbinary::game::init::BasicBuildGameInitializerFactory', 'NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY')), 0);
     _init_fields($self);
         # super(...) made $self above
         $self->SUPER::setWait(1200);

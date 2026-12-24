@@ -44,7 +44,7 @@ sub _new2 {
 
 sub _new2_1 {
     my ($class, $abeClientInformation, $file) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setHashMap('java::util::HashMap'->new());
         my $bytes = [(0) x (100000)];
@@ -68,7 +68,7 @@ sub _new2_1 {
 
 sub _new2_2 {
     my ($class, $abeClientInformation, $document) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setHashMap('java::util::HashMap'->new());
         my $nameNodeList = $document->getElementsByTagName(($org::allbinary::input::automation::module::InputAutomationModuleData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::module::InputAutomationModuleData', 'NAME')));
@@ -83,7 +83,7 @@ sub _new2_2 {
 
 sub _new1 {
     my ($class, $inputAutomationModuleConfigurationList) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setHashMap('java::util::HashMap'->new());
         my $size = $inputAutomationModuleConfigurationList->size();
@@ -98,7 +98,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setHashMap('java::util::HashMap'->new());
     return $self;

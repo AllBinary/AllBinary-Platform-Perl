@@ -24,7 +24,7 @@ our $CLASSNAME = "org.allbinary.business.installer.InitDbCrypted";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

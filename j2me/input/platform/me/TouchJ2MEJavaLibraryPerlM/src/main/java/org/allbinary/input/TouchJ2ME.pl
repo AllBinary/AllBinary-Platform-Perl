@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $motionGesturesHandler = $self->{motionRecognizer}->getMotionGestureRecognizer()->getMotionGesturesHandler();
         $motionGesturesHandler->addListenerInterface(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::GameMotionGestureListener'))->new(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionGestureReceiveInterfaceFactory'))->getInstance()));

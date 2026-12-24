@@ -40,7 +40,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new(1);
+    @{$java::lang::Object::jpre{$class}}{'realFontSize'} = (0); my $self = $class->SUPER::new(1);
     _init_fields($self);
         # super(...) made $self above
     return $self;

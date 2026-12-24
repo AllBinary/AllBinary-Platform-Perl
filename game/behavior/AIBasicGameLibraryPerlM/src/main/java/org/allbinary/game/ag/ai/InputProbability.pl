@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $likelyhoodIntegerArray, $repeatLikelyhoodIntegerArray, $max, $timeDelayHelper) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{likelyhoodIntegerArray} = $likelyhoodIntegerArray;
         $self->{repeatLikelyhoodIntegerArray} = $repeatLikelyhoodIntegerArray;

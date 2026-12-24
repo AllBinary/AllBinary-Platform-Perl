@@ -24,7 +24,7 @@ tie our $classLoader, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloa
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

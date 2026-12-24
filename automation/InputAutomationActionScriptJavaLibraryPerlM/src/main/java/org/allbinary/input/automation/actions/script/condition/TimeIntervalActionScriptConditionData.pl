@@ -25,7 +25,7 @@ our $TIME = "TIME_INTERVAL_ACTION_CONDITION_TIME";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

@@ -23,7 +23,7 @@ our $RESOURCE = "/character_message_bubbled_box.png";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

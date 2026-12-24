@@ -39,7 +39,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $name, $remoteInfo, $multiPlayerType, $movement, $animationInterface, $destroyedAnimationInterface, $rectangle, $viewPosition) = @_;
-    my $self = $class->SUPER::new($remoteInfo, ($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance()->{NONE_ARRAY}, $name, $rectangle, $viewPosition);
+    @{$java::lang::Object::jpre{$class}}{'totalDamage', 'initDamage', 'destroyed', 'multiPlayerType'} = (0, 0, 0, 0); my $self = $class->SUPER::new($remoteInfo, ($java::lang::Object::jloaded{'org::allbinary::game::identification::BasicGroupFactory'} // java::lang::Object::jload('org::allbinary::game::identification::BasicGroupFactory'))->getInstance()->{NONE_ARRAY}, $name, $rectangle, $viewPosition);
     _init_fields($self);
         # super(...) made $self above
         $self->{initAnimationInterface} = $animationInterface;

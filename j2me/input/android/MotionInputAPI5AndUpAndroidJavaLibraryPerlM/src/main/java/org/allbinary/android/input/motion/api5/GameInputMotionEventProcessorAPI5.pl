@@ -42,7 +42,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'TOTAL_MINUS_ONE'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         my $size = ($java::lang::Object::jloaded{'org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5'} // java::lang::Object::jload('org::allbinary::android::input::motion::api5::GameInputMotionInfoAPI5'))->getInstance()->{MAX_POINTERS};
         $self->{motionRecognizerArray} = [(undef) x ($size)];

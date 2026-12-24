@@ -43,7 +43,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $location, $direction, $bufferZone, $basicColor) = @_;
-    my $self = $class->SUPER::new($location, $direction, $bufferZone, $basicColor);
+    @{$java::lang::Object::jpre{$class}}{'width'} = (0); my $self = $class->SUPER::new($location, $direction, $bufferZone, $basicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{circularIndexUtil} = ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(0);

@@ -39,7 +39,7 @@ sub getInstance {
 
 sub new {
     my ($class, $GL_VERTEX_SHADER, $GL_FRAGMENT_SHADER) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{GL_VERTEX_SHADER} = $GL_VERTEX_SHADER;
         $self->{GL_FRAGMENT_SHADER} = $GL_FRAGMENT_SHADER;

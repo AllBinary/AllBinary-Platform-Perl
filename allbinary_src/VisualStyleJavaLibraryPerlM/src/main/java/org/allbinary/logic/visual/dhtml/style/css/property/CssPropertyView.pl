@@ -44,7 +44,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{cssProperty} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'))->_new1_1($name);
     return $self;
@@ -53,7 +53,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{cssProperty} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'} // java::lang::Object::jload('org::allbinary::logic::visual::dhtml::style::css::property::CssProperty'))->_new1_2($node);
     return $self;
@@ -62,7 +62,7 @@ sub _new1_2 {
 
 sub _new1_3 {
     my ($class, $cssProperty) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{cssProperty} = $cssProperty;
     return $self;

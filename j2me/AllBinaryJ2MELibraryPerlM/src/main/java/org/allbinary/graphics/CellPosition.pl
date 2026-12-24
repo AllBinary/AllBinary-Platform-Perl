@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $column, $row, $columns, $rows) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'id', 'column', 'row'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{column} = $column;
         $self->{row} = $row;

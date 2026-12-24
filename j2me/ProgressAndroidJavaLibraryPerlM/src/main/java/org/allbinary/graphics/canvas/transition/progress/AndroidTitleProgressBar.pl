@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $title, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($title, $backgroundBasicColor, $foregroundBasicColor);
+    @{$java::lang::Object::jpre{$class}}{'portion'} = (0); my $self = $class->SUPER::new($title, $backgroundBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
     return $self;
@@ -167,7 +167,7 @@ sub paint {
 
     sub new {
         my ($class, $androidTitleProgressBar) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         _init_fields($self);
             $self->{androidTitleProgressBar} = $androidTitleProgressBar;
@@ -207,7 +207,7 @@ sub paint {
 
     sub new {
         my ($class, $androidTitleProgressBar) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         _init_fields($self);
             $self->{androidTitleProgressBar} = $androidTitleProgressBar;
@@ -247,7 +247,7 @@ sub paint {
 
     sub new {
         my ($class, $androidTitleProgressBar) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         _init_fields($self);
             $self->{androidTitleProgressBar} = $androidTitleProgressBar;
@@ -287,7 +287,7 @@ sub paint {
 
     sub new {
         my ($class, $androidTitleProgressBar) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         _init_fields($self);
             $self->{androidTitleProgressBar} = $androidTitleProgressBar;

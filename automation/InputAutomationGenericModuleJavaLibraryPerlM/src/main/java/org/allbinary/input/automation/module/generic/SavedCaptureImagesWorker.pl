@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $savedCaptureGenericProfileDataWorkerType) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'running'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{savedCaptureGenericProfileDataWorkerType} = $savedCaptureGenericProfileDataWorkerType;
         $self->{screenScavangerRobot} = ($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::ScreenScavangerRobot'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::ScreenScavangerRobot'))->new();

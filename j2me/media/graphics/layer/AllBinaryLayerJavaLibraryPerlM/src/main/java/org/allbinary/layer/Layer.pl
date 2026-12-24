@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $width, $height) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setLayerWidth($width);
         $self->setLayerHeight($height);

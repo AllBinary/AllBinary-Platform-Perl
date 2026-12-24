@@ -39,7 +39,7 @@ sub createBasicWeaponPart {
 
 sub new {
     my ($class, $animationInterface, $sourceLayerInterface, $weaponProperties, $scoreableInterface, $relativeRelationship) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->init($sourceLayerInterface, $weaponProperties, $scoreableInterface, $relativeRelationship);
         $self->setAnimationInterface($animationInterface);

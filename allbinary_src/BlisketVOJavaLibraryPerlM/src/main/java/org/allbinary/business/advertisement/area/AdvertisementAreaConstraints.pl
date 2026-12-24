@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $document) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $node = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($java::lang::Object::jloaded{'org::allbinary::business::advertisement::area::AdvertisementAreaData'} // java::lang::Object::jload('org::allbinary::business::advertisement::area::AdvertisementAreaData'))->getInstance()->{NAME}, $document->getChildNodes());
         $self->{displayInBrowserContraintsInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints'} // java::lang::Object::jload('org::allbinary::logic::control::contraints::display::browser::DisplayInBrowserContraints'))->new($node);

@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $dataId, $tiledLayer, $mapTwoDArray, $debugColor) = @_;
-    my $self = $class->SUPER::new($dataId, $tiledLayer->getWidth(), $tiledLayer->getHeight(), $tiledLayer->getCellWidth(), $tiledLayer->getCellHeight());
+    @{$java::lang::Object::jpre{$class}}{'debugColor'} = (0); my $self = $class->SUPER::new($dataId, $tiledLayer->getWidth(), $tiledLayer->getHeight(), $tiledLayer->getCellWidth(), $tiledLayer->getCellHeight());
     _init_fields($self);
         # super(...) made $self above
         $self->{tiledLayerP} = $tiledLayer;

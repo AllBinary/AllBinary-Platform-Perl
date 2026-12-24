@@ -49,7 +49,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $self->{httpUserAgent} = $stringUtil->getNonNull($hashMap->get($self->{abeHttpRequestInfoData}->{HTTP_USER_AGENT}));
@@ -64,7 +64,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $httpServletRequest) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $stringUtil = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance();
         $self->{httpUserAgent} = $stringUtil->{EMPTY_STRING};

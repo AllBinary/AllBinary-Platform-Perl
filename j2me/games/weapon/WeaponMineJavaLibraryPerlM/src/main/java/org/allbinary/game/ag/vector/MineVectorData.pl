@@ -24,7 +24,7 @@ our $points = [[[10, 5], [2, 6], [1000, 1000], [2, 2], [10, 9], [1000, 1000], [1
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

@@ -54,7 +54,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $MAX = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance()->{MAX};
         $self->{SPECIAL_BUTTON_SEVEN_TESTING_ONLY} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonInput'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonInput'))->new((((($MAX - 41) & 4294967295) ^ 2147483648) - 2147483648), "Button 7 - Testing Only May Cross Over Key Values");

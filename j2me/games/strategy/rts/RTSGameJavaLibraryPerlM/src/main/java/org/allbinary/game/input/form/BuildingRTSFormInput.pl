@@ -38,7 +38,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $groupInterface, $isUnitProducer) = @_;
-    my $self = $class->SUPER::new($groupInterface);
+    @{$java::lang::Object::jpre{$class}}{'isUnitProducer'} = (0); my $self = $class->SUPER::new($groupInterface);
     _init_fields($self);
         # super(...) made $self above
         $self->{isUnitProducer} = $isUnitProducer;

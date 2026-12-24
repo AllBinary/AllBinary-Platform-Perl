@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setLoopCount(0);
         $self->setState(($javax::microedition::media::Player::UNREALIZED // java::lang::Object::jstatic('javax::microedition::media::Player', 'UNREALIZED')));

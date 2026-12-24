@@ -40,7 +40,7 @@ sub createFactoryBase {
 
 sub new {
     my ($class, $image, $sequenceArray, $width, $height, $dx, $dy, $animationBehaviorFactory) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{animationFactoryInitializationVisitor} = ($java::lang::Object::jloaded{'org::allbinary::animation::image::AnimationFactoryInitializationVisitor'} // java::lang::Object::jload('org::allbinary::animation::image::AnimationFactoryInitializationVisitor'))->new();
         $self->{image} = $image;

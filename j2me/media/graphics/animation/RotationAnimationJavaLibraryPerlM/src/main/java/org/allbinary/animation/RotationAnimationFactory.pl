@@ -36,7 +36,7 @@ sub createFactory {
 
 sub new {
     my ($class, $totalAngle, $angleIncrement) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{totalAngle} = $totalAngle;
         $self->{angleIncrement} = $angleIncrement;

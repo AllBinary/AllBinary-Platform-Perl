@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $musicServiceClass, $songList) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put(($self->{commonStateStrings}->{CONTEXT} // 'null') . ($self->{resourceUtil}->getContext() // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->{musicServiceClass} = $musicServiceClass;

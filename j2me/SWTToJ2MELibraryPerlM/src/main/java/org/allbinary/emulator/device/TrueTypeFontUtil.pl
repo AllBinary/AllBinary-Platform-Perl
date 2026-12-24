@@ -40,7 +40,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new(2);
+    @{$java::lang::Object::jpre{$class}}{'widthScale'} = (0.0); my $self = $class->SUPER::new(2);
     _init_fields($self);
         # super(...) made $self above
         if (($java::lang::Object::jloaded{'org::allbinary::AvianUtil'} // java::lang::Object::jload('org::allbinary::AvianUtil'))->isAvian()) {

@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $inputMappingInterface, $basicColor) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'released'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{inputMappingInterface} = $inputMappingInterface;
         ($java::lang::Object::jloaded{'org::allbinary::game::input::CompleteMotionGestureInputEventHandler'} // java::lang::Object::jload('org::allbinary::game::input::CompleteMotionGestureInputEventHandler'))->getInstance()->addListenerInterface($self);

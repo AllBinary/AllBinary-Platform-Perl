@@ -136,7 +136,7 @@ sub initComponents {
         $self->{titleJLabel}->setText("Image Output Options");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68305 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68305 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -153,7 +153,7 @@ sub initComponents {
         $self->{displayJCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{displayJCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{displayJCheckBox}->addActionListener(do {
-            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -164,7 +164,7 @@ sub initComponents {
             my $anonymous = 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710'->can('new') ? 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710'->new() : bless({}, 'org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68710'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->{itemTypesJList}->setModel(do {
-            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819 { our @ISA = ('javax::swing::AbstractListModel', 'java::lang::Object');
+            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN68819 { our @ISA = ('java::lang::Object');
             
 
             sub getSize {
@@ -192,7 +192,7 @@ sub initComponents {
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{capturedImageActionJButton}->setText("Edit");
         $self->{capturedImageActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN70175 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::actions::script::condition::processors::output::ImageActionScriptOutputJPanel::AnonymousN70175 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

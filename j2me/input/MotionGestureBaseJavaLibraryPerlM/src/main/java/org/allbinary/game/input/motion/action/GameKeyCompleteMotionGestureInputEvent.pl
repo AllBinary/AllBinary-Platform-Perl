@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $name, $motionGestureInput, $inputToGameKeyMapping) = @_;
-    my $self = $class->SUPER::new($name, $motionGestureInput);
+    @{$java::lang::Object::jpre{$class}}{'SOURCE_ID'} = (0); my $self = $class->SUPER::new($name, $motionGestureInput);
     _init_fields($self);
         # super(...) made $self above
         $self->{inputToGameKeyMapping} = $inputToGameKeyMapping;

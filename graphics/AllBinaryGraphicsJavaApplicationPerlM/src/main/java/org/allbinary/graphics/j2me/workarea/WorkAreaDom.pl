@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $document) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $workAreaNodeList = $document->getElementsByTagName($org::allbinary::graphics::j2me::workarea::WorkAreaDom::WORKAREA);
         if (defined($workAreaNodeList)) {

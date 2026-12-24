@@ -41,7 +41,7 @@ our $RETRIES = "DOWNLOADITEM_RETRIES";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

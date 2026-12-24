@@ -10,7 +10,7 @@ use parent -norequire,'java::lang::Object';
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 
@@ -138,7 +138,7 @@ sub getInstance_returns_same_singleton {
 
     sub new {
         my ($class, $hour) = @_;
-        my $self = $class->SUPER::new();
+        @{$java::lang::Object::jpre{$class}}{'hour'} = (0); my $self = $class->SUPER::new();
         _init_fields($self);
             $self->{hour} = $hour;
         return $self;

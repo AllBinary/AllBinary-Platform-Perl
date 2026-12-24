@@ -46,7 +46,7 @@ sub getNullInstance {
 
 sub new {
     my ($class, $name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{inputPersistance} = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputPersistance'} // java::lang::Object::jload('org::allbinary::game::input::InputPersistance'))->new($name);
     return $self;

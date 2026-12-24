@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $width, $height, $basicColor) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'TOTAL_ANGLE', 'width', 'height'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{width} = $width;
         $self->{height} = $height;

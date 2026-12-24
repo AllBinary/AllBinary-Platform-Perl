@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $bufferedImage, $index) = @_;
-    my $self = $class->SUPER::new($bufferedImage);
+    @{$java::lang::Object::jpre{$class}}{'id'} = (0); my $self = $class->SUPER::new($bufferedImage);
     _init_fields($self);
         # super(...) made $self above
         $self->setId($index);

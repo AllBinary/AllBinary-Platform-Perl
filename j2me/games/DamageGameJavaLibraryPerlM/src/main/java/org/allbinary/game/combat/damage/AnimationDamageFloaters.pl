@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $layerInterface, $animationInterfaceArray, $dx, $dy) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'dx', 'dy'} = (0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{animationInterfaceArray} = $animationInterfaceArray;
         for (my $index = ((((scalar(@{$self->{animationInterfaceArray}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {

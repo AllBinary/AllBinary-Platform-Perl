@@ -41,7 +41,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $childNodeList = $node->getChildNodes();
         my $server = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue(($org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData::SERVER // java::lang::Object::jstatic('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfigurationData', 'SERVER')), $childNodeList);
@@ -54,7 +54,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $emailServerConfigurationInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{emailServerConfigurationInterface} = $emailServerConfigurationInterface;
     return $self;

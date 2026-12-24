@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $currentPoints, $basicColor, $dx, $dy, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($currentPoints, $basicColor, $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'dx', 'dy'} = (0, 0); my $self = $class->SUPER::new($currentPoints, $basicColor, $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{dx} = $dx;

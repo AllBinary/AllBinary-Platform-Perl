@@ -43,7 +43,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $ownerLayerInterface, $artificialIntelligenceInterface, $gameInput, $visitor) = @_;
-    my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'initialDropped', 'diveP', 'MIN_DISTANCE'} = (0, 0, 0); my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
         $self->{aiVistor} = $visitor;

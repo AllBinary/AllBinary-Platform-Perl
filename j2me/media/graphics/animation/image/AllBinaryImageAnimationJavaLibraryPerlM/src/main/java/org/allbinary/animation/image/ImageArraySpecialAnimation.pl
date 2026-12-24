@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $imageArray, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($imageArray, $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'loopCount', 'loopCountTotal'} = (0, 0); my $self = $class->SUPER::new($imageArray, $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->reset();

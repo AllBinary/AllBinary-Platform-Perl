@@ -84,7 +84,7 @@ sub getNullScrollSelectionFormHorizontal {
 
 sub new {
     my ($class, $title, $items, $formPaintableFactory, $border, $adjustedExtraBorder, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($title, $items, $backgroundBasicColor, $foregroundBasicColor);
+    @{$java::lang::Object::jpre{$class}}{'border', 'halfBorder', 'adjustedExtraBorder'} = (0, 0, 0); my $self = $class->SUPER::new($title, $items, $backgroundBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{adjustedExtraBorder} = $adjustedExtraBorder;

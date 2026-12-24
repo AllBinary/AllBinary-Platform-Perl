@@ -46,7 +46,7 @@ sub createPowerOfTen {
 
 sub new {
     my ($class, $powerOfTen, $unused) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{maxDigits} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance()->getTotalDigits($powerOfTen);
         $self->{powerOfTen} = $powerOfTen;

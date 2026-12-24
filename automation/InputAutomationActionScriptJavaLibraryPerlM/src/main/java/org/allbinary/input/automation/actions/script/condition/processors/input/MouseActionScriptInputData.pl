@@ -28,7 +28,7 @@ our $MOVE_Y = "MOUSE_ACTION_INPUT_MOVE_Y";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

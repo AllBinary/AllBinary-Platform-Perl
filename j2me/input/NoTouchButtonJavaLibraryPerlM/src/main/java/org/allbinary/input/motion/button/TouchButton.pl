@@ -38,7 +38,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $touchButtonInput, $animationInterface, $rawRectangle, $cellPosition, $xBorder, $yBorder) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'xBorder', 'yBorder', 'animationX', 'animationY'} = (0, 0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{touchButtonInput} = $touchButtonInput;
         $self->{animationInterface} = $animationInterface;

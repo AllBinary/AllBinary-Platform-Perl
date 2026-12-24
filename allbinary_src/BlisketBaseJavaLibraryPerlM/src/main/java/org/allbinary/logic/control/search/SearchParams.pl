@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $request) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{columnsAndSearchValues} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $self->setLength($request->getParameter(($org::allbinary::logic::control::search::SearchData::LENGTH // java::lang::Object::jstatic('org::allbinary::logic::control::search::SearchData', 'LENGTH'))));

@@ -37,7 +37,7 @@ sub new {
 
 sub _new2 {
     my ($class, $label, $node) = @_;
-    my $self = $class->SUPER::new($label, $node);
+    @{$java::lang::Object::jpre{$class}}{'time'} = (0); my $self = $class->SUPER::new($label, $node);
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF(($self->{commonStrings}->{START} // 'null') . ($label // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});
@@ -57,7 +57,7 @@ sub _new2 {
 
 sub _new1 {
     my ($class, $label) = @_;
-    my $self = $class->SUPER::new($label);
+    @{$java::lang::Object::jpre{$class}}{'time'} = (0); my $self = $class->SUPER::new($label);
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF(($self->{commonStrings}->{START} // 'null') . ($label // 'null'), $self, $self->{commonStrings}->{CONSTRUCTOR});

@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $artificialIntelligenceInterfaceArray, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($artificialIntelligenceInterfaceArray, $ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'index'} = (0); my $self = $class->SUPER::new($artificialIntelligenceInterfaceArray, $ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
     return $self;

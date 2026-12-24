@@ -52,7 +52,7 @@ sub getNullInstance {
 
 sub new {
     my ($class, $groupInterface, $name, $layerInfo, $viewPosition) = @_;
-    my $self = $class->SUPER::new($name, $layerInfo, $viewPosition, ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'))->getInstance());
+    @{$java::lang::Object::jpre{$class}}{'readyForExplosion', 'initWidth', 'initHeight', 'initX', 'initY', 'initZ', 'isDraggable', 'isDragged', 'isDropped'} = (0, 0, 0, 0, 0, 0, 0, 0, 0); my $self = $class->SUPER::new($name, $layerInfo, $viewPosition, ($java::lang::Object::jloaded{'org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'} // java::lang::Object::jload('org::allbinary::game::collision::CollidableNeverCollideBehaviorFactory'))->getInstance());
     _init_fields($self);
         # super(...) made $self above
         $self->{initWidth} = $layerInfo->getWidth();

@@ -41,7 +41,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $poolName, $numThreads, $priority) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{poolName} = $poolName;
         $self->{priority} = $priority;

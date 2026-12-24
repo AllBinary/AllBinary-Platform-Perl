@@ -110,7 +110,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $commandListener, $gameLayerManager, $highScoresFactoryInterface, $gameInitializationInterfaceFactoryInterface, $buffered) = @_;
-    my $self = $class->SUPER::new($commandListener, ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{EMPTY_CHILD_NAME_LIST}, 1);
+    @{$java::lang::Object::jpre{$class}}{'gameOver', 'initialized', 'highScoreSubmitted', 'isCheating', 'isSingleKeyRepeatableProcessing', 'startLevel', 'fontHeightP', 'YIELD_SLEEP'} = (0, 0, 0, 0, 0, 0, 0, 0); my $self = $class->SUPER::new($commandListener, ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{EMPTY_CHILD_NAME_LIST}, 1);
     _init_fields($self);
         # super(...) made $self above
         $self->{highScoresHelper} = $highScoresFactoryInterface->createHighScoresHelper();

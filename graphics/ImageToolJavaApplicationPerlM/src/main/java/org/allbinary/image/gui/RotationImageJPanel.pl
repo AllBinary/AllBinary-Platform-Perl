@@ -80,7 +80,7 @@ sub initComponents {
     my ($self) = @_;
     return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jPanel1} = do {
-            package org::allbinary::image::gui::RotationImageJPanel::AnonymousN66890 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+            package org::allbinary::image::gui::RotationImageJPanel::AnonymousN66890 { our @ISA = ('java::lang::Object');
             
 
             sub paint {
@@ -106,7 +106,7 @@ sub initComponents {
         $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup(($org::jdesktop::layout::GroupLayout::LEADING // java::lang::Object::jstatic('org::jdesktop::layout::GroupLayout', 'LEADING')))->add(0, 227, 32767));
         $self->{generateJButton}->setText("Generate");
         $self->{generateJButton}->addActionListener(do {
-            package org::allbinary::image::gui::RotationImageJPanel::AnonymousN67679 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::RotationImageJPanel::AnonymousN67679 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -118,7 +118,7 @@ sub initComponents {
         });
         $self->{totalAngleJComboBox}->setModel('javax::swing::DefaultComboBoxModel'->new([$self->{commonStrings}->{UP}, $self->{commonStrings}->{DOWN}, "-90", "90"]));
         $self->{totalAngleJComboBox}->addActionListener(do {
-            package org::allbinary::image::gui::RotationImageJPanel::AnonymousN67900 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::RotationImageJPanel::AnonymousN67900 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

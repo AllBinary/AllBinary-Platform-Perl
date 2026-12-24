@@ -44,7 +44,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->{contextConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::business::context::configuration::ContextConfigurationInterfaceFactory'))->getInstance()->getInstance_jsig_String(($org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData::CONTEXTNAME // java::lang::Object::jstatic('org::allbinary::business::user::modules::admin::configuration::AdminConfigurationData', 'CONTEXTNAME')));
@@ -54,7 +54,7 @@ sub _new0 {
 
 sub _new1_1 {
     my ($class, $request) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->getFormData(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->_new1_1($request)->toHashMap());
@@ -64,7 +64,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $storeHashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->getFormData($storeHashMap);

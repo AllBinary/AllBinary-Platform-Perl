@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $imageComparatorConstraintsInterface) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'running', 'index2'} = (0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{imageComparatorConstraintsInterface} = $imageComparatorConstraintsInterface;
         $self->{imageComparator} = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::ImageComparator'} // java::lang::Object::jload('org::allbinary::media::image::comparison::ImageComparator'))->new($imageComparatorConstraintsInterface);

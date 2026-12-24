@@ -108,7 +108,7 @@ sub initComponents {
         $self->{ifJLabel}->setText("Conditions:");
         $self->{newColorAtJButton}->setText("Color Range At");
         $self->{newColorAtJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel::AnonymousN67962 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel::AnonymousN67962 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -120,7 +120,7 @@ sub initComponents {
         });
         $self->{newTimeIntervalJButton}->setText("Time Interval");
         $self->{newTimeIntervalJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel::AnonymousN68101 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel::AnonymousN68101 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -132,7 +132,7 @@ sub initComponents {
         });
         $self->{newAlwaysJButton}->setText("Always On/Off");
         $self->{newAlwaysJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel::AnonymousN68240 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionJPanel::AnonymousN68240 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{storeFrontAdvertisementsStatisticsInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::advertisements::StoreFrontAdvertisementsStatistics'))->new($storeFrontInterface);
         $self->{storeFrontUsersStatisticsInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics'} // java::lang::Object::jload('org::allbinary::business::context::modules::storefront::statistics::users::StoreFrontUsersStatistics'))->new($storeFrontInterface);

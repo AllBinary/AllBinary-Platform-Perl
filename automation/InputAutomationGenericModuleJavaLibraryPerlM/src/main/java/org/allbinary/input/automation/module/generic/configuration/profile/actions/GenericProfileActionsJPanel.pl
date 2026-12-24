@@ -68,7 +68,7 @@ sub initComponents {
         $self->{newProfileActionJLabel}->setText("New Action Name");
         $self->{okNewProfileActionJButton}->setText("Ok");
         $self->{okNewProfileActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN66752 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN66752 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -84,7 +84,7 @@ sub initComponents {
         $newProfileActionJDialogLayout->setVerticalGroup($newProfileActionJDialogLayout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{TRAILING}, $newProfileActionJDialogLayout->createSequentialGroup()->addContainerGap()->addComponent($self->{newProfileActionJLabel})->addGap(21, 21, 21)->addComponent($self->{newProfileActionJTextField}, ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')), ($javax::swing::GroupLayout::DEFAULT_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'DEFAULT_SIZE')), ($javax::swing::GroupLayout::PREFERRED_SIZE // java::lang::Object::jstatic('javax::swing::GroupLayout', 'PREFERRED_SIZE')))->addPreferredGap(($javax::swing::LayoutStyle::ComponentPlacement // java::lang::Object::jstatic('javax::swing::LayoutStyle', 'ComponentPlacement'))->{RELATED}, 20, 32767)->addComponent($self->{okNewProfileActionJButton})->addContainerGap()));
         $self->{genericProfileActionsJPanel}->setPreferredSize('java::awt::Dimension'->new(10000, 10000));
         $self->{genericProfileActionsJList}->addListSelectionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN67750 { our @ISA = ('javax::swing::event::ListSelectionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN67750 { our @ISA = ('java::lang::Object');
             
 
             sub valueChanged {
@@ -97,7 +97,7 @@ sub initComponents {
         $self->{genericProfileActionsJScrollPane}->setViewportView($self->{genericProfileActionsJList});
         $self->{newActionJButton}->setText("New");
         $self->{newActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN67926 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN67926 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -109,7 +109,7 @@ sub initComponents {
         });
         $self->{deleteActionJButton}->setText("Delete");
         $self->{deleteActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN68065 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN68065 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -121,7 +121,7 @@ sub initComponents {
         });
         $self->{saveJButton}->setText("Save");
         $self->{saveJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN68204 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::GenericProfileActionsJPanel::AnonymousN68204 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

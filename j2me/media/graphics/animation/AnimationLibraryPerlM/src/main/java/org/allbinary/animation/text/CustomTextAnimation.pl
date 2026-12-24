@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $text, $fontSize, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($text, $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'fontSize', 'hasChanged', 'textWidth'} = (0, 0, 0); my $self = $class->SUPER::new($text, $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{fontSize} = $fontSize;

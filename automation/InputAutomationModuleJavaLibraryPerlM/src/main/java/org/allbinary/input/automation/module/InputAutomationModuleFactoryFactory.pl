@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $inputAutomationModuleConfigurations, $helpSetListenerInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{helpSetListenerInterface} = $helpSetListenerInterface;
         $self->{defaultListModelHelper} = ($java::lang::Object::jloaded{'org::allbinary::input::automation::module::DefaultListModelHelper'} // java::lang::Object::jload('org::allbinary::input::automation::module::DefaultListModelHelper'))->new();

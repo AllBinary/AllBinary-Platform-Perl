@@ -23,7 +23,7 @@ tie our $NULL_THREAD, 'java::lang::LazyStatic', sub { 'java::lang::Thread'->new(
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

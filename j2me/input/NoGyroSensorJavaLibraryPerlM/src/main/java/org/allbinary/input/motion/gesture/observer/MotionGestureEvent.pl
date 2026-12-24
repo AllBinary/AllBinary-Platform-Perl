@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $source, $id, $motionGesture) = @_;
-    my $self = $class->SUPER::new($source);
+    @{$java::lang::Object::jpre{$class}}{'id'} = (0); my $self = $class->SUPER::new($source);
     _init_fields($self);
         # super(...) made $self above
         $self->{id} = $id;

@@ -44,7 +44,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $result) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         try {
             $self->{result} = $result;
@@ -65,7 +65,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $keyValuePairs) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $keyValuePairs = $keyValuePairs;
         $self->{result} = "Needs to have the hashmap converted to string for other constructor";

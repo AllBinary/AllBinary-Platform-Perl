@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $lockedIndex) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'lockedIndex'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{lockedIndex} = $lockedIndex;
     return $self;

@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $total, $countedPickedUpLayerInterfaceFactory) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen(1000);
         $self->init($total, $countedPickedUpLayerInterfaceFactory);

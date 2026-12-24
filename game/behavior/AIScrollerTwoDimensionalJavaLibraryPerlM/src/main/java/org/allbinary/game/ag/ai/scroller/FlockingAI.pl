@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'allowedDistance'} = (0); my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
         my $allowedDistance = $hashtable->get(($org::allbinary::game::ag::ai::scroller::BasePatrolAI::MAX_DISTANCE // java::lang::Object::jstatic('org::allbinary::game::ag::ai::scroller::BasePatrolAI', 'MAX_DISTANCE')));

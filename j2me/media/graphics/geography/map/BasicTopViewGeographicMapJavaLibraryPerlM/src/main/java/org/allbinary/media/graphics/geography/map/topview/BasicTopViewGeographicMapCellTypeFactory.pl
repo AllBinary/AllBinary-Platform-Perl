@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $tileTypeToTileIdsMap, $maxTileId) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'maxTileId'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});

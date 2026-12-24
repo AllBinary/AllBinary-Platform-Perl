@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $abeClientInformation, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{defaultShippingMethodInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'))->new($abeClientInformation, $storeFrontInterface)->getDefaultInstance();
         $self->{shippingVector} = ($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'} // java::lang::Object::jload('org::allbinary::business::user::commerce::shipping::ShippingMethodsFactory'))->new($abeClientInformation, $storeFrontInterface)->getInstance();

@@ -47,7 +47,7 @@ sub _new2 {
 
 sub _new2_1 {
     my ($class, $key, $value) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{hashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $self->{hashMap}->put([$key], [$value]);
@@ -57,7 +57,7 @@ sub _new2_1 {
 
 sub _new2_2 {
     my ($class, $keys, $values) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{hashMap} = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
         $self->{hashMap}->put($keys, $values);
@@ -67,7 +67,7 @@ sub _new2_2 {
 
 sub _new1 {
     my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{hashMap} = $hashMap;
     return $self;

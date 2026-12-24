@@ -28,7 +28,7 @@ our $TYPES = "TYPES_IMAGE_ACTION_OUTPUT_NAME";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

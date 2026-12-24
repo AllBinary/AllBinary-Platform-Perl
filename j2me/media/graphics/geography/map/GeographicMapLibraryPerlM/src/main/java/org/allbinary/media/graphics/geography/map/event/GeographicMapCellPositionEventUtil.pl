@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $anyType) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{geographicMapCellPositionEvent} = ($java::lang::Object::jloaded{'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent'} // java::lang::Object::jload('org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent'))->new($anyType, ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPositionFactory'} // java::lang::Object::jload('org::allbinary::graphics::CellPositionFactory'))->getInstance()->{NONE});
     return $self;

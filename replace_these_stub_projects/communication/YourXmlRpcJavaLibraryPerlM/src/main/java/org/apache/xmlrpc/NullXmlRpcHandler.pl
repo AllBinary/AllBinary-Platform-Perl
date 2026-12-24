@@ -23,7 +23,7 @@ tie our $NULL_XML_RPC_HANDLER, 'java::lang::LazyStatic', sub { 'org::apache::xml
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

@@ -99,7 +99,7 @@ sub initComponents {
     return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jLayeredPane1} = 'javax::swing::JLayeredPane'->new();
         $self->{jPanel1} = do {
-            package org::allbinary::image::gui::MirrorSpriteImageJPanel::AnonymousN67740 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorSpriteImageJPanel::AnonymousN67740 { our @ISA = ('java::lang::Object');
             
 
             sub paint {
@@ -127,7 +127,7 @@ sub initComponents {
         $self->{imageHeightIsFrameSizeJCheckBox}->setText("Image Height Is Frame Size");
         $self->{imageHeightIsFrameSizeJCheckBox}->setEnabled(0);
         $self->{imageHeightIsFrameSizeJCheckBox}->addActionListener(do {
-            package org::allbinary::image::gui::MirrorSpriteImageJPanel::AnonymousN68589 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorSpriteImageJPanel::AnonymousN68589 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -145,7 +145,7 @@ sub initComponents {
         $self->{writeOverOriginalJCheckBox}->setText("Write Over Original");
         $self->{generateJButton}->setText("Generate");
         $self->{generateJButton}->addActionListener(do {
-            package org::allbinary::image::gui::MirrorSpriteImageJPanel::AnonymousN68912 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorSpriteImageJPanel::AnonymousN68912 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

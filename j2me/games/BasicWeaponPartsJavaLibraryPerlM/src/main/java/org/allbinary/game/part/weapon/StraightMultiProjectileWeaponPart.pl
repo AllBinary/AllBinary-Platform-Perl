@@ -37,7 +37,7 @@ sub createStraightMultiProjectileWeaponPart {
 
 sub new {
     my ($class, $animationInterface, $sourceLayerInterface, $weaponLayerCircularStaticPool, $total, $weaponProperties, $scoreableInterface, $relativeRelationship) = @_;
-    my $self = $class->SUPER::new($animationInterface, $sourceLayerInterface, $weaponProperties, $scoreableInterface, $relativeRelationship);
+    @{$java::lang::Object::jpre{$class}}{'total'} = (0); my $self = $class->SUPER::new($animationInterface, $sourceLayerInterface, $weaponProperties, $scoreableInterface, $relativeRelationship);
     _init_fields($self);
         # super(...) made $self above
         $self->{total} = $total;

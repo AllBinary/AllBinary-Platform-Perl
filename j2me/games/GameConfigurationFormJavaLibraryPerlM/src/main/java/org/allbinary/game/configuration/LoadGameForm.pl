@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $commandListener, $title, $backgrounBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
+    @{$java::lang::Object::jpre{$class}}{'areChoices'} = (0); my $self = $class->SUPER::new($commandListener, $title, $backgrounBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});

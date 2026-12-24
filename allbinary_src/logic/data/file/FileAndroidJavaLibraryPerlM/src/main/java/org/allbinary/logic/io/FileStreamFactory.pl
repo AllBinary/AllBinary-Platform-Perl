@@ -39,7 +39,7 @@ sub getInstance {
 
 sub new {
     my ($class, $context) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{context} = $context;
     return $self;

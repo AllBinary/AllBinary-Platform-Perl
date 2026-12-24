@@ -38,7 +38,7 @@ sub new {
 
 sub _new1 {
     my ($class, $paymentMethod) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->init($paymentMethod);
     return $self;
@@ -47,7 +47,7 @@ sub _new1 {
 
 sub _new3 {
     my ($class, $paymentMethod, $paymentGatewayInterfaceFactoryInterface, $paymentGatewayDomNodeFactoryInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->init($paymentMethod);
         $self->{paymentGatewayInterfaceFactoryInterface} = $paymentGatewayInterfaceFactoryInterface;

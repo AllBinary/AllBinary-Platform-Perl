@@ -39,7 +39,7 @@ sub new {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
     return $self;
 }
@@ -47,7 +47,7 @@ sub _new0 {
 
 sub _new1 {
     my ($class, $grid) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{grid} = $grid->{grid};
         $self->showGrid($grid->{isGridOn});

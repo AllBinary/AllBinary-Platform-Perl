@@ -55,7 +55,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $smallIntegerSingletonFactory = ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance();
         $self->{SCALE} = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::GameConfiguration'} // java::lang::Object::jload('org::allbinary::game::configuration::GameConfiguration'))->new("Scale", $smallIntegerSingletonFactory->getAt(2), $smallIntegerSingletonFactory->getAt(2), $smallIntegerSingletonFactory->getAt(3));

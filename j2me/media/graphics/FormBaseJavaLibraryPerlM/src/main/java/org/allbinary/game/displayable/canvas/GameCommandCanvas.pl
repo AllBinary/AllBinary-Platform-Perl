@@ -47,7 +47,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $cmdListener, $name, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($name, ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{EMPTY_CHILD_NAME_LIST});
+    @{$java::lang::Object::jpre{$class}}{'foregroundColor', 'backgroundColor', 'isSingleKeyRepeatableProcessing', 'fontHeight'} = (0, 0, 0, 0); my $self = $class->SUPER::new($name, ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::CanvasStrings'} // java::lang::Object::jload('org::allbinary::graphics::displayable::CanvasStrings'))->getInstance()->{EMPTY_CHILD_NAME_LIST});
     _init_fields($self);
         # super(...) made $self above
         $self->{repaintBehavior} = ($java::lang::Object::jloaded{'org::allbinary::game::displayable::RepaintBehavior'} // java::lang::Object::jload('org::allbinary::game::displayable::RepaintBehavior'))->getInstance();

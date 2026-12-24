@@ -56,7 +56,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $clientInformationFactory) = @_;
-    my $self = $class->SUPER::new($clientInformationFactory);
+    @{$java::lang::Object::jpre{$class}}{'isFullScreen', 'resized', 'startedBefore'} = (0, 0, 0); my $self = $class->SUPER::new($clientInformationFactory);
     _init_fields($self);
         # super(...) made $self above
         ($java::lang::Object::jloaded{'org::allbinary::logic::math::SmallIntegerSingletonFactory'} // java::lang::Object::jload('org::allbinary::logic::math::SmallIntegerSingletonFactory'))->getInstance()->initWithRange(0x291, 6);

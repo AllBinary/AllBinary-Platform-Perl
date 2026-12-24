@@ -19,7 +19,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $basicDecimal, $velocityProperties) = @_;
-    my $self = $class->SUPER::new($basicDecimal, $velocityProperties);
+    @{$java::lang::Object::jpre{$class}}{'accumulatedX', 'accumulatedY', 'accumulatedZ', 'factorValue'} = (0, 0, 0, 0); my $self = $class->SUPER::new($basicDecimal, $velocityProperties);
     _init_fields($self);
         # super(...) made $self above
     return $self;

@@ -37,7 +37,7 @@ sub getInstance {
 
 sub new {
     my ($class, $angleIncrementInfo) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{angleIncrementInfo} = $angleIncrementInfo;
     return $self;

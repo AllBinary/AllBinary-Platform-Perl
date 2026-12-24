@@ -23,7 +23,7 @@ tie our $NULL_VIEW_WRAPPER, 'java::lang::LazyStatic', sub { 'org::allbinary::and
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

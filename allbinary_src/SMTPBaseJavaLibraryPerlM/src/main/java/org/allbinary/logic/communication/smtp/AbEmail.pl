@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $server, $from, $to, $subject, $textBody, $htmlAttachment, $contentBase) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{EMAILLOGGINGERROR})) {
             $self->{email} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::Email'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::Email'))->new($from, $to, $subject, $server, $textBody, $htmlAttachment, $contentBase, 1);

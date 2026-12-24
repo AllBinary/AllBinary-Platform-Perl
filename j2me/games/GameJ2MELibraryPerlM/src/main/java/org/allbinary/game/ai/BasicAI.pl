@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'lastKey'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{ownerLayerInterface} = $ownerLayerInterface;
         $self->{gameInput} = $gameInput;

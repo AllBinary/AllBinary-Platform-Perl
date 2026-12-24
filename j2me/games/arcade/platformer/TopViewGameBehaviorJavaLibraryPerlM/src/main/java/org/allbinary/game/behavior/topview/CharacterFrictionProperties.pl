@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $airFriction, $waterFriction, $collisionFriction) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'WATER_FRICTION_NOMINATOR', 'AIR_FRICTION_NOMINATOR', 'COLLISION_FRICTION_NOMINATOR'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{AIR_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $airFriction) & 4294967295) ^ 2147483648) - 2147483648);
         $self->{COLLISION_FRICTION_NOMINATOR} = ((((($java::lang::Object::jloaded{'org::allbinary::game::physics::friction::FrictionData'} // java::lang::Object::jload('org::allbinary::game::physics::friction::FrictionData'))->getFrictionDenominator() - $collisionFriction) & 4294967295) ^ 2147483648) - 2147483648);

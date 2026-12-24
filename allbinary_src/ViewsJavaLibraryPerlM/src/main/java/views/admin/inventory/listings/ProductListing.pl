@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $searchRequest) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{searchRequest} = $searchRequest;
         $self->{storeFronts} = ($java::lang::Object::jloaded{'org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntity'} // java::lang::Object::jload('org::allbinary::data::tables::context::module::storefronts::StoreFrontsEntity'))->new();

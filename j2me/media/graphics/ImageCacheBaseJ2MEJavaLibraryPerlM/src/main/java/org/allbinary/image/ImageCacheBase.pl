@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         for (my $index = ((((scalar(@{$self->{listOfList}}) - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             do { my $ja = $self->{listOfList}; my $ji = $index; $ja->[$ji] = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new() };

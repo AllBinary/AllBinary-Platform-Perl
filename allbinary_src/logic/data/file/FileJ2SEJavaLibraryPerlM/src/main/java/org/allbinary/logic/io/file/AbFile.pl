@@ -62,7 +62,7 @@ sub createAbFileFromRawPath {
 
 sub new {
     my ($class, $file) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{file} = $file;
     return $self;

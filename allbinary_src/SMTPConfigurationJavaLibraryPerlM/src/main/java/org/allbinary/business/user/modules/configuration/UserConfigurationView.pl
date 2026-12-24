@@ -41,7 +41,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{userConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfiguration'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfiguration'))->new();
         my $childNodeList = $node->getChildNodes();
@@ -61,7 +61,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $userConfigurationInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{userConfigurationInterface} = $userConfigurationInterface;
     return $self;

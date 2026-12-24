@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $image, $bitmapFactory, $textureFactory) = @_;
-    my $self = $class->SUPER::new($image, $bitmapFactory, $textureFactory);
+    @{$java::lang::Object::jpre{$class}}{'a'} = (0); my $self = $class->SUPER::new($image, $bitmapFactory, $textureFactory);
     _init_fields($self);
         # super(...) made $self above
         $self->onDisplayChangeEvent(($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->{displayChangeEvent});

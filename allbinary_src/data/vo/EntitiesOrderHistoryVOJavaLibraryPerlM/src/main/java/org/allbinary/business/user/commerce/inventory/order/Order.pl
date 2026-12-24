@@ -44,7 +44,7 @@ sub new {
 
 sub _new1 {
     my ($class, $basket) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{basket} = $basket;
         $self->{id} = undef;
@@ -55,7 +55,7 @@ sub _new1 {
 
 sub _new6 {
     my ($class, $storeName, $basket, $id, $shippingType, $special, $paymentMethod) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{storeName} = $storeName;
         $self->{basket} = $basket;

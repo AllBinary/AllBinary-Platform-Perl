@@ -11,7 +11,7 @@ tie our $NULL_COMMAND_LISTENER, 'java::lang::LazyStatic', sub { 'javax::microedi
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

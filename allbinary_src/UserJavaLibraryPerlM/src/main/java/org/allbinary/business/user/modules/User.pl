@@ -65,7 +65,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{userConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'))->getInstance();
         $self->{password} = ($java::lang::Object::jloaded{'org::allbinary::business::user::password::Password'} // java::lang::Object::jload('org::allbinary::business::user::password::Password'))->new(($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
@@ -75,7 +75,7 @@ sub _new0 {
 
 sub _new1_1 {
     my ($class, $request) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->getFormData(($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::request::RequestParams'} // java::lang::Object::jload('org::allbinary::logic::communication::http::request::RequestParams'))->new($request)->toHashMap());
         $self->{userConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'))->getInstance($self->getRole());
@@ -85,7 +85,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $userHashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->getFormData($userHashMap);
         $self->{userConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'} // java::lang::Object::jload('org::allbinary::business::user::modules::configuration::UserConfigurationInterfaceFactory'))->getInstance($self->getRole());

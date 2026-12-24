@@ -16,7 +16,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $label, $image, $layout, $altText, $basicColor, $yOffset) = @_;
-    my $self = $class->SUPER::new($label, $basicColor, $basicColor);
+    @{$java::lang::Object::jpre{$class}}{'yOffset'} = (0); my $self = $class->SUPER::new($label, $basicColor, $basicColor);
     _init_fields($self);
         # super(...) made $self above
     return $self;

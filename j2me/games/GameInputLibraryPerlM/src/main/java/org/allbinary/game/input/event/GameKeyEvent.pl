@@ -39,7 +39,7 @@ sub createEvent {
 
 sub new {
     my ($class, $anyType, $sourceId, $originalKey, $gameActionKey, $key, $repeated) = @_;
-    my $self = $class->SUPER::new($anyType);
+    @{$java::lang::Object::jpre{$class}}{'sourceId', 'repeated', 'key', 'gameActionKey', 'originalKey'} = (0, 0, 0, 0, 0); my $self = $class->SUPER::new($anyType);
     _init_fields($self);
         # super(...) made $self above
         $self->{sourceId} = $sourceId;

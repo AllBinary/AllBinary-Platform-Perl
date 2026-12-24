@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
     return $self;
 }
@@ -165,7 +165,7 @@ sub reset {
 
     sub new {
         my ($class, $imageModifierUtil, $imageArray, $index, $image, $image3) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         _init_fields($self);
             $self->{imageModifierUtil} = $imageModifierUtil;

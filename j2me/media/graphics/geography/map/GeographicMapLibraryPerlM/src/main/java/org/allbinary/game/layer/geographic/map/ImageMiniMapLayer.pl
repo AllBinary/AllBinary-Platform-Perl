@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $geographicMapInterface, $viewPosition) = @_;
-    my $self = $class->SUPER::new($geographicMapInterface, $viewPosition);
+    @{$java::lang::Object::jpre{$class}}{'anchor'} = (0); my $self = $class->SUPER::new($geographicMapInterface, $viewPosition);
     _init_fields($self);
         # super(...) made $self above
     return $self;

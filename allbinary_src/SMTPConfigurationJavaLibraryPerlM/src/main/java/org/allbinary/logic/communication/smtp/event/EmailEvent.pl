@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $emailEventHandler, $userEmailEventNameData, $emailInfo, $attempts) = @_;
-    my $self = $class->SUPER::new($emailEventHandler);
+    @{$java::lang::Object::jpre{$class}}{'attempts'} = (0); my $self = $class->SUPER::new($emailEventHandler);
     _init_fields($self);
         # super(...) made $self above
         $self->{userEmailEventNameData} = $userEmailEventNameData;

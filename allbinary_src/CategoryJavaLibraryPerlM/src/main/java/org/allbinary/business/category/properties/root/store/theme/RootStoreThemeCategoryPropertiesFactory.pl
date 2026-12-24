@@ -45,7 +45,7 @@ sub _new2 {
 
 sub _new1 {
     my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->new($transformInfoInterface);
     return $self;
@@ -54,7 +54,7 @@ sub _new1 {
 
 sub _new2_1 {
     my ($class, $transformInfoInterface, $abPath) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->_new2_1($transformInfoInterface, $abPath);
     return $self;
@@ -63,7 +63,7 @@ sub _new2_1 {
 
 sub _new2_2 {
     my ($class, $transformInfoInterface, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->_new2_2($transformInfoInterface, $node);
     return $self;
@@ -72,7 +72,7 @@ sub _new2_2 {
 
 sub _new2_3 {
     my ($class, $transformInfoInterface, $categoryPropertiesHashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::root::store::theme::RootStoreThemeCategoryProperties'))->_new2_3($transformInfoInterface, $categoryPropertiesHashMap);
     return $self;

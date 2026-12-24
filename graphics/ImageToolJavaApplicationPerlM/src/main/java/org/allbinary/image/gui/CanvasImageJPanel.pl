@@ -95,7 +95,7 @@ sub initComponents {
     return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{writeOverOriginalJCheckBox} = 'javax::swing::JCheckBox'->new();
         $self->{jPanel1} = do {
-            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN67525 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN67525 { our @ISA = ('java::lang::Object');
             
 
             sub paint {
@@ -121,7 +121,7 @@ sub initComponents {
         $self->{writeOverOriginalJCheckBox}->setSelected(1);
         $self->{writeOverOriginalJCheckBox}->setText("Write Over Original");
         $self->{writeOverOriginalJCheckBox}->addActionListener(do {
-            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68167 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68167 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -137,7 +137,7 @@ sub initComponents {
         $jPanel1Layout->setVerticalGroup($jPanel1Layout->createParallelGroup(($javax::swing::GroupLayout::Alignment // java::lang::Object::jstatic('javax::swing::GroupLayout', 'Alignment'))->{LEADING})->addGap(0, 196, 32767));
         $self->{generateJButton}->setText("Generate");
         $self->{generateJButton}->addActionListener(do {
-            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68595 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68595 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -151,7 +151,7 @@ sub initComponents {
         $self->{jLabel5}->setText("Right:");
         $self->{widthReductionTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{widthReductionTextField}->addActionListener(do {
-            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68814 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN68814 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -165,7 +165,7 @@ sub initComponents {
         $self->{heightReductionTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{widthReductionTextField1}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{widthReductionTextField1}->addActionListener(do {
-            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN69053 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::CanvasImageJPanel::AnonymousN69053 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

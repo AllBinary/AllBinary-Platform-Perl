@@ -45,7 +45,7 @@ sub initMax {
 
 sub new {
     my ($class, $pathFinderGraphVisitorFactoryInterface, $max) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'MAX_DIRECTIONS'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         my $commonStrings = ($java::lang::Object::jloaded{'org::allbinary::string::CommonStrings'} // java::lang::Object::jload('org::allbinary::string::CommonStrings'))->getInstance();
         ($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::PreLogUtil'} // java::lang::Object::jload('org::allbinary::logic::communication::log::PreLogUtil'))->put("Using Dynamic Path Finding", $self, $commonStrings->{GET_INSTANCE});

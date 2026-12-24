@@ -23,7 +23,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::business::context::m
 
 sub new {
     my ($class, $storeFrontInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

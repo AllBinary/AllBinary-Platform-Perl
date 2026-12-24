@@ -51,7 +51,7 @@ sub _new2 {
 
 sub _new1 {
     my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         $self->{abPath} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->createAbPath();
@@ -65,7 +65,7 @@ sub _new1 {
 
 sub _new2_1 {
     my ($class, $transformInfoInterface, $categoryAbPath) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         $self->{abPath} = $categoryAbPath;
@@ -82,7 +82,7 @@ sub _new2_1 {
 
 sub _new2_2 {
     my ($class, $transformInfoInterface, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         my $categoryPath = ($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryUtil'} // java::lang::Object::jload('org::allbinary::business::category::CategoryUtil'))->getNameFromNode($node);
@@ -100,7 +100,7 @@ sub _new2_2 {
 
 sub _new2_3 {
     my ($class, $transformInfoInterface, $categoryPropertiesHashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         my $categoryPath = ("" . $categoryPropertiesHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{NAME}));

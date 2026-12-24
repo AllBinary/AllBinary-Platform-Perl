@@ -122,7 +122,7 @@ sub initComponents {
         $self->{blueJLabel}->setText("Blue:");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN68271 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN68271 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -142,7 +142,7 @@ sub initComponents {
         $self->getContentPane()->add($self->{jPanel1});
         $self->{fileJMenu}->setText("File");
         $self->{fileJMenu}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71060 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71060 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -154,7 +154,7 @@ sub initComponents {
         });
         $self->{openImageJMenuItem}->setText("Open");
         $self->{openImageJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71199 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71199 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -168,7 +168,7 @@ sub initComponents {
         $self->{mainJMenuBar}->add($self->{fileJMenu});
         $self->{processingJMenu}->setText("Processing");
         $self->{processingJMenu}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71412 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71412 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -180,7 +180,7 @@ sub initComponents {
         });
         $self->{analyzeJMenuItem}->setText("Image Analyze");
         $self->{analyzeJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71551 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71551 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -193,7 +193,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{analyzeJMenuItem});
         $self->{generateMirrorSpriteMenuItem}->setText("Mirror Sprite Generator");
         $self->{generateMirrorSpriteMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71727 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71727 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -206,7 +206,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{generateMirrorSpriteMenuItem});
         $self->{generateRotationSpriteJMenuItem}->setText("Rotation Sprite Generator");
         $self->{generateRotationSpriteJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71903 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN71903 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -219,7 +219,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{generateRotationSpriteJMenuItem});
         $self->{generateSpriteSplitterMenuItem}->setText("Sprite Splitter Generator");
         $self->{generateSpriteSplitterMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72079 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72079 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -232,7 +232,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{generateSpriteSplitterMenuItem});
         $self->{generateRotationMenuItem}->setText("Rotate Image Generator");
         $self->{generateRotationMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72255 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72255 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -245,7 +245,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{generateRotationMenuItem});
         $self->{createStripImageJMenuItem}->setText("Multi Image Unifier");
         $self->{createStripImageJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72431 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72431 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -258,7 +258,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{createStripImageJMenuItem});
         $self->{mirrorJMenuItem}->setText("Mirror Image(s)");
         $self->{mirrorJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72607 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72607 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -271,7 +271,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{mirrorJMenuItem});
         $self->{scaleImagesJMenuItem}->setText("Scale Image(s)");
         $self->{scaleImagesJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72783 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72783 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -284,7 +284,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{scaleImagesJMenuItem});
         $self->{canvasImagesJMenuItem}->setText("Canvas Image(s)");
         $self->{canvasImagesJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72959 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN72959 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -297,7 +297,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{canvasImagesJMenuItem});
         $self->{createIconImagesJMenuItem}->setText("Create Icon Image(s)");
         $self->{createIconImagesJMenuItem}->addActionListener(do {
-            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73135 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ImageToolJFrame::AnonymousN73135 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -376,7 +376,7 @@ sub onFiles {
         try {
             $self->{logUtil}->putF("Reading " . scalar(@{$files}) . " files.", $self, "onFiles");
             'java::util::Arrays'->sort(do { my $jc = $files; $jc }, do {
-                package org::allbinary::image::gui::ImageToolJFrame::AnonymousN74550 { our @ISA = ('java::util::Comparator', 'java::lang::Object');
+                package org::allbinary::image::gui::ImageToolJFrame::AnonymousN74550 { our @ISA = ('java::lang::Object');
                 
 
                 sub compare {

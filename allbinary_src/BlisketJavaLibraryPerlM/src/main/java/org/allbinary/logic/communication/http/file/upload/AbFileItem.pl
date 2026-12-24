@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $name, $fieldName, $byteArray) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{name} = $name;
         $self->{fieldName} = $fieldName;

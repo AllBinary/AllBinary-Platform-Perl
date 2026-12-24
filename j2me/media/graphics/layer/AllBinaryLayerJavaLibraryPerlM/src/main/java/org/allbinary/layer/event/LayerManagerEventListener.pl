@@ -22,7 +22,7 @@ use parent -norequire,'java::lang::Object','org::allbinary::layer::event::LayerM
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

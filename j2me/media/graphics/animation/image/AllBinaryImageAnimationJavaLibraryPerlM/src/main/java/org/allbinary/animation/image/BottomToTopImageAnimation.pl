@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $image, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'startHeight', 'currentHeight', 'anchor'} = (0, 0, 0); my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->setFrame((((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648));

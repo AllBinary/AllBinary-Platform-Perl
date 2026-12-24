@@ -24,7 +24,7 @@ tie our $LOG, 'java::lang::LazyStatic', sub { ($java::lang::Object::jloaded{'org
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

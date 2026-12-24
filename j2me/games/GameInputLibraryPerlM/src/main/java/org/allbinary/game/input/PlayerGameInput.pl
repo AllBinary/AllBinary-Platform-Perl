@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $gameKeyEventList, $removalGameKeyEventList, $playerInputId) = @_;
-    my $self = $class->SUPER::new($gameKeyEventList, $removalGameKeyEventList);
+    @{$java::lang::Object::jpre{$class}}{'playerInputId'} = (0); my $self = $class->SUPER::new($gameKeyEventList, $removalGameKeyEventList);
     _init_fields($self);
         # super(...) made $self above
         $self->{playerInputId} = $playerInputId;

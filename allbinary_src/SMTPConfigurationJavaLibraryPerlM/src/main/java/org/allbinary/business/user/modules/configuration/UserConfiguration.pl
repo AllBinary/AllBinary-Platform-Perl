@@ -37,7 +37,7 @@ sub new {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{userEmailConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'))->new();
         $self->{timeCreated} = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->_new1_2(0);
@@ -48,7 +48,7 @@ sub _new0 {
 
 sub _new1 {
     my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{userEmailConfigurationInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::user::UserEmailConfiguration'))->new($hashMap);
         $self->{timeCreated} = ($java::lang::Object::jloaded{'org::allbinary::business::time::created::TimeCreated'} // java::lang::Object::jload('org::allbinary::business::time::created::TimeCreated'))->_new1_1($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::entry::EntryData'} // java::lang::Object::jload('org::allbinary::business::entry::EntryData'))->getInstance()->{TIMECREATED}));

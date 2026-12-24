@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $rgb1, $rgb2) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setRgb1($rgb1);
         $self->setRgb2($rgb2);

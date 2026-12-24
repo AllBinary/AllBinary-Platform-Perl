@@ -41,7 +41,7 @@ sub new {
 
 sub _new1 {
     my ($class, $node) = @_;
-    my $self = $class->SUPER::new($NAME, $node);
+    @{$java::lang::Object::jpre{$class}}{'press', 'release', 'delayBetweenKeys'} = (0, 0, 0); my $self = $class->SUPER::new($NAME, $node);
     _init_fields($self);
         # super(...) made $self above
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
@@ -82,7 +82,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = $class->SUPER::new($NAME);
+    @{$java::lang::Object::jpre{$class}}{'press', 'release', 'delayBetweenKeys'} = (0, 0, 0); my $self = $class->SUPER::new($NAME);
     _init_fields($self);
         # super(...) made $self above
         if (!($self->isPress()) && !($self->isRelease())) {

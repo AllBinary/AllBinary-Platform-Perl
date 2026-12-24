@@ -18,7 +18,7 @@ sub getBackgroundBasicColor {
 
 sub new {
     my ($class, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

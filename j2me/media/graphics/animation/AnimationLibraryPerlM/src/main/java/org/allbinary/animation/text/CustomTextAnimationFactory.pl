@@ -45,7 +45,7 @@ sub createDXY {
 
 sub new {
     my ($class, $text, $fontSize, $animationBehaviorFactory) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{scaleProperties} = ($java::lang::Object::jloaded{'org::allbinary::media::ScaleProperties'} // java::lang::Object::jload('org::allbinary::media::ScaleProperties'))->new();
         $self->{text} = $text;

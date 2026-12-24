@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'enabled'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
     return $self;
 }

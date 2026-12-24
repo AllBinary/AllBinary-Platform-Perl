@@ -53,7 +53,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $transformInfoInterface) = @_;
-    my $self = $class->SUPER::new($transformInfoInterface);
+    @{$java::lang::Object::jpre{$class}}{'MAXLEN'} = (0); my $self = $class->SUPER::new($transformInfoInterface);
     _init_fields($self);
         # super(...) made $self above
         $self->{request} = $self->getPageContext()->getRequest();

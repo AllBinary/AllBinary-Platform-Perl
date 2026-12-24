@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $delay, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'delay'} = (0); my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
         $self->{delay} = $delay;

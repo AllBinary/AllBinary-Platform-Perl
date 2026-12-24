@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $searchRequest) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         # super(...) made $self above
         $self->{searchRequest} = $searchRequest;

@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $paintableForm, $lockedIndex) = @_;
-    my $self = $class->SUPER::new($lockedIndex);
+    @{$java::lang::Object::jpre{$class}}{'halfWidth'} = (0); my $self = $class->SUPER::new($lockedIndex);
     _init_fields($self);
         # super(...) made $self above
         $self->{paintableForm} = $paintableForm;

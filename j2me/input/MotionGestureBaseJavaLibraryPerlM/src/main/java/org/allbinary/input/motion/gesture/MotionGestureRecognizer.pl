@@ -39,7 +39,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $id) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{motionEventCircularPool} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionEventCircularPool'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionEventCircularPool'))->createPool($id);
         my $motionGesturesHandler = ($java::lang::Object::jloaded{'org::allbinary::logic::util::event::handler::BasicEventHandler'} // java::lang::Object::jload('org::allbinary::logic::util::event::handler::BasicEventHandler'))->new();

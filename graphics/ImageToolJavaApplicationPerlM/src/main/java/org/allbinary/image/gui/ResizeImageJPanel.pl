@@ -246,7 +246,7 @@ sub initComponents {
         $self->{jComboBox1}->setModel('javax::swing::DefaultComboBoxModel'->new(["Item 1", "Item 2", "Item 3", "Item 4"]));
         $self->{aboveJButton}->setText("Process");
         $self->{aboveJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71139 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71139 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -260,7 +260,7 @@ sub initComponents {
         $self->{jLabel3}->setText("Height:");
         $self->{updateJButton}->setText("Update");
         $self->{updateJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71338 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71338 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -274,7 +274,7 @@ sub initComponents {
         $self->{floatPercentJTextField}->setMinimumSize('java::awt::Dimension'->new(120, 22));
         $self->{adjustFor16AboveJButton}->setText("Adjust for 16 Above");
         $self->{adjustFor16AboveJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71556 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71556 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -286,7 +286,7 @@ sub initComponents {
         });
         $self->{adjustFor16BelowJButton}->setText("Adjust for 16 Below");
         $self->{adjustFor16BelowJButton}->addActionListener(do {
-            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71695 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::ResizeImageJPanel::AnonymousN71695 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

@@ -43,7 +43,7 @@ sub getInstance3 {
 
 sub new {
     my ($class, $x, $y, $z) = @_;
-    my $self = $class->SUPER::new($x, $y, $z);
+    @{$java::lang::Object::jpre{$class}}{'cx', 'cy', 'cz'} = (0, 0, 0); my $self = $class->SUPER::new($x, $y, $z);
     _init_fields($self);
         # super(...) made $self above
     return $self;

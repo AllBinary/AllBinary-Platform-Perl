@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $key) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{key} = $key;
         $self->{color} = 'java::awt::Color'->new(int(($key) // java::lang::Object::jnpe()));

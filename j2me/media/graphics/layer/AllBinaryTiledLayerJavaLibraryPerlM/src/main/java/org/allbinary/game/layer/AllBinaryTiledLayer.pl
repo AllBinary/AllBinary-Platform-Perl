@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $dataId, $width, $height, $cellWidth, $cellHeight) = @_;
-    my $self = $class->SUPER::new(0, 0);
+    @{$java::lang::Object::jpre{$class}}{'cellWidth', 'cellHeight', 'halfWidth', 'halfHeight', 'halfCellWidth', 'halfCellHeight'} = (0, 0, 0, 0, 0, 0); my $self = $class->SUPER::new(0, 0);
     _init_fields($self);
         # super(...) made $self above
         $self->{dataId} = $dataId;

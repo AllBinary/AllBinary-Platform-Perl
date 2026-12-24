@@ -180,7 +180,7 @@ sub initComponents {
         $self->{titleJLabel}->setText("Keyboard Input Options");
         $self->{addKeyJLabel}->setText("Add Key:");
         $self->{keyNameJComboBox}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69196 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -201,7 +201,7 @@ sub initComponents {
         $self->{pressJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{pressJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{pressJRadioButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69723 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69723 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -215,7 +215,7 @@ sub initComponents {
         $self->{releaseJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{releaseJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{releaseJRadioButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69980 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN69980 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -230,7 +230,7 @@ sub initComponents {
         $self->{normalJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{normalJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{normalJRadioButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70267 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70267 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -245,7 +245,7 @@ sub initComponents {
         $self->{simultaneousJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{simultaneousJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{simultaneousJRadioButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70554 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70554 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -259,7 +259,7 @@ sub initComponents {
         $self->{sequenceJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{sequenceJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{sequenceJRadioButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70811 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70811 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -272,7 +272,7 @@ sub initComponents {
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->setHorizontalTextPosition(($javax::swing::SwingConstants::CENTER // java::lang::Object::jstatic('javax::swing::SwingConstants', 'CENTER')));
         $self->{okJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70992 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN70992 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -284,7 +284,7 @@ sub initComponents {
         });
         $self->{jPanel1}->add($self->{okJButton});
         $self->{keyIntegerJComboBox}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN71138 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN71138 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -301,7 +301,7 @@ sub initComponents {
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{keyActionJButton}->setText("Edit");
         $self->{keyActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN74410 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::KeyboardActionScriptInputJPanel::AnonymousN74410 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

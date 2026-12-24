@@ -41,7 +41,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $childNodeList = $node->getChildNodes();
         my $hashMap = ($java::lang::Object::jloaded{'org::allbinary::logic::StdUtil'} // java::lang::Object::jload('org::allbinary::logic::StdUtil'))->getInstance()->createHashMap();
@@ -56,7 +56,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $userEmailEventConfigurationInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setUserEmailEventConfigurationInterface($userEmailEventConfigurationInterface);
     return $self;

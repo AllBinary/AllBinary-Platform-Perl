@@ -40,7 +40,7 @@ sub new {
 
 sub _new1 {
     my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{ownerTransformInfoInterface} = $transformInfoInterface;
         $self->createDocument();
@@ -62,7 +62,7 @@ sub _new1 {
 
 sub _new2 {
     my ($class, $transformInfoInterface, $document) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{ownerTransformInfoInterface} = $transformInfoInterface;
         $self->{document} = $document;
@@ -88,7 +88,7 @@ sub _new2 {
 
 sub _new3 {
     my ($class, $transformInfoInterface, $name, $type) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{ownerTransformInfoInterface} = $transformInfoInterface;
         $self->createDocument();

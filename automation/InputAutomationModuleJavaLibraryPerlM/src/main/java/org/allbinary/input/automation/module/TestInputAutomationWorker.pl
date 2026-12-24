@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{captureWorker} = ($java::lang::Object::jloaded{'org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'} // java::lang::Object::jload('org::allbinary::input::media::image::capture::ScreenCaptureImagesWorker'))->new();
         $self->{changedPixelsImageComparisonResultsWorker} = ($java::lang::Object::jloaded{'org::allbinary::media::image::comparison::SaveImageComparisonWorker'} // java::lang::Object::jload('org::allbinary::media::image::comparison::SaveImageComparisonWorker'))->new();

@@ -44,7 +44,7 @@ sub _new3 {
 
 sub _new2 {
     my ($class, $rootCategoryInterface, $parentCategoryInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{level} = 0;
         $self->setRoot($rootCategoryInterface);
@@ -55,7 +55,7 @@ sub _new2 {
 
 sub _new3_1 {
     my ($class, $rootCategoryInterface, $parentCategoryInterface, $level) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{level} = $level;
         $self->setRoot($rootCategoryInterface);
@@ -66,7 +66,7 @@ sub _new3_1 {
 
 sub _new3_2 {
     my ($class, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesHashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $levelString = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->getNonNull($categoryPropertiesHashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::category::CategoryData'} // java::lang::Object::jload('org::allbinary::business::category::CategoryData'))->getInstance()->{LEVEL}));
         $self->{level} = int(("" . ($levelString)) // java::lang::Object::jnpe());

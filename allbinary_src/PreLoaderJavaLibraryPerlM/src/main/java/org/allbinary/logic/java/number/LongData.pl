@@ -24,7 +24,7 @@ tie our $MAX_LONG_LENGTH, 'java::lang::LazyStatic', sub { length(("" . (92233720
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

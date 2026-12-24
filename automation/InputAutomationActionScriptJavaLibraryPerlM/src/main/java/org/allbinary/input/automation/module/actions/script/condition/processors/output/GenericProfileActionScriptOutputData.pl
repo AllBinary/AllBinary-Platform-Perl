@@ -25,7 +25,7 @@ our $TYPE = "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_TYPE";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

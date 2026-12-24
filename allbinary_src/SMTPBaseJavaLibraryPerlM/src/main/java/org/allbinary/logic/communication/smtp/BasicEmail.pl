@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $emailInfo, $to) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $basicEmailInfo = $emailInfo->getBasicEmailInfo();
         $self->{email} = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::AbEmail'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::AbEmail'))->new($basicEmailInfo->getEmailServerConfigurationInterface()->getSmtpServer(), $basicEmailInfo->getEmailServerConfigurationInterface()->getAccountName(), $to, $basicEmailInfo->getSubject(), $basicEmailInfo->getTextBody(), $emailInfo->getHtmlAttachment(), $emailInfo->getContentBase());

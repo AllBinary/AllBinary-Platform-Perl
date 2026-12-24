@@ -39,7 +39,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $bufferedImage, $bufferedImage2, $tolerance) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{nonMatchingPixelVector} = ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new();
         $self->setBufferedImages([(undef) x (2)]);

@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $textFieldItem, $maxChars, $min, $max) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'min', 'max', 'maxChars'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{textFieldItem} = $textFieldItem;
         $self->{min} = $min;

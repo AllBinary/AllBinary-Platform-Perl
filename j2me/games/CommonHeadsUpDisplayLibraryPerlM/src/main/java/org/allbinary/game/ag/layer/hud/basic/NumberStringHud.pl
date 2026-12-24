@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $prependString, $max, $location, $direction, $bufferZone, $basicColor) = @_;
-    my $self = $class->SUPER::new($location, $direction, $bufferZone, $basicColor);
+    @{$java::lang::Object::jpre{$class}}{'value', 'max', 'offset', 'valueTotalDigits'} = (0, 0, 0, 0); my $self = $class->SUPER::new($location, $direction, $bufferZone, $basicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{prependString} = $prependString;

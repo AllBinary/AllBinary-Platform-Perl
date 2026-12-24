@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         if (($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance()->isFeature(($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::SensorFeatureFactory'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::SensorFeatureFactory'))->getInstance()->{NO_ORIENTATION})) {
             $self->{allBinaryGyroSensor} = ($java::lang::Object::jloaded{'org::allbinary::input::gyro::NoGyroSensor'} // java::lang::Object::jload('org::allbinary::input::gyro::NoGyroSensor'))->new();

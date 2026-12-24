@@ -37,7 +37,7 @@ sub createFactoryADXY {
 
 sub new {
     my ($class, $image, $width, $height, $angleIncrement, $animationBehaviorFactory) = @_;
-    my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $width, $height, 0, 0, $animationBehaviorFactory);
+    @{$java::lang::Object::jpre{$class}}{'angleIncrement'} = (0); my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $width, $height, 0, 0, $animationBehaviorFactory);
     _init_fields($self);
         # super(...) made $self above
         $self->{angleIncrement} = $angleIncrement;

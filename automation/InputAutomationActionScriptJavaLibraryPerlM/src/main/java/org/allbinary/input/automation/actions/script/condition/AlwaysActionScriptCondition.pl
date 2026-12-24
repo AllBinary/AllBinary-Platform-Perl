@@ -38,7 +38,7 @@ sub new {
 
 sub _new1 {
     my ($class, $node) = @_;
-    my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition::NAME, $node);
+    @{$java::lang::Object::jpre{$class}}{'isOn'} = (0); my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition::NAME, $node);
     _init_fields($self);
         # super(...) made $self above
         my $actionNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData::NAME // java::lang::Object::jstatic('org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionData', 'NAME')), $node->getChildNodes());
@@ -63,7 +63,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition::NAME);
+    @{$java::lang::Object::jpre{$class}}{'isOn'} = (0); my $self = $class->SUPER::new($org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptCondition::NAME);
     _init_fields($self);
         # super(...) made $self above
         $self->init();

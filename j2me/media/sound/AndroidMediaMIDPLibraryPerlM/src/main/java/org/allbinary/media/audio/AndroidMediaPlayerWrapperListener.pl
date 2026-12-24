@@ -22,7 +22,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $androidMediaPlayerWrapper) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         try {
             $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
@@ -50,7 +50,7 @@ sub new {
 
     sub new {
         my ($class) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         return $self;
     }
@@ -72,7 +72,7 @@ sub new {
 
     sub new {
         my ($class) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         return $self;
     }
@@ -94,7 +94,7 @@ sub new {
 
     sub new {
         my ($class) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         return $self;
     }
@@ -117,7 +117,7 @@ sub new {
 
     sub new {
         my ($class) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jouter} = $java::lang::Object::jouter;
         return $self;
     }

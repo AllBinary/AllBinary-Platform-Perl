@@ -41,7 +41,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{LINE} = ($java::lang::Object::jloaded{'org::allbinary::animation::ShapeType'} // java::lang::Object::jload('org::allbinary::animation::ShapeType'))->new($self->{KEY_LINE});
         $self->{CIRCLE} = ($java::lang::Object::jloaded{'org::allbinary::animation::ShapeType'} // java::lang::Object::jload('org::allbinary::animation::ShapeType'))->new($self->{KEY_CIRCLE});

@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $name, $rectangle, $viewPosition) = @_;
-    my $self = $class->SUPER::new($rectangle->getWidth(), $rectangle->getHeight());
+    @{$java::lang::Object::jpre{$class}}{'halfWidth', 'halfHeight'} = (0, 0); my $self = $class->SUPER::new($rectangle->getWidth(), $rectangle->getHeight());
     _init_fields($self);
         # super(...) made $self above
         my $localName = undef;

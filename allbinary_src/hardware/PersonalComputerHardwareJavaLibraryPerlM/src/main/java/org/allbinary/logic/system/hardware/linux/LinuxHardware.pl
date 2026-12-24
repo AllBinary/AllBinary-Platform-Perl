@@ -51,7 +51,7 @@ sub new {
 
 sub _new1 {
     my ($class, $path) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->init($path);
     return $self;
@@ -60,7 +60,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->init($PCIFILE);
         if ($self->{componentInterfaceVector}->size() < $self->{MINHARDWARE}) {

@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $originalImageArray, $angleInfo, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(((((int(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement())) & 4294967295) ^ 2147483648) - 2147483648)), $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'totalFrames', 'anchor'} = (0, 0); my $self = $class->SUPER::new($angleInfo, ($java::lang::Object::jloaded{'org::allbinary::util::CircularIndexUtil'} // java::lang::Object::jload('org::allbinary::util::CircularIndexUtil'))->createInstance(((((int(360 / $angleInfo->getAngleIncrementInfo()->getAngleIncrement())) & 4294967295) ^ 2147483648) - 2147483648)), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{originalImageArray} = $originalImageArray;

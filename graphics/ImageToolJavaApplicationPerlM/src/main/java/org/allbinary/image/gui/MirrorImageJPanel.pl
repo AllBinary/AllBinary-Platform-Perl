@@ -100,7 +100,7 @@ sub initComponents {
         $self->{jLayeredPane1} = 'javax::swing::JLayeredPane'->new();
         $self->{buttonGroup} = 'javax::swing::ButtonGroup'->new();
         $self->{jPanel1} = do {
-            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN67732 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN67732 { our @ISA = ('java::lang::Object');
             
 
             sub paint {
@@ -131,7 +131,7 @@ sub initComponents {
         $self->{verticleJCheckBox}->setEnabled(0);
         $self->{generateJButton}->setText("Generate");
         $self->{generateJButton}->addActionListener(do {
-            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68671 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68671 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -143,7 +143,7 @@ sub initComponents {
         });
         $self->{renameJRadioButton}->setText("Save As filename_mirror");
         $self->{renameJRadioButton}->addActionListener(do {
-            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68810 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::MirrorImageJPanel::AnonymousN68810 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

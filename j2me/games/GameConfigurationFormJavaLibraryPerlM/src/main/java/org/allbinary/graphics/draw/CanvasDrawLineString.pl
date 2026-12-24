@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $x, $y) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{x} = $x;
         $self->{y} = $y;

@@ -70,7 +70,7 @@ sub initComponents {
         $self->{jFileChooser1} = 'javax::swing::JFileChooser'->new();
         $self->setDefaultCloseOperation(($javax::swing::WindowConstants::DISPOSE_ON_CLOSE // java::lang::Object::jstatic('javax::swing::WindowConstants', 'DISPOSE_ON_CLOSE')));
         $self->{jFileChooser1}->addActionListener(do {
-            package org::allbinary::gui::dialog::FileJDialog::AnonymousN66319 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::gui::dialog::FileJDialog::AnonymousN66319 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

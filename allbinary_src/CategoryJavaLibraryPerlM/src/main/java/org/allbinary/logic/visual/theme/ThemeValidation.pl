@@ -50,7 +50,7 @@ sub _new2 {
 
 sub _new3 {
     my ($class, $transformInfoInterface, $cssStyleValidation, $categoryThemePath) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         my $pathData = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPathData'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPathData'))->getInstance();
@@ -65,7 +65,7 @@ sub _new3 {
 
 sub _new2_1 {
     my ($class, $transformInfoInterface, $hashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         my $categoryThemeAbPath = ($java::lang::Object::jloaded{'org::allbinary::logic::io::path::AbPath'} // java::lang::Object::jload('org::allbinary::logic::io::path::AbPath'))->new($hashMap->get(($java::lang::Object::jloaded{'org::allbinary::logic::visual::theme::ThemeData'} // java::lang::Object::jload('org::allbinary::logic::visual::theme::ThemeData'))->getInstance()->{PATH}), ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING});
@@ -90,7 +90,7 @@ sub _new2_1 {
 
 sub _new2_2 {
     my ($class, $storeThemeCategoryInterface, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $storeThemeCategoryInterface->getTransformInfoInterface();
         $self->{categoryAbPath} = $storeThemeCategoryInterface->getPath();

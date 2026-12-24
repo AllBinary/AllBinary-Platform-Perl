@@ -35,7 +35,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $originalImage, $image, $angleInfo, $totalAngle, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($image, $angleInfo, $totalAngle, $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'bufferedImageIndex'} = (0); my $self = $class->SUPER::new($image, $angleInfo, $totalAngle, $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{originalImage} = $originalImage;

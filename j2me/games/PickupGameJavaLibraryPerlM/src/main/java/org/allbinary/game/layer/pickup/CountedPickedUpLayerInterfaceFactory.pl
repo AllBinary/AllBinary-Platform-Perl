@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $pickeUpLayerType, $iconLayer, $animationInterface) = @_;
-    my $self = $class->SUPER::new($pickeUpLayerType, $iconLayer, $animationInterface);
+    @{$java::lang::Object::jpre{$class}}{'id'} = (0); my $self = $class->SUPER::new($pickeUpLayerType, $iconLayer, $animationInterface);
     _init_fields($self);
         # super(...) made $self above
         my $list = ($java::lang::Object::jloaded{'org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool'} // java::lang::Object::jload('org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactoryPool'))->getInstance()->getList();

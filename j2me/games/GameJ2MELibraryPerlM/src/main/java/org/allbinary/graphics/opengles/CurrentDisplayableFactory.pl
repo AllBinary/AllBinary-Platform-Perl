@@ -49,7 +49,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{DEFAULT_CHILD_NAME_LIST}->add($self->{canvasStrings}->{ABOUT});
         $self->{DEFAULT_CHILD_NAME_LIST}->add($self->{canvasStrings}->{OPTIONS});

@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $parentHelperTag, $page, $command, $paramVector, $pageContext) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{pageContext} = $pageContext;
         $self->{page} = $page;

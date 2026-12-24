@@ -55,7 +55,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
     return $self;
 }
@@ -63,7 +63,7 @@ sub _new0 {
 
 sub _new1_1 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $nameNode = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomSearchHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomSearchHelper'))->getNode(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')), $node->getChildNodes());
         $self->{name} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($nameNode);
@@ -84,7 +84,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $streetAddress) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{id} = $streetAddress->getId();
         $self->{name} = $streetAddress->getName();
@@ -101,7 +101,7 @@ sub _new1_2 {
 
 sub _new1_3 {
     my ($class, $request) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setId($request->getParameter(($org::allbinary::business::user::address::StreetAddressData::ID // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'ID'))));
         $self->setName($request->getParameter(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME'))));
@@ -117,7 +117,7 @@ sub _new1_3 {
 
 sub _new6 {
     my ($class, $name, $street, $city, $state, $code, $country) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{name} = $name;
         $self->{street} = $street;
@@ -132,7 +132,7 @@ sub _new6 {
 
 sub _new1_4 {
     my ($class, $address) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{id} = $address->get(($org::allbinary::business::user::address::StreetAddressData::ID // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'ID')));
         $self->{name} = $address->get(($org::allbinary::business::user::address::StreetAddressData::NAME // java::lang::Object::jstatic('org::allbinary::business::user::address::StreetAddressData', 'NAME')));

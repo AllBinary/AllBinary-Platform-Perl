@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($hashtable, $ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'changedDirection'} = (0); my $self = $class->SUPER::new($hashtable, $ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
         $self->updateRandomDistance();

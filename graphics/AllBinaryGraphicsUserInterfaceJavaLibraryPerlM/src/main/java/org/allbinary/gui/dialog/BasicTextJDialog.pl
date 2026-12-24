@@ -78,7 +78,7 @@ sub initComponents {
         $self->setDefaultCloseOperation(($javax::swing::WindowConstants::DISPOSE_ON_CLOSE // java::lang::Object::jstatic('javax::swing::WindowConstants', 'DISPOSE_ON_CLOSE')));
         $self->{jButton1}->setText("OK");
         $self->{jButton1}->addActionListener(do {
-            package org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN66400 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::gui::dialog::BasicTextJDialog::AnonymousN66400 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

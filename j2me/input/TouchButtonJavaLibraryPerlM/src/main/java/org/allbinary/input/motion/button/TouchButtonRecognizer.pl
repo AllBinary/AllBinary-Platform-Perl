@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         if (($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchScreenFactory'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchScreenFactory'))->getInstance()->isMultiTouch()) {
             $self->{releaseHelper} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::MultitouchReleaseHelper'} // java::lang::Object::jload('org::allbinary::input::motion::button::MultitouchReleaseHelper'))->new($self);

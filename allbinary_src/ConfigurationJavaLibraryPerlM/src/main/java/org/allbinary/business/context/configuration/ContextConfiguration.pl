@@ -37,7 +37,7 @@ sub new {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "ContextConfiguration");
         $self->setEmailServerConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'))->new());
@@ -47,7 +47,7 @@ sub _new0 {
 
 sub _new1 {
     my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "ContextConfiguration(HashMap)");
         $self->setEmailServerConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::smtp::configuration::server::EmailServerConfiguration'))->new($hashMap));

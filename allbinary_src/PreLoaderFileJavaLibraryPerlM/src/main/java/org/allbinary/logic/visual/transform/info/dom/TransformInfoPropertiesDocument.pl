@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $filePath) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $xmlFile = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFile'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFile'))->createAbFile($filePath);
         $self->{document} = ($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::document::DomDocumentFileHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::document::DomDocumentFileHelper'))->createDocument($xmlFile);

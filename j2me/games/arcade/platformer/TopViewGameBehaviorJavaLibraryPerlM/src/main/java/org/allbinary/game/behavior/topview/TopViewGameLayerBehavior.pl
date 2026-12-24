@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $maxGravityActionIndex) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'maxGravityActionIndex', 'isJumpAction', 'isJumpOver', 'isFallingWithoutJumpAttempt', 'gravityActionIndex'} = (0, 0, 0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{maxGravityActionIndex} = $maxGravityActionIndex;
     return $self;

@@ -62,7 +62,7 @@ sub updateTree {
     return $self->SUPER::updateTree(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::updateTree');
         $self->{workAreaJTree} = 'javax::swing::JTree'->new($self->{rootTreeNode});
         $self->{workAreaJTree}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN66826 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN66826 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -259,7 +259,7 @@ sub initComponents {
         $self->{itemJScrollPane1} = 'javax::swing::JScrollPane'->new();
         $self->{workAreaPropertiesJPanel} = 'javax::swing::JPanel'->new();
         $self->{itemJPopupMenu}->addPopupMenuListener(do {
-            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN69996 { our @ISA = ('javax::swing::event::PopupMenuListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN69996 { our @ISA = ('java::lang::Object');
             
 
             sub popupMenuCanceled {
@@ -282,7 +282,7 @@ sub initComponents {
         });
         $self->{deleteJMenuItem}->setText("Delete");
         $self->{deleteJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70244 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70244 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -295,7 +295,7 @@ sub initComponents {
         $self->{itemJPopupMenu}->add($self->{deleteJMenuItem});
         $self->{copyJMenuItem}->setText("Copy");
         $self->{copyJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70420 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70420 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -308,7 +308,7 @@ sub initComponents {
         $self->{itemJPopupMenu}->add($self->{copyJMenuItem});
         $self->{rotateJMenuItem}->setText("Rotate 45*");
         $self->{rotateJMenuItem}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70596 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70596 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -321,7 +321,7 @@ sub initComponents {
         $self->{itemJPopupMenu}->add($self->{rotateJMenuItem});
         $self->setLayout('java::awt::GridLayout'->new(1, 1));
         $self->{workAreaPropertiesJPanel}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70780 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::WorkAreaJTreeJPanel::AnonymousN70780 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {

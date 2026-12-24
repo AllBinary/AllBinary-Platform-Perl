@@ -41,7 +41,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $timeLastModified) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setTimeLastModified($timeLastModified);
     return $self;
@@ -50,7 +50,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setTimeLastModified(($java::lang::Object::jloaded{'org::allbinary::business::time::modified::TimeLastModified'} // java::lang::Object::jload('org::allbinary::business::time::modified::TimeLastModified'))->_new1_1(($java::lang::Object::jloaded{'org::allbinary::data::tree::dom::DomNodeHelper'} // java::lang::Object::jload('org::allbinary::data::tree::dom::DomNodeHelper'))->getTextNodeValue($node)));
     return $self;

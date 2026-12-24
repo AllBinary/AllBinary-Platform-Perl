@@ -41,7 +41,7 @@ sub getInstance {
 
 sub new {
     my ($class, $yaw, $pitch, $roll) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{yaw}->setint($yaw);
         $self->{pitch}->setint($pitch);

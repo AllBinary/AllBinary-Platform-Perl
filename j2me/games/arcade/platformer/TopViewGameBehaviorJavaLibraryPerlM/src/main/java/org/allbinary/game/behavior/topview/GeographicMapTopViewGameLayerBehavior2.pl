@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $maxGravityActionIndex, $autoStepBlocks, $offsetY) = @_;
-    my $self = $class->SUPER::new($maxGravityActionIndex);
+    @{$java::lang::Object::jpre{$class}}{'autoStepBlocks', 'offsetY'} = (0, 0); my $self = $class->SUPER::new($maxGravityActionIndex);
     _init_fields($self);
         # super(...) made $self above
         $self->{autoStepBlocks} = $autoStepBlocks;

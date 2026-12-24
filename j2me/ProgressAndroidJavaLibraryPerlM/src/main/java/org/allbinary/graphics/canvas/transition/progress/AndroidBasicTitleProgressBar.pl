@@ -38,7 +38,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $title, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($title, $backgroundBasicColor, $foregroundBasicColor);
+    @{$java::lang::Object::jpre{$class}}{'portion'} = (0); my $self = $class->SUPER::new($title, $backgroundBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->init();

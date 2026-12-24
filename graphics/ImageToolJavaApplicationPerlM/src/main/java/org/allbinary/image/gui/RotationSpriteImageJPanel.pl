@@ -99,7 +99,7 @@ sub initComponents {
     my ($self) = @_;
     return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->{jPanel1} = do {
-            package org::allbinary::image::gui::RotationSpriteImageJPanel::AnonymousN67932 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+            package org::allbinary::image::gui::RotationSpriteImageJPanel::AnonymousN67932 { our @ISA = ('java::lang::Object');
             
 
             sub paint {
@@ -128,7 +128,7 @@ sub initComponents {
         $self->{jLabel1}->setText("Total Frames:");
         $self->{generateJButton}->setText("Generate");
         $self->{generateJButton}->addActionListener(do {
-            package org::allbinary::image::gui::RotationSpriteImageJPanel::AnonymousN68909 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::RotationSpriteImageJPanel::AnonymousN68909 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -140,7 +140,7 @@ sub initComponents {
         });
         $self->{totalAngleJComboBox}->setModel('javax::swing::DefaultComboBoxModel'->new(["360", "90"]));
         $self->{totalAngleJComboBox}->addActionListener(do {
-            package org::allbinary::image::gui::RotationSpriteImageJPanel::AnonymousN69092 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::RotationSpriteImageJPanel::AnonymousN69092 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

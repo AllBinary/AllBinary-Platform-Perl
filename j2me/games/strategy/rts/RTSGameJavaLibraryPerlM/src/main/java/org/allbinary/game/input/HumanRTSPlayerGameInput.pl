@@ -44,7 +44,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $gameCanvas, $inputList, $playerInputId, $towerInfoPaintable, $rtsPlayerLayerInterface, $layerPositionFinderInterface, $selectRTSLayerVisitorFactoryInterface, $touchButtonsBuilderFactory) = @_;
-    my $self = $class->SUPER::new($gameCanvas, $inputList, $playerInputId, $towerInfoPaintable, $rtsPlayerLayerInterface, $layerPositionFinderInterface, $selectRTSLayerVisitorFactoryInterface);
+    @{$java::lang::Object::jpre{$class}}{'isDragging'} = (0); my $self = $class->SUPER::new($gameCanvas, $inputList, $playerInputId, $towerInfoPaintable, $rtsPlayerLayerInterface, $layerPositionFinderInterface, $selectRTSLayerVisitorFactoryInterface);
     _init_fields($self);
         # super(...) made $self above
         $self->{touchButtonsBuilderFactory} = $touchButtonsBuilderFactory;

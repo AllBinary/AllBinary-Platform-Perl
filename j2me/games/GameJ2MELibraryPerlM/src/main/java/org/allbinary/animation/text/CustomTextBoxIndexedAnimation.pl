@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $customTextBox) = @_;
-    my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
+    @{$java::lang::Object::jpre{$class}}{'hasChanged'} = (0); my $self = $class->SUPER::new(($java::lang::Object::jloaded{'org::allbinary::animation::AnimationBehavior'} // java::lang::Object::jload('org::allbinary::animation::AnimationBehavior'))->getInstance());
     _init_fields($self);
         # super(...) made $self above
         $self->{customTextBox} = $customTextBox;

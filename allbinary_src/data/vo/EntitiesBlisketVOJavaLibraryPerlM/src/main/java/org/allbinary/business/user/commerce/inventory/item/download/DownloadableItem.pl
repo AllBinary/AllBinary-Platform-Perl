@@ -53,7 +53,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $id) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $EMPTY_STRING = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         $self->{id} = ($java::lang::Object::jloaded{'org::allbinary::data::generator::ProductIdGenerator'} // java::lang::Object::jload('org::allbinary::data::generator::ProductIdGenerator'))->new()->getNext();
@@ -75,7 +75,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{id} = $hashMap->get(($org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData::ID // java::lang::Object::jstatic('org::allbinary::business::user::commerce::inventory::item::download::DownloadItemData', 'ID')));
         $self->{basicItemId} = $hashMap->get(($java::lang::Object::jloaded{'org::allbinary::business::user::commerce::inventory::item::BasicItemData'} // java::lang::Object::jload('org::allbinary::business::user::commerce::inventory::item::BasicItemData'))->getInstance()->{ID});

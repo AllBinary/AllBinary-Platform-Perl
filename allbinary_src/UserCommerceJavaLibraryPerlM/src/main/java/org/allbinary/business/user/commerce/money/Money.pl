@@ -45,7 +45,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $money) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{units} = $money->getUnits();
     return $self;
@@ -54,7 +54,7 @@ sub _new1_1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{units} = 0;
     return $self;
@@ -63,7 +63,7 @@ sub _new0 {
 
 sub _new1_2 {
     my ($class, $usDollarStr) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         if (defined($usDollarStr) && ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringValidationUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringValidationUtil'))->getInstance()->isNumber($usDollarStr)) {
             $self->{units} = $self->convertUsdToUnits($usDollarStr);
@@ -74,7 +74,7 @@ sub _new1_2 {
 
 sub _new1_3 {
     my ($class, $units) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{units} = $units;
     return $self;

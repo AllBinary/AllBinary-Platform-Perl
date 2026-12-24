@@ -56,7 +56,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $canvasNode) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::Grid'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::Grid'))->new();
         do { my $jo = $self->{grid}; $jo->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::PointFactory'} // java::lang::Object::jload('org::allbinary::graphics::PointFactory'))->getInstance()->createXY(0, 0) };
@@ -107,7 +107,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $canvasJPanel) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{angle} = $canvasJPanel->getAngle();
         $self->{graphicItemHashMap} = $canvasJPanel->getGraphicItemHashMap();

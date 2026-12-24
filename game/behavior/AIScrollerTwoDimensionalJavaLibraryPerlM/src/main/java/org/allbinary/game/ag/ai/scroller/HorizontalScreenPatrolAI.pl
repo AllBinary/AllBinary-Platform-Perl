@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'keyDirection', 'firingX', 'firedIndex', 'MAX_FIRE'} = (0, 0, 0, 0); my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
         $self->{sound} = $hashtable->get($org::allbinary::game::ag::ai::scroller::HorizontalScreenPatrolAI::SOUND);

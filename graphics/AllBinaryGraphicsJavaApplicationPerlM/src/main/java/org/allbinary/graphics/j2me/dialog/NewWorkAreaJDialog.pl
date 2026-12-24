@@ -44,7 +44,7 @@ sub new {
             $self->{dimension} = $dimension;
             my $submitButton = 'javax::swing::JButton'->new("Ok");
             $submitButton->addActionListener(do {
-                package org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+                package org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN66406 { our @ISA = ('java::lang::Object');
                 
 
                 sub actionPerformed {
@@ -108,7 +108,7 @@ sub initComponents {
     my ($self) = @_;
     return $self->SUPER::initComponents(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::initComponents');
         $self->addWindowListener(do {
-            package org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN67645 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::dialog::NewWorkAreaJDialog::AnonymousN67645 { our @ISA = ('java::lang::Object');
             
 
             sub windowClosing {

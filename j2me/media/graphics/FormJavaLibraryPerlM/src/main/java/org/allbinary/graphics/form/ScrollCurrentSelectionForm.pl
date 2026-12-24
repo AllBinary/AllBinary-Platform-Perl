@@ -36,7 +36,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $title, $items, $formPaintableFactory, $border, $adjustedExtraBorder, $moveForSmallScreen, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($title, $items, $formPaintableFactory, $border, $adjustedExtraBorder, $backgroundBasicColor, $foregroundBasicColor);
+    @{$java::lang::Object::jpre{$class}}{'moveForSmallScreen', 'dx', 'dy', 'maxWidth'} = (0, 0, 0, 0); my $self = $class->SUPER::new($title, $items, $formPaintableFactory, $border, $adjustedExtraBorder, $backgroundBasicColor, $foregroundBasicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{moveForSmallScreen} = $moveForSmallScreen;

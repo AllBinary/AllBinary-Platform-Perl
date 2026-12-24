@@ -36,7 +36,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $geographicMapInterface, $list, $playerInputId) = @_;
-    my $self = $class->SUPER::new($list, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), $playerInputId);
+    @{$java::lang::Object::jpre{$class}}{'border', 'isSingleKeyProcessing', 'maxBottom', 'maxRight'} = (0, 0, 0, 0); my $self = $class->SUPER::new($list, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), $playerInputId);
     _init_fields($self);
         # super(...) made $self above
         $self->initInputProcessors();

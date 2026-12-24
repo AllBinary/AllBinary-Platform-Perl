@@ -47,7 +47,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{logUtil}->putF("New RequestParams Size: 0", $self, $self->{commonStrings}->{CONSTRUCTOR});
     return $self;
@@ -56,7 +56,7 @@ sub _new0 {
 
 sub _new1_1 {
     my ($class, $request) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{map} = $request->getParameterMap();
         $self->{logUtil}->putF("RequestParams Size: " . $self->getMap()->keySet()->size(), $self, $self->{commonStrings}->{CONSTRUCTOR});
@@ -66,7 +66,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $pageContext) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{map} = $pageContext->getRequest()->getParameterMap();
         $self->{logUtil}->putF("Request Params Size: " . $self->getMap()->keySet()->size(), $self, $self->{commonStrings}->{CONSTRUCTOR});

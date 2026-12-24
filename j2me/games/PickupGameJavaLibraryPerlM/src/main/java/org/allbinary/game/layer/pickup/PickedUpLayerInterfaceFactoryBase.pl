@@ -23,7 +23,7 @@ tie our $NULL_PICKED_UP_LAYER_FACTORY_BASE, 'java::lang::LazyStatic', sub { 'org
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

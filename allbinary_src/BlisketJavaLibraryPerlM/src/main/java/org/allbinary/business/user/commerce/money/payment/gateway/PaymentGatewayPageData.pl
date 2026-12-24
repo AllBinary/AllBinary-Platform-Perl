@@ -41,7 +41,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $location, $paymentMethod) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $paymentMethodString = ($org::allbinary::business::user::commerce::money::payment::gateway::PaymentGatewayPageData::NAME // 'null') . ($paymentMethod // 'null');
         my $stringBuffer = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringMaker'} // java::lang::Object::jload('org::allbinary::logic::string::StringMaker'))->new();

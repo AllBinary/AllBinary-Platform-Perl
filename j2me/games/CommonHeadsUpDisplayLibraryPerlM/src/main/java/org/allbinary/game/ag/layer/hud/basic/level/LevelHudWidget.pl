@@ -41,7 +41,7 @@ sub createHud {
 
 sub new {
     my ($class, $maxlevel, $location, $direction) = @_;
-    my $self = $class->SUPER::new($location, $direction, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY});
+    @{$java::lang::Object::jpre{$class}}{'level', 'maxlevel', 'levelNumberTotalDigits', 'offset'} = (0, 0, 0, 0); my $self = $class->SUPER::new($location, $direction, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY});
     _init_fields($self);
         # super(...) made $self above
         $self->{primitiveLongUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveLongUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveLongUtil'))->createPowerOfTen(1000);

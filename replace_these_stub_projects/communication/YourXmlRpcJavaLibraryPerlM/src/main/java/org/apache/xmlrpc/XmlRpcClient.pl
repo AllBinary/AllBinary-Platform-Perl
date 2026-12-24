@@ -16,7 +16,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $url) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{url} = 'java::net::URL'->new($url);
     return $self;

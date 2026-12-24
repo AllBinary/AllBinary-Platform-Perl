@@ -39,7 +39,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $rectangle, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'BORDER', 'heightOffset', 'offset'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{foregroundBasicColor} = $foregroundBasicColor;
         $self->{label} = $org::allbinary::game::displayable::canvas::BasicPopupMenuPaintable::NAME;

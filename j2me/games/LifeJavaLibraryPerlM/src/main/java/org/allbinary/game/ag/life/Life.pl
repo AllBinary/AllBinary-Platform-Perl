@@ -43,7 +43,7 @@ sub createLife {
 
 sub new {
     my ($class, $lives, $maxlives) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{maxlives} = $maxlives;
         if ($lives > $self->{maxlives}) {

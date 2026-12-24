@@ -37,7 +37,7 @@ sub new {
 
 sub _new2 {
     my ($class, $command, $treeNode) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{command} = $command;
         $self->{treeNode} = $treeNode;
@@ -47,7 +47,7 @@ sub _new2 {
 
 sub _new3 {
     my ($class, $command, $angle, $treeNode) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{command} = $command;
         $self->{treeNode} = $treeNode;

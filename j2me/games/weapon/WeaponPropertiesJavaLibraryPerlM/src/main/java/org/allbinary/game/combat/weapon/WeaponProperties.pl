@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $reloadTime, $targetingTime, $speed, $damage, $dissipation) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'reloadTime', 'targetingTime', 'MAX', 'ZERO'} = (0, 0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         if ($speed < $self->{MAX} && $speed != 0 && !($org::allbinary::game::combat::weapon::WeaponProperties::messageSent)) {
             my $MESSAGE = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: ";

@@ -18,7 +18,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $pixelBuffer, $width, $height, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'width', 'height'} = (0, 0); my $self = $class->SUPER::new($animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{width} = 100;

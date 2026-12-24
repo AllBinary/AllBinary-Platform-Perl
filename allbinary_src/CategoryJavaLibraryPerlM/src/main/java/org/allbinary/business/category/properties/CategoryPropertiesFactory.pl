@@ -44,7 +44,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryProperties'))->new($name);
     return $self;
@@ -53,7 +53,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryProperties'))->new($node);
     return $self;
@@ -62,7 +62,7 @@ sub _new1_2 {
 
 sub _new1_3 {
     my ($class, $categoryPropertiesHashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::properties::CategoryProperties'} // java::lang::Object::jload('org::allbinary::business::category::properties::CategoryProperties'))->new($categoryPropertiesHashMap);
     return $self;

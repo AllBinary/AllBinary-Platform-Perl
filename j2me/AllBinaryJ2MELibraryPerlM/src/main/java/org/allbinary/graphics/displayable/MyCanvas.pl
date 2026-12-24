@@ -38,7 +38,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $name, $childNameList) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'paused'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, $self->{commonStrings}->{CONSTRUCTOR});
         $self->{displayInfo}->update($self, $self->{canvasStrings}->{CONSTRUCTOR});

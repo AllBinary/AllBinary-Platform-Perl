@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $numberOfEnemiesLeft, $artificialIntelligenceInterface, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($artificialIntelligenceInterface, $ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'numberOfLayersLeft'} = (0); my $self = $class->SUPER::new($artificialIntelligenceInterface, $ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
         $self->{numberOfLayersLeft} = $numberOfEnemiesLeft;

@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $activity) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'virtualKeyboard'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         # super(...) made $self above
         $self->{activity} = $activity;

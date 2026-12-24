@@ -16,7 +16,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
     return $self;
 }
@@ -52,7 +52,7 @@ sub makeToast {
 
     sub new {
         my ($class, $context, $string, $time) = @_;
-        my $self = bless({}, $class);
+        my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         _init_fields($self);
             $self->{context} = $context;
             $self->{string} = $string;

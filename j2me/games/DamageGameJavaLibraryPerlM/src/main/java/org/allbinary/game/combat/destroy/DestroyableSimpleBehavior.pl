@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $ownerLayer) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'destroyed'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{ownerLayer} = $ownerLayer;
     return $self;

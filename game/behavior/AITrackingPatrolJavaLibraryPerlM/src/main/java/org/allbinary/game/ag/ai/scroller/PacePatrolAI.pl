@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $hashtable, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($hashtable, $ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'firingDistance', 'isFollowLimitedByTerrain'} = (0, 0); my $self = $class->SUPER::new($hashtable, $ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
         ($java::lang::Object::jloaded{'org::allbinary::game::tracking::TrackingEventHandler'} // java::lang::Object::jload('org::allbinary::game::tracking::TrackingEventHandler'))->getInstance()->addListenerInterface($self);

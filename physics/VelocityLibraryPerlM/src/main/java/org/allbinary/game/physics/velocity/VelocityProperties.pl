@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $maxForwardVelocity, $maxReverseVelocity) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'maxForwardVelocity', 'maxReverseVelocity'} = (0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->setMaxForwardVelocity($maxForwardVelocity);
         $self->setMaxReverseVelocity($maxReverseVelocity);

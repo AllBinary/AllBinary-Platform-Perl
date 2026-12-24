@@ -35,7 +35,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $openGLConfiguration = ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::OpenGLConfiguration'} // java::lang::Object::jload('org::allbinary::graphics::opengles::OpenGLConfiguration'))->getInstance();
         my $features = ($java::lang::Object::jloaded{'org::allbinary::game::configuration::feature::Features'} // java::lang::Object::jload('org::allbinary::game::configuration::feature::Features'))->getInstance();

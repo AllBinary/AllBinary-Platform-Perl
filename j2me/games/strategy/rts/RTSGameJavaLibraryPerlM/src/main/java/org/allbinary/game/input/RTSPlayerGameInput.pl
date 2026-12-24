@@ -39,7 +39,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $gameCanvas, $inputList, $playerInputId, $towerInfoPaintable, $rtsPlayerLayerInterface, $layerPositionFinderInterface, $selectRTSLayerVisitorFactoryInterface) = @_;
-    my $self = $class->SUPER::new($inputList, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), $playerInputId);
+    @{$java::lang::Object::jpre{$class}}{'isSingleKeyProcessing'} = (0); my $self = $class->SUPER::new($inputList, ($java::lang::Object::jloaded{'org::allbinary::util::BasicArrayListD'} // java::lang::Object::jload('org::allbinary::util::BasicArrayListD'))->new(), $playerInputId);
     _init_fields($self);
         # super(...) made $self above
         $self->initInputProcessors();

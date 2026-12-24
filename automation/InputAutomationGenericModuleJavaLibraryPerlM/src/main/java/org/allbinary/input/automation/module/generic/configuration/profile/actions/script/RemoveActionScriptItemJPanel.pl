@@ -47,7 +47,7 @@ sub initComponents {
         $self->setLayout('java::awt::GridLayout'->new());
         $self->{removeJButton}->setText("Remove");
         $self->{removeJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::RemoveActionScriptItemJPanel::AnonymousN66292 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::profile::actions::script::RemoveActionScriptItemJPanel::AnonymousN66292 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

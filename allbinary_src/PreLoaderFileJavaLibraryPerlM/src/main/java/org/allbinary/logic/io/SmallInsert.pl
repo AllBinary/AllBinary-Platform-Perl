@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $fileName) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{fileName} = $fileName;
         $self->{string} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileSystem'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileSystem'))->getInstance()->readAsString($fileName);

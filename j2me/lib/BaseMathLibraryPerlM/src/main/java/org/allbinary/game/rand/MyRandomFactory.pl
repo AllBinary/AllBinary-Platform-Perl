@@ -38,7 +38,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{rand} = 'java::util::Random'->new(int(Time::HiRes::time() * 1000));
     return $self;

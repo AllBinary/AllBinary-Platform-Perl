@@ -23,7 +23,7 @@ tie our $NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, 'java::lang::LazyStatic'
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

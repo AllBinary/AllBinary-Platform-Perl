@@ -37,7 +37,7 @@ sub new {
 
 sub _new1 {
     my ($class, $basicPaymentType) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{basicPaymentType} = $basicPaymentType;
         $self->{paymentTransactionInterfaceFactoryInterface} = undef;
@@ -49,7 +49,7 @@ sub _new1 {
 
 sub _new3 {
     my ($class, $basicPaymentType, $paymentTransactionInterfaceFactoryInterface, $paymentProcessorInterfaceFactoryInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{basicPaymentType} = $basicPaymentType;
         $self->{paymentTransactionInterfaceFactoryInterface} = $paymentTransactionInterfaceFactoryInterface;

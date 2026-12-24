@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $categoryInterface) = @_;
-    my $self = $class->SUPER::new($categoryInterface);
+    @{$java::lang::Object::jpre{$class}}{'NO_TYPE'} = (0); my $self = $class->SUPER::new($categoryInterface);
     _init_fields($self);
         # super(...) made $self above
     return $self;

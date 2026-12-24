@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $parentTransformInfoInterface, $basicURIResolver) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{parentTransformInfoInterface} = $parentTransformInfoInterface;
         $self->{basicURIResolver} = $basicURIResolver;

@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'currentSpeedDivisor'} = (0); my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
         my $rotationAnimationInterfaceCompositeInterface = $self->getOwnerLayerInterface();

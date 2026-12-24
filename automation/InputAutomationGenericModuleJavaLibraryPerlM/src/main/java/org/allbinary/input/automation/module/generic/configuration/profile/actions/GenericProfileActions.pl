@@ -48,7 +48,7 @@ sub _new3 {
 
 sub _new2 {
     my ($class, $genericProfileActionsJPanel, $name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setName($name);
         $self->init($genericProfileActionsJPanel);
@@ -59,7 +59,7 @@ sub _new2 {
 
 sub _new3_1 {
     my ($class, $genericProfileActionsJPanel, $abPath, $name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setName($name);
         $self->init($genericProfileActionsJPanel);
@@ -70,7 +70,7 @@ sub _new3_1 {
 
 sub _new3_2 {
     my ($class, $genericProfileActionsJPanel, $fileInputStream, $name) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setName($name);
         $self->init($genericProfileActionsJPanel);

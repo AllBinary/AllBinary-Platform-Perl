@@ -175,7 +175,7 @@ sub initComponents {
         $self->{titleJLabel}->setText("Mouse Input Options");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN69875 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN69875 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -194,7 +194,7 @@ sub initComponents {
         $self->{button2JCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{button2JCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{button2JCheckBox}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN70380 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -218,7 +218,7 @@ sub initComponents {
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{mouseActionJButton}->setText("Edit");
         $self->{mouseActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN73409 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::processors::input::MouseActionScriptInputJPanel::AnonymousN73409 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

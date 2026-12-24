@@ -43,7 +43,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $scale) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $shortPattern = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
         if (($java::lang::Object::jloaded{'org::allbinary::AvianUtil'} // java::lang::Object::jload('org::allbinary::AvianUtil'))->isAvian()) {

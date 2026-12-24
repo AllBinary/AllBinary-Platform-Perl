@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $file) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{tmpIn} = 'java::io::BufferedReader'->new('java::io::FileReader'->new(($java::lang::Object::jloaded{'org::allbinary::logic::io::file::AbFileNativeUtil'} // java::lang::Object::jload('org::allbinary::logic::io::file::AbFileNativeUtil'))->get($file)));
     return $self;

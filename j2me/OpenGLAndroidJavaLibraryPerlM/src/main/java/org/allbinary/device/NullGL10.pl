@@ -23,7 +23,7 @@ tie our $NULL_GL10, 'java::lang::LazyStatic', sub { 'org::allbinary::device::Nul
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

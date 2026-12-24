@@ -134,7 +134,7 @@ sub initComponents {
         $self->setMinimumSize('java::awt::Dimension'->new(325, 215));
         $self->setResizable(0);
         $self->addWindowFocusListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680 { our @ISA = ('java::awt::event::WindowFocusListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680 { our @ISA = ('java::lang::Object');
             
 
             sub windowGainedFocus {
@@ -151,7 +151,7 @@ sub initComponents {
             my $anonymous = 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680'->can('new') ? 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680'->new() : bless({}, 'org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69680'); $anonymous->{jouter} = $self; $anonymous
         });
         $self->addFocusListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69846 { our @ISA = ('java::awt::event::FocusAdapter', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN69846 { our @ISA = ('java::lang::Object');
             
 
             sub focusGained {
@@ -170,7 +170,7 @@ sub initComponents {
         $self->{gameRobotJTabbedPane}->setMinimumSize('java::awt::Dimension'->new(320, 200));
         $self->{inputAutomationModuleJList}->setMinimumSize('java::awt::Dimension'->new(200, 0));
         $self->{inputAutomationModuleJList}->addListSelectionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN70121 { our @ISA = ('javax::swing::event::ListSelectionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN70121 { our @ISA = ('java::lang::Object');
             
 
             sub valueChanged {
@@ -195,7 +195,7 @@ sub initComponents {
         $self->{processingJMenu}->setToolTipText("Set module processing state");
         $self->{startJMenuItem}->setText($self->{commonStrings}->{START});
         $self->{startJMenuItem}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71194 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71194 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -208,7 +208,7 @@ sub initComponents {
         $self->{processingJMenu}->add($self->{startJMenuItem});
         $self->{stopJMenuItem}->setText("Stop");
         $self->{stopJMenuItem}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71370 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71370 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -222,7 +222,7 @@ sub initComponents {
         $self->{mainJMenuBar}->add($self->{processingJMenu});
         $self->{optionsJMenu}->setText("Options");
         $self->{optionsJMenu}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71583 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71583 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -236,7 +236,7 @@ sub initComponents {
         $self->{stopOnFocusJCheckBoxMenuItem}->setEnabled(0);
         $self->{stopOnFocusJCheckBoxMenuItem}->setLabel("Stop Module On Focus");
         $self->{stopOnFocusJCheckBoxMenuItem}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71782 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN71782 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -251,7 +251,7 @@ sub initComponents {
         $self->{toolsJMenu}->setText("Help");
         $self->{helpJMenuItem}->setText("Help");
         $self->{helpJMenuItem}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72025 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72025 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -264,7 +264,7 @@ sub initComponents {
         $self->{toolsJMenu}->add($self->{helpJMenuItem});
         $self->{updatesJMenuItem}->setText("Updates");
         $self->{updatesJMenuItem}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72201 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72201 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -277,7 +277,7 @@ sub initComponents {
         $self->{toolsJMenu}->add($self->{updatesJMenuItem});
         $self->{subscriptionJMenuItem}->setText("Subscription");
         $self->{subscriptionJMenuItem}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72377 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72377 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -290,7 +290,7 @@ sub initComponents {
         $self->{toolsJMenu}->add($self->{subscriptionJMenuItem});
         $self->{modulesJMenuItem}->setText("Module Manager");
         $self->{modulesJMenuItem}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72553 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72553 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -303,7 +303,7 @@ sub initComponents {
         $self->{toolsJMenu}->add($self->{modulesJMenuItem});
         $self->{aboutJMenuItem}->setText("About");
         $self->{aboutJMenuItem}->addActionListener(do {
-            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72729 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::InputAutomationJFrame::AnonymousN72729 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

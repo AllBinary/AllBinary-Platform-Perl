@@ -36,7 +36,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         if (($java::io::File::separatorChar // java::lang::Object::jstatic('java::io::File', 'separatorChar')) eq "\\") {
             $self->{PATH_START} = (($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator')) // 'null') . (($java::io::File::separator // java::lang::Object::jstatic('java::io::File', 'separator')) // 'null');

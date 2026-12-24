@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $geographicMapInterface, $edgeMinimum, $minPathWeight, $maxPathWeight) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'edgeMinimum', 'minPathWeight', 'maxPathWeight'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{geographicMapInterface} = $geographicMapInterface;
         $self->{edgeMinimum} = $edgeMinimum;

@@ -99,7 +99,7 @@ sub initComponents {
         $self->{titleJLabel}->setText("Always Condition Options");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN66985 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN66985 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -118,7 +118,7 @@ sub initComponents {
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{alwaysActionJButton}->setText("Edit");
         $self->{alwaysActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN68280 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::AlwaysActionScriptConditionJPanel::AnonymousN68280 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

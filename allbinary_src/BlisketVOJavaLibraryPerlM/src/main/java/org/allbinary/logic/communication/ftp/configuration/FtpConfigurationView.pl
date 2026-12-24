@@ -41,7 +41,7 @@ sub _new1 {
 
 sub _new1_1 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setFtpConfigurationInterface(($java::lang::Object::jloaded{'org::allbinary::logic::communication::ftp::configuration::FtpConfiguration'} // java::lang::Object::jload('org::allbinary::logic::communication::ftp::configuration::FtpConfiguration'))->new());
         my $chileNodeList = $node->getChildNodes();
@@ -59,7 +59,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $ftpConfigurationInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setFtpConfigurationInterface($ftpConfigurationInterface);
     return $self;

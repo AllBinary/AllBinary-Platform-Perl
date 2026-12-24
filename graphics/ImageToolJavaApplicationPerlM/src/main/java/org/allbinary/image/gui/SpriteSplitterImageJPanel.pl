@@ -101,7 +101,7 @@ sub initComponents {
         $self->{widthReductionTextField} = 'javax::swing::JTextField'->new();
         $self->{jLabel5} = 'javax::swing::JLabel'->new();
         $self->{jPanel1} = do {
-            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN67613 { our @ISA = ('javax::swing::JPanel', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN67613 { our @ISA = ('java::lang::Object');
             
 
             sub paint {
@@ -142,7 +142,7 @@ sub initComponents {
         $self->{increaseHeightTextField} = 'javax::swing::JTextField'->new();
         $self->{writeOverOriginalJCheckBox}->setText("Write Over Original");
         $self->{writeOverOriginalJCheckBox}->addActionListener(do {
-            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69064 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69064 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -154,7 +154,7 @@ sub initComponents {
         });
         $self->{widthReductionTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{widthReductionTextField}->addActionListener(do {
-            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69223 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69223 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -174,7 +174,7 @@ sub initComponents {
         $self->{heightReductionTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{generateJButton}->setText("Generate");
         $self->{generateJButton}->addActionListener(do {
-            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69883 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN69883 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -187,7 +187,7 @@ sub initComponents {
         $self->{jLabel1}->setText("Row Total:");
         $self->{totalFramesJComboBox}->setSelectedIndex(1);
         $self->{totalFramesJComboBox}->addActionListener(do {
-            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70052 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70052 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -200,7 +200,7 @@ sub initComponents {
         $self->{jLabel2}->setText("Column Total :");
         $self->{totalAnimationsJComboBox}->setSelectedIndex(3);
         $self->{totalAnimationsJComboBox}->addActionListener(do {
-            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70221 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70221 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -212,7 +212,7 @@ sub initComponents {
         });
         $self->{jLabel3}->setText("Type:");
         $self->{spriteTypeJComboBox}->addActionListener(do {
-            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70360 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN70360 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -229,7 +229,7 @@ sub initComponents {
         $self->{jLabel7}->setText("More Width:");
         $self->{increaseWidthTextField}->setText(($java::lang::Object::jloaded{'org::allbinary::string::CommonPhoneStrings'} // java::lang::Object::jload('org::allbinary::string::CommonPhoneStrings'))->getInstance()->{ZERO});
         $self->{increaseWidthTextField}->addActionListener(do {
-            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN71649 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::image::gui::SpriteSplitterImageJPanel::AnonymousN71649 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

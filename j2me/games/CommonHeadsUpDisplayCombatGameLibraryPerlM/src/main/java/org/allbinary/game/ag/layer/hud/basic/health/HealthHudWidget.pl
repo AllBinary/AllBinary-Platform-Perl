@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $animationInterface, $healthInterface, $location, $direction) = @_;
-    my $self = $class->SUPER::new($location, $direction, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
+    @{$java::lang::Object::jpre{$class}}{'healthScale', 'max'} = (0, 0); my $self = $class->SUPER::new($location, $direction, 2, ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{WHITE});
     _init_fields($self);
         # super(...) made $self above
         $self->{animationInterface} = $animationInterface;

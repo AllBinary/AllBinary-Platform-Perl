@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'MAX'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{propertiesHashMap} = $propertiesHashMap;
         $self->{pageContext} = $pageContext;

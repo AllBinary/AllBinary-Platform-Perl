@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'touchButtonProcessing'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{touchButtonRecognizer} = ($java::lang::Object::jloaded{'org::allbinary::input::motion::button::TouchButtonRecognizer'} // java::lang::Object::jload('org::allbinary::input::motion::button::TouchButtonRecognizer'))->new();
     return $self;

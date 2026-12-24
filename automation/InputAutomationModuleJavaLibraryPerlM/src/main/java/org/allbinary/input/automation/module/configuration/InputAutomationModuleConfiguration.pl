@@ -41,7 +41,7 @@ sub new {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
     return $self;
 }
@@ -49,7 +49,7 @@ sub _new0 {
 
 sub _new2 {
     my ($class, $abeClientInformation, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->init($abeClientInformation, $node);
     return $self;
@@ -58,7 +58,7 @@ sub _new2 {
 
 sub _new3 {
     my ($class, $abeClientInformation, $name, $className) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setName($name);
         $self->setClassName($className);
@@ -69,7 +69,7 @@ sub _new3 {
 
 sub _new1 {
     my ($class, $inputAutomationModuleInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->setInputAutomationModuleInterface($inputAutomationModuleInterface);
         $self->setClassName(ref($self->{inputAutomationModuleInterface}));

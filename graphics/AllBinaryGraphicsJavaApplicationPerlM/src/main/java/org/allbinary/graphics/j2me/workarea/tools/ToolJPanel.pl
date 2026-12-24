@@ -77,7 +77,7 @@ sub initComponents {
         $self->{lineJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{lineJButton}->setText(($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::tools::LinesGraphicItem'))->getStaticName());
         $self->{lineJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66526 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66526 { our @ISA = ('java::lang::Object');
             
 
             sub mouseClicked {
@@ -91,7 +91,7 @@ sub initComponents {
         $self->{rectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{rectJButton}->setText("Rect");
         $self->{rectJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66744 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66744 { our @ISA = ('java::lang::Object');
             
 
             sub mouseClicked {
@@ -105,7 +105,7 @@ sub initComponents {
         $self->{arcJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{arcJButton}->setText("Arc");
         $self->{arcJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66962 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN66962 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -119,7 +119,7 @@ sub initComponents {
         $self->{stringJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{stringJButton}->setText("String");
         $self->{stringJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67180 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67180 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -133,7 +133,7 @@ sub initComponents {
         $self->{charJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{charJButton}->setText("Char");
         $self->{charJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67398 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67398 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -147,7 +147,7 @@ sub initComponents {
         $self->{roundRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{roundRectJButton}->setText("Round Rect");
         $self->{roundRectJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67616 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67616 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -161,7 +161,7 @@ sub initComponents {
         $self->{imageJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{imageJButton}->setText("Image");
         $self->{imageJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67834 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN67834 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -175,7 +175,7 @@ sub initComponents {
         $self->{fillArcJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{fillArcJButton}->setText("Fill Arc");
         $self->{fillArcJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68052 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68052 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -189,7 +189,7 @@ sub initComponents {
         $self->{fillRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{fillRectJButton}->setText("Fill Rect");
         $self->{fillRectJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68270 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68270 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -203,7 +203,7 @@ sub initComponents {
         $self->{fillRoundRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{fillRoundRectJButton}->setText("Fill Rnd Rect");
         $self->{fillRoundRectJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68488 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68488 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -217,7 +217,7 @@ sub initComponents {
         $self->{dottedLineJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedLineJButton}->setText("Dot Line");
         $self->{dottedLineJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68706 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68706 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -231,7 +231,7 @@ sub initComponents {
         $self->{dottedRectButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedRectButton}->setText("Dot Rect");
         $self->{dottedRectButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68924 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN68924 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -245,7 +245,7 @@ sub initComponents {
         $self->{dottedArcJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedArcJButton}->setText("Dot Arc");
         $self->{dottedArcJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69142 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69142 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -259,7 +259,7 @@ sub initComponents {
         $self->{dottedFillRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedFillRectJButton}->setText("Dot Fill Rect");
         $self->{dottedFillRectJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69360 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69360 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -273,7 +273,7 @@ sub initComponents {
         $self->{dottedFillArcJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedFillArcJButton}->setText("Dot Fill Arc");
         $self->{dottedFillArcJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69578 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69578 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {
@@ -287,7 +287,7 @@ sub initComponents {
         $self->{dottedFillRountRectJButton}->setFont('java::awt::Font'->new("Dialog", 0, 10));
         $self->{dottedFillRountRectJButton}->setText("Dot Fill Rnd Rect");
         $self->{dottedFillRountRectJButton}->addMouseListener(do {
-            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69796 { our @ISA = ('java::awt::event::MouseAdapter', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::workarea::tools::ToolJPanel::AnonymousN69796 { our @ISA = ('java::lang::Object');
             
 
             sub mousePressed {

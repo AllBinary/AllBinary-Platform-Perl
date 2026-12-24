@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $propertiesHashMap, $pageContext) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{WORKFLOW})) {
             $self->{logUtil}->putF("Properties: " . (java::lang::Object::jstring($propertiesHashMap) // 'null'), $self, "BasicWorkFlow()");

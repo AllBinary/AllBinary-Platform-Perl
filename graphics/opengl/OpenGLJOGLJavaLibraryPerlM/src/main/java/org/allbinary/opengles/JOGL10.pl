@@ -43,7 +43,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $gl, $gl2) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{gl10} = $gl2;
         $self->{glu} = ($java::lang::Object::jloaded{'com::jogamp::opengl::glu::GLU'} // java::lang::Object::jload('com::jogamp::opengl::glu::GLU'))->createGLU($self->{gl10});

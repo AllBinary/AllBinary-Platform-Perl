@@ -70,7 +70,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $abeClientInformation, $commandListener, $highScoresFactoryInterface, $paintable, $overlayPaintable, $gameInitializationInterfaceFactoryInterface, $isContinue) = @_;
-    my $self = $class->SUPER::new($commandListener, ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance()->{DEFAULT_CHILD_NAME_LIST}, 1);
+    @{$java::lang::Object::jpre{$class}}{'state', 'initialized', 'tempWait', 'isSingleKeyRepeatableProcessing', 'lastKeyNotMapped'} = (0, 0, 0, 0, 0); my $self = $class->SUPER::new($commandListener, ($java::lang::Object::jloaded{'org::allbinary::graphics::opengles::CurrentDisplayableFactory'} // java::lang::Object::jload('org::allbinary::graphics::opengles::CurrentDisplayableFactory'))->getInstance()->{DEFAULT_CHILD_NAME_LIST}, 1);
     _init_fields($self);
         # super(...) made $self above
         $self->{abeClientInformation} = $abeClientInformation;

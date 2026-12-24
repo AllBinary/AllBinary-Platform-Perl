@@ -39,7 +39,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'costY', 'costY1', 'fontHeight'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
     return $self;
 }

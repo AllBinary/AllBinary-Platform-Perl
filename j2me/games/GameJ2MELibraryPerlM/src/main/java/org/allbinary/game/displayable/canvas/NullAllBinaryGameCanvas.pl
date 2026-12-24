@@ -23,7 +23,7 @@ tie our $NULL_ALLBINARY_GAME_CANVAS, 'java::lang::LazyStatic', sub { 'org::allbi
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

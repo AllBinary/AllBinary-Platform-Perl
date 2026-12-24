@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $ownerLayerInterface, $gameInput) = @_;
-    my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
+    @{$java::lang::Object::jpre{$class}}{'currentRelativeAngle', 'currentSpeed'} = (0, 0); my $self = $class->SUPER::new($ownerLayerInterface, $gameInput);
     _init_fields($self);
         # super(...) made $self above
     return $self;

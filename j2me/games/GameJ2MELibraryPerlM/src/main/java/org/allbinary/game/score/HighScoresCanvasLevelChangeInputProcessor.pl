@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $highScoresCanvas) = @_;
-    my $self = $class->SUPER::new($highScoresCanvas);
+    @{$java::lang::Object::jpre{$class}}{'anchor', 'fontHeight'} = (0, 0); my $self = $class->SUPER::new($highScoresCanvas);
     _init_fields($self);
         # super(...) made $self above
     return $self;

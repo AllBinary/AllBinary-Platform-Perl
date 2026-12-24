@@ -38,7 +38,7 @@ sub new {
 
 sub _new1 {
     my ($class, $filePath) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->init($filePath);
     return $self;
@@ -47,7 +47,7 @@ sub _new1 {
 
 sub _new0 {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->init($self->{CPUFILE});
     return $self;

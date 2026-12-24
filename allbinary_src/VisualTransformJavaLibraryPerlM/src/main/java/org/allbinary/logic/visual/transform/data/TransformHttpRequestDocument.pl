@@ -40,7 +40,7 @@ sub new {
 
 sub _new2 {
     my ($class, $pageContext, $weblisketSession) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         try {
             my $contentType = ($java::lang::Object::jloaded{'org::allbinary::logic::communication::http::AcceptableResponseGenerator'} // java::lang::Object::jload('org::allbinary::logic::communication::http::AcceptableResponseGenerator'))->getInstance()->get($pageContext->getRequest());
@@ -69,7 +69,7 @@ sub _new2 {
 
 sub _new1 {
     my ($class, $searchRequest) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         try {
             my $contentType = $searchRequest->getContentType();

@@ -48,7 +48,7 @@ sub createAnimation {
 
 sub new {
     my ($class, $animationInterfaceArray, $basicColorArray, $dxArray, $dyArray, $y, $width, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'deltaX', 'deltaY', 'deltaZ', 'widthP', 'sizeP', 'y', 'lastFrameStartTime'} = (0.0, 0.0, 0.0, 0, 0, 0, 0); my $self = $class->SUPER::new($animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{lastFrameStartTime} = $self->{systemWrapper}->currentTimeMillis();

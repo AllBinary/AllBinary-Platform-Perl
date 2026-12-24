@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $name, $type, $travelCost, $reset) = @_;
-    my $self = $class->SUPER::new($type, $reset);
+    @{$java::lang::Object::jpre{$class}}{'travelCost'} = (0); my $self = $class->SUPER::new($type, $reset);
     _init_fields($self);
         # super(...) made $self above
         $self->{name} = $name;

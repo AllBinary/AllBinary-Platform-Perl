@@ -28,7 +28,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'isNotSmallDisplay'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         my $displayInfo = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
         $self->{isNotSmallDisplay} = ($displayInfo->isPortrait() && $displayInfo->getLastHeight() > ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScreenInfo'} // java::lang::Object::jload('org::allbinary::graphics::form::ScreenInfo'))->getInstance()->{SMALL_WIDTH}) || (!($displayInfo->isPortrait()) && $displayInfo->getLastHeight() > ($java::lang::Object::jloaded{'org::allbinary::graphics::form::ScreenInfo'} // java::lang::Object::jload('org::allbinary::graphics::form::ScreenInfo'))->getInstance()->{SMALL_HEIGHT});

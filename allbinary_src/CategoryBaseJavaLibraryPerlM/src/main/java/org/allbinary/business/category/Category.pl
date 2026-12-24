@@ -44,7 +44,7 @@ sub new {
 
 sub _new1 {
     my ($class, $categoryPropertiesFactoryInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{CATEGORY})) {
             $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, "Category(CategoryPropertiesFactoryInterface)");
@@ -58,7 +58,7 @@ sub _new1 {
 
 sub _new2 {
     my ($class, $categoryPropertiesFactoryInterface, $level) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
         $self->{categoryHierarchyInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::hierarchy::CategoryHierarchy'} // java::lang::Object::jload('org::allbinary::business::category::hierarchy::CategoryHierarchy'))->_new3_1($self, $self, $level);
@@ -69,7 +69,7 @@ sub _new2 {
 
 sub _new3 {
     my ($class, $rootCategoryInterface, $parentCategoryInterface, $categoryPropertiesFactoryInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{categoryPropertiesInterface} = $categoryPropertiesFactoryInterface->getInstance();
         $self->{categoryHierarchyInterface} = ($java::lang::Object::jloaded{'org::allbinary::business::category::hierarchy::CategoryHierarchy'} // java::lang::Object::jload('org::allbinary::business::category::hierarchy::CategoryHierarchy'))->new($rootCategoryInterface, $parentCategoryInterface);

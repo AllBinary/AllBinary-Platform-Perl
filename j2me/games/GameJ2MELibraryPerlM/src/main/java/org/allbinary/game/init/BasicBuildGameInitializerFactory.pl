@@ -23,7 +23,7 @@ tie our $NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY, 'java::lang::LazyStatic', sub
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

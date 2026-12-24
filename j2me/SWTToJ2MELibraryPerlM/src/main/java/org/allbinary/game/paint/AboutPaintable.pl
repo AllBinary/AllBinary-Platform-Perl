@@ -46,7 +46,7 @@ sub getInstance {
 
 sub new {
     my ($class, $info, $developers) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'charHeight', 'aboutBeginWidth', 'anchor'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{info} = $info;
         $self->{infoBeginWidth} = [(0) x (scalar(@{$self->{info}}))];

@@ -49,7 +49,7 @@ sub _new2_1 {
 
 sub _new2_2 {
     my ($class, $hashMap, $httpServletRequest) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $propertiesHashMap = $hashMap;
         my $request = $httpServletRequest;

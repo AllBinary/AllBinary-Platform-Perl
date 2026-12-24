@@ -28,7 +28,7 @@ our $CLEAR_INT_ARRAY = [(0) x (((((1800 * 1600) & 4294967295) ^ 2147483648) - 21
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

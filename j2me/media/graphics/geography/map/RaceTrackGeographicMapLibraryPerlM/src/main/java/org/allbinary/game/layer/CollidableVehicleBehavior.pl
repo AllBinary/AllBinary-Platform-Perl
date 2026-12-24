@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $collidable) = @_;
-    my $self = $class->SUPER::new($collidable);
+    @{$java::lang::Object::jpre{$class}}{'totalImpactVelocity', 'halfImpactVelocityX', 'halfImpactVelocityY'} = (0, 0, 0); my $self = $class->SUPER::new($collidable);
     _init_fields($self);
         # super(...) made $self above
     return $self;

@@ -59,7 +59,7 @@ sub initComponents {
         $self->{jLabel2}->setText("Total Angular Rotation:");
         $self->{jButton1}->setText("OK");
         $self->{jButton1}->addActionListener(do {
-            package org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN66686 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN66686 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -108,7 +108,7 @@ sub main {
                 my ($self) = @_;
                 my $dialog = 'org::allbinary::graphics::j2me::dialog::RotateJDialog'->new('javax::swing::JFrame'->new(), 1);
                 $dialog->addWindowListener(do {
-                    package org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN68879 { our @ISA = ('java::awt::event::WindowAdapter', 'java::lang::Object');
+                    package org::allbinary::graphics::j2me::dialog::RotateJDialog::AnonymousN68879 { our @ISA = ('java::lang::Object');
                     
 
                     sub windowClosing {

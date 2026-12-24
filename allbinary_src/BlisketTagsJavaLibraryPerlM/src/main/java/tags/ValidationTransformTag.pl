@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new('taghelpers::ValidatedViewHelperFactory'->new());
+    @{$java::lang::Object::jpre{$class}}{'logic'} = (0); my $self = $class->SUPER::new('taghelpers::ValidatedViewHelperFactory'->new());
     _init_fields($self);
         # super(...) made $self above
         $self->{logic} = 1;

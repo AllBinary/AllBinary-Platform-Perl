@@ -75,7 +75,7 @@ sub createSimulatedInstance {
 
 sub new {
     my ($class, $remoteInfo, $groupInterface, $rootName, $name, $healthInterface, $rtsFormInput, $animationInterfaceFactoryInterface, $emptyAnimationInterfaceFactoryInterface, $baseAnimationInterfaceFactoryInterface, $buildAnimationInterfaceFactoryInterface, $verticleBuildAnimationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y, $viewPosition) = @_;
-    my $self = $class->SUPER::new($remoteInfo, $groupInterface, $name, $rectangle, $viewPosition);
+    @{$java::lang::Object::jpre{$class}}{'debug', 'showMoreCaptionStates', 'BUILD_VALUE', 'level', 'maxLevel', 'hackVerticleBuild', 'slightAngle', 'percentCompleteP', 'destroyed', 'selected'} = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0); my $self = $class->SUPER::new($remoteInfo, $groupInterface, $name, $rectangle, $viewPosition);
     _init_fields($self);
         # super(...) made $self above
         $self->initInputProcessors();

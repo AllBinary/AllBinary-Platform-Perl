@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $gameKeyEventList, $playerInputId, $gameCanvas, $rectangle) = @_;
-    my $self = $class->SUPER::new($gameKeyEventList, $playerInputId, $gameCanvas);
+    @{$java::lang::Object::jpre{$class}}{'CLICK_DELAY'} = (0); my $self = $class->SUPER::new($gameKeyEventList, $playerInputId, $gameCanvas);
     _init_fields($self);
         # super(...) made $self above
         $self->{rectangle} = $rectangle;

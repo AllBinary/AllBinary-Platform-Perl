@@ -23,7 +23,7 @@ tie our $NULL_RECORD_FILTER, 'java::lang::LazyStatic', sub { 'org::allbinary::ga
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

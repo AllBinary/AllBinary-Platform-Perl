@@ -23,7 +23,7 @@ our $RESOURCE_TITLE = "/title_sprite_100_by_100.png";
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 

@@ -40,7 +40,7 @@ sub getInstance {
 
 sub new {
     my ($class, $location, $direction, $bufferZone, $basicColor, $timer) = @_;
-    my $self = $class->SUPER::new($location, $direction, $bufferZone, $basicColor);
+    @{$java::lang::Object::jpre{$class}}{'offset', 'totalDigits'} = (0, 0); my $self = $class->SUPER::new($location, $direction, $bufferZone, $basicColor);
     _init_fields($self);
         # super(...) made $self above
         $self->{timer} = $timer;

@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $id, $name) = @_;
-    my $self = $class->SUPER::new($id, $name);
+    @{$java::lang::Object::jpre{$class}}{'TOUCH_BUTTON_SOURCE_ID'} = (0); my $self = $class->SUPER::new($id, $name);
     _init_fields($self);
         # super(...) made $self above
         my $inputFactory = ($java::lang::Object::jloaded{'org::allbinary::game::input::InputFactory'} // java::lang::Object::jload('org::allbinary::game::input::InputFactory'))->getInstance();

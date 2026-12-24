@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{imageColorRangeResults} = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ImageColorRangeResults'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ImageColorRangeResults'))->new();
         $self->{imageColorResults} = ($java::lang::Object::jloaded{'org::allbinary::media::image::analysis::ImageColorResults'} // java::lang::Object::jload('org::allbinary::media::image::analysis::ImageColorResults'))->new();

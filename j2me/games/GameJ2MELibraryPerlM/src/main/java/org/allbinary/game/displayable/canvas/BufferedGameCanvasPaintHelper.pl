@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $gameCanvas) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'anchor'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         die java::lang::Throwable::jnew('java::lang::Exception', "No Longer Used");
     return $self;

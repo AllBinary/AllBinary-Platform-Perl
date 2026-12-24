@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $point, $typesAllowedList) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{x} = $point->getX();
         $self->{y} = $point->getY();

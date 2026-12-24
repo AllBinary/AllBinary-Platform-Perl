@@ -35,7 +35,7 @@ sub createPool {
 
 sub new {
     my ($class, $id) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{eventPool}->initAllBinaryEventCircularPool(($java::lang::Object::jloaded{'org::allbinary::input::motion::gesture::observer::MotionEventFactory'} // java::lang::Object::jload('org::allbinary::input::motion::gesture::observer::MotionEventFactory'))->new($self->{eventPool}, $id));
     return $self;

@@ -43,7 +43,7 @@ sub createProperties {
 
 sub new {
     my ($class, $shakeListener, $vibration, $duration, $waypointBehaviorBase) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{shakeListener} = $shakeListener;
         $self->{vibration} = $vibration;

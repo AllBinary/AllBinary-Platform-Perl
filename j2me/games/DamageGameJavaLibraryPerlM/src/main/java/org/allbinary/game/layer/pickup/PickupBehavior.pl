@@ -41,7 +41,7 @@ sub getNullInstance {
 
 sub new {
     my ($class, $ownerLayerInterface, $countedIndex) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{ownerLayerInterface} = $ownerLayerInterface;
         $self->{countedIndex} = $countedIndex;

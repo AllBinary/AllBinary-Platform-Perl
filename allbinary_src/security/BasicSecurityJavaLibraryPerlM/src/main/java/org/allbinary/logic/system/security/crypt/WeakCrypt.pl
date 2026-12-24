@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $key) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         try {
             $self->{abCrypt}->init($org::allbinary::logic::system::security::crypt::WeakCrypt::keys->[$key]);

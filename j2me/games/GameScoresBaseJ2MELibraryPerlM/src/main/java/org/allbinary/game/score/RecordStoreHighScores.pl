@@ -37,7 +37,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $abeClientInformation, $gameInfo, $name, $heading, $columnTwoHeading, $recordComparatorInterface) = @_;
-    my $self = $class->SUPER::new($name, $heading, $columnTwoHeading);
+    @{$java::lang::Object::jpre{$class}}{'MAXHIGHSCORES'} = (0); my $self = $class->SUPER::new($name, $heading, $columnTwoHeading);
     _init_fields($self);
         # super(...) made $self above
         $self->{abeClientInformation} = $abeClientInformation;

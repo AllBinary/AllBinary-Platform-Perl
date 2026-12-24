@@ -43,7 +43,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $before, $size, $name, $after) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'isMultipleSelect'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{before} = $before;
         $self->{size} = $size;

@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $basicColor) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'colorP'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->setBasicColorP($basicColor);
     return $self;

@@ -48,7 +48,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'firstTime', 'totalLoaded', 'progressEnded', 'hasAnyLazyAnimationFactories'} = (0, 0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
     return $self;
 }

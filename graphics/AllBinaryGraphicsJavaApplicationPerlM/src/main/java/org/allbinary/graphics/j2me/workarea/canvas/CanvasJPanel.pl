@@ -48,7 +48,7 @@ sub new {
 
 sub _new4 {
     my ($class, $workAreaJTreeJPanel, $dimension, $x, $y) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'angle'} = (0.0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::Grid'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::Grid'))->new();
         try {
@@ -70,7 +70,7 @@ sub _new4 {
 
 sub _new3 {
     my ($class, $workAreaJTreeJPanel, $dimension, $canvasDom) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'angle'} = (0.0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{grid} = ($java::lang::Object::jloaded{'org::allbinary::graphics::j2me::workarea::canvas::Grid'} // java::lang::Object::jload('org::allbinary::graphics::j2me::workarea::canvas::Grid'))->new($canvasDom->getGrid());
         try {

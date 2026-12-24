@@ -88,7 +88,7 @@ sub initComponents {
         $self->{newProfileJDialog}->setResizable(0);
         $self->{okNewProfileJButton}->setText("Ok");
         $self->{okNewProfileJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN67566 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN67566 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -111,7 +111,7 @@ sub initComponents {
         $self->{genericProfilesJPanel}->setMinimumSize('java::awt::Dimension'->new(400, 300));
         $self->{genericProfilesJPanel}->setPreferredSize('java::awt::Dimension'->new(0, 0));
         $self->{genericProfilesJList}->addListSelectionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN68802 { our @ISA = ('javax::swing::event::ListSelectionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN68802 { our @ISA = ('java::lang::Object');
             
 
             sub valueChanged {
@@ -125,7 +125,7 @@ sub initComponents {
         $self->{newProfileJButton}->setText("New");
         $self->{newProfileJButton}->setToolTipText("Creates a new profile");
         $self->{newProfileJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN69008 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN69008 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -138,7 +138,7 @@ sub initComponents {
         $self->{deleteProfileJButton}->setText("Delete");
         $self->{deleteProfileJButton}->setToolTipText("Deletes the selected profile");
         $self->{deleteProfileJButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN69177 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN69177 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -154,7 +154,7 @@ sub initComponents {
         $self->{screenCaptureJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{screenCaptureJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{screenCaptureJRadioButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN69513 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN69513 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -171,7 +171,7 @@ sub initComponents {
         $self->{savedCaptureJRadioButton}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{savedCaptureJRadioButton}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{savedCaptureJRadioButton}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN69860 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN69860 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -186,7 +186,7 @@ sub initComponents {
         $self->{captureMotionAnalysisJCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{captureMotionAnalysisJCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{captureMotionAnalysisJCheckBox}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN70147 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN70147 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -201,7 +201,7 @@ sub initComponents {
         $self->{captureComparisonJCheckBox}->setBorder('javax::swing::BorderFactory'->createEmptyBorder(0, 0, 0, 0));
         $self->{captureComparisonJCheckBox}->setMargin('java::awt::Insets'->new(0, 0, 0, 0));
         $self->{captureComparisonJCheckBox}->addActionListener(do {
-            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN70434 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::module::generic::configuration::GenericModuleConfigurationJPanel::AnonymousN70434 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

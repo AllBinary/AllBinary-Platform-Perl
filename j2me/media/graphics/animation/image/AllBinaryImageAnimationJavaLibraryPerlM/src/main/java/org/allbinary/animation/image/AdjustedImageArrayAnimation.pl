@@ -29,7 +29,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $imageArray, $dx, $dy, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($imageArray, $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'dx', 'dy'} = (0, 0); my $self = $class->SUPER::new($imageArray, $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->init($dx, $dy);

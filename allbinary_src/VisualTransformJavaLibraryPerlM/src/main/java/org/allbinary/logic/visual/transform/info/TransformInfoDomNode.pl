@@ -51,7 +51,7 @@ sub _new2 {
 
 sub _new1_1 {
     my ($class, $node) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         if (($org::allbinary::logic::communication::log::config::type::LogConfigTypes::LOGGING // java::lang::Object::jstatic('org::allbinary::logic::communication::log::config::type::LogConfigTypes', 'LOGGING'))->contains(($java::lang::Object::jloaded{'org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'} // java::lang::Object::jload('org::allbinary::logic::communication::log::config::type::LogConfigTypeFactory'))->getInstance()->{VIEW})) {
             $self->{logUtil}->putF("Constructing TransformInfo From TransformInfoDomNode: " . ($node->getNodeName() // 'null'), $self, "TransformInfoDomNode(Node node)");
@@ -104,7 +104,7 @@ sub _new1_1 {
 
 sub _new1_2 {
     my ($class, $transformInfoInterface) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         $self->{mappedName} = $transformInfoInterface->getName();
@@ -114,7 +114,7 @@ sub _new1_2 {
 
 sub _new2_1 {
     my ($class, $transformInfoInterface, $mappedName) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = $transformInfoInterface;
         $self->{mappedName} = $mappedName;
@@ -124,7 +124,7 @@ sub _new2_1 {
 
 sub _new2_2 {
     my ($class, $name, $mappedName) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{transformInfoInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::info::TransformInfo'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::info::TransformInfo'))->new($name);
         $self->{mappedName} = $mappedName;

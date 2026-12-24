@@ -42,7 +42,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'currentHealth'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         my $numberStringHudFactory = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory'} // java::lang::Object::jload('org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory'))->getInstance();
         my $productivityHud = $numberStringHudFactory->{NULL_NUMBER_STRING_HUD};
@@ -147,7 +147,7 @@ sub setRtsLayer {
 
     sub new {
         my ($class, $label, $maximum, $basicHudFactory, $basicColor, $baseTextX, $baseY, $row, $prefixLength, $positionBeforeMeasurement) = @_;
-        my $self = $class->SUPER::new($label, $maximum, $basicHudFactory->{ABSOLUTE}, $basicHudFactory->{HORIZONTAL}, 0, $basicColor);
+        @{$java::lang::Object::jpre{$class}}{'baseTextX', 'baseY', 'row', 'prefixLength', 'positionBeforeMeasurement'} = (0, 0, 0, 0, 0); my $self = $class->SUPER::new($label, $maximum, $basicHudFactory->{ABSOLUTE}, $basicHudFactory->{HORIZONTAL}, 0, $basicColor);
         _init_fields($self);
             # super(...) made $self above
             $self->{baseTextX} = $baseTextX;

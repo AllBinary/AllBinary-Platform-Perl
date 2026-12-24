@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $fileName) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         try {
             my $bytes = [(0) x (100000)];

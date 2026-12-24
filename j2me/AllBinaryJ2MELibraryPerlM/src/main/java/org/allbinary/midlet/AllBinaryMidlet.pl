@@ -46,7 +46,7 @@ sub getNullInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'midletDestroyed'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{logUtil}->putF($self->{commonStrings}->{CONSTRUCTOR}, $self, "AllBinaryMidlet::AllBinaryMidlet");
     return $self;

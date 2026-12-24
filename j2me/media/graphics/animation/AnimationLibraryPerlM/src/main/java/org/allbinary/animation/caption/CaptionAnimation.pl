@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $animationInterface, $overlayAnimationInterface, $captionDx, $captionDy, $dx, $dy) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'captionDx', 'captionDy', 'dx', 'dy'} = (0, 0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{animationInterface} = $animationInterface;
         $self->{overlayAnimationInterface} = $overlayAnimationInterface;

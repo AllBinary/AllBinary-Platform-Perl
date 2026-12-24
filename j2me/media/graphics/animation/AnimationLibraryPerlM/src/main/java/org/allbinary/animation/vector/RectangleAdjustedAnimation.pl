@@ -31,7 +31,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $width, $height, $offsetX, $offsetY, $basicColor) = @_;
-    my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'width', 'height', 'offsetX', 'offsetY'} = (0, 0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
         $self->{width} = $width;
         $self->{height} = $height;

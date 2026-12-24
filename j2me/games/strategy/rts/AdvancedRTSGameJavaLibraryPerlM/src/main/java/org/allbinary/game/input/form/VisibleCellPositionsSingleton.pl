@@ -41,7 +41,7 @@ sub getInstance {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         ($java::lang::Object::jloaded{'org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler'} // java::lang::Object::jload('org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler'))->getInstance()->addListenerInterface($self);
         ($java::lang::Object::jloaded{'org::allbinary::layer::event::ScrollMapEventHandler'} // java::lang::Object::jload('org::allbinary::layer::event::ScrollMapEventHandler'))->getInstance()->addListenerInterface($self);

@@ -105,7 +105,7 @@ sub initComponents {
         $self->{titleJLabel}->setText("Time Interval Condition Options");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN67026 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN67026 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -123,7 +123,7 @@ sub initComponents {
         $self->setMinimumSize('java::awt::Dimension'->new(100, 0));
         $self->{timeIntervalActionJButton}->setText("Edit");
         $self->{timeIntervalActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN68211 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::TimeIntervalActionScriptConditionJPanel::AnonymousN68211 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

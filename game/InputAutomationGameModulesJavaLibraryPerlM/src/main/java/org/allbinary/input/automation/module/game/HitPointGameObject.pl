@@ -32,7 +32,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $bufferedImage, $minX, $maxX, $y) = @_;
-    my $self = $class->SUPER::new($bufferedImage, $minX, $maxX, $y);
+    @{$java::lang::Object::jpre{$class}}{'damaged', 'closeDeath'} = (0, 0); my $self = $class->SUPER::new($bufferedImage, $minX, $maxX, $y);
     _init_fields($self);
         # super(...) made $self above
         if (($self->getRatios()->[scalar(@{$bufferedImage}) - 1] // java::lang::Object::jnpe()) < 1.0) {

@@ -278,7 +278,7 @@ sub initComponents {
         $self->{blueJLabel}->setText("Blue:");
         $self->{okJButton}->setText("OK");
         $self->{okJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN70055 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN70055 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {
@@ -295,7 +295,7 @@ sub initComponents {
         $self->setPreferredSize('java::awt::Dimension'->new(100, 0));
         $self->{colorAtActionJButton}->setText("Edit");
         $self->{colorAtActionJButton}->addActionListener(do {
-            package org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN73808 { our @ISA = ('java::awt::event::ActionListener', 'java::lang::Object');
+            package org::allbinary::input::automation::actions::script::condition::ColorAtActionScriptConditionJPanel::AnonymousN73808 { our @ISA = ('java::lang::Object');
             
 
             sub actionPerformed {

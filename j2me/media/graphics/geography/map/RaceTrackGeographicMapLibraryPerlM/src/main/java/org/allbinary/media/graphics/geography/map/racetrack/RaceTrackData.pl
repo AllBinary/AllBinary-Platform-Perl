@@ -38,7 +38,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $id, $cellWidth, $cellHeight, $miniCellWidth, $miniCellHeight, $cellTypeIdToGeographicMapCellTypeArray, $mapArray) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{id} = $id;
         $self->{cellWidth} = $cellWidth;

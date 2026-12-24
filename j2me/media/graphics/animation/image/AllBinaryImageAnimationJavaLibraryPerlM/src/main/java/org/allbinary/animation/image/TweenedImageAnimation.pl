@@ -33,7 +33,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $image, $dx, $dy, $totalFrames, $animationBehavior) = @_;
-    my $self = $class->SUPER::new($animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'dx', 'dy', 'totalFrames', 'anchor'} = (0, 0, 0, 0); my $self = $class->SUPER::new($animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{image} = $image;

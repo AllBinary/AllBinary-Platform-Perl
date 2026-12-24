@@ -27,7 +27,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
     return $self;
 }
@@ -58,7 +58,7 @@ sub init {
 
         sub new {
             my ($class, $pathFindingInfoFactory, $geographicMapInterface, $pathFindingInfo, $mapArray) = @_;
-            my $self = bless({}, $class);
+            my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
         $self->{jcaptures} = $java::lang::Object::jcaptures;
             _init_fields($self);
                 $self->{pathFindingInfoFactory} = $pathFindingInfoFactory;

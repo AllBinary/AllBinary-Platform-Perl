@@ -47,7 +47,7 @@ sub _new4 {
 
 sub _new5 {
     my ($class, $aRole, $aDisplayValue, $a_int_RoleId, $aSessionTimeout, $aSessionInactivityTimeout) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{m_int_RoleId} = $a_int_RoleId;
         $self->{role} = $aRole;

@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $name, $path, $lastFrame) = @_;
-    my $self = $class->SUPER::new($name);
+    @{$java::lang::Object::jpre{$class}}{'lastFrame'} = (0); my $self = $class->SUPER::new($name);
     _init_fields($self);
         # super(...) made $self above
         $self->setPath($path);

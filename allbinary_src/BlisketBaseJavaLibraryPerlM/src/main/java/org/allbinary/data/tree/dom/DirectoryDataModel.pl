@@ -30,7 +30,7 @@ sub _init_fields {
 
 sub new {
     my ($class, $file) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         $self->{fileBasicArrayList} = ($java::lang::Object::jloaded{'org::allbinary::logic::io::file::directory::Directory'} // java::lang::Object::jload('org::allbinary::logic::io::file::directory::Directory'))->getInstance()->search($file);
         $self->{transformDocumentInterface} = ($java::lang::Object::jloaded{'org::allbinary::logic::visual::transform::data::TransformDocumentFactory'} // java::lang::Object::jload('org::allbinary::logic::visual::transform::data::TransformDocumentFactory'))->getInstance();

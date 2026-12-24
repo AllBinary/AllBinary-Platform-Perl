@@ -43,7 +43,7 @@ sub new {
 
 sub _new2 {
     my ($class, $userName, $request) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $quoteRequestData = ($java::lang::Object::jloaded{'org::allbinary::business::quoterequest::QuoteRequestData'} // java::lang::Object::jload('org::allbinary::business::quoterequest::QuoteRequestData'))->getInstance();
         $self->{id} = ($java::lang::Object::jloaded{'org::allbinary::data::generator::QuoteRequestIdGenerator'} // java::lang::Object::jload('org::allbinary::data::generator::QuoteRequestIdGenerator'))->new()->getNext();
@@ -62,7 +62,7 @@ sub _new2 {
 
 sub _new1 {
     my ($class, $hashMap) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     _init_fields($self);
         my $quoteRequestData = ($java::lang::Object::jloaded{'org::allbinary::business::quoterequest::QuoteRequestData'} // java::lang::Object::jload('org::allbinary::business::quoterequest::QuoteRequestData'))->getInstance();
         $self->{id} = $hashMap->get($quoteRequestData->{ID});

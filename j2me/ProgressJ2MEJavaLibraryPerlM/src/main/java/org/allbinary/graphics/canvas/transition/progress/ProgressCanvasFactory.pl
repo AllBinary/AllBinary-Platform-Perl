@@ -23,7 +23,7 @@ tie our $PROGRESS_FORM_SCREEN, 'java::lang::LazyStatic', sub { ($java::lang::Obj
 
 sub new {
     my ($class) = @_;
-    my $self = bless({}, $class);
+    my $self = bless(delete($java::lang::Object::jpre{$class}) // {}, $class);
     return $self;
 }
 
