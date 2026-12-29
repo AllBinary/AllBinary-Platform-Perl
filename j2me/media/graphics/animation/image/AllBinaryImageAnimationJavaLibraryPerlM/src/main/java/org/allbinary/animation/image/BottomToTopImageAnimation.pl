@@ -24,13 +24,13 @@ sub _init_fields {
     my ($self) = @_;
     $self->{startHeight} = 0 unless exists $self->{startHeight};
     $self->{currentHeight} = 0 unless exists $self->{currentHeight};
-    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
+    $self->{anchor_pBottomToTopImageAnimation} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 
 sub new {
     my ($class, $image, $animationBehavior) = @_;
-    @{$java::lang::Object::jpre{$class}}{'startHeight', 'currentHeight', 'anchor'} = (0, 0, 0); my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'startHeight', 'currentHeight', 'anchor_pBottomToTopImageAnimation'} = (0, 0, 0); my $self = $class->SUPER::new($image, ($java::lang::Object::jloaded{'org::allbinary::logic::math::PrimitiveIntUtil'} // java::lang::Object::jload('org::allbinary::logic::math::PrimitiveIntUtil'))->getArrayInstance(), $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->setFrame((((($self->getSize() - 1) & 4294967295) ^ 2147483648) - 2147483648));
@@ -73,7 +73,7 @@ sub update {
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $graphics->drawRegion($self->getImage(), $self->getStartX(), $self->{startHeight}, $self->getDrawWidth(), $self->{currentHeight}, ($javax::microedition::lcdui::game::Sprite::TRANS_NONE // java::lang::Object::jstatic('javax::microedition::lcdui::game::Sprite', 'TRANS_NONE')), $x, (((($y + $self->{startHeight}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor});
+        $graphics->drawRegion($self->getImage(), $self->getStartX(), $self->{startHeight}, $self->getDrawWidth(), $self->{currentHeight}, ($javax::microedition::lcdui::game::Sprite::TRANS_NONE // java::lang::Object::jstatic('javax::microedition::lcdui::game::Sprite', 'TRANS_NONE')), $x, (((($y + $self->{startHeight}) & 4294967295) ^ 2147483648) - 2147483648), $self->{anchor_pBottomToTopImageAnimation});
 }
 
 use java::lang::Object ();

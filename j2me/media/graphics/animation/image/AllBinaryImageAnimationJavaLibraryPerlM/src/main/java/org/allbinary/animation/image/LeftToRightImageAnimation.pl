@@ -23,13 +23,13 @@ use parent -norequire,'org::allbinary::animation::image::ImageSegmentAnimation';
 sub _init_fields {
     my ($self) = @_;
     $self->{currentWidth} = 0 unless exists $self->{currentWidth};
-    $self->{anchor} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
+    $self->{anchor_pLeftToRightImageAnimation} = ($org::allbinary::graphics::Anchor::TOP_LEFT // java::lang::Object::jstatic('org::allbinary::graphics::Anchor', 'TOP_LEFT'));
 }
 
 
 sub new {
     my ($class, $image, $sequenceArray, $animationBehavior) = @_;
-    @{$java::lang::Object::jpre{$class}}{'currentWidth', 'anchor'} = (0, 0); my $self = $class->SUPER::new($image, $sequenceArray, $animationBehavior);
+    @{$java::lang::Object::jpre{$class}}{'currentWidth', 'anchor_pLeftToRightImageAnimation'} = (0, 0); my $self = $class->SUPER::new($image, $sequenceArray, $animationBehavior);
     _init_fields($self);
         # super(...) made $self above
         $self->{currentWidth} = 0;
@@ -82,7 +82,7 @@ sub update {
 sub paintXY {
     my ($self, $graphics, $x, $y) = @_;
     return $self->SUPER::paintXY(@_[1..$#_]) if (@_ != 4) && __PACKAGE__->can('SUPER::paintXY');
-        $graphics->drawRegion($self->getImage(), $self->getStartX(), $self->getStartY(), $self->{currentWidth}, $self->getDrawHeight(), ($javax::microedition::lcdui::game::Sprite::TRANS_NONE // java::lang::Object::jstatic('javax::microedition::lcdui::game::Sprite', 'TRANS_NONE')), $x, $y, $self->{anchor});
+        $graphics->drawRegion($self->getImage(), $self->getStartX(), $self->getStartY(), $self->{currentWidth}, $self->getDrawHeight(), ($javax::microedition::lcdui::game::Sprite::TRANS_NONE // java::lang::Object::jstatic('javax::microedition::lcdui::game::Sprite', 'TRANS_NONE')), $x, $y, $self->{anchor_pLeftToRightImageAnimation});
 }
 
 use java::lang::Object ();

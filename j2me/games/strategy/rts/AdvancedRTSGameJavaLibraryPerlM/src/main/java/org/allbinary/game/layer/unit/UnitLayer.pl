@@ -30,7 +30,7 @@ sub _init_fields {
     $self->{basicColorFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance();
     $self->{groupCommonFactory} = ($java::lang::Object::jloaded{'org::allbinary::game::identification::GroupCommonFactory'} // java::lang::Object::jload('org::allbinary::game::identification::GroupCommonFactory'))->getInstance();
     $self->{layerPartialCellPositionsUtil} = ($java::lang::Object::jloaded{'org::allbinary::game::layer::geographic::map::LayerPartialCellPositionsUtil'} // java::lang::Object::jload('org::allbinary::game::layer::geographic::map::LayerPartialCellPositionsUtil'))->getInstance();
-    $self->{layerDistanceUtil} = ($java::lang::Object::jloaded{'org::allbinary::math::LayerDistanceUtil'} // java::lang::Object::jload('org::allbinary::math::LayerDistanceUtil'))->getInstance();
+    $self->{layerDistanceUtil_pUnitLayer} = ($java::lang::Object::jloaded{'org::allbinary::math::LayerDistanceUtil'} // java::lang::Object::jload('org::allbinary::math::LayerDistanceUtil'))->getInstance();
     $self->{angleFactory} = ($java::lang::Object::jloaded{'org::allbinary::math::AngleFactory'} // java::lang::Object::jload('org::allbinary::math::AngleFactory'))->getInstance();
     $self->{cellPositionFactory} = ($java::lang::Object::jloaded{'org::allbinary::graphics::CellPositionFactory'} // java::lang::Object::jload('org::allbinary::graphics::CellPositionFactory'))->getInstance();
     $self->{maxResourceLoad} = 0 unless exists $self->{maxResourceLoad};
@@ -231,7 +231,7 @@ sub setClosestGeographicMapCellHistory {
         for (my $index = (((($pathsList->size() - 1) & 4294967295) ^ 2147483648) - 2147483648); $index >= 0; $index--) {
             my $geographicMapCellPositionBasicArrayList = $pathsList->get($index);
             my $geographicMapCellPosition = $geographicMapCellPositionBasicArrayList->get((((($geographicMapCellPositionBasicArrayList->size() - 1) & 4294967295) ^ 2147483648) - 2147483648));
-            $currentDistance = $self->{layerDistanceUtil}->getDistanceAt($self, $geographicMapCellPosition->getMidPoint());
+            $currentDistance = $self->{layerDistanceUtil_pUnitLayer}->getDistanceAt($self, $geographicMapCellPosition->getMidPoint());
             if ($currentDistance < $shortestDistance) {
                 $shortestDistance = $currentDistance;
                 $closestIndex = $index;

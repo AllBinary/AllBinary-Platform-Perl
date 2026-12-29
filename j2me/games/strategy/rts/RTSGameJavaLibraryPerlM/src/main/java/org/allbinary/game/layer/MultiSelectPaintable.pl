@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{totalCharArray} = ($java::lang::Object::jloaded{'org::allbinary::logic::NullUtil'} // java::lang::Object::jload('org::allbinary::logic::NullUtil'))->getInstance()->{NULL_CHAR_ARRAY};
     $self->{rootNamesString} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
     $self->{TOTAL} = "Total Selected: ";
-    $self->{backgroundColor} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY} // java::lang::Object::jnpe());
+    $self->{backgroundColor_pMultiSelectPaintable} = int(($java::lang::Object::jloaded{'org::allbinary::graphics::color::BasicColorFactory'} // java::lang::Object::jload('org::allbinary::graphics::color::BasicColorFactory'))->getInstance()->{GREY} // java::lang::Object::jnpe());
     $self->{totalWidth} = 0 unless exists $self->{totalWidth};
     $self->{textLine2Y} = 0 unless exists $self->{textLine2Y};
 }
@@ -34,7 +34,7 @@ sub _init_fields {
 
 sub new {
     my ($class) = @_;
-    @{$java::lang::Object::jpre{$class}}{'backgroundColor', 'totalWidth', 'textLine2Y'} = (0, 0, 0); my $self = $class->SUPER::new();
+    @{$java::lang::Object::jpre{$class}}{'backgroundColor_pMultiSelectPaintable', 'totalWidth', 'textLine2Y'} = (0, 0, 0); my $self = $class->SUPER::new();
     _init_fields($self);
     return $self;
 }
@@ -85,7 +85,7 @@ sub clear {
 sub paint {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
-        $graphics->setColor($self->{backgroundColor});
+        $graphics->setColor($self->{backgroundColor_pMultiSelectPaintable});
         $graphics->drawRect($self->getX(), $self->{y}, $self->getWidth(), $self->getHeight());
         $graphics->setColor($self->getColor());
         $graphics->drawString($self->{TOTAL}, $self->{textX}, $self->{y}, 0);

@@ -26,7 +26,7 @@ sub _init_fields {
     $self->{mathUtil} = ($java::lang::Object::jloaded{'org::allbinary::logic::math::MathUtil'} // java::lang::Object::jload('org::allbinary::logic::math::MathUtil'))->getInstance();
     $self->{geographicMapCellPositionFactory} = undef unless exists $self->{geographicMapCellPositionFactory};
     $self->{geographicMapCellPositionFactoryInterface} = undef unless exists $self->{geographicMapCellPositionFactoryInterface};
-    $self->{geographicMapCellTypeFactory} = undef unless exists $self->{geographicMapCellTypeFactory};
+    $self->{geographicMapCellTypeFactory_pBasicGeographicMap} = undef unless exists $self->{geographicMapCellTypeFactory_pBasicGeographicMap};
 }
 
 
@@ -37,7 +37,7 @@ sub new {
         # super(...) made $self above
         $self->{geographicMapCellPositionFactoryInterface} = $geographicMapCellPositionFactoryInterface;
         $self->{geographicMapCellPositionFactory} = $geographicMapCellPositionBaseFactory->getInstance($self);
-        $self->{geographicMapCellTypeFactory} = $geographicMapCellTypeFactory;
+        $self->{geographicMapCellTypeFactory_pBasicGeographicMap} = $geographicMapCellTypeFactory;
     return $self;
 }
 
@@ -252,7 +252,7 @@ sub getGeographicMapCellPositionFactoryInterface {
 sub getGeographicMapCellTypeFactory {
     my ($self) = @_;
     return $self->SUPER::getGeographicMapCellTypeFactory(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::getGeographicMapCellTypeFactory');
-        return $self->{geographicMapCellTypeFactory};
+        return $self->{geographicMapCellTypeFactory_pBasicGeographicMap};
 }
 
 

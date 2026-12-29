@@ -25,7 +25,7 @@ sub _init_fields {
     my ($self) = @_;
     $self->{gameTickTimeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::GameTickTimeDelayHelperFactory'} // java::lang::Object::jload('org::allbinary::time::GameTickTimeDelayHelperFactory'))->getInstance();
     $self->{EMPTY_STRING} = ($java::lang::Object::jloaded{'org::allbinary::logic::string::StringUtil'} // java::lang::Object::jload('org::allbinary::logic::string::StringUtil'))->getInstance()->{EMPTY_STRING};
-    $self->{displayInfo} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
+    $self->{displayInfo_pPlayerGameNotificationHud} = ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance();
     $self->{timeDelayHelper} = ($java::lang::Object::jloaded{'org::allbinary::time::TimeDelayHelper'} // java::lang::Object::jload('org::allbinary::time::TimeDelayHelper'))->new(0);
     $self->{circularIndexUtil} = undef unless exists $self->{circularIndexUtil};
     $self->{gameNotification} = ($java::lang::Object::jloaded{'org::allbinary::game::ag::layer::hud::basic::notification::GameNotification'} // java::lang::Object::jload('org::allbinary::game::ag::layer::hud::basic::notification::GameNotification'))->new();
@@ -135,7 +135,7 @@ sub setAndRemove {
 sub setAndRemoveProcess {
     my ($self) = @_;
     return $self->SUPER::setAndRemoveProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setAndRemoveProcess');
-        $self->setX(do { use integer; ((((($self->{displayInfo}->getLastWidth() - $self->{width}) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 });
+        $self->setX(do { use integer; ((((($self->{displayInfo_pPlayerGameNotificationHud}->getLastWidth() - $self->{width}) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 });
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
         my $time = $self->{gameNotification}->{timeList}->removeAt(0);
@@ -164,7 +164,7 @@ sub setNextUnremoveableProcess {
     my ($self) = @_;
     return $self->SUPER::setNextUnremoveableProcess(@_[1..$#_]) if (@_ != 1) && __PACKAGE__->can('SUPER::setNextUnremoveableProcess');
         my $index = $self->{circularIndexUtil}->getIndex();
-        $self->setX(do { use integer; ((((($self->{displayInfo}->getLastWidth() - $self->{width}) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 });
+        $self->setX(do { use integer; ((((($self->{displayInfo_pPlayerGameNotificationHud}->getLastWidth() - $self->{width}) & 4294967295) ^ 2147483648) - 2147483648)) >> 1 });
         $self->{point}->setX($self->getX());
         $self->{point}->setY($self->getY());
         my $time = $self->{permanentGameNotification}->{timeList}->{objectArray}->[$index];

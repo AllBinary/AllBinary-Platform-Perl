@@ -23,7 +23,7 @@ our $RESOURCES = "Resources: ";
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{keyvalueDrawString} = undef unless exists $self->{keyvalueDrawString};
+    $self->{keyvalueDrawString_pGeologicalResourceInfoHudPaintable} = undef unless exists $self->{keyvalueDrawString_pGeologicalResourceInfoHudPaintable};
     $self->{fontHeight} = 0;
 }
 
@@ -32,7 +32,7 @@ sub new {
     my ($class) = @_;
     @{$java::lang::Object::jpre{$class}}{'fontHeight'} = (0); my $self = $class->SUPER::new();
     _init_fields($self);
-        $self->{keyvalueDrawString} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::KeyValueDrawCharArray'} // java::lang::Object::jload('org::allbinary::graphics::draw::KeyValueDrawCharArray'))->new($org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintable::RESOURCES, $self->{textX});
+        $self->{keyvalueDrawString_pGeologicalResourceInfoHudPaintable} = ($java::lang::Object::jloaded{'org::allbinary::graphics::draw::KeyValueDrawCharArray'} // java::lang::Object::jload('org::allbinary::graphics::draw::KeyValueDrawCharArray'))->new($org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintable::RESOURCES, $self->{textX});
     return $self;
 }
 
@@ -57,7 +57,7 @@ sub updateSelectionInfo {
             my $geographicMapCellPosition = $list->get($index);
             $total = (((($total + ($geographicMapCellPosition->getGeologicalResource()->getTotal())) & 4294967295) ^ 2147483648) - 2147483648);
         }
-        $self->{keyvalueDrawString}->update($self->getPrimitiveLongUtil()->getCharArray($total), $self->getPrimitiveLongUtil()->getCurrentTotalDigits());
+        $self->{keyvalueDrawString_pGeologicalResourceInfoHudPaintable}->update($self->getPrimitiveLongUtil()->getCharArray($total), $self->getPrimitiveLongUtil()->getCurrentTotalDigits());
 }
 
 
@@ -65,7 +65,7 @@ sub paint {
     my ($self, $graphics) = @_;
     return $self->SUPER::paint(@_[1..$#_]) if (@_ != 2) && __PACKAGE__->can('SUPER::paint');
         $self->SUPER::paint($graphics);
-        $self->{keyvalueDrawString}->paint($graphics, ((((($self->{y} + $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648)));
+        $self->{keyvalueDrawString_pGeologicalResourceInfoHudPaintable}->paint($graphics, ((((($self->{y} + $self->{fontHeight}) & 4294967295) ^ 2147483648) - 2147483648)));
 }
 
 use java::lang::Object ();

@@ -23,7 +23,7 @@ tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::displ
 
 sub _init_fields {
     my ($self) = @_;
-    $self->{NAME} = "AlwaysRepaintBehavior";
+    $self->{NAME_pAlwaysRepaintBehavior} = "AlwaysRepaintBehavior";
 }
 
 sub new {
@@ -48,7 +48,7 @@ sub repaint {
         if ($features->isFeature($openGLFeatureFactory->{OPENGL})) {
             ($java::lang::Object::jloaded{'org::allbinary::graphics::displayable::DisplayInfoSingleton'} // java::lang::Object::jload('org::allbinary::graphics::displayable::DisplayInfoSingleton'))->getInstance()->process();
         } else {
-            my $thread = 'java::lang::Thread'->new(($java::lang::Object::jloaded{'org::allbinary::game::displayable::RepaintRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::RepaintRunnable'))->new($canvas), $self->{NAME});
+            my $thread = 'java::lang::Thread'->new(($java::lang::Object::jloaded{'org::allbinary::game::displayable::RepaintRunnable'} // java::lang::Object::jload('org::allbinary::game::displayable::RepaintRunnable'))->new($canvas), $self->{NAME_pAlwaysRepaintBehavior});
             $thread->start();
         }
 }
