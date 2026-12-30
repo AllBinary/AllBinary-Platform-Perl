@@ -46,6 +46,7 @@ sub run {
             my $isHTML = ($java::lang::Object::jloaded{'org::allbinary::J2MEUtil'} // java::lang::Object::jload('org::allbinary::J2MEUtil'))->isHTML();
             if (!($isHTML)) {
                 while (!($highScoresCanvas->{hasPainted})) {
+                    'java::lang::Thread'->yield();
                 }
                 $highScoresCanvas->{hasPainted} = 0;
             }
@@ -56,6 +57,7 @@ sub run {
             $highScoresCanvas->{repaintBehavior}->onChangeRepaint($highScoresCanvas);
             if (!($isHTML)) {
                 while (!($highScoresCanvas->{hasPainted})) {
+                    'java::lang::Thread'->yield();
                 }
             }
             $stringMaker->delete(0, java::lang::Object::jstring_call($stringMaker, 'length'));
